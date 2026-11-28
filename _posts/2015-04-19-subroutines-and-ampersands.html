@@ -1,0 +1,36 @@
+---
+categories:
+- Programming
+comments: true
+date: 2015-04-19 09:52:16
+layout: single
+permalink: /2015/04/subroutines-and-ampersands/
+render_with_liquid: false
+tags:
+- ampersand
+- programming
+- subroutine
+title: Subroutines and Ampersands
+wordpress_comments: 14
+wordpress_id: 1081
+---
+
+<p>I've had this discussion several times recently, so I thought it was worth writing a blog post so that I have somewhere to point people the next time it comes up.</p>
+<p>Using ampersands on subroutine calls (<tt>&amp;my_sub</tt> or <tt>&amp;my_sub(...)</tt>) is never necessary and can have potentially surprising side-effects. It should, therefore, never be used and should particularly be avoided in examples aimed at beginners.</p>
+<p>Using an ampersand when calling a subroutine has three effects.</p>
+<ol>
+<li>It disambiguates the code so the the Perl compiler knows for sure that it has come across a subroutine call.</li>
+<li>It turns off prototype checking.</li>
+<li>If you use the <tt>&amp;my_sub</tt> form (i.e. without parentheses) then the current value of <tt>@_</tt> is passed on to the called subroutine.</li>
+</ol>
+<p>Let's look at these three effects in a little more detail.</p>
+<p>Disambiguating the code is obviously a good idea. But adding the ampersand is not the only way to do it. Adding a pair of parentheses to the end of the call (<tt>my_sub()</tt>) has exactly the same effect. And, as a bonus, it looks the same as subroutine calls do in pretty much every other programming language ever invented. I can't think of a single reason why anyone would pick <tt>&amp;my_sub</tt> over <tt>my_sub()</tt>.</p>
+<p>I hope we're agreed that prototypes are unnecessary in most Perl code (perhaps that needs to be another blog post at some point). Of course there are a few good reasons to use them, but most of us won't be using them most of the time. If you're using them, then turning off prototype checking seems to be a bad idea. And if you're not using them, then it doesn't matter whether they're checked or not. There's no good argument here for  using ampersands.</p>
+<p>Then we come to the invisible passing of <tt>@_</tt> to the called subroutine. I have no idea why anyone ever thought this was a good idea. The <a href="http://perldoc.perl.org/perlsub.html">perlsub documentation </a>calls it "an efficiency mechanism" but admits that is it one "that new users may wish to avoid". If you want <tt>@_</tt> to be available to the called subroutine then just pass it in explicitly. Your maintenance programmer (and remember, that could be you in six months time) will be grateful and won't waste hours trying to work out what is going on.</p>
+<p>So, no, there is no good reason to use ampersands when calling subroutines. Please don't use them.</p>
+<p>There is, of course, one case where ampersands are still useful when dealing with subroutines - when you are taking a reference to an existing, named subroutine. But that's the only case that I can think of.</p>
+<p>What do you think? Have I missed something?</p>
+<p>It's unfortunate that a lot of the older documentation on CPAN (and, indeed, some popular beginners' books) still perpetuate this outdated style. It would be great if we could remove it from all example code.</p>
+<p><strong>Update:</strong> In the comments, a few people question my description of the <tt>&amp;my_sub</tt> mechanism of passing on <tt>@_</tt> to the called subroutine as being pointless. And, yes, they're right. There are some places where that mechanism is useful. But I think that if you're at the stage where you're using tail-recursion, continuations or co-routines then I think you're quite capable of understanding the limitations of the advice in this article.</p>
+<p>I stand by my conclusion that in most cases, <tt>&amp;my_sub</tt> should be replaced with <tt>my_sub()</tt>.</p>
+

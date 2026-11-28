@@ -1,0 +1,40 @@
+---
+categories:
+- CPAN
+date: 2016-05-15 19:14:04
+layout: single
+permalink: /2016/05/taming-qmail/
+render_with_liquid: false
+tags:
+- code
+- cpan
+- qmail
+- qmhandle
+title: Taming QMail
+wordpress_id: 1298
+---
+
+<p>I run my own email server. It uses <a href="http://www.lifewithqmail.org/">QMail</a>. I realise there are at least two problems there - all of the cool kids have been using Gmail for their email since approximately forever, and who the hell uses QMail anyway?</p>
+<p>Like most of these situations, it's that way for historical reasons. And, of course, I'd love to change the current situation but it works well enough most of the time that the occasional pain it gives me isn't worth the pain of changing the set-up.</p>
+<p>So there I am. One of about three people in the world who are still running an email server using QMail. And that occasionally gives me problems.</p>
+<p>One problem is the management of the mailing queues. The tools that QMail gives you for checking the contents of the queues and deleting any unnecessary messages are rather primitive. It seems that everyone uses third-party tools. A couple of years ago, I had a WordPress installation that was compromised and was used to send thousands of email messages to random people. The outgoing queue was full of spam and the incoming queue was full of bounce messages. I stopped QMail and started looking for a way to cleanly delete all the bad messages while retaining the tiny number of legitimate ones.</p>
+<p>I discovered a program called <a href="http://qmhandle.sourceforge.net/">qmHandle </a>which did exactly what I wanted. It enabled me to remove messages from both queues that matched various criteria and before very long at all, I was back in business (having also cleaned up the WordPress installation and tightening its security).</p>
+<p>The qmHandle program was written in Perl. And I always had it in the back of my mind that at some point I'd revisit the program and give something back by fixing it or improving it in some way. A few months ago I found time to do that.</p>
+<p>I started by looking at <a href="http://qmhandle.cvs.sourceforge.net/viewvc/qmhandle/qmhandle/qmHandle">the code</a>. And realised that it had pretty much been written to be as hard to maintain as possible. Ok, that's probably not true, but it certainly wasn't written to be particularly easy to understand. What the original author, Michele Beltrame, created was really useful, but it seemed to me that he had made it far harder for himself than he needed to.</p>
+<p>So I had found my project. I wanted to hack on qmHandle. But before  I could do that, I needed to rewrite it so that it was easier to work on. That became something that I'd hack on in quite moments over a few weeks. The <a href="https://github.com/davorg/qmail-queuehandler/">new version is on Github</a>. I started by importing the original version, so it's interesting to read the <a href="https://github.com/davorg/qmail-queuehandler/commits/master">commit history</a> to trace the changes that I made. I think there were three main areas where I improved things.</p>
+<ol>
+<li>Splitting most of the logic out into a module. I say "most", but it's actually all. The command-line program is now a pleasingly simple:
+<pre class="lang:perl decode:true">QMail::QueueHandler-&gt;new-&gt;run</pre>
+</li>
+<li>Improving (by which I mainly mean simplifying) the logic and the syntax. I moved a few variable declarations around (so their scope was smaller) and renamed some so their meaning was more obvious. Oh, and I added a couple of useful CPAN modules - Term::ANSIColor and Getopt::Std.</li>
+<li>Using Moose. Switching to an OO approach was a big win in general and Moose made this far easier than it would otherwise have been. At some point in the future, I might consider moving from Moose to Moo, for performance reasons.</li>
+</ol>
+<p>For a few weeks now, I've been using the revised version on my email server and it seems to be working pretty much the same as the original version. So it's time to set it loose on the wider world. This afternoon, I <a href="https://metacpan.org/release/QMail-QueueHandler">released it to CPAN</a>. I've said above that the number of people using QMail to handle their email is tiny. But if you're in that group and you want a more powerful way to manage your mail queues, then the new version of qmHandle might well be useful to you.</p>
+<p>There are a few things that I know I need to do.</p>
+<ol>
+<li>More tests. The main point of moving most of the code into a module was to make it easier to test. Now it's time to prove that. The current test suite is tiny. I need to improve that.</li>
+<li>Configuration. Currently, the configuration is all hard-coded. And different systems might well need different configuration (for example, the queues might be stored in a different directory). There needs to be a simple way to configure that.</li>
+<li>Bug fixes and improvements. This was, after all, why I started doing this. I don't know what those might be, but I'm sure there are ways to improve the program.</li>
+</ol>
+<p>I hope at least someone finds this useful.</p>
+

@@ -1,0 +1,17 @@
+---
+- author: Matthew Persico
+  content: I wish they had live streaming; I'd pay for that. Failing that, I hope
+    we can find the presentations online, as in the past. If I did not have a previous
+    engagement, I was toying with the idea of flying to London for the weekend.
+  date: 2024-10-24 16:51:52
+  depth: 0
+  id: 56327
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I've been told to expect videos to start appearing in a couple of weeks.
+  date: 2024-10-31 13:57:15
+  depth: 1
+  id: 56334
+  parent: 56327
+  url: http:////perlhacks.com/

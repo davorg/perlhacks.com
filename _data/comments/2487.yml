@@ -1,0 +1,11 @@
+---
+- author: Toby Inkster
+  content: "We could still have this (in theory). All that is needed is an implementation
+    of Perl in JavaScript to bridge the gap.\r\n\r\nIn my language ZuzuScript, such
+    a bridge exists, though currently it has minimal support for loading modules,
+    only supporting a handful of stdlib modules.\r\n\r\nExample: https://jsfiddle.net/no2rb4uf/"
+  date: 2026-07-24 10:03:52
+  depth: 0
+  id: 57643
+  parent: 0
+  url: https://toby.ink/

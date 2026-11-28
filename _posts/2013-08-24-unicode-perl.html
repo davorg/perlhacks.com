@@ -1,0 +1,33 @@
+---
+categories:
+- Programming
+comments: true
+date: 2013-08-24 10:52:49
+layout: single
+permalink: /2013/08/unicode-perl/
+render_with_liquid: false
+tags:
+- programming
+- unicode
+- utf8
+title: Unicode and Perl
+wordpress_comments: 2
+wordpress_id: 795
+---
+
+<p>Over the last couple of days I've been involved in a couple of discussions where it is clear that other people don't understand how Perl deals with Unicode. The <a href="http://perldoc.perl.org/perlunicode.html">documentation is clear and detailed</a> (there's even <a href="http://perldoc.perl.org/perlunitut.html">a good tutorial</a>) but for some reason people still persist in misunderstanding it.</p>
+<p>Here's a quick quiz. Can you explain (in detail) what is going on with all of these four command-line programs? And for bonus points, which one should we be emulating in our code?</p>
+<pre class="lang:perl decode:1 " >
+$ perl -E'say "£"'
+£
+$ perl -Mutf8 -E'say "£"'
+�
+$ perl -C -E'say "£"'
+Â£
+$ perl -C -Mutf8 -E'say "£"'
+£
+</pre>
+<p>In all cases, assume that my locale is set to en_US.UTF-8.</p>
+<p>I'll post explanations in a few days time.</p>
+<p><strong>Update:</strong> Coincidentally, Miyagawa posted <a href="http://weblog.bulknews.net/post/59317757811/perl-utf-8-crash-course">something very similar</a> on his blog.</p>
+

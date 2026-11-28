@@ -1,0 +1,114 @@
+---
+categories:
+- Programming
+comments: true
+date: 2026-06-06 14:29:38
+layout: single
+permalink: /2026/06/public-identifiers-uuids-and-a-tiny-seo-fix/
+render_with_liquid: false
+tags:
+- Database Design
+- line of succession
+- perl
+- seo
+- Software Architecture
+- URL Design
+- web development
+title: Public Identifiers, UUIDs and a Tiny SEO Fix
+wordpress_comments: 2
+wordpress_id: 2452
+---
+
+<h1>Public Identifiers, UUIDs and a Tiny SEO Fix</h1>
+<p>A recent question from my friend and colleague Mohammad got me thinking about the way we identify data in web applications.</p>
+<p>While working on the DBIC component of a REST API, he came across the term <em>enumeration attack</em>. In this type of attack, an attacker systematically guesses resource identifiers in order to access data they shouldn't be able to see.</p>
+<p>For example, if your API exposes URLs like this:</p>
+<pre class="lang:default decode:true ">GET /users/123
+GET /users/124
+GET /users/125</pre>
+<p>then it's easy for someone to try a large range of identifiers and see what they get back.</p>
+<p>Mohammad's question was simple:</p>
+<blockquote><p>Should we replace sequential IDs with UUIDs? And if we do, should we index the UUID column?</p></blockquote>
+<p>As is often the case, the answer turned out to be "it depends".</p>
+<h2>Two Different Types of Data</h2>
+<p>The first thing I realised is that not all data objects have the same requirements.</p>
+<p>Some objects are naturally public.</p>
+<p>For example, books on a publishing website are intended to be discovered. In fact, you probably want people to be able to guess their URLs:</p>
+<pre class="lang:default decode:true ">/books/design-patterns-in-modern-perl</pre>
+<p>In this case, a human-readable slug makes perfect sense. Other objects are private by nature. User accounts, orders, invoices and API resources generally shouldn't be enumerable. In those cases, a UUID is often a better choice:</p>
+<pre class="lang:default decode:true ">/users/550e8400-e29b-41d4-a716-446655440000</pre>
+<p>The important observation is that slugs and UUIDs solve different problems.</p>
+<ul>
+<li>Slugs are for humans (and, perhaps, search engines).</li>
+<li>UUIDs are for machines.</li>
+</ul>
+<h2>Database Design</h2>
+<p>A common question is whether a UUID should replace the primary key.</p>
+<p>In most cases, I don't think it should.</p>
+<p>My preferred design is:</p>
+<pre class="lang:tsql decode:true">CREATE TABLE users (
+  id BIGINT PRIMARY KEY,
+  uuid UUID NOT NULL UNIQUE
+);</pre>
+<p>The integer primary key remains the internal identifier used for joins and foreign keys.</p>
+<p>The UUID becomes the public identifier exposed through APIs.</p>
+<p>This gives you the best of both worlds:</p>
+<ul>
+<li>Small, efficient foreign keys.</li>
+<li>Fast joins.</li>
+<li>Unguessable public identifiers.</li>
+</ul>
+<p>If the application regularly searches by UUID then the UUID column should be indexed. In practice, declaring it <code inline="">UNIQUE</code> will usually create the appropriate index automatically.</p>
+<h2>The Hybrid Approach</h2>
+<p>Thinking about this reminded me that many large sites use a hybrid approach.</p>
+<p>Amazon product URLs contain both a human-readable title and a stable identifier:</p>
+<pre class="lang:default decode:true ">/Design-Patterns-Modern-Perl/dp/B0XXXXX123</pre>
+<p>The ASIN is what really identifies the product.</p>
+<p>The title is there for humans.</p>
+<p>Stack Overflow does something similar:</p>
+<pre class="lang:default decode:true ">/questions/12345/how-do-i-index-a-uuid-column</pre>
+<p>Again, the question ID is authoritative. The title is helpful context.</p>
+<p>My Line of Succession website uses the same idea.</p>
+<p>A person page looks like this:</p>
+<pre class="lang:default decode:true ">/p/2b5998-the-prince-william-prince-of-wales</pre>
+<p>The important part is the identifier:</p>
+<pre class="lang:default decode:true ">2b5998</pre>
+<p>The rest is descriptive text.</p>
+<p>This turns out to be particularly useful for royalty because titles change constantly. Someone might be "Prince William", then "The Prince of Wales", and eventually "King William V".</p>
+<p>By separating identity from presentation, old links continue to work regardless of title changes.</p>
+<h2>A Tiny Bug</h2>
+<p>While thinking about all of this, I discovered a small bug in Line of Succession.</p>
+<p>The site allows any descriptive text after the identifier. These URLs all resolve to the same person:</p>
+<pre class="lang:default decode:true ">/p/2b5998-the-prince-william-prince-of-wales
+/p/2b5998-prince-billy
+/p/2b5998-fred</pre>
+<p>The application correctly ignores the descriptive text and uses only the identifier.</p>
+<p>However, there was a problem.</p>
+<p>The page was generating its canonical URL from the incoming request path rather than from the person record.</p>
+<p>That meant a request for:</p>
+<pre><code>/p/2b5998-prince-billy</code></pre>
+<p>generated:</p>
+<pre class="lang:xhtml decode:true ">&lt;link rel="canonical"
+      href="https://lineofsuccession.co.uk/p/2b5998-prince-billy"&gt;</pre>
+<p>which is obviously not the canonical URL.</p>
+<p>The fix was surprisingly small:</p>
+<pre class="lang:perl decode:true "> sub canonical( $self ) {
+   if ($self-&gt;request-&gt;is_date_page) {
+     return '/' . $self-&gt;canonical_date;
++  } elsif($self-&gt;request-&gt;is_person_page) {
++    return '/p/' . $self-&gt;request-&gt;person-&gt;slug;
+   } else {
+     return $self-&gt;request-&gt;path;
+   }
+ }</pre>
+<p>At the same time I simplified another method by making it reuse the canonical URL logic.</p>
+<p>The result was a six-line patch that fixed the SEO issue and made the code slightly cleaner.</p>
+<p>Those are my favourite kinds of fixes.</p>
+<h2>Future Improvements</h2>
+<p>The fix also revealed an emerging abstraction in the code.</p>
+<p>At the moment, various parts of the application know how to construct URLs for different object types.</p>
+<p>A cleaner approach would be to give objects responsibility for generating their own URLs.</p>
+<p>I'm considering a <code inline="">HasURL</code> role that would require an object to provide an identifier and optionally a prefix, and then build the URL automatically.</p>
+<p>That's a job for another day.</p>
+<p>For now, a small question about UUIDs led to a useful discussion about public identifiers, a review of URL design, and a tiny production fix. Not bad for an afternoon's work.</p>
+

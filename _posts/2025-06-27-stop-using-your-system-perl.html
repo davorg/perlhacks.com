@@ -1,0 +1,171 @@
+---
+categories:
+- Programming
+comments: true
+date: 2025-06-27 12:58:04
+layout: single
+permalink: /2025/06/stop-using-your-system-perl/
+render_with_liquid: false
+tags:
+- carton
+- docker
+- perlbrew
+- system perl
+title: Stop using your system Perl
+wordpress_comments: 5
+wordpress_id: 2336
+---
+
+<p data-start="151" data-end="450">Recently, Gabor ran a poll in a Perl Facebook community asking which version of Perl people used in their production systems. The results were eye-opening—and not in a good way. A surprisingly large number of developers replied with something along the lines of <em data-start="406" data-end="450">“whatever version is included with my OS.”</em></p>
+<p data-start="452" data-end="664">If that’s you, this post is for you. I don’t say that to shame or scold—many of us started out this way. But if you're serious about writing and running Perl in 2025, it's time to stop relying on the system Perl.</p>
+<p data-start="666" data-end="683">Let’s unpack why.</p>
+<hr />
+<h2 data-start="690" data-end="715">What is “System Perl”?</h2>
+<p data-start="717" data-end="1054">When we talk about the <em data-start="740" data-end="753">system Perl</em>, we mean the version of Perl that comes pre-installed with your operating system—be it a Linux distro like Debian or CentOS, or even macOS. This is the version used by the OS itself for various internal tasks and scripts. It’s typically located in <code data-start="1002" data-end="1017">/usr/bin/perl</code> and tied closely to system packages.</p>
+<p data-start="1056" data-end="1178">It’s tempting to just use what’s already there. But that decision brings a lot of hidden baggage—and some very real risks.</p>
+<h3 data-start="363" data-end="414">Which versions of Perl are officially supported?</h3>
+<p data-start="416" data-end="670">The <a class="cursor-pointer" href="https://perldoc.perl.org/perlpolicy#MAINTENANCE-AND-SUPPORT" target="_new" rel="noopener" data-start="420" data-end="512">Perl Core Support Policy</a> states that only the <strong data-start="534" data-end="575">two most recent stable release series</strong> of Perl are supported by the Perl development team [<strong>Update:</strong> fixed text in previous sentence]. As of mid-2025, that means:</p>
+<ul data-start="672" data-end="736">
+<li data-start="672" data-end="703">
+<p data-start="674" data-end="703">Perl 5.40 (released May 2024)</p>
+</li>
+<li data-start="704" data-end="736">
+<p data-start="706" data-end="736">Perl 5.38 (released July 2023)</p>
+</li>
+</ul>
+<p data-start="738" data-end="1014">If you're using anything older—like 5.36, 5.32, or 5.16—you’re outside the officially supported window. That means no guaranteed bug fixes, security patches, or compatibility updates from core CPAN tools like <code data-start="958" data-end="979">ExtUtils::MakeMaker</code>, <code data-start="981" data-end="996">Module::Build</code>, or <code data-start="1001" data-end="1013">Test::More</code>.</p>
+<p data-start="1016" data-end="1157">Using an old system Perl often means you’re <strong data-start="1060" data-end="1087">several versions behind</strong>, and no one upstream is responsible for keeping that working anymore.</p>
+<hr />
+<h2 data-start="1185" data-end="1222">Why using System Perl is a problem</h2>
+<h3 data-start="1224" data-end="1250">1. It’s often outdated</h3>
+<p data-start="1252" data-end="1494">System Perl is frozen in time—usually the version that was current when the OS release cycle began. Depending on your distro, that could mean Perl 5.10, 5.16, or 5.26—versions that are <strong data-start="1437" data-end="1446">years</strong> behind the latest stable Perl (currently 5.40).</p>
+<p data-start="1496" data-end="1529">This means you're missing out on:</p>
+<ul data-start="1530" data-end="1678">
+<li data-start="1530" data-end="1611">
+<p data-start="1532" data-end="1611">New language features (<code data-start="1555" data-end="1562">builtin</code>, <code data-start="1571" data-end="1583">class/method/field</code>, <code data-start="1585" data-end="1597">signatures</code>, <code data-start="1599" data-end="1610">try/catch</code>)</p>
+</li>
+<li data-start="1612" data-end="1638">
+<p data-start="1614" data-end="1638">Performance improvements</p>
+</li>
+<li data-start="1639" data-end="1650">
+<p data-start="1641" data-end="1650">Bug fixes</p>
+</li>
+<li data-start="1651" data-end="1678">
+<p data-start="1653" data-end="1678">Critical security patches</p>
+</li>
+<li data-start="1651" data-end="1678">Support: anything older than Perl 5.38 is no longer officially maintained by the core Perl team</li>
+</ul>
+<p data-start="1680" data-end="1814">If you’ve ever looked at modern Perl documentation and found your code mysteriously breaking, chances are your system Perl is too old.</p>
+<h3 data-start="1816" data-end="1850">2. It’s not yours to mess with</h3>
+<p data-start="1852" data-end="2183">System Perl isn't just a convenience—it’s a dependency. Your operating system relies on it for package management, system maintenance tasks, and assorted glue scripts. If you install or upgrade CPAN modules into the system Perl (especially with <code data-start="2097" data-end="2103">cpan</code> or <code data-start="2107" data-end="2114">cpanm</code> as root), you run the risk of breaking something your OS depends on.</p>
+<p data-start="2185" data-end="2278">It’s a kind of dependency hell that’s completely avoidable—<strong data-start="2244" data-end="2277">if you stop using system Perl</strong>.</p>
+<h3 data-start="2280" data-end="2336">3. It’s a barrier to portability and reproducibility</h3>
+<p data-start="2338" data-end="2450">When you use system Perl, your environment is essentially defined by your distro. That’s fine until you want to:</p>
+<ul data-start="2451" data-end="2575">
+<li data-start="2451" data-end="2492">
+<p data-start="2453" data-end="2492">Move your application to another system</p>
+</li>
+<li data-start="2493" data-end="2531">
+<p data-start="2495" data-end="2531">Run CI tests on a different platform</p>
+</li>
+<li data-start="2532" data-end="2549">
+<p data-start="2534" data-end="2549">Upgrade your OS</p>
+</li>
+<li data-start="2550" data-end="2575">
+<p data-start="2552" data-end="2575">Onboard a new developer</p>
+</li>
+</ul>
+<p data-start="2577" data-end="2733">You lose the ability to create predictable, portable environments. That’s not a luxury—<strong data-start="2664" data-end="2707">it’s a requirement for sane development</strong> in modern software teams.</p>
+<hr />
+<h2 data-start="2740" data-end="2775">What you should be doing instead</h2>
+<h3 data-start="2777" data-end="2809">1. Use <code data-start="2788" data-end="2798">perlbrew</code> or <code data-start="2802" data-end="2809">plenv</code></h3>
+<p data-start="2811" data-end="2995">These tools let you install multiple versions of Perl in your home directory and switch between them easily. Want to test your code on Perl 5.32 and 5.40? <code data-start="2966" data-end="2976">perlbrew</code> makes it a breeze.</p>
+<p data-start="2997" data-end="3005">You get:</p>
+<ul data-start="3006" data-end="3121">
+<li data-start="3006" data-end="3043">
+<p data-start="3008" data-end="3043">A clean separation from system Perl</p>
+</li>
+<li data-start="3044" data-end="3089">
+<p data-start="3046" data-end="3089">The freedom to upgrade or downgrade at will</p>
+</li>
+<li data-start="3090" data-end="3121">
+<p data-start="3092" data-end="3121">Zero risk of breaking your OS</p>
+</li>
+</ul>
+<p data-start="3123" data-end="3193">It takes minutes to set up and pays for itself tenfold in flexibility.</p>
+<h3 data-start="3195" data-end="3230">2. Use <code data-start="3206" data-end="3218">local::lib</code> or <code data-start="3222" data-end="3230">Carton</code></h3>
+<p data-start="3232" data-end="3303">Managing CPAN dependencies globally is a recipe for pain. Instead, use:</p>
+<ul data-start="3304" data-end="3525">
+<li data-start="3304" data-end="3396">
+<p data-start="3306" data-end="3396"><a class="cursor-pointer" target="_new" rel="noopener" data-start="3306" data-end="3357"><code data-start="3307" data-end="3319">local::lib</code></a>: keeps modules in your home directory.</p>
+</li>
+<li data-start="3397" data-end="3525">
+<p data-start="3399" data-end="3525"><a class="cursor-pointer" target="_new" rel="noopener" data-start="3399" data-end="3442"><code data-start="3400" data-end="3408">Carton</code></a>: locks your CPAN dependencies (like <code data-start="3479" data-end="3484">npm</code> or <code data-start="3488" data-end="3493">pip</code>) so deployments are repeatable.</p>
+</li>
+</ul>
+<p data-start="3527" data-end="3661">Your production system should run with <em data-start="3566" data-end="3575">exactly</em> the same modules and versions as your dev environment. Carton helps you achieve that.</p>
+<h3 data-start="3663" data-end="3704">3. Consider Docker</h3>
+<p data-start="3706" data-end="3951">If you’re building larger apps or APIs, containerising your Perl environment ensures true consistency across dev, test, and production. You can even start <em data-start="3861" data-end="3867">from</em> a system Perl inside the container—as long as it’s isolated and under your control.</p>
+<p data-start="3953" data-end="4149">You never want to be the person debugging a bug that <em data-start="4006" data-end="4034">only happens on production</em>, because prod is using the distro’s ancient Perl and no one can remember which CPAN modules got installed by hand.</p>
+<hr />
+<h2 data-start="4156" data-end="4197">The benefits of managing your own Perl</h2>
+<p data-start="4199" data-end="4249">Once you step away from the system Perl, you gain:</p>
+<ul data-start="4251" data-end="4841">
+<li data-start="4251" data-end="4351">
+<p data-start="4253" data-end="4351"><strong data-start="4253" data-end="4285">Access to the full language.</strong> Use the latest features without backports or compatibility hacks.</p>
+</li>
+<li data-start="4352" data-end="4442">
+<p data-start="4354" data-end="4442"><strong data-start="4354" data-end="4376">Freedom from fear.</strong> Install CPAN modules freely without the risk of breaking your OS.</p>
+</li>
+<li data-start="4443" data-end="4524">
+<p data-start="4445" data-end="4524"><strong data-start="4445" data-end="4461">Portability.</strong> Move projects between machines or teams with minimal friction.</p>
+</li>
+<li data-start="4525" data-end="4599">
+<p data-start="4527" data-end="4599"><strong data-start="4527" data-end="4546">Better testing.</strong> Easily test your code across multiple Perl versions.</p>
+</li>
+<li data-start="4600" data-end="4692">
+<p data-start="4602" data-end="4692"><strong data-start="4602" data-end="4615">Security.</strong> Stay up to date with patches and fixes on <em data-start="4658" data-end="4664">your</em> schedule, not the distro’s.</p>
+</li>
+<li data-start="4693" data-end="4841">
+<p data-start="4695" data-end="4841"><strong data-start="4695" data-end="4716">Modern practices.</strong> Align your Perl workflow with the kinds of practices standard in other languages (think <code data-start="4805" data-end="4817">virtualenv</code>, <code data-start="4819" data-end="4826">rbenv</code>, <code data-start="4828" data-end="4833">nvm</code>, etc.).</p>
+</li>
+</ul>
+<hr />
+<h2 data-start="4848" data-end="4871">“But it just works…”</h2>
+<p data-start="4873" data-end="5000">I know the argument. You’ve got a handful of scripts, or maybe a cron job or two, and they seem fine. Why bother with all this?</p>
+<p data-start="5002" data-end="5048">Because “it just works” only holds true until:</p>
+<ul data-start="5049" data-end="5312">
+<li data-start="5049" data-end="5098">
+<p data-start="5051" data-end="5098">You upgrade your OS and Perl changes under you.</p>
+</li>
+<li data-start="5099" data-end="5147">
+<p data-start="5101" data-end="5147">A script stops working and you don’t know why.</p>
+</li>
+<li data-start="5148" data-end="5232">
+<p data-start="5150" data-end="5232">You want to install a module and suddenly <code data-start="5192" data-end="5197">apt</code> is yelling at you about conflicts.</p>
+</li>
+<li data-start="5233" data-end="5312">
+<p data-start="5235" data-end="5312">You realise the module you need requires Perl 5.34, but your system has 5.16.</p>
+</li>
+</ul>
+<p data-start="5314" data-end="5358">Don’t wait for it to break. Get ahead of it.</p>
+<hr />
+<h2 data-start="5365" data-end="5382">The first step</h2>
+<p data-start="5384" data-end="5462">You don’t have to refactor your entire setup overnight. But you <em data-start="5448" data-end="5453">can</em> do this:</p>
+<ul data-start="5463" data-end="5631">
+<li data-start="5463" data-end="5499">
+<p data-start="5465" data-end="5499">Install <code data-start="5473" data-end="5483">perlbrew</code> and try it out.</p>
+</li>
+<li data-start="5500" data-end="5557">
+<p data-start="5502" data-end="5557">Start a new project with <code data-start="5527" data-end="5535">Carton</code> to lock dependencies.</p>
+</li>
+<li data-start="5558" data-end="5631">
+<p data-start="5560" data-end="5631">Choose a current version of Perl and commit to using it moving forward.</p>
+</li>
+</ul>
+<p data-start="5633" data-end="5744">Once you’ve seen how smooth things can be with a clean, controlled Perl environment, you won’t want to go back.</p>
+<hr />
+<h2 data-start="5751" data-end="5759">TL;DR</h2>
+<p data-start="5761" data-end="5899">Your system Perl is for your operating system—not for your apps. Treat it as off-limits. Modern Perl deserves modern tools, and so do you.</p>
+<p data-start="5901" data-end="5983">Take the first step. Your future self (and probably your ops team) will thank you.</p>
+

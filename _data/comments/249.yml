@@ -1,0 +1,13 @@
+---
+- author: Paul Howarth
+  content: "Hi,\r\n\r\nI have a decent collection of Fedora/CentOS perl module RPMs
+    that you can find as directories of RPM files here:\r\nhttp://mirror.city-fan.org/ftp/contrib/perl-modules/\r\n\r\nOr
+    as a full-blown yum repository here:\r\nhttp://mirror.city-fan.org/ftp/contrib/yum-repo/\r\nHowever,
+    the yum repositories also have lots of other stuff I use in there as well as the
+    perl modules.\r\n\r\nI also maintain some of these packages in Fedora and EPEL.\r\n\r\nHope
+    they're of use to people!"
+  date: 2011-03-16 22:04:34
+  depth: 0
+  id: 2519
+  parent: 0
+  url: ''

@@ -1,0 +1,61 @@
+---
+- author: David Dorward
+  content: And now I've learned something new about reverse. Hooray for DWIM.
+  date: 2012-03-28 12:09:44
+  depth: 0
+  id: 4154
+  parent: 0
+  url: http://dorward.me.uk/
+- author: Lars Balker
+  content: "Huh.\r\n\r\nI don't think that's a sane behaviour for reverse in scalar
+    context (only ever used it with a single argument in scalar context), but I'll
+    be damned if I can come up with a better alternative."
+  date: 2012-03-28 15:39:27
+  depth: 0
+  id: 4158
+  parent: 0
+  url: http://balker.dk/
+- author: Conor
+  content: 'Why not just: <code>$reversed = scalar reverse $string;</code> ?'
+  date: 2012-03-29 15:20:28
+  depth: 0
+  id: 4167
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Well, quite.\r\n\r\nAlthough your call to <code>scalar</code> is unnecessary."
+  date: 2012-03-29 15:23:07
+  depth: 1
+  id: 4168
+  parent: 4167
+  url: http://perlhacks.com/
+- author: Ludo
+  content: 'Why does reverse $string return the original string, but an assignment
+    e.g. : $reversed = reverse $string store the reversed string in the lvalue?'
+  date: 2012-05-24 03:01:22
+  depth: 2
+  id: 4693
+  parent: 4168
+  url: ''
+- author: Dave Cross
+  content: As the title implies, read <a href="http://perldoc.perl.org/functions/reverse.html"
+    rel="nofollow">the documentation</a>.
+  date: 2012-05-24 15:20:39
+  depth: 3
+  id: 4700
+  parent: 4693
+  url: http://perlhacks.com/
+- author: jvector
+  content: 'late joining the party. SOme of these ''dwimminess'' features make me
+    a bit uncomfortable. I feel that if c gives me ''fred'' then maybe it''s not very
+    /useful/, but at least it''s consistent with my simple user model of the language.
+    When convenience measures like making that result be ''derf'' are mixed into the
+    language, then it seems to me kind of like encountering an irregular verb in a
+    natural language:  it may make life easier on this one occasion for somebody but
+    the whole edifice gets just a bit more complicated ... adding to the meme that
+    Perl is ''too hard''.'
+  date: 2012-06-18 15:03:49
+  depth: 0
+  id: 4900
+  parent: 0
+  url: ''

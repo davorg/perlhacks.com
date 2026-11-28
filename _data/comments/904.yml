@@ -1,0 +1,99 @@
+---
+- author: Jakob Voß
+  content: How about a wiki (github?) to collect more recent  CPAN  modules ?
+  date: 2014-04-26 09:50:57
+  depth: 0
+  id: 24096
+  parent: 0
+  url: https://metacpan.org/author/VOJ
+- author: pankaj sharma
+  content: Thanks for the link. I just started learning Perl and I like it very much
+    and also it really encourage newbies seeing such a great community helping others.
+    In my earlier professional life I was a Java Programmer and  I haven't known of
+    any author who made his work (book) public on INTERNET for free. This one enthusiasm
+    of Perl lovers is the only thing that keeps me going on no matter what I got out
+    of it in terms of career perspective.
+  date: 2014-04-27 15:41:45
+  depth: 0
+  id: 24111
+  parent: 0
+  url: https://plus.google.com/117224638015846189504
+- author: KAcper Perschke
+  content: I'd help on editing an epub 2.0 version.
+  date: 2014-04-27 17:29:17
+  depth: 0
+  id: 24113
+  parent: 0
+  url: https://sites.google.com/site/kacperperschke/home
+- author: Luca M.
+  content: It's possible to have the link to the epub version?
+  date: 2014-07-30 11:00:22
+  depth: 1
+  id: 25484
+  parent: 24113
+  url: ''
+- author: Dave Cross
+  content: "There is currently no ePub version. As I said in the original post:\r\n\r\n<blockquote>if
+    I get some spare time I might be able to produce a more reasonable ebook version
+    (but don’t hold your breath!)</blockquote>"
+  date: 2014-07-30 11:10:17
+  depth: 2
+  id: 25485
+  parent: 25484
+  url: http://perlhacks.com/
+- author: David M
+  content: |-
+    I'm one of the people who bought your book, and it's one I still reference. Mark Jason Dominus made his Higher Order Perl book available for download a few years back, after I'd bought that one too. I consider both of your books to be among the most useful Perl books out there, and am grateful that they're available now in ebook format. I'm a little sad that Perl itself seems to be losing popularity, but that's life.
+
+    I've had some experience with ebooks, so let me add my offer to help translate your work into an epub version to KAcper Perschke's.
+  date: 2014-04-28 01:54:44
+  depth: 0
+  id: 24116
+  parent: 0
+  url: http://gravatar.com/spamsickle
+- author: Magnus Enger
+  content: I am about to move house and as part of the process I have thrown out a
+    number of my books on programming. "Data Munging with Perl" is among the ones
+    I kept. :-) Thanks for sharing the PDF! Some sort of wiki afterlife for it would
+    be awesome!
+  date: 2014-04-28 08:02:10
+  depth: 0
+  id: 24118
+  parent: 0
+  url: http://gravatar.com/magnusenger
+- author: estrabd
+  content: Thank you. I bought it many years ago, and still use it. It's sitting less
+    than 2 feet from me atm. =)
+  date: 2014-04-29 16:25:10
+  depth: 0
+  id: 24122
+  parent: 0
+  url: http://gravatar.com/estrabd
+- author: Duncan White
+  content: I second David M's comments - brilliant book on my bookshelf.  Now  my
+    colleagues can read it without borrowing my copy, well done Dave:-)
+  date: 2014-04-29 16:41:36
+  depth: 0
+  id: 24123
+  parent: 0
+  url: http://www.doc.ic.ac.uk/~dcw/
+- author: Adam Trickett
+  content: "I also bought this book and read it several time. It's nice that you've
+    made it available now it's out of press, better than disappearing into a black
+    hole.\r\n\r\nFor a e-book in PDF I noticed it doesn't have embedded fonts, so
+    depending on which substitution you have going it can look quite ugly. Now I've
+    got a closer match to the original it reads a lot better.\r\n\r\nIt would be nice
+    if you updated/expanded it, but I and others understand it's a lot of effort for
+    very little reward!"
+  date: 2014-05-01 21:35:43
+  depth: 0
+  id: 24137
+  parent: 0
+  url: https://plus.google.com/+AdamTrickett
+- author: smonff
+  content: The link to the free book could be shared here https://metacpan.org/pod/release/XSAWYERX/perl-5.31.0/pod/perlbook.pod#Task-Oriented
+  date: 2019-05-25 09:28:31
+  depth: 0
+  id: 52475
+  parent: 0
+  url: ''

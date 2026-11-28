@@ -1,0 +1,11 @@
+---
+- author: mikkoi
+  content: "Really nice solution. Thanks for sharing.\r\n\r\nI had a similar problem,
+    except I needed a known set of lib dirs set in a particular repo permanently.
+    My solution became an extension of Plenv: https://github.com/mikkoi/plenv-libdirs\r\n\r\nMaybe
+    perl5lib_auto could also work as plenv extension?"
+  date: 2025-05-23 05:30:35
+  depth: 0
+  id: 56618
+  parent: 0
+  url: ''

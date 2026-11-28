@@ -1,0 +1,64 @@
+---
+categories:
+- Programming
+date: 2018-09-30 10:21:47
+layout: single
+permalink: /2018/09/fixing-a-bug/
+render_with_liquid: false
+tags:
+- bug fixing
+- code
+- global variables
+- perl
+title: Fixing a Bug
+wordpress_id: 1872
+---
+
+<p>I fixed a bug earlier this week. Ok, actually, I introduced a bug and then spent the next few hours tracking it down and fixing it - but that doesn't sound quite so positive, does it?</p>
+<p>I thought it might be interesting to talk you through the bug and the fix. I should point out that this is client code, so all identifiers have been changed to protect the innocent.</p>
+<p>We had some code that was being called in a loop while building the response to an API call. Usually, the loop would have a few dozen iterations, but in a few cases it could have something like 6,000 iterations. And in those cases we wanted to speed things up. One of the approaches I took was to eliminate all unnecessary database calls from the code in the loop. So I set <tt>DBIC_TRACE</tt> and made a request. And saw about a dozen database queries for each iteration. They had to go, so I started looking at the code.</p>
+<p>One line I saw, looked like this:</p>
+<pre class="lang:perl decode:true">my $widgets = [ $schema-&gt;resultset('Widgets')-&gt;search({
+  code =&gt; $three_common_widget_codes
+}) ];</pre>
+<p>The <tt>$widgets</tt> variable ends up storing a reference to an array containing details of three commonly used widget types. But they are always the same three widget types. So we can cache this.</p>
+<pre class="lang:perl decode:true">state $widgets //= [
+  $schema-&gt;resultset('Widgets')-&gt;search({
+    code =&gt; $three_common_widget_codes
+  })
+];</pre>
+<p>This is basically the same code, but we now only run one query against the database. So that's a big win. There was one other step. It turned out I was building the same cache in two different subroutines, so I moved the cache to a package-level lexical variable.</p>
+<pre class="lang:perl decode:true"># At the top of the package
+my $widgets;
+
+# And then in my subroutines
+$widgets //= [
+  $schema-&gt;resultset('Widgets')-&gt;search({
+    code =&gt; $three_common_widget_codes
+  })
+];</pre>
+<p>I made a few more similar changes and then submitted the code for review by some other developers in the team before releasing it. One of them asked why I hadn't used the existing <tt>Widget::Cache</tt> module instead of inventing my own cache. The answer was that I hadn't heard of it but on investigation it seemed to be just what I wanted. As the server starts, this module reads details of all of the widgets and stores them in a hash. It ends up looking like this:</p>
+<pre class="lang:perl decode:true ">our $widgets = {
+  widgets_by_code =&gt; $hash_of_widgets_by_code,
+  widgets_by_id   =&gt; $hash_of_widgets_by_id,
+  common_widgets  =&gt; $array_of_common_widgets,
+};</pre>
+<p>The module also exports helper functions which gave access to the various parts of the cache - things like <tt>get_widget_by_code()</tt> and <tt>get_widget_by_id()</tt>. I added a new subroutine called <tt>get_common_widgets()</tt> and called it from my code like this:</p>
+<pre class="lang:perl decode:true ">use Widget::Cache;
+
+# And later...
+$widgets = get_common_widgets();</pre>
+<p>I also removed the package-level lexical variable that I had previously been using to store my widget cache.</p>
+<p>At this point, I had introduced the bug. But it wasn't found until a few hours later when the fix was in QA. The API response that I had been working on was still working fine, but a few other unrelated pages on the site had stopped working. And the error messages all came from functions in the <tt>Widget::Cache</tt> module. They all complained that the cache variable, <tt>$widgets</tt>, was being used as a hash reference when it was actually an array reference.</p>
+<p>It was clear that I'd broken something. But what? Can you see it?</p>
+<p>Eventually, I resorted to checking every piece of code that touched the <tt>$widgets</tt> widgets variable. And there were two places that set a variable called <tt>$widgets</tt>. One was the initialisation code that I hadn't touched and the other was my code where I get the list of common widgets. Remember? It looks like this:</p>
+<pre class="lang:perl decode:true">$widgets = get_common_widgets();</pre>
+<p>And <tt>get_common_widgets()</tt> returns an array reference - so that would certainly explain the behaviour I'm seeing. But this variable isn't the cache variable from <tt>Widget::Cache</tt>. It's not even in the same file. Oh. Wait!</p>
+<p>Remember I said that <tt>Widget::Cache</tt> exports some helper functions that give access to parts of the cache? Well, it also exports the <tt>$widget</tt> variable itself. I guess that's in case you want to access a bit of it that isn't exposed by a helper function. But in that situation, you should do what I did - you should add a new helper function. You shouldn't just go rummaging in the innards of a global variable. In fact you shouldn't have access to that global variable at all.</p>
+<p>So, the fix was simple.</p>
+<pre class="lang:perl decode:true ">my $widgets = get_common_widgets();</pre>
+<p>We now have a local, lexical variable and we don't go trashing a global variable that various parts of the codebase rely on. The next step would be to remove that dangerous export and check that all code that uses it is replaced with code that uses helper functions instead. But it's a large codebase and I'm not sure I want to open that particular can of worms.</p>
+<p>Global variables are a terrible idea. Only use them if it's absolutely necessary (and, even then, you're probably wrong about it being absolutely necessary).</p>
+<p>So now you all know how I nearly broke a client's site this week and how the problem was only caught at the last minute in QA. Remember this when I'm next asking you to employ me.</p>
+<p>(And, yes, I know I make the codebase sound very "procedural". Lots of it is, I'm afraid, and we just have to do the best with what we have.)</p>
+

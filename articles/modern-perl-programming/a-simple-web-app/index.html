@@ -1,0 +1,233 @@
+---
+layout: single
+permalink: /articles/modern-perl-programming/a-simple-web-app/
+render_with_liquid: false
+title: A Simple Web App
+wordpress_id: 1054
+---
+
+<p>In <a href="https://perlhacks.com/articles/modern-perl-programming/database-access-with-dbixclass/">last month's article</a>, we built a simple command line program to manage a reading list. We could add books to the list and note when we started and finished reading them. At any time the program would display a list of books that we were reading, that we had read and that were still waiting in the pile.</p>
+<p>Command line programs aren't particularly pretty though. It would be nicer to display these lists on a web page. Perl is, of course, a great language for doing this and in this article we'll build a web application that displays our reading lists.</p>
+<p>We'll be using the <a href="https://metacpan.org/pod/Dancer">Dancer</a> framework to build our page. Dancer is one of a number of Perl frameworks that are available. See the box for a brief discussion of some of the alternatives. I've chosen Dancer as it seems well-suited to the simple web page we're going to build here. [<strong>Note:</strong> There is now a <a href="https://metacpan.org/pod/Dancer2">Dancer2</a> which I would recommend over Dancer. Differences in the code between the two versions are trivial.]</p>
+<h2>Gathering Your Tools</h2>
+<p>As well as the modules we installed last month, we're going to need some more modules from CPAN (<a href="https://metacpan.org">https://metacpan.org</a>). Not least of these is Dancer itself. Fortunately, Dancer is available from the package repositories of most major Linux distributions so you'll just need to run "yum install perl-Dancer", "apt-get install libdancer-perl" or something similar for your version of Linux.</p>
+<p>The Dancer installation includes a number of useful Dancer tools, but we'll also need one which is distributed separately on CPAN. This is called <a href="https://metacpan.org/pod/Dancer::Plugin::DBIC">Dancer::Plugin::DBIC</a> and will make it easy for us to take the <a href="https://metacpan.org/pod/DBIx::Class">DBIx::Class</a> libraries that we built in the previous article and use them with Dancer.</p>
+<h2>The First Dance</h2>
+<p>Dancer makes it easy to start writing a web application. When you installed Dancer you got a command line program called "dance" which helps you to create the skeleton of an application. All you need to do is to type</p>
+<pre class="lang:sh decode:true ">$ dancer -a BookWeb</pre>
+<p>This will create a directory called BookWeb and fill it with the beginnings of a Dancer application. Move into this directory and take a look at the files. We'll be editing these files later, but already Dancer has given us enough to demonstrate a running program. One of the directories created was called 'bin' and within that directory you'll see a single file called 'app.pl'. That's our web application. So let's run it.</p>
+<pre class="lang:sh decode:true " title="Running a Dancer app">$ ./bin/app.pl
+[29957]  core @0.000009&gt; loading Dancer::Handler::Standalone handler in /usr/share/perl5/vendor_perl/Dancer/Handler.pm l. 41
+[29957]  core @0.000274&gt; loading handler 'Dancer::Handler::Standalone' in /usr/share/perl5/vendor_perl/Dancer.pm l. 366
+&gt;&gt; Dancer 1.3072 server 29957 listening on http://0.0.0.0:3000
+== Entering the development dance floor ...</pre>
+<p>[caption id="attachment_1055" align="alignleft" width="300"]<a href="https://perlhacks.com/wp-content/uploads/2015/03/dancer.png"><img class="size-medium wp-image-1055" src="https://perlhacks.com/wp-content/uploads/2015/03/dancer-300x260.png" alt="The default Dancer application draws the programmer into learning more about Dancer programming." width="300" height="260" /></a> The default Dancer application draws the programmer into learning more about Dancer programming.[/caption]</p>
+<p>If you open a browser and visit http://localhost:3000/ you'll see your application. It doesn't do very much right now but it looks pretty and the page contains useful links to pages that will help you to learn more about Dancer.</p>
+<h2>Creating Our Web Pages</h2>
+<p>The first thing that we are going to do is to undo all of that nice HTML formatting and replace it with our own pages. The HTML is stored in two files. There's a layout file in views/layouts/main.tt and the content of the page is in views/index.tt. There is also a stylesheet in public/css/style.css.</p>
+<p>Immediately, you can see a split between where Dancer stores its output files. Files that are processed in some way to produce output are stored under 'views'. Static files like stylesheets and images are stored under public.</p>
+<p>Open the file views/layouts/main.tt in a text editor. All we're going to do here is to remove the line that loads jQuery. Our application won't get complex enough to use Javascript so this is unnecessary.</p>
+<p>Whilst editing the file, notice the '&lt;% content %&gt;' tag that follows the HTML &lt;body&gt; tag. This is an example of a Dancer Template tag. Tags are processed by Dancer and replaced with other text. The &lt;% content %&gt; tag will be replaced by the contents of whichever template is used for the current request.</p>
+<p>In this example we're only dealing with a single request and that's a request for the index page of the application. The template for that page is views/index.tt and that's the next file we need to look at.</p>
+<p>It's really up to you how much you change this file. I removed most of the text, left a few of the <tt>div</tt> elements and changed the headers. My file ended up looking like this.</p>
+<pre class="lang:xhtml decode:true ">&lt;div id="page"&gt;
+    &lt;div id="sidebar"&gt;
+    &lt;/div&gt;
+
+    &lt;div id="content"&gt;
+        &lt;div id="header"&gt;
+          &lt;h1&gt;BookWeb&lt;/h1&gt;
+          &lt;h2&gt;Here's your reading list&lt;/h2&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+<h2>At Last Some Perl</h2>
+<p>But this is supposed to be a Perl tutorial, so it's about time that we wrote some Perl code. We know that bin/app.pl is the file that drives the program, but if you look in there you'll see that it's very simple.</p>
+<pre class="lang:perl decode:true">#!/usr/bin/env perl
+use Dancer;
+use BookWeb;
+dance;</pre>
+<p>It loads the Dancer library and the BookWeb library and then calls Dancer's 'dance' function. All of the real work goes on in the BookWeb library. And that lives in the lib/BookWeb.pm file. So let's have a look at that.</p>
+<pre class="lang:perl decode:true ">package BookWeb;
+use Dancer ':syntax';
+
+our $VERSION = '0.1';
+
+get '/' =&gt; sub {
+    template 'index';
+};
+
+true;</pre>
+<p>Again. there's not much there yet. But you can see how Dancer responds to requests. In a Dancer application, you define a number of routes and the Dancer request handler matches each incoming request against the definitions of the routes and runs the code associated with the first route that matches.</p>
+<p>A route is a combination of an HTTP request type (GET, POST, etc) and a path. Currently, we only have one route defined which handles a GET request to the root of our application. Any request that doesn't match that definition will be handled by Dancer's default "resource not found" handler which will send a 404 response to the browser.</p>
+<p>If a request does match the route then the code associated with that route is run. In this case that just interprets the index template that we just cleared out. A lot of Dancer's power is in the new keywords like "template" that it makes available to your application. The template keyword hides quite a lot of work - searching the filesystem to find the templates, dealing with the expansion of variables and embedding the content templates inside the layout template.</p>
+<p>So if we want to put useful things into our web page we need to pass variables to the template call. Specifically, we will want to pass in the lists of books that we are reading, have read and are planning to read. The call will then look something like this.</p>
+<pre class="lang:perl decode:true ">template 'index', {
+  reading =&gt; \@reading,
+  read    =&gt; \@read,
+  to_read =&gt; \@to_read,
+};</pre>
+<p>We've added another parameter to the template call. This parameter is a hash which contains details of the data we need while processing the template. The keys of the hash are names that we can use within the template ('reading', 'read' and 'to_read') and the values are references to arrays of books. Actually they are references to arrays of books as you can't store an array in a Perl hash, but you can store a reference to an array. See the "perldoc perlreftut" manual page for more explanation of this.</p>
+<h2>Getting Data Out Of A Database</h2>
+<p>The next thing that we need to do is to populate those arrays. And, as we did in the previous article, we're going to get that data from our database. And we're going to use the Object Relational Mapper DBIx::Class in the same way as we did last time.</p>
+<p>Dancer has a number of plugins available on CPAN and one of them is called Dancer::Plugin::DBIC. That will give us a 'schema' keyword which allows us to get easy access to the DBIx::Class schema object that we use to talk to the database.</p>
+<p>Once we've installed Dancer::Plugin::DBIC from CPAN we need to configure our Dancer application to use it. We do that by editing the config.yml file which is in the BookWeb directory. At the end of this file, add the following lines.</p>
+<pre class="lang:yaml decode:true ">plugins:
+  DBIC:
+    book:
+      schema_class: Book
+      dsn: dbi:mysql:database=books
+      user: books
+      pass: README</pre>
+<p>You'll recognise this as the connection information that we used to talk to the database last month. The only new information is the 'schema_class' value which is the name of the Book.pm class that we created to enable us to interact with the database. Our new application will need access to that class and the easiest, if slightly lo-tech, way to achieve that is to copy the Book.pm into the applications lib directory. You'll also need to copy the Book sub-directory that contains the other database classes (Book/Result/Author.pm and Book/Result/Book.pm).</p>
+<p>While you're editing config.yml you should also change the template engine. Dancer comes with support for two templating engines. The default engine is a simple one that isn't quite powerful enough for our needs, so we need to change to use the template toolkit. Do that by changing the template section in config.yml to look like this.</p>
+<pre class="lang:yaml decode:true "># template: "simple"
+
+template: "template_toolkit"
+engines:
+  template_toolkit:
+    encoding:  'utf8'
+    start_tag: '&lt;%'
+    end_tag:   '%&gt;'</pre>
+<p>Notice that we've changed the template toolkit's start and end tags from '[%' and '%]' to '&lt;%' and '%&gt;'. That's because our existing templates already contain these tags.</p>
+<p>With these libraries in place we can finally write code that accesses the database. Change BookWeb.pm so that our route looks like this.</p>
+<pre class="lang:perl decode:true ">get '/' =&gt; sub {
+    my $books_rs = schema-&gt;resultset('Book');
+
+    my @reading = $books_rs-&gt;search({
+        started =&gt; { '!=', undef },
+        ended =&gt; undef,
+    });
+
+    my (@read, @to_read);
+
+    template 'index', {
+        reading =&gt; \@reading,
+        read    =&gt; \@read,
+        to_read =&gt; \@to_read,
+    };
+};</pre>
+<p>We're using the 'schema' keyword to access our schema object, but the rest of the database code is exactly the same as the code we used last time. We get a book resultset object and then use its 'search' method to get an array of the books we are interested in. Books that we are currently reading have a not null value in the started column and a null value in the ended column. We'll ignore the other two lists for now and we'll look at how we deal with the data inside the index template.</p>
+<h2>Templating The Output</h2>
+<p>Here is what the index.tt file looks like once I've added code to handle the 'reading' array.</p>
+<pre class="lang:xhtml decode:true ">&lt;div id="page"&gt;
+    &lt;div id="sidebar"&gt;
+    &lt;/div&gt;
+
+    &lt;div id="content"&gt;
+        &lt;div id="header"&gt;
+          &lt;h1&gt;BookWeb&lt;/h1&gt;
+          &lt;h2&gt;Here's your reading list&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;h3&gt;Reading&lt;/h3&gt;
+&lt;% IF reading.size %&gt;
+        &lt;ul&gt;
+&lt;%     FOREACH book IN reading %&gt;
+&lt;div class="book"&gt;&lt;p&gt;&lt;img src="&lt;% book.image_url %&gt;" /&gt;
+&lt;a href="https://amazon.co.uk/dp/&lt;% book.isbn %&gt;"&gt;&lt;% book.title %&gt;&lt;/a&gt;
+&lt;br /&gt;By &lt;% book.author.name %&gt;&lt;/p&gt;
+&lt;p&gt;&lt;% IF book.started %&gt;Began reading: &lt;% book.started.strftime('%d %b %Y') %&gt;.&lt;% END %&gt;
+&lt;% IF book.ended %&gt;Finished reading: &lt;% book.ended.strftime('%d %b %Y') %&gt;.&lt;% END %&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;%     END %&gt;
+        &lt;/ul&gt;
+&lt;% ELSE %&gt;
+        &lt;p&gt;No books found.&lt;/p&gt;
+&lt;% END %&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>The interesting bits are in the &lt;% ... %&gt; tags. You'll see an if/else statement and a foreach loop. These are both standard programming constructs that act as you would expect. The hash of variables that we passed into the 'template' call had a key called 'reading' and that becomes the name that we use to refer to that data inside the template. As the variable is an array we can call a 'size' method to see how many elements it contains. If the array is empty, the if condition is false (Perl treats zero as a false value) so we execute the else code which displays 'no books found'. If there are books in the list then we iterate over the list putting each book in turn into a temporary variable called book.</p>
+<p>Each of these book values is a DBIx::Class book object like the ones we used in the previous article. And that means they all have methods for each of the columns in the database table. We can use those to print the title and the author's name. We also use the books' ISBN to construct a link back to the books page on Amazon. Notice that the 'started' column returns a Perl DateTime object so that we can use that class's 'strftime' method to get a nicely formatted date.</p>
+<p>In order to make the page look a little more attractive, we can add the following tweaks to the stylesheet in public/css/style.css.</p>
+<pre class="lang:css decode:true ">img {
+    float: left;
+    margin: 0 5px 5px 0;
+    clear: both;
+}
+
+.book, h3 {
+    clear: both;
+}</pre>
+<p>All we need to do now is to write the code to retrieve and display the other two lists - the list of books we have read and the list of books we haven't started. But that's going to get a little repetitive, so before we do that, let's make a few changes to the index.tt to make our life as easy as possible.</p>
+<p>The <a href="https://tt2.org/">Template Toolkit</a> has the concept of 'macros'. These are a bit like functions in the templating world. They make it easy to bundle up and reuse repetitive code. We can define a 'showbook' macro that defines how we display a book and then just call it whenever we want to show the details of a book. Here's the macro.</p>
+<pre class="lang:xhtml decode:true ">&lt;% MACRO showbook(book) BLOCK %&gt;
+&lt;div class="book"&gt;&lt;p&gt;&lt;img src="&lt;% book.image_url %&gt;" /&gt;
+&lt;a href="https://amazon.co.uk/dp/&lt;% book.isbn %&gt;"&gt;&lt;% book.title %&gt;&lt;/a&gt;
+&lt;br /&gt;By &lt;% book.author.name %&gt;&lt;/p&gt;
+&lt;p&gt;&lt;% IF book.started %&gt;Began reading: &lt;% book.started.strftime('%d %b %Y') %&gt;.&lt;% END %&gt;
+&lt;% IF book.ended %&gt;Finished reading: &lt;% book.ended.strftime('%d %b %Y') %&gt;.&lt;% END %&gt;&lt;/p&gt;
+&lt;% END %&gt;</pre>
+<p>It's exactly the same code as we used before, just bundled in the MACRO ... BLOCK ... END syntax that makes it reusable. With this block added to the top of the index template we can write the section that actually displays the books like this.</p>
+<pre class="lang:xhtml decode:true ">        &lt;h3&gt;Reading&lt;/h3&gt;
+&lt;% IF reading.size %&gt;
+&lt;% FOREACH book IN reading %&gt;
+&lt;% showbook(book) %&gt;
+&lt;% END %&gt;
+&lt;% ELSE %&gt;
+        &lt;p&gt;No books found.&lt;/p&gt;
+&lt;% END %&gt;
+
+        &lt;h3&gt;Read&lt;/h3&gt;
+&lt;% IF read.size %&gt;
+&lt;% FOREACH book IN read %&gt;
+&lt;% showbook(book) %&gt;
+&lt;% END %&gt;
+&lt;% ELSE %&gt;
+        &lt;p&gt;No books found.&lt;/p&gt;
+&lt;% END %&gt;
+
+        &lt;h3&gt;To Read&lt;/h3&gt;
+&lt;% IF to_read.size %&gt;
+&lt;% FOREACH book IN to_read %&gt;
+&lt;% showbook(book) %&gt;
+&lt;% END %&gt;
+&lt;% ELSE %&gt;
+        &lt;p&gt;No books found.&lt;/p&gt;
+&lt;% END %&gt;</pre>
+<p>Each section is exactly the same; they just work on different arrays.</p>
+<p>All we need to do now is to fill in the values of the 'read' and 'to_read' arrays that are passed to the template. We wrote code that did this in the previous article and we just need to replicate that in the route in BookWeb.pm. When we've finished, the complete route definition will be like this.</p>
+<pre class="lang:perl decode:true ">get '/' =&gt; sub {
+    my $books_rs = schema-&gt;resultset('Book');
+    
+    my @reading = $books_rs-&gt;search({
+        started =&gt; { '!=', undef },
+        ended =&gt; undef,
+    });
+
+    my @read = $books_rs-&gt;search({
+        ended =&gt; { '!=', undef },
+    });
+
+    my @to_read = $books_rs-&gt;search({
+        started =&gt; undef,
+    });
+
+    template 'index', {
+        reading =&gt; \@reading,
+        read    =&gt; \@read,
+        to_read =&gt; \@to_read,
+    };
+};</pre>
+<p>[caption id="attachment_1056" align="alignleft" width="300"]<a href="https://perlhacks.com/wp-content/uploads/2015/03/booklist.png"><img class="size-medium wp-image-1056" src="https://perlhacks.com/wp-content/uploads/2015/03/booklist-300x262.png" alt="Book List" width="300" height="262" /></a> Once you've put a couple of months effort into reading the classics, your booklist will look something like this.[/caption]</p>
+<p>We still have to update the database using the 'book' command line program that we wrote last time, but now we have an attractive web version that we can use to display our current reading list.</p>
+<hr />
+<h2>More Info: Web Frameworks in Perl</h2>
+<p>Writing a web application is a complex process, but using a framework can make the job much easier. There are a number of web frameworks available for Perl. You can get them all from CPAN.</p>
+<p>In this article we have used Dancer. Dancer is based on the Ruby framework, Sinatra. It defines a web application as a number of routes which are the HTTP requests that the application will respond to. This approach makes it very easy to get an application up and running quickly. You can get more information about Dancer at <a href="https://perldancer.org/">http://perldancer.org/</a>.</p>
+<p>The best known Perl web framework is Catalyst. Catalyst is a very powerful and flexible framework. It is the framework behind a number of well-known web applications. Its web site is at <a href="https://www.catalystframework.org/">http://www.catalystframework.org/</a>.</p>
+<p>Another alternative is Mojolicious. Mojolicious concentrates on making things as simple as possible while not compromising on power or flexibility. You can find out more at the project's web site at <a href="https://mojolicio.us/">http://mojolicio.us/</a>.</p>
+<h2>More Info: The Template Toolkit</h2>
+<p>In this example, we've used the Template Toolkit to build the HTML pages for our application. A templating engine is an essential tool for building a web site of any complexity. A good templating engine will make it easy to separate the business logic of your application from the logic that displays the data to the users.</p>
+<p>The Template Toolkit is generally accepted as the most powerful and flexible templating engine for Perl. It has its own simplified display language, but a plugin system gives you easy access to much of the power of CPAN. Version 2 of TT has been around for several years, but version 3 is now getting close to being released.</p>
+<p>TT has a web site at <a href="https://tt2.org">http://tt2.org</a> which is not only a useful resource, but also a demonstration of the power of the toolkit. There is also a book, <em><a href="https://shop.oreilly.com/product/9780596004767.do">Perl Template Toolkit</a></em> which is published by <a href="https://www.oreilly.com/">O'Reilly</a>.</p>
+<h2>More Info: Routes in Dancer</h2>
+<p>I've said that Dancer is built around the concept of routes, but what exactly is a route and how does Dancer use them?</p>
+<p>A route is the combination of three things: an HTTP request method, a request path and some code. When Dancer matches an incoming request with the method and the path, it runs the associated code.</p>
+<p>In our example, this was the definition of the only route.</p>
+<pre class="lang:perl decode:true">get '/' =&gt; sub { ... };</pre>
+<p>In this example, 'get' is the HTTP method, '/' is the path and the code is defined in the subroutine. When Dancer sees an HTTP GET request to the path '/' (i.e. the root of the web site) the code is run.</p>
+<p>All parts of the route definition can be more complex. You could match a POST request with the 'post' keyword or either any HTTP request method with 'any'. You can also access data passed in the request path using code like this.</p>
+<pre class="lang:perl decode:true ">get '/hello/:name' =&gt; sub {
+    return "Hello " . params-&gt;{name};
+};</pre>
+

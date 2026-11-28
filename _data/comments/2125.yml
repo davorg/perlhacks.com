@@ -1,0 +1,10 @@
+---
+- author: Dave Rolsky
+  content: For providing a range of Perls you could accept a `min_perl` and `max_perl`
+    input. You could even make one optional so something could do something like 5.30+
+    or "up to 5.28".
+  date: 2024-01-20 16:35:50
+  depth: 0
+  id: 56198
+  parent: 0
+  url: https://blog.urth.org/

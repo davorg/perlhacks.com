@@ -1,0 +1,25 @@
+---
+- author: Matthew Persico
+  content: Thank you for the twitter bot. I had it running until they left moon orbit.
+  date: 2019-07-22 18:35:01
+  depth: 0
+  id: 52476
+  parent: 0
+  url: ''
+- author: Ryan
+  content: Ironically you use wordpress to talk about perl...
+  date: 2020-07-12 06:09:20
+  depth: 0
+  id: 52488
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |-
+    I really don't see how that's ironic. Why wouldn't I use the best tool for the job?
+
+    I go into this subject in a lot more detail <a href="https://perlhacks.com/2013/08/a-wordpress-critter/">here</a>.
+  date: 2020-07-16 15:17:01
+  depth: 1
+  id: 52489
+  parent: 52488
+  url: http:////perlhacks.com/

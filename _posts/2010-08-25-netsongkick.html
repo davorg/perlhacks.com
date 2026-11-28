@@ -1,0 +1,49 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2010-08-25 21:22:27
+layout: single
+permalink: /2010/08/netsongkick/
+render_with_liquid: false
+tags:
+- cpan
+- gigs
+- net::songkick
+- songkick
+title: Net::Songkick
+wordpress_comments: 2
+wordpress_id: 62
+---
+
+<p>Sometimes it's good to just take a new idea and hack on it for a couple of hours to see what happens. That's what I've done this evening.</p>
+<p>I've been using <a href="http://www.songkick.com/">Songkick</a> for a while. Songkick is a web site that tracks users' attendance at gigs. I've been <a href="http://www.songkick.com/users/davorg">tracking the gigs</a> I've been going to as well as trying to fill in over thirty years of old gigs.</p>
+<p>I've known for some time that Songkick has an API, but until yesterday the API has been for invited partners only. But yesterday on Get Satisfaction they <a href="http://getsatisfaction.com/songkick/topics/external_api_for_developers#reply_3300660">announced that it was now public</a>.</p>
+<p>The <a href="http://developer.songkick.com/">public API</a> doesn't do that much yet. There are only four documented calls. But it's already useful and I'm sure it will gain more functionality quickly.</p>
+<p>And this evening I've spent some time writing a very simple <a href="http://developer.songkick.com/">Net::Songkick</a> module. This is really just a proof of concept, but I've got big plans for improving it. And I can already write a useful program like this:</p>
+<pre class="lang:perl decode:1 ">#!/usr/bin/perl
+
+use strict;
+use warnings;
+
+use XML::LibXML;
+use Net::Songkick;
+
+my $user = shift || 'davorg';
+
+my $sk = Net::Songkick-&gt;new({
+  api_key =&gt; $ENV{SONGKICK_API_KEY}
+});
+
+my $xml = $sk-&gt;get_upcoming_events({
+  user =&gt; $user,
+});
+
+my $xp = XML::LibXML-&gt;new-&gt;parse_string($xml);
+foreach ($xp-&gt;findnodes('//event/@displayName')) {
+  print $_-&gt;to_literal, "\n";
+}
+</pre>
+<p>If you have any interest in gigs then I highly recommend Songkick to you. And if you like attending gigs and hacking Perl (although not necessarily at the same time) then why not give Net::Songkick a try. All you'll need is an <a href="http://www.songkick.com/api_keys/index">API key</a> from Songkick.</p>
+<p>There's a <a href="http://github.com/davorg/net-songkick/">Github repository</a> too; if you feel like hacking on it...</p>
+

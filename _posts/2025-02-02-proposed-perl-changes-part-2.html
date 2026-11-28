@@ -1,0 +1,120 @@
+---
+categories:
+- Web
+date: 2025-02-02 17:18:59
+layout: single
+permalink: /2025/02/proposed-perl-changes-part-2/
+render_with_liquid: false
+tags:
+- perl 5 porters
+- perl steering council
+- ppcs
+- proposed perl changes
+- template toolkit
+title: Proposed Perl Changes (part 2)
+wordpress_id: 2287
+---
+
+<p>At the end of <a href="https://perlhacks.com/2025/01/proposed-perl-changes/">my last post</a>, we had a structure in place that used <a href="https://github.com/features/actions">GitHub Actions</a> to run a workflow every time a change was committed to the <a href="https://github.com/Perl/PPCs">PPC repository</a>. That workflow would rebuild the website and publish it on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+<p>All that was left for us to do was to write the middle bit - the part that actually takes the contents of the repo and creates the website. This involves writing some Perl.</p>
+<p>There are three types of pages that we want to create:</p>
+<ul>
+<li>The PPCs themselves, which are in Markdown and need to be converted to HTML pages</li>
+<li>There are a few other pages that describe the PPC process, also in Markdown, which should be converted to HTML</li>
+<li>An index page which should contain links to the other pages. This page should include a table listing various useful details about the PPCs so visitors can quickly find the ones they want more information on</li>
+</ul>
+<p>I'll be using the <a href="https://tt2.org/">Template Toolkit</a> to build the site, with a sprinkling of <a href="https://getbootstrap.com/">Bootstrap</a> to make it look half-decent. Because there is a lot of Markdown-to-HTML conversion, I'll use my <a href="https://metacpan.org/pod/Template::Provider::Pandoc">Template::Provider::Pandoc</a> module which uses <a href="https://pandoc.org/">Pandoc</a> to convert templates into different formats.</p>
+<h2>Parsing PPCs and extracting data</h2>
+<p>The first thing I did was parse the PPCs themselves, extracting the relevant information. Luckily, each PPC has a "preamble" section containing most of the data we need. I created <a href="https://github.com/davorg/PPCs/blob/main/lib/PPC.pm">a basic class to model PPCs</a> which included <a href="https://github.com/davorg/PPCs/blob/main/lib/PPC.pm#L44">a really hacky parser</a> to extract this information and create a object of the class.</p>
+<h2>Building the site</h2>
+<p>This class abstracts away a lot of the complexity which means <a href="https://github.com/davorg/PPCs/blob/main/bin/build">the program that actually builds the site</a> is less than eighty lines of code. Let's look at it in a bit more detail:</p>
+<pre class="lang:perl decode:true">#!/usr/bin/perl
+
+use v5.38;
+use JSON;
+use File::Copy;
+use Template;
+use Template::Provider::Pandoc;
+
+use PPC;</pre>
+<p>There's nothing unusual in the first few lines. We're just loading the modules we're using. Note that <tt>use v5.38</tt> automatically enables <tt>strict</tt> and <tt>warnings</tt>, so we don't need to load them explicitly.</p>
+<pre class="lang:perl decode:true ">my @ppcs;
+
+my $outpath = './web';
+my $template_path = [ './ppcs', './docs', './in', './ttlib' ];</pre>
+<p>Here, we're just setting up some useful variables. <tt>@ppcs</tt> will contain the PPC objects that we create. One potential clean-up here is to reduce the size of that list of input directories.</p>
+<pre class="lang:perl decode:true">my $base = shift || $outpath;
+$base =~ s/^\.//;
+$base = "/$base" if $base !~ m|^/|;
+$base = "$base/" if $base !~ m|/$|;</pre>
+<p>This is a slightly messy hack that is used to set a <tt>&lt;base&gt;</tt> tag in the HTML.</p>
+<pre class="lang:perl decode:true">my $provider = Template::Provider::Pandoc-&gt;new({
+  INCLUDE_PATH =&gt; $template_path,
+});
+
+my $tt = Template-&gt;new({
+  LOAD_TEMPLATES =&gt; [ $provider ],
+  INCLUDE_PATH =&gt; $template_path,
+  OUTPUT_PATH =&gt; $outpath,
+  RELATIVE =&gt; 1,
+  WRAPPER =&gt; 'page.tt',
+  VARIABLES =&gt; {
+    base =&gt; $base,
+  }
+});</pre>
+<p>Here, we're setting up our Template Toolkit processor. Some of you may not be familiar with using a Template provider module. These modules change how TT retrieves templates: if the template has an <code>.md</code> extension, then the text is passed though Pandoc to convert it from Markdown to HTML before it's handed to the template processor. It's slightly annoying that we need to pass the template include path to both the provider and the main template engine.</p>
+<pre class="lang:perl decode:true">for (&lt;ppcs/*.md&gt;) {
+  my $ppc = PPC-&gt;new_from_file($_);
+  push @ppcs, $ppc;
+
+  $tt-&gt;process($ppc-&gt;in_path, {}, $ppc-&gt;out_path)
+    or warn $tt-&gt;error;
+}</pre>
+<p>This is where we process the actual PPCs. For each PPC we find in the <code>/ppcs</code> directory, we create a PPC object, store that in the <code>@ppcs</code> variable and process the PPC document as a template - converting it from Markdown to HTML and writing it to the <code>/web</code> directory.</p>
+<pre class="lang:perl decode:true">my $vars = {
+  ppcs =&gt; \@ppcs,
+};
+
+$tt-&gt;process('index.tt', $vars, 'index.html')
+  or die $tt-&gt;error;</pre>
+<p>Here's where we process <a href="https://github.com/davorg/PPCs/blob/main/in/index.tt">the <code>index.tt</code> file</a> to generate the <code>index.html</code> for our site. Most of the template is made up of a loop over the <code>@ppcs</code> variable to create a table of the PPCs.</p>
+<pre class="lang:perl decode:true">for (&lt;docs/*.md&gt;) {
+  s|^docs/||;
+  my $out = s|\.md|/index.html|r;
+
+  $tt-&gt;process($_, {}, $out)
+    or die $tt-&gt;error;
+}</pre>
+<p>There are a few other documents in the <code>/docs</code> directory describing the PPC process. So in this step, we iterate across the Markdown files in that directory and convert each of them into HTML. Unfortunately, one of them is the <code>template.md</code> which is intended to be used as the template for new PPCs - so it would be handy if that one wasn't converted to HTML. That's something to think about in the future.</p>
+<pre class="lang:perl decode:true">mkdir 'web/images';
+for (&lt;images/*&gt;) {
+  copy $_, "web/$_";
+}
+
+if (-f 'in/style.css') {
+  copy 'in/style.css', 'web/style.css';
+}
+
+if (-f 'CNAME') {
+  copy 'CNAME', "web/CNAME";
+}</pre>
+<p>We're on the home straight now. And this section is a bit scrappy. You might recall from the last post that we're building the website in the <code>/web</code> directory. And there are a few other files that need to be copied into that directory in order that they are then deployed to the web server. So we just copy files. You might not know what a <code>CNAME</code> file is - it's the file that GitHub Pages uses to tell their web server that you're serving your website from a custom domain name.</p>
+<pre class="lang:perl decode:true">my $json = JSON-&gt;new-&gt;pretty-&gt;canonical-&gt;encode([
+  map { $_-&gt;as_data } @ppcs
+]);
+
+open my $json_fh, '&gt;', 'web/ppcs.json' or die $!;
+
+print $json_fh $json;</pre>
+<p>And, finally, we generate a JSON version of our PPCs and write that file to the <code>/web</code> directory. No-one asked for this, but I thought someone might find this data useful. If you use this for something interesting, I'd love to hear about it.</p>
+<h2>Other bits and pieces</h2>
+<p>A few other bits and pieces to be aware of.</p>
+<ul>
+<li>I use a <a href="https://github.com/davorg/PPCs/blob/main/ttlib/page.tt">page wrapper</a> to ensure that every generated page has a consistent look and feel</li>
+<li>The navigation in the page wrapper is hard-coded to contain links to the pages in <code>/docs</code>. It would make sense to change that so it's generated from the contents of that directory</li>
+<li>I used a Javascript project called <a href="https://github.com/fiduswriter/Simple-DataTables">Simple Datatables</a> to turn the main table into a data table. That means it's easy to sort, page and filter the data that's displayed</li>
+<li>There's a basic hack that hides the email addresses when they appear in the main table. But it's currently not applied to the PPC pages themselves. I've idly contemplated writing a TT filter that would be called something like Template::Filter::RemoveEmailAddresses</li>
+</ul>
+<h2>In conclusion</h2>
+<p>But there you are. That's the system that I knocked together in a few hours a couple of weeks ago. As I mentioned in the last post, the idea was to make the PPC process more transparent to the Perl community outside of the Perl 5 Porters and the Perl Steering Council. I hope it achieves that and, further, I hope it does so in a way that keeps out of people's way. As soon as someone updates one of the documents in the repository, the workflow will kick in and publish a new version of the website. There are a few grungy corners of the code and there are certainly some improvements that can be made. I'm hoping that once the <a href="https://github.com/Perl/PPCs/pull/67">pull request</a> is merged, people will start proposing new pull requests to add new features.</p>
+

@@ -1,0 +1,22 @@
+---
+- author: Pradeep
+  content: Very good work Dave .. I am going to try it in my home page.. Thanks
+  date: 2011-10-19 05:51:00
+  depth: 0
+  id: 2887
+  parent: 0
+  url: http://pradeeppant.com
+- author: Sergey Nikolaev
+  content: You can do more using http://getwebsitesearch.com/ - Google CSE alternative.
+  date: 2011-11-21 17:30:47
+  depth: 0
+  id: 2982
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: That seems to be a paid option.
+  date: 2011-11-21 17:34:25
+  depth: 1
+  id: 2983
+  parent: 2982
+  url: http://dave.org.uk/

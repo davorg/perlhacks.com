@@ -1,0 +1,81 @@
+---
+- author: cjswain
+  content: Great workshop... loved it.
+  date: 2010-12-06 23:08:12
+  depth: 0
+  id: 1279
+  parent: 0
+  url: http://@cjswain
+- author: Relinker
+  content: 'I find this the "most modern" among the large number of resources/talks/tutorials
+    on the web that attempt to introduce Plack and here''s why: Almost every Plack
+    tutorial largely concentrates on how you can get your existing web applications
+    running under PSGI.  This is the first one that emphasizes writing new applications
+    through its description of Plack::Request and Plack::Response. Thanks - Great
+    introduction'
+  date: 2010-12-07 13:35:23
+  depth: 0
+  id: 1284
+  parent: 0
+  url: ''
+- author: Tatsuhiko Miyagawa
+  content: "I focus on how to connect existing apps and frameworks to run on Plack,
+    because that's what people should do and forget about everything else.\r\n\r\nPlack
+    is NOT a framework but a glue to connect (existing or new) frameworks to (existing
+    or new) web servers. I am AGAINST writing new apps with Plack::Request. This is
+    like writing a web application using libapreq back when mod_perl was shiny - it's
+    yet too raw level and almost DEFEATS the purpose of PSGI in the first place.\r\n\r\nWhat
+    I recommend to make it feel \"most modern\" as you say, would be to write a new
+    framework, like Sinatra in Ruby, by only using Plack/PSGI as an interface. A couple
+    of new frameworks have been born since the introduction of Plack, like Web::Simple,
+    (my own) Tatsumaki and Dancer. People should focus more on writing apps on top
+    of those, instead of writing raw PSGI apps. \r\n\r\nPlease. Plack is not a framework,
+    but to embrace more diversity on how to write apps and web servers by connecting
+    them with a simple glue code and tools (such as plackup, Plack::Test and bunch
+    of middleware components)."
+  date: 2010-12-09 21:46:19
+  depth: 1
+  id: 1315
+  parent: 1284
+  url: http://bulknews.typepad.com/
+- author: Relinker
+  content: "Thank you for the explanation. I understand why Plack is not a framework.
+    I was not aware of Web::Simple I will look at Web::Simple right away. I am going
+    through the Dancer Advent Calendar and hoping to see if it can help with a few
+    apps I have in mind.\r\n\r\nThank you once again for pointing me to frameworks
+    that use Plack directly rather than via CGI."
+  date: 2010-12-11 12:13:05
+  depth: 2
+  id: 1406
+  parent: 1315
+  url: ''
+- author: Tatsuhiko Miyagawa
+  content: "You seem to say that migrating existing apps to PSGI is boring and has
+    not much value as compared to writing new apps. That's so wrong.\r\n\r\nMaking
+    your existing apps to run on PSGI by adapting the framework to PSGI has the benefits
+    of: a) Your code needs no changes b) You can use all of Plack::Middleware::* on
+    CPAN and c) can use all of sophisticated new Perl PSGI web servers such as Starman,
+    Starlet and Feersum.\r\n\r\nIt might be fair to say that migrating existing code
+    is boring for *you*, but abusing it just for fun and saying that's more interesting,
+    makes me so sad."
+  date: 2010-12-09 21:56:14
+  depth: 1
+  id: 1316
+  parent: 1284
+  url: http://bulknews.typepad.com/
+- author: Relinker
+  content: "My sincerest apologies. I had no intention of saying or meaning that porting
+    existing applications is boring or that tutorials and presentations should not
+    address how that  can be done with Plack. \r\n\r\nIf my comment suggests that,
+    then I have obviously miscommunicated and would like to correct that impression
+    right away. \r\n\r\nI have migrated 3 fairly large applications from CGI::Application
+    to CGI::Application::PSGI without *any* change. The fact that I could do it without
+    even understanding how Plack works is a testimony to its brilliance.  What I meant
+    in my comment was that this presentation somehow made a connection with how Plack
+    works so that beginners like me could get a glimpse. \r\n\r\nIf I have caused
+    you to be sad, I apologise most sincerely. That was certainly not my intention"
+  date: 2010-12-11 12:07:53
+  depth: 2
+  id: 1405
+  parent: 1316
+  url: ''

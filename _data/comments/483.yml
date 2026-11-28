@@ -1,0 +1,139 @@
+---
+- author: Olivier Mengué (dolmen)
+  content: Go further with "use constant" !
+  date: 2012-09-17 12:19:34
+  depth: 0
+  id: 6532
+  parent: 0
+  url: ''
+- author: Mike Saunders
+  content: "Hi,\r\n\r\nIt's me, Mike Saunders, the author of the article. While you're
+    correct that the code isn't perfect, elegant, refined Perl, that wasn't the goal.
+    It's not an in-depth, advanced tutorial for wannabe professional Perl developers.
+    No, it's \"do something cool in different languages\" -- making people aware that
+    there's more than C/SDL.\r\n\r\nHence \"Unusual Level\" for Perl (we know that
+    many of our readers think of Perl as unusual and esoteric). Claiming that it has
+    something to do with my \"loyalties\" is just silly. As is saying \"I’ve never
+    been able to work out how to make arrays of arrays work in Perl\". These are just
+    daft little assumptions and snide remarks, and not worth me bothering with :-)\r\n\r\nFor
+    space reasons, I had to fit the code into ~30 lines, hence the hard-coded values.
+    So again, I know it's not God-tier Perl, and I'm not a Perl guru. But that wasn't
+    at all what the tutorial was about.\r\n\r\nCheers,\r\nMike"
+  date: 2012-09-17 13:40:10
+  depth: 0
+  id: 6534
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Hi Mike, thanks for taking the time to comment.\r\n\r\nOn reflection,
+    I do agree that some of my comments were a little over the top. But perhaps now
+    you see how I feel reading a magazine where every mention of Perl comes with a
+    snide comment attached.\r\n\r\nWe in the Perl community are aware that the language
+    has an image problem. We're doing what we can to address that, but articles like
+    yours don't help.\r\n\r\nI know that the programming world is full of people who
+    dabbled in Perl briefly fifteen years ago and whose knowledge of the language
+    was largely gained from reading code from Matt's Script Archive. It's fine that
+    those people still throw together the occasional hacky Perl program to get their
+    job done. No-one would object to that at all.\r\n\r\nThe problem comes when code
+    like that is published in a magazine like LXF. That legitimises the bad practices
+    that the Perl community is trying to bury.\r\n\r\nI know a bit of Python and Ruby.
+    I can hack up a quick script in either of them. But if I was asked to include
+    some Python or Ruby code in an article I'd get it checked out by someone who knew
+    more about the language than I do.\r\n\r\nNo-one expects \"God-tier Perl\" in
+    an article like this. My replacement version was just what I would write as a
+    throwaway version of your program. It was the level of Perl that I'd expect any
+    programmer to be able to reach easily.\r\n\r\nSo I'm sorry about the intemperate
+    remarks in my blog post. But please stop publishing amateur fifteen-year-old code
+    as an example that people will copy and learn from.\r\n\r\nGraham Morrison has
+    my email address. Please feel free to use me for informal code reviews of any
+    Perl code you might be tempted to publish."
+  date: 2012-09-17 14:18:58
+  depth: 1
+  id: 6538
+  parent: 6534
+  url: http://perlhacks.com/
+- author: Christopher Cashell
+  content: |-
+    You make some valid points, and Dave may have been a bit harsher than necessary, but I'm going to have to agree with his overall critique.  If you're going to write code for publication, that code should follow at least basic best practices.  This isn't "God-tier" or "guru" Perl, but simply proficient Perl.
+
+    I can't help but wonder if it's your readers that think of Perl as "unusual and esoteric" (I've never heard it described that way), or your own view foisted on them.  Certainly, the poor quality of the Perl code from the article suggests a level of unfamiliarity that might have someone seeing the language through the lens of ignorance.
+
+    My experience with the Perl community is that they are very welcoming of people making an honest effort.  I imagine that if you posted your code to any number of places prior to publication, requesting review or suggestions, you would receive plenty of assistance, and you could avoid people pointing out the flaws post-publication.
+  date: 2012-09-23 06:44:03
+  depth: 1
+  id: 6567
+  parent: 6534
+  url: http://topher.livejournal.com
+- author: Lars Balker
+  content: There are exactly 10 empty lines in Dave's 40 lines, so clearly the argument
+    that you didn't have room is invalid.
+  date: 2012-09-17 13:54:00
+  depth: 0
+  id: 6535
+  parent: 0
+  url: ''
+- author: DJ Adams
+  content: "Hi Mike\r\n\r\nI thought it was interesting that many readers of Linux
+    Format think of Perl as \"unusual and esoteric\". I read Linux Format occasionally,
+    and I'm not one of them. As a Linux user, I would consider Perl as fairly standard,
+    certainly not esoteric, perhaps old. After all, it's arguably one of the most
+    Linux/Unix focused scripting languages if you consider its influences. Perhaps
+    classing Perl in the \"Unusual Level\" category only serves to perpetuate this
+    confusion.\r\n\r\ncheers\r\ndj"
+  date: 2012-09-17 13:57:07
+  depth: 0
+  id: 6536
+  parent: 0
+  url: http://www.pipetree.com/qmacro/
+- author: Simon Cozens
+  content: "Also, all the constants could be put into one line with a <code>my ($a,
+    $b, $c) = ...</code> construct.\r\n\r\nAnyhow. Just my personal practice, but
+    if I'm not particularly excellent at something, I try to avoid writing magazine
+    articles about it."
+  date: 2012-09-17 13:58:35
+  depth: 0
+  id: 6537
+  parent: 0
+  url: http://www.simon-cozens.org/blogs/simon
+- author: Abigail
+  content: "Well, Mikes code uses less than half the memory of yours. Mike uses three
+    NVs per additional star, you use three NV and an PVHV for each star. Which more
+    than doubles the memory. For 100,000 stars, that's less than 10Mb for Mike, versus
+    over 23Mb for you.\r\n\r\nOn top of that, you're using string literals (the hash
+    keys) to access your data. You're gung ho about use strict and warnings, but you're
+    throwing out most of its advantages by using string literals -- they won't give
+    compile time errors on typos; at best you get a run time warning (but not, say,
+    if you typoed on the LHS of a -=)."
+  date: 2012-09-18 10:11:03
+  depth: 0
+  id: 6550
+  parent: 0
+  url: ''
+- author: Aristotle Pagaltzis
+  content: "Things I would have done: \r\n<code>use strict</code>\r\nfix indirect
+    the method notation\r\nadd constants\r\nswitch to <code>foreach</code> loops (<code>1..$numstars</code>
+    for the first, <code>0..$#star_x</code> for the second)\r\n\r\n\r\nBut changing
+    the data structure seems gratuitous to me."
+  date: 2012-09-19 14:50:22
+  depth: 0
+  id: 6555
+  parent: 0
+  url: http://plasmasturm.org/
+- author: Jim
+  content: "Hi,\r\n\r\nLate to the party, but I still feel the need to stick my oar
+    in :-)\r\n\r\nI think that changing the data structure is important. For a long
+    time I've felt that hashes are at the heart of perl, and until you're fluent with
+    them you haven't really \"got\" perl.\r\n\r\nIf you're aiming to give people a
+    taste of a different language I think that you should showcase the differences
+    rather than write the same code with slightly different syntax.  For a snippet
+    like this I might have foregone the good practice stuff (use strict, declaring
+    constants and so on) in favour of the hash data structure and foreach loop.  Would
+    populating @stars with a map have been a step too far?\r\n\r\nAnyhow, I would
+    like to have seen something to pique the reader's curiosity, to make them think
+    \"how does that work?\" rather than \"you can write BASIC in any language if you
+    try hard enough\" :-)"
+  date: 2012-11-09 11:12:59
+  depth: 1
+  id: 6817
+  parent: 6555
+  url: ''

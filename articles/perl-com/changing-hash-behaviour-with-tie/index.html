@@ -1,0 +1,229 @@
+---
+comments: true
+excerpt: Perl has the ability to hide complex objects behind simple-looking variable
+  types. In this article, Dave Cross looks at how this is achieved.
+layout: single
+permalink: /articles/perl-com/changing-hash-behaviour-with-tie/
+render_with_liquid: false
+title: Changing Hash Behaviour With Tie
+wordpress_comments: 2
+wordpress_id: 581
+---
+
+<div id="abstract">
+<p>Perl has the ability to hide complex objects behind simple-looking variable types. In this article, Dave Cross looks at how this is achieved.This article was originally the <a href="http://www.perl.com/pub/a/2001/09/04/tiedhash.html">lead article</a> on <a href="http://www.perl.com/">perl.com</a> in September 2001.</p>
+</div>
+<h3>Introduction</h3>
+<p>In my experience, hashes are just about the most useful built-in datatype that Perl has. They are useful for so many things - from simple lookup tables to complex data structures. And, of course, most Perl Objects have a blessed hash as their underlying implementation.</p>
+<p>The fact that they have so many uses must mean the Larry and the Perl5 Porters must have got the functionality of hashes pretty much right when designing them - it's simple, instinctive and effective. But have you ever come across a situation where you wanted to change the way that hashes worked? Perhaps you wanted hashes that only had a fixed set of keys. Faced with this requirement, it's tempting to move away from the hash interface completely and use an object. The downside to this decision is that you lose the easy-to-understand hash interface. But using <em>tied variables</em> it is possible to create an object and still use it like a hash.</p>
+<h3>Tied Objects</h3>
+<p>Tied objects are, in my opinion, an underused feature of Perl. The details (together with some very good examples) are in <em>perltie</em> and there are some extended examples in the <code></code>Tied variables'' chapter of <em>Programming Perl</em>. Despite all of this great documentation, most people seem to believe that <code>tie</code>ing is only used to <code>tie</code> a hash to a DBM file. The truth is that any type of Perl data structure can be <code>tie</code>d to just about anything. It's simply a case of writing an object that includes certain pre-defined methods. If you want to create a <code>tie</code>d object that emulates a standard Perl object most of the time, then it's even easier, as the Perl distribution contains modules that define objects that mimic the behaviour of that standard data types. For example, there is a class called <code>Tie::StdHash</code> (in the file Tie::Hash) that mimics the behaviour of a real hash. To alter that behavior we simply have to subclass <code>Tie::StdHash</code> and override the methods that we're interested in.</p>
+<h3>Using Tied Objects</h3>
+<p>In your Perl program, you make use of a <code>tie</code>d object by calling the <code>tie</code> function. <code>tie</code> takes two mandatory parameters: the variable that you are <code>tie</code>ing and the name of the class to <code>tie</code> it to, followed by any number of optional parameters. For example, if we had written the hash with fixed keys discussed earlier (which we will do soon), we could use the class in our program like this:</p>
+<pre class="lang:perl decode:1 ">use Tie::Hash::FixedKey;
+my %person;
+my @keys = qw(forename surname date_of_birth gender);
+tie %person, 'Tie::Hash::FixedWidth', @keys;
+</pre>
+<p>After running this code, <code>%person</code> can still be used like a hash, but its behaviour will have been changed. Any attempt to assign a value to a key outside the list that we used in the call to <code>tie</code> will fail in some way that we get to specify when we write the module.</p>
+<p>If for some reason we wanted to get to the underlying object that is tied to the hash, then we can use the <code>tied</code> function. For example,</p>
+<pre class="lang:perl decode:1 ">my $obj = tied(%person);
+</pre>
+<p>will give us back the Tie::Hash::FixedKeys object that is tied to our <code>%person</code> hash. This is sometimes used to extend the functionality in ways that aren't available through the standard hash interface. In our fixed keys example, we might want the user to be able to extend or reduce the list of valid keys. There is no way to do this in the standard hash interface so we would need to add new methods called, say, <code>add_keys</code> and <code>del_keys</code>, which can be called like this:</p>
+<pre class="lang:perl decode:1 ">tied(%person)-&gt;add_keys('weight', 'height');
+</pre>
+<p>When you have finished with the tied object and want to return it to being an ordinary hash, you can use the <code>untie</code> function. For example,</p>
+<pre class="lang:perl decode:1 ">untie %person;
+</pre>
+<p>returns <code>%person</code> to being an ordinary hash.</p>
+<p>To tie an object to a Perl hash, your object needs to define the following set of methods. Notice that they are all named in upper case. This is the standard for function names that Perl is going to call for you.</p>
+<dl>
+<dt><strong>TIEHASH</strong></dt>
+<dd>This is the constructor function. It is called when the user calls the <code>tie</code> function. It is passed the name of the class and the list of parameters that were passed to <code>tie</code>. It should return a reference to the new tied object.</dd>
+<dt><strong>FETCH</strong></dt>
+<dd>This is the method that is called when the user accesses a value from the hash. The method is passed a reference to the tied object and the key that the user is trying to access. It should return the value associated with the given key (or <code>undef</code> if the key isn't found).</dd>
+<dt><strong>STORE</strong></dt>
+<dd>This method is called when the user tries to store a value against a key in the tied hash. It is passed a reference to the object, together with the key and value pair.</dd>
+<dt><strong>DELETE</strong></dt>
+<dd>This method is called when the user calls the <code>delete</code> function to remove one of the key/value pairs in the tied hash. It is passed a reference to the tied object and the key that the user wishes to remove. The return value becomes the return value from the <code>delete</code> call. To emulate the 'real' <code>delete</code> function, this should be the value that was stored in the hash before it was deleted.</dd>
+<dt><strong>CLEAR</strong></dt>
+<dd>This method is called when the user clears the whole hash (usually by assigning an empty list to the hash). It is passed a reference to the tied object.</dd>
+<dt><strong>EXISTS</strong></dt>
+<dd>This method is called when the user calls the <code>exists</code> function to see whether a given key exists in the hash. It is passed a reference to the tied object and the key to search for. It should return a true value if the key is found and false otherwise.</dd>
+<dt><strong>FIRSTKEY</strong></dt>
+<dd>This method is called when one of the hash iterator functions (<code>each</code> or <code>keys</code>) is called for the first time. It is passed a reference to the tied object and should return the first key in the hash.</dd>
+<dt><strong>NEXTKEY</strong></dt>
+<dd>This method is called when one of the iterator functions is called. It is passed a reference to the tied object and the name of the last key that was processed. It should return the name of the next key or <code>undef</code> if there are no more keys.</dd>
+<dt><strong>UNTIE</strong></dt>
+<dd>This method is called when the <code>untie</code> function is called. It is passed a reference to the tied object.</dd>
+<dt><strong>DESTROY</strong></dt>
+<dd>This method is called when the tied variable goes out of scope. It is passed a reference to the tied object.</dd>
+</dl>
+<p>As you can see, there are a large number of methods to implement, but in the next section we'll see how you can get away with only implementing some of them.</p>
+<h3>A First Example: Tie::Hash::FixedKeys</h3>
+<p>Let's take a look at the implementation of Tie::Hash::FixedKeys. This module is available on CPAN if you want to take a closer look.</p>
+<p>Writing the module is made far easier for use by the existence of a package called Tie::StdHash. This is a tied hash that mirrors the behaviour of a standard Perl hash. This package is stored in the module Tie::Hash. This means that if you wrote code like the following example, then you would have a tied hash that acts the same way as a 'real' hash.</p>
+<pre class="lang:perl decode:1 ">use Tie::Hash;
+
+my %hash;
+tie %hash, 'Tie::StdHash';
+</pre>
+<p>So far, so good. But it hasn't really achieved much. The hash <code>%hash</code> is now a tied object, but we haven't changed any of its functionalities. Tie::StdHash works much better if it is used as a base class from which you inherit behaviour. For example, the start of the Tie::Hash::FixedKeys class looks like this:</p>
+<pre class="lang:perl decode:1 ">package Tie::Hash::FixedKeys;
+
+use strict;
+
+use Tie::Hash;
+use Carp;
+
+use vars qw(@ISA);
+@ISA = qw(Tie::StdHash);
+</pre>
+<p>This is standard for a Perl object, but notice that we've loaded the Tie::Hash module (with <code>use Tie::Hash</code>) and have told our package to inherit behaviour from Tie::StdHash by putting Tie::StdHash in the <code>@ISA</code> package variable.</p>
+<p>If we stopped there, our Tie::Hash::FixedKeys package would have the same behavior as a standard Perl hash. This is because each time Perl tried to find one of the tie interface methods (like <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a> or <a href="http://mag-sol.com/Articles/tie.html#item_STORE"><code>STORE</code></a>) in our package it would fail and would call the version found in our parent class, Tie::StdHash.</p>
+<p>At this point we can start to change the standard hash behaviour by simply overriding the methods that we want to change. We'll start by implementing the <a href="http://mag-sol.com/Articles/tie.html#item_TIEHASH"><code>TIEHASH</code></a> method differently.</p>
+<pre class="lang:perl decode:1">sub TIEHASH {
+  my $class = shift;
+
+  my %hash;
+
+  @hash{@_} = ();
+
+  bless \%hash, $class;
+}
+</pre>
+<p>The <a href="http://mag-sol.com/Articles/tie.html#item_TIEHASH"><code>TIEHASH</code></a> function is passed the name of the class as its first parameter, so we <code>shift</code> that into <code>$class</code> in the first line. The rest of the parameters in <code>@_</code> are whatever extra parameters have been passed into the <code>tie</code> call. In the example of how to use our proposed class at the start of this article, we passed it the list of valid keys. Therefore, we take this list of keys and (using a hash slice) we initialize a hash so that it has <code>undef</code> as the value for each of these keys. Finally, we take a reference to this hash, bless it into the required class and return the reference.</p>
+<p>It's worth pointing out here, the one caveat about using Tie::StdHash. In order to use the default behavior, your new class <em>must</em> be based on a hash reference and this hash must contain <em>only</em> real hash data. We couldn't, for example, invent a key called <code>_keys</code> that would contain a list of valid key names as, for example, this key would be shown if the user called the <code>keys</code> method.</p>
+<p>At this point we have a hash that has values (of <code>undef</code>) for each of the allowed keys. This doesn't yet prevent us from adding new keys. For that we need to override the STORE method.</p>
+<pre class="lang:perl decode:1 ">sub STORE {
+
+  my ($self, $key, $val) = @_;
+
+  unless (exists $self-&gt;{$key}) {
+    croak "invalid key [$key] in hash\n";
+
+    return;
+  }
+
+  $self-&gt;{$key} = $val;
+
+}
+</pre>
+<p>The three parameters passed to the <a href="http://mag-sol.com/Articles/tie.html#item_STORE"><code>STORE</code></a> method are a reference to the tied object, and a new key/value pair. We need the <a href="http://mag-sol.com/Articles/tie.html#item_STORE"><code>STORE</code></a> method to prevent new keys being added to the underlying hash, and we achieve that by checking that the given key exists before setting the value. Note that as our underlying object is a real hash, we can check this simply by using the <code>exists</code> function. If the key doesn't exist we give the user a friendly warning and return from the method without changing the hash.</p>
+<p>We have now prevented the hash from growing by adding keys, but it is still possible to remove keys from the hash (and our <a href="http://mag-sol.com/Articles/tie.html#item_STORE"><code>STORE</code></a> implementation would prevent them from being set once they had been removed), so we also need to override the implementation of <a href="http://mag-sol.com/Articles/tie.html#item_DELETE"><code>DELETE</code></a>.</p>
+<pre class="lang:perl decode:1 ">sub DELETE {
+  my ($self, $key) = @_;
+
+  return unless exists $self-&gt;{$key};
+
+  my $ret = $self-&gt;{$key};
+
+  $self-&gt;{$key} = undef;
+
+  return $ret;
+}
+</pre>
+<p>Once again, we don't actually want to change the existing set of keys in the hash, so we check to see whether the key already exists and return immediately if it doesn't. If the key <em>does</em> exist, then we don't want to actually delete it, so we simply set the value back to <code>undef</code>. Notice that we note the value before deleting it so that we can return it from the method, thus mimicking the behaviour of the real <code>delete</code> function.</p>
+<p>There's one other way to affect the keys in our hash. Code like this:</p>
+<pre class="lang:perl decode:1 ">%hash = ();
+</pre>
+<p>will cause the <a href="http://mag-sol.com/Articles/tie.html#item_CLEAR"><code>CLEAR</code></a> method to be called. The default behaviour for this method is to remove all of the data from the hash. We need to replace this with a method that will reset all of the values to <code>undef</code> without changing the keys in any way.</p>
+<pre class="lang:perl decode:1 ">sub CLEAR {
+  my $self = shift;
+
+  @$self{keys %$self} = ();
+}
+</pre>
+<p>And that's all that we need to do. All of the other functionality of a standard hash is inherited from Tie::StdHash. You can fetch values from our hash as normal without us writing any more lines of code. Built-in Perl functions like <code>each</code> and <code>keys</code> also work as expected.</p>
+<h3>Another Example: Tie::Hash::Regex</h3>
+<p>Let's look at another example. This module came about from a discussion on Perlmonks a couple of months ago. Someone asked whether it was possible to match hash keys approximately. I suggested that a hash that matched keys as regular expressions might solve their problem and wrote the first draft of this module. I'm grateful to Jeff Pinyan, who made some suggestions for improvements to the module.</p>
+<p>In order to make this change to the behavior of the hash, we need to override the behavior of the <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a>, <a href="http://mag-sol.com/Articles/tie.html#item_EXISTS"><code>EXISTS</code></a> and <a href="http://mag-sol.com/Articles/tie.html#item_DELETE"><code>DELETE</code></a> methods. Here's the <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a> method.</p>
+<pre class="lang:perl decode:1 ">sub FETCH {
+  my $self = shift;
+
+  my $key = shift;	
+
+  my $is_re = (ref $key eq 'Regexp');
+
+  return $self-&gt;{$key} if !$is_re &amp;&amp; exists $self-&gt;{$key};
+
+  $key = qr/$key/ unless $is_re;
+
+  /$key/ and return $self-&gt;{$_} for keys %$self;
+
+  return;
+}
+</pre>
+<p>Knowing what we know about tied objects, this is pretty simple to follow. We start by getting the reference to the tied object (which will be a hash reference) and the required key. We then check to see whether the key is a reference to a precompiled regular expression (which would have been compiled with <code>qr//</code>. If the key <em>isn't</em> a regex, then we start by checking whether the key exists in the hash. If it does, we return the associated value. If the key isn't found, then we assume that it is a regex to search for. At this point we compile the regex as if it isn't already precompiled (this gives us a performance boost as we could potentially need to match the regex against all of the keys in the hash). Finally, we check each key in the hash in turn against the regex and if it matches, then we return the associated value. If there are no matches we simply <code>return</code>.</p>
+<p>At this point you may realize that it's possible for more than one key to match a regex and you may suggest that it would be nice for <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a> to return <em>all</em> matches as if it was called in scalar context. This is a nice idea, but in current versions of Perl the syntax <code>$hash{$key}</code> <em>always</em> calls <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a> in scalar context (and the syntax <code>@hash{@keys}</code> calls <a href="http://mag-sol.com/Articles/tie.html#item_FETCH"><code>FETCH</code></a> once in scalar context for each element of <code>@keys</code>) so this won't work. To get round this, you can use the slightly kludgey syntax <code>@vals = tied(%hash)-</code>FETCH($pattern)&gt; and the version of the module on CPAN supports this.</p>
+<p>The <a href="http://mag-sol.com/Articles/tie.html#item_EXISTS"><code>EXISTS</code></a> method uses similar processing, but in this case we return 1 if the key is found instead of the associated value.</p>
+<pre class="lang:perl decode:1 ">sub EXISTS {
+  my $self = shift;
+  my $key = shift;
+
+  my $is_re = (ref $key eq 'Regexp');
+
+  return 1 if !$is_re &amp;&amp; exists $self-&gt;{$key};
+
+  $key = qr/$key/ unless $is_re;
+
+  /$key/ &amp;&amp; return 1 for keys %$key;
+
+  return;
+}
+</pre>
+<p>The <a href="http://mag-sol.com/Articles/tie.html#item_DELETE"><code>DELETE</code></a> method is somewhat different. In this case, we can delete <em>all</em> matching key/value pairs, which we do with the following code:</p>
+<pre class="lang:perl decode:1 ">sub DELETE {
+  my $self = shift;
+  my $key = shift;
+
+  my $is_re = (ref $key eq 'Regexp');
+
+  return delete $self-&gt;{$key} if !$is_re &amp;&amp; exists $self-&gt;{$key};
+
+  $key = qr/$key/ unless $is_re;
+
+  for (keys %$self) {
+    if (/$key/) {
+      delete $self-&gt;{$_};
+    }
+  }
+}
+</pre>
+<p>I should point out that there is another similar module on CPAN called Tie::RegexpHash written by Robert Rothenberg. Tie::RegexpHash actually does the opposite to Tie::Hash::Regex. When you store a value in it, the key is a regular expression and any time you look up a value with a key, you will get the value associated with the first regex key that matches your string. It's interesting to note that Tie::RegexpHash <em>isn't</em> based on Tie::StdHash and, as a result, contains a lot more code than Tie::Hash::Regex.</p>
+<p>Another recent addition to CPAN is Tie::Hash::Approx, which was written by Briac Pilpre. This addresses a similar problem, but instead of using regex matching, it uses Jarkko Hietaniemi's String::Approx module.</p>
+<h3>Conclusion: Tie::Hash::Cannabinol</h3>
+<p>As a final example, here's something that isn't quite so useful. This is a hash that forgets just about everything that you tell it. Its <code>exists</code> function isn't exactly to be trusted either.</p>
+<pre class="lang:perl decode:1">package Tie::Hash::Cannabinol;
+
+use strict;
+use vars qw(@ISA);
+use Tie::Hash;
+
+$VERSION = '0.01';
+@ISA = qw(Tie::StdHash);
+
+sub STORE {
+  my ($self, $key, $val) = @_;
+
+  return if rand &gt; .75;
+
+  $self-&gt;{$key} = $val;
+}
+
+sub FETCH {
+  my ($self, $key) = @_;
+
+  return if rand &gt; .75;
+
+  return $self-&gt;{(keys %$self)[rand keys %$self]};
+}
+
+sub EXISTS {
+  return rand &gt; .5;
+}
+</pre>
+<p>As you can see, it's simple to make some radical alterations to the behavior of Perl hashes using <code>tie</code> and the Tie::StdHash base class. As I said at the start of the article, this often enables you to create new <code></code>objects'' without having to make the leap to full object orientation in you programs.</p>
+<p>And it isn't just hashes that you can do it for. The standard Perl distribution also comes with packages called Tie::StdArray, Tie::StdHandle and Tie::StdScalar.</p>
+<p>Have fun with them.</p>
+

@@ -1,0 +1,29 @@
+---
+- author: Randal Schwartz
+  content: The legacy of Perl.  I'm glad I was able to help at the right times.  Code
+    that I wrote 20 (30?) years ago is still humming away on servers "in the cloud"
+    before we called it cloud.
+  date: 2026-08-01 17:58:00
+  depth: 0
+  id: 57667
+  parent: 0
+  url: https://gravatar.com/randalschwartz
+- author: Felix
+  content: "Something like this actually happened to me in 2024. After seven years
+    of working without a hitch, my trusty Oddmuse stopped working completely. Since
+    my hosting provider had just upgraded cPanel to a new version, I figured it had
+    to be Perl-related. Tech support promptly replied to my e-mail saying there's
+    no obvious reason why my script should fail, since everything else seemed to be
+    working and properly configured.\r\n\r\nOnly after taking down the dead wiki and
+    replacing it with a different solution did I remember reading months before that
+    an upcoming version of Perl was going to drop CGI.pm from the standard library.
+    I could have solved the issue by installing it manually.\r\n\r\nOh well, the old
+    wiki was growing long in the tooth anyway. And now that the site is fully static,
+    nothing can take it out again short of civilization collapsing.\r\n\r\nBut seriously?
+    Frickin' Oddmuse?! The last release was *after* that happened to me. It's not
+    some obscure Perl 4 script from the 1990s."
+  date: 2026-08-03 14:56:09
+  depth: 0
+  id: 57671
+  parent: 0
+  url: https://felix.plesoianu.ro/

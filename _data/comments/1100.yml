@@ -1,0 +1,44 @@
+---
+- author: Gabor Szabo
+  content: Wouldn't it be better to just mark them as "looking for maintainer" and
+    leave them on CPAN? (Thought I don't know how would you mark them without uploading
+    a new version. Maybe MetaCPAN should have some way to do so.
+  date: 2015-07-20 05:04:53
+  depth: 0
+  id: 47013
+  parent: 0
+  url: http://szabgab.com/
+- author: Dave Cross
+  content: Ah yes. I forgot to mention that. All of the modules mentioned above are
+    already marked as "HANDOFF" on CPAN.
+  date: 2015-07-20 05:25:53
+  depth: 1
+  id: 47015
+  parent: 47013
+  url: http://perlhacks.com/
+- author: Jakub Narebski (@jnareb)
+  content: Culling Net::* and *::API modules that do not work because service is no
+    more, or its API changed (and they retired old API or do not use versioning) is
+    a good idea. Culling other - not so much.
+  date: 2015-07-20 14:05:56
+  depth: 0
+  id: 47036
+  parent: 0
+  url: http://twitter.com/jnareb
+- author: Ken Williams
+  content: "I strongly suggest not deleting them from CPAN (ever!), but just marking
+    them as unmaintained.  Deleting code is the ultimate in backward incompatibility,
+    a real slap in the face to whoever's unfortunate enough to be using it.  The only
+    user for whom it really matters is someone using these modules in legacy mode,
+    and deleting them just makes their hard luck even harder.\r\n\r\nWRT hoping to
+    hear from people who use the modules, don't count on it - it's exceedingly rare
+    to ever hear from users of even frequently used modules, even though clearly those
+    people exist.  I would never think I have to read someone's blog regularly for
+    years just in case they announce they're going to delete their code from CPAN
+    and I would have reservations about ever using their stuff again, it would piss
+    me off so much."
+  date: 2015-07-20 18:02:53
+  depth: 0
+  id: 47041
+  parent: 0
+  url: https://plus.google.com/118152010147157829938

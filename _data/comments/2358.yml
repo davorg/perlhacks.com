@@ -1,0 +1,14 @@
+---
+- author: Vincenzo
+  content: "Very interesting article. I'm using AWS but Google Cloud is something
+    unknown for me, so can I add some questions? \r\n\r\nYou said your small Dancer2
+    app costs 50 cent/month for a handful of requests/day. In fact that sounds like
+    a lot! How many CPU/RAM is available for this app?\r\n\r\nAnd what about performance?
+    I suppose Cloud Run keeps alive containers when frequently called, but a single
+    call has to wait containers boot. Right? \r\n\r\nAnd is Starman really necessary
+    in this kind of setup? \r\n\r\nThank you"
+  date: 2025-11-16 08:04:05
+  depth: 0
+  id: 57016
+  parent: 0
+  url: https://kaisa.it/

@@ -1,0 +1,12 @@
+---
+- author: ktdreyer
+  content: As a Fedora Perl user, you're right, the naming scheme is wack. I think
+    the problem comes from the use of the word "core". This term has special significance
+    in the upstream project. Otherwise, speaking strictly from a packaging perspective,
+    you'd think it would indicate "perl-minimal" or something, like the way Vim is
+    split up.
+  date: 2013-01-28 20:41:54
+  depth: 0
+  id: 7203
+  parent: 0
+  url: ''

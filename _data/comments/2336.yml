@@ -1,0 +1,73 @@
+---
+- author: Jonathan Cast
+  content: This is obsolete advice. I don't know about every GNU/Linux distribution,
+    but I do know my local Ubuntu 24.10 ships Perl 5 version 38, which is (according
+    to you) still supported, and has system packages for *almost* any CPAN module
+    I need for Perl scripting. The situation is much better than it was in 2010, and
+    now messing with Perlbrew really is a substantial complication. Great for a substantial
+    app; not great for scripts or one-liners.
+  date: 2025-06-27 15:01:57
+  depth: 0
+  id: 56679
+  parent: 0
+  url: http://globalscript.wordpress.com
+- author: Dave Cross
+  content: "<blockquote>I do know my local Ubuntu 24.10 ships Perl 5 version 38, which
+    is (according to you) still supported, and has system packages for *almost* any
+    CPAN module I need for Perl scripting.</blockquote>\r\n\r\nThat's great for you.
+    What percentage of Perl users do you think use an operating system that's as up-to-date
+    as that?"
+  date: 2025-07-28 10:58:16
+  depth: 1
+  id: 56751
+  parent: 56679
+  url: https:////perlhacks.com/
+- author: grinnz
+  content: I would recommend alongside the options of perlbrew and plenv, you can
+    simply build a Perl directly in /opt or /usr/local for anything on the system
+    to use. The perl-build script (which has a fatpacked version, or you can usually
+    install in your system perl as a one-off) makes this easy to do, and from then
+    on all you need to do is add that perl's bin/ directory to PATH or use the absolute
+    path to that perl, and if you use a carton or local::lib, add the appropriate
+    lib directory to PERL5LIB or add an absolute path to it in your script. The rest
+    of the environment complication of plenv and especially perlbrew is unnecessary
+    if you don't plan to switch between several perls. This is what I do for all servers
+    except my home development server, on which I use plenv.
+  date: 2025-06-28 06:25:07
+  depth: 0
+  id: 56681
+  parent: 0
+  url: http://grinnz.wordpress.com
+- author: Georges Martin
+  content: 'In addition to perlbrew, you also have a more generic solution with ASDF:
+    https://asdf-vm.com'
+  date: 2025-06-29 10:45:03
+  depth: 0
+  id: 56684
+  parent: 0
+  url: ''
+- author: David
+  content: "A rare moment to pull up a chair and break out the popcorn for Perl users
+    on windows!\r\n\r\nI find myself (and not just with Perl) conflicted with the
+    comfort of the familiar vs the fascination of the bleeding edge. I certainly appreciate
+    the potential security concerns of older software, but sometimes jumping on the
+    bandwagon too fast just opens a fresh can of worms eg smart-match (equally ancient
+    news in '25 of course). I was entirely content at that time my web host was firmly
+    stuck in 5.008 and iirc I remained on Activestate 5.10 on my home machines for
+    some years before gingerly dipping a toe into Strawberry Perl 5.24. Not that I
+    was particularly concerned with bugs, but the existing Perl met my needs - just
+    sloth really.\r\n\r\nBut there again I dabble to scratch an itch - when I started
+    in '07 I wanted to move &amp; rename a load of PDF receipts according to bank
+    transaction data, or geotag some photos with gpx files. I'm not coding a high-powered
+    portal for international commerce or handling a terabyte subscriber database.\r\n\r\nFor
+    me the most compelling argument from your comprehensive list would be the risk
+    of cattle-trucking the system Perl. The antithesis of that being to keep a year
+    behind the current release to avoid any new issues. My own view from 18 years
+    of lurking is Perl's biggest asset is it's philosophy of backward compatibility
+    - Perl script written 20 years ago will have a much better chance of doing what
+    you expect on the latest version than Python or Ruby for example."
+  date: 2025-07-01 08:46:07
+  depth: 0
+  id: 56689
+  parent: 0
+  url: ''

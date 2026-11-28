@@ -1,0 +1,401 @@
+---
+categories:
+- Programming
+comments: true
+date: 2026-05-18 15:36:11
+layout: single
+permalink: /2026/05/the-long-road-from-cgi-to-containers/
+render_with_liquid: false
+tags:
+- cgi
+- docker
+- perl
+- psgi
+- softwarearchitecture
+title: The Long Road from CGI to Containers
+wordpress_comments: 8
+wordpress_id: 2437
+---
+
+<p data-start="69" data-end="215">One of the defining characteristics of a good programmer is an instinct for keeping implementation details in the correct layer of an application.</p>
+<p data-start="217" data-end="364">That sounds abstract, but it turns out to explain a huge amount of the progress we’ve made in software development over the last twenty-five years.</p>
+<p data-start="366" data-end="423">And nowhere is that clearer than in Perl web development.</p>
+<p data-start="425" data-end="532">Many of us who built web applications during the dotcom boom spent years learning this lesson the hard way.</p>
+<p data-start="534" data-end="561">We wrote CGI programs that:</p>
+<ul data-start="562" data-end="828">
+<li data-section-id="1hrkapv" data-start="562" data-end="584">parsed HTTP requests</li>
+<li data-section-id="ia7w56" data-start="585" data-end="601">generated HTML by hand</li>
+<li data-section-id="11qm9he" data-start="602" data-end="635">connected directly to databases</li>
+<li data-section-id="oxywwx" data-start="636" data-end="657">embedded SQL inline</li>
+<li data-section-id="10ssi1" data-start="658" data-end="698">mixed business logic with presentation</li>
+<li data-section-id="1k0ef25" data-start="699" data-end="727">relied on Apache behaviour</li>
+<li data-section-id="1o4kt96" data-start="728" data-end="765">assumed specific filesystem layouts</li>
+<li data-section-id="1xpkcp2" data-start="766" data-end="828">and often only worked on one particular server configuration</li>
+</ul>
+<p data-start="830" data-end="861">It all worked. Until it didn’t.</p>
+<p data-start="863" data-end="1015">The history of Perl web development is, in many ways, the history of gradually moving implementation details into more appropriate architectural layers.</p>
+<hr data-start="1017" data-end="1020" />
+<h2 data-section-id="el1fv2" data-start="1022" data-end="1044">The Early CGI Years</h2>
+<p data-start="1046" data-end="1107">Early Perl CGI applications were often a single giant script.</p>
+<p data-start="1109" data-end="1135">You’d open a file and see:</p>
+<ul data-start="1136" data-end="1261">
+<li data-section-id="vbdqpi" data-start="1136" data-end="1154">request handling</li>
+<li data-section-id="gqcdm0" data-start="1155" data-end="1171">authentication</li>
+<li data-section-id="v39dg3" data-start="1172" data-end="1189">HTML generation</li>
+<li data-section-id="1wl0ikq" data-start="1190" data-end="1203">SQL queries</li>
+<li data-section-id="pcs1uo" data-start="1204" data-end="1220">business logic</li>
+<li data-section-id="xq775k" data-start="1221" data-end="1236">configuration</li>
+<li data-section-id="1a36h93" data-start="1237" data-end="1261">deployment assumptions</li>
+</ul>
+<p data-start="1263" data-end="1309">…all mixed together in a glorious ball of mud.</p>
+<p data-start="1311" data-end="1331">Something like this:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="relative">
+<div class="">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<pre class="lang:perl decode:true">#!/usr/bin/perl
+
+use CGI;
+use DBI;
+
+my $cgi = CGI-&gt;new;
+
+print $cgi-&gt;header;
+print "&lt;html&gt;&lt;body&gt;";
+
+my $dbh = DBI-&gt;connect(
+  "dbi:mysql:test",
+  "user",
+  "pass"
+);
+
+my $sth = $dbh-&gt;prepare(
+  "select * from users where id = ?"
+);
+
+$sth-&gt;execute($cgi-&gt;param('id'));
+
+while (my $row = $sth-&gt;fetchrow_hashref) {
+  print "&lt;h1&gt;$row-&gt;{name}&lt;/h1&gt;";
+}
+
+print "&lt;/body&gt;&lt;/html&gt;";</pre>
+<p>At the time, this felt perfectly normal.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="1759" data-end="1827">And to be fair, it <em data-start="1778" data-end="1783">was</em> a huge step forward from static HTML sites.</p>
+<p data-start="1829" data-end="1870">But the design had a fundamental problem:</p>
+<p data-start="1872" data-end="1919">Everything knew too much about everything else.</p>
+<p data-start="1921" data-end="1948">The application logic knew:</p>
+<ul data-start="1949" data-end="2086">
+<li data-section-id="39oag0" data-start="1949" data-end="1966">how HTTP worked</li>
+<li data-section-id="uiq751" data-start="1967" data-end="1984">how HTML worked</li>
+<li data-section-id="15et8bv" data-start="1985" data-end="2018">how Apache launched CGI scripts</li>
+<li data-section-id="1ugkrtw" data-start="2019" data-end="2044">how the database worked</li>
+<li data-section-id="jts300" data-start="2045" data-end="2086">how the operating system was configured</li>
+</ul>
+<p data-start="2088" data-end="2134">Every concern leaked into every other concern.</p>
+<p data-start="2136" data-end="2154">That made systems:</p>
+<ul data-start="2155" data-end="2245">
+<li data-section-id="1mg424a" data-start="2155" data-end="2169">hard to test</li>
+<li data-section-id="az09iw" data-start="2170" data-end="2185">hard to reuse</li>
+<li data-section-id="1ueutk7" data-start="2186" data-end="2202">hard to deploy</li>
+<li data-section-id="b3tx90" data-start="2203" data-end="2218">hard to scale</li>
+<li data-section-id="1lbws61" data-start="2219" data-end="2245">and terrifying to change</li>
+</ul>
+<hr data-start="2247" data-end="2250" />
+<h2 data-section-id="196ob5l" data-start="2252" data-end="2299">The First Big Lesson: Put Logic in Libraries</h2>
+<p data-start="2301" data-end="2448">One of the first signs of a developer maturing is the realisation that application logic should live in reusable modules, not in front-end scripts.</p>
+<p data-start="2450" data-end="2466">Instead of this:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="relative">
+<div class="">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<pre class="lang:perl decode:true ">if ($user-&gt;{status} eq 'gold') {
+  $discount = 0.2;
+}</pre>
+<p>being embedded directly in a CGI script, it becomes:</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="relative">
+<div class="">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<pre class="lang:perl decode:true ">my $discount = $user-&gt;discount_rate;</pre>
+<p>That sounds like a small change, but architecturally it’s enormous.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="2708" data-end="2750">Now the business logic lives in a library.</p>
+<p data-start="2752" data-end="2816">And once that happens, several good things follow automatically.</p>
+<h3 data-section-id="1sxaypq" data-start="2818" data-end="2857">Multiple Interfaces Become Possible</h3>
+<p data-start="2859" data-end="2892">If the logic is in modules, then:</p>
+<ul data-start="2893" data-end="2966">
+<li data-section-id="17qbl7e" data-start="2893" data-end="2910">a web front-end</li>
+<li data-section-id="oyv07r" data-start="2911" data-end="2923">a CLI tool</li>
+<li data-section-id="12c0bb5" data-start="2924" data-end="2936">a REST API</li>
+<li data-section-id="198xz7i" data-start="2937" data-end="2949">a cron job</li>
+<li data-section-id="9ycnhq" data-start="2950" data-end="2966">a queue worker</li>
+</ul>
+<p data-start="2968" data-end="3006">…can all use the same underlying code.</p>
+<p data-start="3008" data-end="3041">The interface layer becomes thin.</p>
+<p data-start="3043" data-end="3116">The application itself becomes independent of how users interact with it.</p>
+<p data-start="3118" data-end="3156">That’s a huge increase in flexibility.</p>
+<h3 data-section-id="1pgnydl" data-start="3158" data-end="3184">Testing Becomes Easier</h3>
+<p data-start="3186" data-end="3225">Testing CGI scripts was always awkward.</p>
+<p data-start="3227" data-end="3262">Testing modules is straightforward.</p>
+<p data-start="3264" data-end="3373">You can instantiate objects, call methods, and inspect results without needing a web server or HTTP requests.</p>
+<p data-start="3375" data-end="3438">The easier code is to test, the more likely it is to be tested.</p>
+<p data-start="3440" data-end="3480">And tested code tends to survive longer.</p>
+<h3 data-section-id="1awrd8" data-start="3482" data-end="3510">Deployment Becomes Safer</h3>
+<p data-start="3512" data-end="3621">Once the core behaviour is isolated from the interface layer, replacing the interface becomes far less risky.</p>
+<p data-start="3623" data-end="3681">You can redesign the UI without rewriting the application.</p>
+<p data-start="3683" data-end="3750">That separation is one of the foundations of maintainable software.</p>
+<hr data-start="3752" data-end="3755" />
+<h2 data-section-id="4h31i2" data-start="3757" data-end="3779">The PSGI Revolution</h2>
+<p data-start="3781" data-end="3894">The next big architectural leap in Perl web development came with PSGI and <span class="hover:entity-accent entity-underline inline cursor-pointer align-baseline"><span class="whitespace-normal">Plack</span></span>.</p>
+<p data-start="3896" data-end="3978">Younger developers may not fully appreciate how painful web deployment used to be.</p>
+<p data-start="3980" data-end="4086">In the early 2000s, moving an application between hosting environments could require substantial rewrites.</p>
+<ul>
+<li data-start="4088" data-end="4121">A CGI application worked one way.</li>
+<li data-start="4123" data-end="4165">A mod_perl application worked another way.</li>
+<li data-start="4167" data-end="4194">FastCGI had its own quirks.</li>
+<li data-start="4196" data-end="4247">Embedded Apache handlers behaved differently again.</li>
+</ul>
+<p data-start="4249" data-end="4363">Many Perl developers spent years repeatedly rewriting applications simply because deployment environments changed.</p>
+<p data-start="4365" data-end="4382">That was madness.</p>
+<p data-start="4384" data-end="4431">The deployment model is an operational concern.</p>
+<p data-start="4433" data-end="4479">It should not affect application architecture.</p>
+<p data-start="4481" data-end="4571">PSGI fixed this by defining a standard interface between web applications and web servers.</p>
+<p data-start="4573" data-end="4610">The core idea was beautifully simple:</p>
+<blockquote data-start="4612" data-end="4703">
+<p data-start="4614" data-end="4703">A web application is just a function that receives an environment and returns a response.</p>
+</blockquote>
+<p data-start="4705" data-end="4791">Once that abstraction existed, applications no longer cared whether they were running:</p>
+<ul data-start="4792" data-end="4921">
+<li data-section-id="1843bvb" data-start="4792" data-end="4800">as CGI</li>
+<li data-section-id="88tafm" data-start="4801" data-end="4817">under mod_perl</li>
+<li data-section-id="yepid5" data-start="4818" data-end="4834">inside FastCGI</li>
+<li data-section-id="15pdpy" data-start="4835" data-end="4850">under Starman</li>
+<li data-section-id="12cjln6" data-start="4851" data-end="4865">behind nginx</li>
+<li data-section-id="ytnv71" data-start="4866" data-end="4891">on a development laptop</li>
+<li data-section-id="1tqpuce" data-start="4892" data-end="4921">or inside a cloud container</li>
+</ul>
+<p data-start="4923" data-end="4965">The deployment details moved down a layer.</p>
+<p data-start="4967" data-end="4995">Exactly where they belonged.</p>
+<p data-start="4997" data-end="5090">This was one of the most important architectural improvements Perl web development ever made.</p>
+<p data-start="5092" data-end="5125">And it reflected a broader truth:</p>
+<blockquote data-start="5127" data-end="5202">
+<p data-start="5129" data-end="5202">Good abstractions stop lower-level implementation details leaking upward.</p>
+</blockquote>
+<hr />
+<h2 data-section-id="141ej8e" data-start="477" data-end="526"><span role="text">The Transitional Era: FatPacker and <code data-start="516" data-end="526">cpanfile</code></span></h2>
+<p data-start="528" data-end="640">There was also an interesting intermediate stage between traditional Perl deployments and full containerisation.</p>
+<p data-start="642" data-end="735">For years, one of the hardest parts of deploying Perl applications was dependency management.</p>
+<p data-start="737" data-end="792">You’d move an application to a new server and discover:</p>
+<ul data-start="793" data-end="968">
+<li data-section-id="hphz5e" data-start="793" data-end="819">the wrong module version</li>
+<li data-section-id="1t55rzy" data-start="820" data-end="842">missing XS libraries</li>
+<li data-section-id="1dwhnmz" data-start="843" data-end="871">incompatible Perl versions</li>
+<li data-section-id="s0gapw" data-start="872" data-end="968">or an entire dependency tree that worked perfectly on the developer’s machine and nowhere else</li>
+</ul>
+<p data-start="970" data-end="1049">Large parts of Perl deployment culture evolved around coping with this problem.</p>
+<p data-start="1051" data-end="1138">Tools like <code data-start="1062" data-end="1072">cpanfile</code> improved things by making dependencies explicit and reproducible.</p>
+<p data-start="1140" data-end="1233">Instead of vaguely documenting requirements in a README, applications could formally declare:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="relative">
+<div class="">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<pre class="lang:perl decode:true ">requires 'Dancer2';
+requires 'DBIx::Class';
+requires 'Template';</pre>
+<p>That may seem obvious now, but it was a major improvement in deployment reliability.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="1411" data-end="1541">Then tools like <span class="hover:entity-accent entity-underline inline cursor-pointer align-baseline"><span class="whitespace-normal">App::FatPacker</span></span> went even further by packaging dependencies directly alongside applications.</p>
+<p data-start="1543" data-end="1668">Instead of relying on the target server’s Perl environment, applications could carry much of their runtime context with them.</p>
+<p data-start="1670" data-end="1729">These tools didn’t completely solve deployment portability:</p>
+<ul data-start="1730" data-end="1840">
+<li data-section-id="1b7y3ls" data-start="1730" data-end="1763">system libraries still mattered</li>
+<li data-section-id="wz1oqm" data-start="1764" data-end="1794">Perl versions still mattered</li>
+<li data-section-id="9e0j1c" data-start="1795" data-end="1840">operating system differences still mattered</li>
+</ul>
+<p data-start="1842" data-end="1895">…but they represented an important shift in thinking.</p>
+<p data-start="1897" data-end="1939">The industry was gradually realising that:</p>
+<ul data-start="1940" data-end="2078">
+<li data-section-id="40bngv" data-start="1940" data-end="1994">deployment environments were part of the application</li>
+<li data-section-id="u5r428" data-start="1995" data-end="2021">reproducibility mattered</li>
+<li data-section-id="1eq5k9r" data-start="2022" data-end="2078">and infrastructure assumptions needed to be controlled</li>
+</ul>
+<p data-start="2080" data-end="2221">Containers eventually pushed this idea to its logical conclusion by packaging not just Perl dependencies, but the entire runtime environment.</p>
+<p data-start="2223" data-end="2342">In hindsight, tools like <code data-start="2248" data-end="2258">cpanfile</code> and FatPacker were stepping stones toward modern container-based deployment models.</p>
+<hr data-start="5204" data-end="5207" />
+<h2 data-section-id="avc5zh" data-start="5209" data-end="5246">Containers Are the Same Idea Again</h2>
+<p data-start="5248" data-end="5339">Docker and containers are simply the same architectural principle repeated one layer lower.</p>
+<p data-start="5341" data-end="5423">Before containers, deployments were often fragile and highly environment-specific.</p>
+<p data-start="5425" data-end="5450">Applications depended on:</p>
+<ul data-start="5451" data-end="5590">
+<li data-section-id="oqa14g" data-start="5451" data-end="5483">particular Linux distributions</li>
+<li data-section-id="y8i1ze" data-start="5484" data-end="5508">specific Perl versions</li>
+<li data-section-id="1rbybas" data-start="5509" data-end="5537">installed system libraries</li>
+<li data-section-id="aqka3g" data-start="5538" data-end="5563">hand-configured servers</li>
+<li data-section-id="3iagcb" data-start="5564" data-end="5590">undocumented setup steps</li>
+</ul>
+<p data-start="5592" data-end="5643">Developers became experts in “works on my machine”.</p>
+<p data-start="5645" data-end="5689">Operations teams became experts in swearing.</p>
+<p data-start="5691" data-end="5720">Containers changed the model.</p>
+<p data-start="5722" data-end="5743">Instead of deploying:</p>
+<ul data-start="5744" data-end="5757">
+<li data-section-id="10oh7ug" data-start="5744" data-end="5757">source code</li>
+</ul>
+<p data-start="5759" data-end="5771">…you deploy:</p>
+<ul data-start="5772" data-end="5804">
+<li data-section-id="4cejjd" data-start="5772" data-end="5804">a complete runtime environment</li>
+</ul>
+<p data-start="5806" data-end="5858">Now the application no longer cares whether it runs:</p>
+<ul data-start="5859" data-end="5950">
+<li data-section-id="113ihho" data-start="5859" data-end="5874">on bare metal</li>
+<li data-section-id="1mrrym5" data-start="5875" data-end="5885">on a VPS</li>
+<li data-section-id="149vzbh" data-start="5886" data-end="5901">in Kubernetes</li>
+<li data-section-id="12u780q" data-start="5902" data-end="5910">in ECS</li>
+<li data-section-id="4cz653" data-start="5911" data-end="5925">in Cloud Run</li>
+<li data-section-id="suuk3c" data-start="5926" data-end="5950">or on someone’s laptop</li>
+</ul>
+<p data-start="5952" data-end="5958">Again:</p>
+<ul data-start="5959" data-end="6033">
+<li data-section-id="s7lqvb" data-start="5959" data-end="5998">infrastructure concerns move downward</li>
+<li data-section-id="hitqb" data-start="5999" data-end="6033">application concerns stay upward</li>
+</ul>
+<p data-start="6035" data-end="6065">The boundaries become cleaner.</p>
+<hr data-start="6067" data-end="6070" />
+<h2 data-section-id="1fgmdxc" data-start="6072" data-end="6105">The Pattern Repeats Everywhere</h2>
+<p data-start="6107" data-end="6180">Once you notice this pattern, you see it throughout software engineering.</p>
+<h3 data-section-id="xbyhet" data-start="6182" data-end="6195">Templates</h3>
+<p data-start="6197" data-end="6223">Template systems separate:</p>
+<ul data-start="6224" data-end="6263">
+<li data-section-id="61p7qa" data-start="6224" data-end="6243">presentation</li>
+</ul>
+<p>from</p>
+<ul data-start="6224" data-end="6263">
+<li data-section-id="1y7k1lo" data-start="6244" data-end="6263">application logic</li>
+</ul>
+<p data-start="6265" data-end="6303">HTML should not contain database code.</p>
+<p data-start="6305" data-end="6359">Business logic should not contain giant blobs of HTML.</p>
+<h3 data-section-id="6dh2fv" data-start="6361" data-end="6389">ORMs and Database Layers</h3>
+<p data-start="6391" data-end="6440">DBI separates applications from database engines.</p>
+<p data-start="6442" data-end="6492">ORMs separate applications from raw SQL structure.</p>
+<p data-start="6494" data-end="6500">Again:</p>
+<ul data-start="6501" data-end="6539">
+<li data-section-id="1lr5kvv" data-start="6501" data-end="6539">implementation details move downward</li>
+</ul>
+<h3 data-section-id="k34kmu" data-start="6541" data-end="6558">Configuration</h3>
+<p data-start="6560" data-end="6595">Configuration belongs outside code.</p>
+<p data-start="6597" data-end="6663">Deployment-specific values should not be embedded in applications.</p>
+<h3 data-section-id="ynhw6l" data-start="6665" data-end="6673">APIs</h3>
+<p data-start="6675" data-end="6723">Clients should not care whether data comes from:</p>
+<ul data-start="6724" data-end="6802">
+<li data-section-id="6zn6pa" data-start="6724" data-end="6736">PostgreSQL</li>
+<li data-section-id="179h5y9" data-start="6737" data-end="6744">Redis</li>
+<li data-section-id="cg5dvi" data-start="6745" data-end="6762">another service</li>
+<li data-section-id="1rclt94" data-start="6763" data-end="6772">a queue</li>
+<li data-section-id="4lspky" data-start="6773" data-end="6785">flat files</li>
+<li data-section-id="d24z0d" data-start="6786" data-end="6802">or magic elves</li>
+</ul>
+<p data-start="6804" data-end="6840">That’s the implementation’s problem.</p>
+<hr data-start="6842" data-end="6845" />
+<h2 data-section-id="1i68abl" data-start="6847" data-end="6894">The Goal Is Not Abstraction for Its Own Sake</h2>
+<p data-start="6896" data-end="6980">Of course, experienced developers also know that abstractions can become ridiculous.</p>
+<p data-start="6982" data-end="7017">Some abstractions simplify systems.</p>
+<p data-start="7019" data-end="7086">Others merely hide complexity behind six additional layers of YAML.</p>
+<p data-start="7088" data-end="7196">Joel Spolsky’s “Law of Leaky Abstractions” remains painfully relevant.</p>
+<p data-start="7198" data-end="7233">The goal is not abstraction itself.</p>
+<p data-start="7235" data-end="7285">The goal is to isolate genuinely volatile details.</p>
+<p data-start="7287" data-end="7333">Good abstractions protect systems from change.</p>
+<p data-start="7335" data-end="7375">Bad abstractions merely obscure reality.</p>
+<hr data-start="7377" data-end="7380" />
+<h2 data-section-id="1ja5yev" data-start="7382" data-end="7399">The Real Skill</h2>
+<p data-start="7401" data-end="7480">The deeper lesson here is that software architecture is largely about deciding:</p>
+<blockquote data-start="7482" data-end="7505">
+<p data-start="7484" data-end="7505">“What belongs where?”</p>
+</blockquote>
+<p data-start="7507" data-end="7554">Experienced developers develop an instinct for:</p>
+<ul data-start="7555" data-end="7675">
+<li data-section-id="ost2yq" data-start="7555" data-end="7591">which details are likely to change</li>
+<li data-section-id="cpoyga" data-start="7592" data-end="7639">which layers should know about which concerns</li>
+<li data-section-id="1slr97u" data-start="7640" data-end="7675">and where boundaries should exist</li>
+</ul>
+<p data-start="7677" data-end="7770">That instinct is often more important than language choice, frameworks, or technology stacks.</p>
+<p data-start="7772" data-end="7901" data-is-last-node="" data-is-only-node="">And if you spent the early 2000s rewriting CGI applications to run under mod_perl, you probably learned that lesson the hard way.</p>
+<p>[caption id="attachment_2442" align="aligncenter" width="300"]<a href="https://perlhacks.com/wp-content/uploads/2026/05/perl-web-dev-infographic.png"><img class="size-medium wp-image-2442" src="https://perlhacks.com/wp-content/uploads/2026/05/perl-web-dev-infographic-300x200.png" alt="Perl Web Development Over Time" width="300" height="200" /></a> Perl Web Development Over Time[/caption]</p>
+

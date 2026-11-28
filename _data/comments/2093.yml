@@ -1,0 +1,42 @@
+---
+- author: The Mighty Buzzard
+  content: Any particular reason you have HTTP::Async use'd but not used? Doesn't
+    appear appropriate for a module that has blocking as the desired behavior even
+    if it was used.
+  date: 2022-12-28 14:36:32
+  depth: 0
+  id: 56181
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "It wasn't me who wrote that code - it was ChatGPT (sorry if that wasn't
+    clear).\r\n\r\nThe code is full of errors. That's only one of them. I'm not sure
+    why ChatGPT is so bad at generating Perl code (when it generally seems to do a
+    lot better with, say, Javascript)."
+  date: 2023-03-03 09:38:40
+  depth: 1
+  id: 56184
+  parent: 56181
+  url: http:////perlhacks.com/
+- author: Patrick
+  content: Yes!!  Awesome work ;)
+  date: 2023-02-08 21:45:24
+  depth: 0
+  id: 56182
+  parent: 0
+  url: ''
+- author: Chris Fowler
+  content: I can not find Net::WebSocket::Client.  Do you know what CPAN module contains
+    it?
+  date: 2023-03-28 22:00:52
+  depth: 0
+  id: 56186
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: It seems it doesn't exist. ChatGPT hallucinated it.
+  date: 2023-04-02 15:53:37
+  depth: 1
+  id: 56187
+  parent: 56186
+  url: http:////perlhacks.com/

@@ -1,0 +1,38 @@
+---
+- author: Paul Haigh
+  content: "Dear Mr Cross,  Thank you for your article.  I am new to the DBIx::Class
+    and am trying to learn it.  You make mention of the fact that the \"...full version
+    of the ‘list’ subroutine is on the CD.\".  What CD are you referring to?  How
+    would one acquire this.  I appreciate your consideration in this matter.  Have
+    a great day.  Thank you.\r\n\r\nSincerely,\r\n\r\n-Paul\r\n\r\nP.S.\r\nI have
+    no web site URL to share."
+  date: 2017-02-22 18:27:26
+  depth: 0
+  id: 52193
+  parent: 0
+  url: https://perlhacks.com/
+- author: Dave Cross
+  content: "Hi Paul,\r\n\r\nThanks for your comment.\r\n\r\nThe CD that I'm referring
+    to is the free CD that came with the magazine that the article was originally
+    published in.\r\n\r\nAll of  the code from the project is available from the Github
+    repository at https://github.com/davorg/Book-Demo-App\r\n\r\nUnfortunately, the
+    code in the repo is for the finished app, which doesn't include the list() function
+    (as I removed it when I turned the command line app into a web app). But the repo
+    also contains the tarballs of code that I sent to the magazine. You want the one
+    from issue 151.\r\n\r\nHope that helps."
+  date: 2017-02-22 19:10:14
+  depth: 1
+  id: 52194
+  parent: 52193
+  url: http://perlhacks.com/
+- author: Alfonso R.P.
+  content: "The Amazon URL mentioned above (www.amazon.com/gp/aws/registration/registration-form.html)
+    is no longer valid.  \r\n\r\nLooking at aws.amazon.com/free there are a dizzying
+    number of possible services to try for free or for 12-months, or short term trials.\r\n
+    \ \r\nWhich among them would be best applicable to the example above?\r\n\r\nPlease
+    advise,\r\nAl"
+  date: 2019-08-29 16:07:13
+  depth: 0
+  id: 52481
+  parent: 0
+  url: http://notavailable.org

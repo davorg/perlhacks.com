@@ -1,0 +1,41 @@
+---
+categories:
+- Programming
+comments: true
+date: 2013-06-09 15:58:14
+layout: single
+permalink: /2013/06/pebble-and-perl/
+render_with_liquid: false
+tags:
+- android
+- pebble
+- pushover
+- smartwatch
+title: Pebble and Perl
+wordpress_comments: 1
+wordpress_id: 766
+---
+
+<p>I've been wearing a <a href="http://getpebble.com/">Pebble watch</a> for a couple of months now. I really like it but, to be honest, it's the potential that has me most excited. The number of apps currently available is a bit disappointing and the API is taking its time appearing.</p>
+<p>But even when the API is published, I wonder if I'll have the time to learn all the necessary technologies in order to write Pebble-aware apps. All I want is to have some way to send a notification that pops up on the phone. Surely there must be an easy way to achieve that. Preferably one that I can use from Perl.</p>
+<p>Of course, it turns out that there is. The secret is an app called <a href="https://pushover.net/">Pushover</a>. Pushover is a web service that sends notifications to your Android (or iOS if you're that way inclined) device. There's <a href="https://play.google.com/store/apps/details?id=net.superblock.pushover&amp;ts=1370792492">an app</a> that you install on your device (it's not free - I think it cost me £3.30) and you need to sign up for a free account. Then you can send notifications to your device either from their web site or using their API. The API is a simple HTTP request-based system. There's an example on the Pushover web site that uses <a href="https://metacpan.org/module/LWP::UserAgent">LWP::UserAgent</a>, but you can make it even simpler using <a href="https://metacpan.org/module/WebService::Pushover">WebService::Pushover</a>.</p>
+<p>That's all well and good. We can now send arbitrary notification from to our phone. How do we get from there to the watch?</p>
+<p>The standard <a href="https://play.google.com/store/apps/details?id=com.getpebble.android">Pebble Android app</a> is currently a little disappointing. In particular, it only supports pushing notifications from a tiny number of apps from the phone to the watch. But there's another alternative. There's an app called <a href="https://play.google.com/store/apps/details?id=com.dattasmoon.pebble.plugin">Pebble Notifier</a> which will forward notifications from any app on the phone to the watch. When you install Pebble Notifier you can choose which apps you want to forward notifications for.</p>
+<p>So, in summary, sign up for a Pushover account and install Pushover and Pebble Notifier on your phone. Then install WebService::Pushover on your computer. Then you can write code like this:</p>
+<pre class="lang:perl decode:1 " >
+use WebService::Pushover;
+
+my $push = WebService::Pushover-&gt;new
+or die( "Can't create Pushover interface.\n" );
+
+my $status = $push-&gt;message(
+message =&gt; 'Hello Pebble',
+# Signing up to Pushover gives you these tokens
+token =&gt; 'PUSHOVER API TOKEN',
+user =&gt; 'PUSHOVER USER TOKEN',
+);
+</pre>
+<p>And that will send a message to your Pebble.</p>
+<p>Now all I need is something useful to do with it.</p>
+<p><strong>Update</strong>: I've just noticed that there's also an <a href="https://ifttt.com/recipes?channel=pushover">IFTTT channel</a> for Pushover. It has nothing to do with Perl, obviously, but would be an easy way to trigger Pebble notifications for certain triggers.</p>
+

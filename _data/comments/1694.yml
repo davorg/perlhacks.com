@@ -1,0 +1,31 @@
+---
+- author: David Ihnen (Skylos)
+  content: I like it. On a related note as far as these sorts of data structures I
+    recently released Set::Segment tree which is great for querying such a data set.
+    'which intervals are intersected by this value' or in your representation, which
+    ones intersect a vertical line. I think I will use your library to make k graphical
+    illustrations for it!
+  date: 2017-08-07 21:30:49
+  depth: 0
+  id: 52279
+  parent: 0
+  url: https://plus.google.com/+DavidIhnen
+- author: Ron Savage
+  content: One para contains 'three or fields' when I suspect it should say 'two or
+    three'.
+  date: 2017-08-21 06:13:44
+  depth: 0
+  id: 52285
+  parent: 0
+  url: http://savage.net.au
+- author: Mark R
+  content: "Thanks for this. It looks interesting.\r\nHave you considered adapting
+    it to handle times within a day?\r\n\r\nA Perl module that could show events within
+    a day would be very valuable e.g. a series of events on a database server.\r\nWhen
+    investigating performance problems these types of graph are really helpful because
+    they can show when processes clashed and tried to use the same resources"
+  date: 2018-04-28 16:20:03
+  depth: 0
+  id: 52428
+  parent: 0
+  url: ''

@@ -1,0 +1,18 @@
+---
+- author: Алексей Капранов
+  content: |
+    Nice idea. CPAN recommendation services are very much needed. I hope it won't become yet another blog or "magazine" but a service showing current trends/recommendations.
+  date: 2010-08-05 10:02:37
+  depth: 0
+  id: 132
+  parent: 0
+  url: ''
+- author: przemyslaw.wesolek
+  content: |
+    A nice one. Although I'd use a sans-serif typeface for the magazine title, something lighter.
+    One thing that bothers me is whether this "fashion" thing is a kind of herd instinct, as it used to be in a real fashion. I like the fresh breeze of Perl modules, but I certainly will use good old modules as long as they are suitable for my tasks.
+  date: 2010-08-14 12:00:03
+  depth: 0
+  id: 133
+  parent: 0
+  url: ''

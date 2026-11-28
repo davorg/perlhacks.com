@@ -1,0 +1,84 @@
+---
+- author: Chisel
+  content: This is a great blog post and a wonderful discovery - it looks like I can
+    massively simplify my userscript ... maybe now I'm at the point where I just need
+    to locate a Redirector plugin for Chrome
+  date: 2013-01-28 14:34:10
+  depth: 0
+  id: 7193
+  parent: 0
+  url: http://chizography.net/
+- author: Daniel Berrange
+  content: Hmm, the Fedora 'cpanspec' tool inserts the following type of http://search.cpan.org/dist/String-Random/
+    into all RPM specs. If metacpan.org is the preferred site, sounds like a bulk
+    search-and-replace in Fedora RPM specs is needed &amp; a fix to cpanspec.
+  date: 2013-01-28 15:32:58
+  depth: 0
+  id: 7194
+  parent: 0
+  url: ''
+- author: Dimitar Petrov
+  content: I use it mostly when some google result point me to search.cpan.org and
+    it's really easy to switch :)
+  date: 2013-01-28 16:07:35
+  depth: 0
+  id: 7196
+  parent: 0
+  url: ''
+- author: Craig Treptow
+  content: Thank you for this!
+  date: 2013-01-28 19:44:25
+  depth: 0
+  id: 7202
+  parent: 0
+  url: ''
+- author: Aristotle Pagaltzis
+  content: Now to find a way to use this together with the search.cpan.org search
+    engine… <a href="https://userscripts.org/scripts/show/142454" rel="nofollow">my
+    Greasemonkey script for that</a> (<a href="http://blogs.perl.org/mt/mt-search.fcgi?blog_id=15&amp;tag=meta.search.cpan.org"
+    rel="nofollow">description and rationale</a>) takes a different tack that does
+    not compose with this solution verbatim – you would just get redirected to the
+    inferior MetaCPAN search. A solution that did both would be perfect.
+  date: 2013-01-28 23:36:58
+  depth: 0
+  id: 7209
+  parent: 0
+  url: http://plasmasturm.org/
+- author: Michael J
+  content: 'Chrome extensions include "Redirector" and "Switcheroo". Not tried either,
+    but I have tried this javascript redirect (needs adjusting): http://superuser.com/a/284144/65611  which
+    works most of the time (not looked into why it fails yet)'
+  date: 2013-01-30 10:33:42
+  depth: 0
+  id: 7231
+  parent: 0
+  url: ''
+- author: Christian Walde
+  content: "&gt; Isn’t it obvious that MetaCPAN is better?\r\n\r\nNo it isn't, because
+    it isn't. MetaCPAN does a lot of things much better, but there are still a number
+    of issues where search results are flaky to useless, or metacpan just plain refuses
+    to render the pod of modules that sco will show just fine."
+  date: 2013-01-30 16:02:13
+  depth: 0
+  id: 7239
+  parent: 0
+  url: ''
+- author: Dave Horner
+  content: "I have always liked linking to the metacpan myself, for the \"Reverse
+    dependencies\".\r\nBut as Mr. Walde mentioned, sco has its use...I just don't
+    want to have to link to both.\r\n\r\nI've always wondered why there isn't a bi-directional
+    link between the two sites.\r\nI wish cpan would direct link to the metacpan,
+    and I don't understand why they don't.\r\nor I assume I'm missing it on the page.\r\n\r\nnice
+    site.\r\n--dave\r\nhttp://dave.thehorners.com/tech-talk/programming/94-perl-programming"
+  date: 2013-12-08 14:32:42
+  depth: 0
+  id: 23766
+  parent: 0
+  url: https://plus.google.com/+DaveHorner
+- author: Peter Roberts
+  content: Thanks for this :)
+  date: 2014-09-30 04:53:09
+  depth: 0
+  id: 29100
+  parent: 0
+  url: http://blog.peter-r.co.uk

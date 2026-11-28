@@ -1,0 +1,55 @@
+---
+- author: Peter Scott
+  content: "I agree with you, Dave.  I switched to Module::Build for exactly the same
+    reason. \r\n\r\nI think a heck of a lot of stuff is going to break when CGI leaves
+    the core.  Considering how much backward compatibility is otherwise valued on
+    p5p, I think this is an odd decision."
+  date: 2013-06-03 02:12:53
+  depth: 0
+  id: 11334
+  parent: 0
+  url: http://www.psdt.com/
+- author: Leon Timmermans
+  content: "David Golden wrote a write-up <a href=\"http://www.dagolden.com/index.php/2140/paying-respect-to-modulebuild/\"
+    rel=\"nofollow\">here</a> about Module::Build.\r\n\r\nAs for CGI.pm, it only breaks
+    if your hosting company is too incompetent to install it, in which case you have
+    bigger issues than \"it doesn't work here anymore\" IMO."
+  date: 2013-06-03 15:47:26
+  depth: 0
+  id: 11402
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |-
+    Yes, but the kinds of hosting companies where people use Matt's scripts or the nms programs are <strong>exactly</strong> the kinds of hosting companies where the admins don't care enough about Perl to keep up to date with changes like this and will have absolutely no interest in installing and supporting extra modules from CPAN.
+
+    I know it's hard to believe that companies like this or that people would use them to host Perl/CGI programs. But trust me, they do.
+
+    But, as I said above, the incompetence and laziness of these companies might even count in our favour here. They are very unlikely to upgrade to a version of Perl without CGI.pm for a very long time.
+  date: 2013-06-03 16:02:33
+  depth: 1
+  id: 11404
+  parent: 11402
+  url: http://perlhacks.com/
+- author: Ken Williams
+  content: "Hi Dave - FWIW, I also missed all the Module::Build discussion until after
+    all the decisions were made too.\r\n\r\nI decided to just go on with development
+    as if people still use &amp; want M::B - because I know for many people, it's
+    true.  Removal from core does piss me off, in sort of (a much smaller version
+    of) the way one would feel when one's child goes off into the world and then is
+    rejected by the spouse you thought would be their lifelong partner.  But you just
+    take that child back &amp; try to nurture it &amp; help it thrive again.\r\n\r\nIf
+    we end up with much better tools replacing M::B in the core, that's a great outcome
+    &amp; I'll be happy to just put M::B in life-support mode &amp; encourage people
+    to switch.  I can't say I see those tools yet though, much less the robustness
+    that comes with time.  I'm a relatively happy Dist::Zilla user FWIW, but it's
+    really not the same niche.\r\n\r\nOne of the hardest things for me on M::B is
+    to try to filter the legitimate gripes or requests from the non-useful noise of
+    detractors.  It's hard to tell the difference sometimes, and the latter takes
+    a lot of effort if I get sucked into a debate.  Haven't figured out how to avoid
+    that yet. =)"
+  date: 2013-07-19 04:06:09
+  depth: 0
+  id: 20008
+  parent: 0
+  url: http://www.linkedin.com/in/kenahoo

@@ -1,0 +1,34 @@
+---
+categories:
+- Programming
+date: 2016-12-06 07:45:33
+layout: single
+permalink: /2016/12/hacking-symbolapproxsub/
+render_with_liquid: false
+tags:
+- cpan
+- github
+- hacktoberfest
+- symbol-approx-sub
+title: Hacking Symbol::Approx::Sub
+wordpress_id: 1393
+---
+
+<p>In October, for (I think) the second year, Digital Ocean ran <a href="https://hacktoberfest.digitalocean.com/">Hacktoberfest</a> - a campaign encouraging people to submit pull requests to Github repos in exchange for free t-shirts.</p>
+<p>A few of us thought that this might be a good way to do a small bit of easy Perl advocacy, so we tagged some issues on Perl repos with "hacktoberfest" and waited to see what would happen.</p>
+<p>I created a few issues on some of my repos. But the one I concentrated on most was <a href="https://github.com/davorg/symbol-approx-sub">symbol-approx-sub</a>. This is a very silly CPAN module that allows you to make errors in the names of your subroutines. I wrote it many years ago and there's <a href="http://mag-sol.com/publications/articles/s-a-s/">an article I wrote for <em>The Perl Journal</em></a> explaining why (and how) I did it.</p>
+<p>Long-time readers might remember that in 2014 I wrote an <a href="http://perladvent.org/2014/2014-12-08.html">article for the Perl Advent Calendar about Perl::Metrics::Simple</a>. I used Symbol::Approx::Sub as the example module in the article and it showed me that the module had some depressingly high complexity scores and I planned to get round to doing something about that. Of course, real life got in the way and Symbol::Approx::Sub isn't exactly high on my list of things to do, so nothing happened. Until this October.</p>
+<p>Over the month, a lot of changes were made to the module. I probably did about half of it and the rest was pull requests from other people. The fixes include:</p>
+<ul>
+<li>Better tests (and better test coverage - it's now at 100%)</li>
+<li>Using Module::Load to load module</li>
+<li>Using real exceptions to report errors</li>
+<li>Updating the code to remove unnecessary ampersands on subroutine calls</li>
+<li>Fixed a couple of long-term bugs (that were found by the improved tests)</li>
+<li>Breaking monolithic subroutines down</li>
+</ul>
+<p>And I'm pretty happy with how it all went. The work was mostly completed in October and this morning I finally got round to doing the last couple of admin-y bits and version 3.0.0 of <a href="https://metacpan.org/pod/Symbol::Approx::Sub">Symbol::Approx::Sub</a> is now on the way to CPAN. You still shouldn't use it in production code though!</p>
+<p>Thanks to everyone who submitted a pull request. I hope you did enough to earn a free t-shirt.</p>
+<p>If you want to get involved in fixing or improving other people's code, there's the <a href="https://24pullrequests.com/">24 Pull Request Challenge</a> taking place over Advent. Or for more Perl-specific code, there's the <a href="http://cpan-prc.org/">CPAN Pull Request Challenge</a>.</p>
+<p>p.s. In the Advert Calendar article, I linked to the <a href="http://perlhacks.com/symbol-approx-sub.html">HTML version of the results</a>. For comparison, I've also put the <a href="http://perlhacks.com/symbol-approx-sub-refactor.html">new results</a> online. It's a pretty good improvement.</p>
+

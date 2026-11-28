@@ -1,0 +1,377 @@
+---
+- author: Dimitar Petrov
+  content: Nice post. Actually I use DBIC for almost everything even for small scripts.
+    It makes my code so much cleaner. Its well tested framework, it provides a lot
+    of components, its well tested and I trully love the ability to chain methods.
+  date: 2012-10-22 08:30:58
+  depth: 0
+  id: 6644
+  parent: 0
+  url: ''
+- author: Grant McLean
+  content: "I guess the main problem I have with DBIC is that I haven't used it enough
+    for the syntax to stick in my brain.  For any even slightly non-trivial query
+    you end up with a list of bare hashrefs (sometimes nested) and I constantly have
+    to refer to documentation and examples to work out which key/values to stick in
+    them and which hashref to stick them in.\r\n\r\nWhich brings me to my second problem.
+    The examples in the documentation usually comprise three parts:\r\n\r\n1. some
+    dense and indecipherable prose describing what the example is trying to do\r\n2.
+    some DBIC code with the magic hashref 'syntax' - also indecipherable\r\n3. the
+    statement \"which will produce the following SQL ... \" followed by a short piece
+    of SQL which is immediately clear and concise and usually sheds some light on
+    part 1 if not part 2.\r\n\r\nI'm only mostly serious here."
+  date: 2012-10-22 08:59:37
+  depth: 0
+  id: 6645
+  parent: 0
+  url: ''
+- author: John
+  content: Why always create a war between two ideas? Couldn't we be more open? I
+    use both DBI and DBIC - each one has its own advantages and drawbacks...
+  date: 2012-10-22 10:19:29
+  depth: 0
+  id: 6648
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Not sure why you think I'm creating a war. Did you miss the part where
+    I said that I still use raw DBI when I think it's appropriate?
+  date: 2012-10-22 12:16:18
+  depth: 1
+  id: 6651
+  parent: 6648
+  url: http://perlhacks.com/
+- author: John
+  content: I guess wars are just too much in the air these days (eg CPAN vs Mojolicious,
+    etc.), and you could have presented the discussion in a slightly more open way,
+    as you seem to be quite strongly on the DBIC side...
+  date: 2012-10-22 13:15:00
+  depth: 2
+  id: 6654
+  parent: 6651
+  url: ''
+- author: Someguy
+  content: "Although I would prefer DBIC, I'd like to say that it may suffer from
+    a slight feature creep.\r\nI'm a big fan of minimalist architecture and contrary
+    to common belief, I believe it can be applied here too, that is, in the realm
+    of ORM.\r\n\r\nI don't want to go into further details about a benchmark DBI vs.
+    DBIC because that would upset any DBIC fan out there. But I can tell you this,
+    if I spend some time and make that benchmark you won't be happy and you know it.\r\n\r\nStuff
+    like DBI and DBIC shouldn't be modules, they should be fused within the Perl core
+    or if not, they should be converted to XS and be really close to the Perl core
+    because that's where they fit. Moose is the status quo of proper Perl OO and that
+    one should definitiely be fused with Perl CORE. But this is the case for a lot
+    more modules.\r\n\r\nAnyway I digress.\r\n\r\nI think simplicity is key and DBIC
+    is a monster when it comes to complexity and I don't really care if you agree
+    or not with me because I'm not posting to be agreed with."
+  date: 2012-10-22 11:49:23
+  depth: 0
+  id: 6649
+  parent: 0
+  url: ''
+- author: Peter Rabbitson
+  content: "A feature-rich architecture still can be rather minimalist ;) And yes,
+    I am very well aware that DBIC benchmarks suck currently. The road to fixing this
+    is mostly covered, mostly delayed by inertia and lack of time. Nevertheless -
+    the more DBIC-unfavorable benchmarks are out there - the better. It will animate
+    the developers to finally do something about it.\r\n\r\nDare? :)"
+  date: 2012-11-14 07:54:51
+  depth: 1
+  id: 6841
+  parent: 6649
+  url: http://search.cpan.org/~ribasushi/
+- author: Someguy
+  content: "I believe I have spent and given DBIC enough time by using it and exposing
+    the above feedback. Nobody payed me one cent for being an implicit tester by actually
+    using DBIC.\r\n\r\nIt is less a question of if I dare or not.\r\nIt is a question
+    of \"what will the DBIC devs do about their ORM\".\r\nThere are a couple of modules
+    on CPAN with an insane amount of deps and DBIC is one of them.\r\n\r\nSo Peter,
+    I suggest *YOU* move your ass and do those benchmarks and *YOU* Peter, make that
+    DBIC less complex so it does not cause headaches.\r\n\r\nYou are developing it,
+    not me. I am but a user.\r\n\r\nGood luck to You and all the DBIC devs.\r\nBye."
+  date: 2012-12-01 23:51:29
+  depth: 2
+  id: 6918
+  parent: 6841
+  url: ''
+- author: Peter Rabbitson
+  content: "Hm... what we have here is a failure to communicate. I was not in any
+    way implying \"argh infidel, thou shalt use the DBIC goodness!!!\". Nor was I
+    implying that you should contribute fixes to something you have no intention to
+    use. All I wanted to say was - if you have had bad experience evaluating this
+    module, please make this experience public so we can use it to improve. I hope
+    you agree that a vague \"too complex\" is rather useless. Nevertheless your comment
+    gives me some points to answer:\r\n\r\nOn the subject of dependencies - I generally
+    split this question into two categories - pure-perl dependencies, and XS dependencies.
+    On the pure-perl dep front I honestly do not care how many deps a module requires.
+    If cpan is an issue - there is Fatpacking which sidesteps the entire issue with
+    minimal fuss. In fact in the distant future DBIC will be providing a fatpacked
+    version of itself directly off CPAN to make it more palatable to restricted environments.
+    On the XS front - we currently depend on Sub::Name (tough to fix, but doable,
+    in due time), and obviously on DBI and a DBD combo itwself, which we can't really
+    sidestep.\r\nEven with that caveat the depchain doesn't seem too long to me, especially
+    when compared to \"competitors\":\r\nhttp://deps.cpantesters.org/?module=DBIx::Class\r\nhttp://deps.cpantesters.org/?module=Rose::DB\r\nhttp://deps.cpantesters.org/?module=Fey::ORM\r\nhttp://deps.cpantesters.org/?module=KiokuDB\r\n
+    \r\nOn the \"make DBIC less complex\" part of your reply - I am still not sure
+    what you mean. I would understand if there were parts of DBIC which venture into
+    premature optimisation, or cover theoretical stuff that does not exist in the
+    real world. But given what we deal with (SQL and hateful RDBMS) I am not sure
+    which part of DBIC seems to you more complex than it should be. Furthermore complexity
+    and performance are orthogonal, while I feel you imply they are tightly linked.\r\n\r\nOn
+    the \"causing headaches\" - as I said in the beginning of my reply - we *need*
+    that scathing criticism to make things better. So once again I dare you to post
+    it for the devs to see :)\r\n\r\nThank you in advance for helping make DBIC better.\r\nCheers"
+  date: 2012-12-03 13:17:16
+  depth: 3
+  id: 6929
+  parent: 6918
+  url: http://search.cpan.org/~ribasushi/
+- author: Peter Rabbitson
+  content: "<i>It is a question of “what will the DBIC devs do about their ORM”.</i>\r\n\r\nSomeguy,
+    just in case you are still reading this thread, I was wondering: does this last
+    announcement qualify as \"doing something\" or...? :)\r\nhttp://lists.scsys.co.uk/pipermail/dbix-class/2013-February/011109.html"
+  date: 2013-02-17 14:03:48
+  depth: 3
+  id: 7441
+  parent: 6918
+  url: http://search.cpan.org/~ribasushi/
+- author: Ro
+  content: There's nothing faster than  wrapping a compact SQL statement in a function
+    to return exactly what you need.  But when things get complicated and you have
+    to start concatenating strings together to form where clauses, remembering to
+    leave a space at the end in case you add another AND in an if/then...DBIC handles
+    dynamic statements way better.  I think what I'm talking about is more SQL vs
+    SQL::Abstract though.  But I think that's what you're talking about too.
+  date: 2012-10-22 12:16:04
+  depth: 0
+  id: 6650
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Sure that raw SQL statement will give me exactly the data that I need.
+    But will it be in the format that's most useful to me? DBIC gives me an object.
+    Objects are generally most useful than dumb data structures.
+  date: 2012-10-22 12:19:40
+  depth: 1
+  id: 6652
+  parent: 6650
+  url: http://perlhacks.com/
+- author: Paul
+  content: This is view is but one of my issues with DBIC.  The database is NOT my
+    model.  The database is the normalized persistent storage of my model.  Do not
+    make me make my model look like my database.  I argue very much in the opposite
+    direction - some times (most of the time) data is *just* data.
+  date: 2013-03-11 03:48:05
+  depth: 2
+  id: 7676
+  parent: 6652
+  url: ''
+- author: Pedro Melo
+  content: "+1. That's exactly my view.\r\n\r\nI never use DBIC as my model. It's
+    always used as a tool that my models use to talk to the DB, nothing else.\r\n\r\nI
+    never understood DBIC plugins on Web Frameworks exactly because of this..\r\n\r\nAnd
+    yes, in the past I tried DBIC-as-my-model. You can make it work sort-of, but most
+    of the time I spent checking to make sure none of my business methods names wouldn't
+    clash with the huge amount of methods DBIC adds to your objects.\r\n\r\nBye,"
+  date: 2013-03-15 09:25:03
+  depth: 3
+  id: 7696
+  parent: 7676
+  url: http://www.simplicidade.org/
+- author: John
+  content: Well, maybe you guys should just use NoSQL databases then! Wondering what
+    you are still doing in this thread ;)
+  date: 2013-03-15 11:46:19
+  depth: 4
+  id: 7697
+  parent: 7696
+  url: ''
+- author: Peter Rabbitson
+  content: "I wouldn't go as far as John. The criticism of Pedro Melo is *somewhat*
+    fair. Why do I say somewhat? Because if one views DBIx::Class::Row as *the* thing
+    you *have* to use then I would totally say \"Yes, the current design is absolute
+    crap\".\r\n\r\nHowever one needs to realize that DBIx::Class::Row is (and always
+    was intended as) A REFERENCE IMPLEMENTATION. Note how your result classes all
+    have 'use bas \"DBIx::Class::Core' on top - DBIC does not mandate this in any
+    way. All it cares about is that your result class provides an inflate_result()
+    method which ResultSet-&gt;next/all will call when it is about to return you results.
+    *everything else* is entirely up to you. You can implement your own update/delete
+    by calling $schema-&gt;storage-&gt;update/delete directly. You can implement your
+    own insert(). You can *reuse* the DBIx::Class::Row logic by holding a delegate
+    instance in your own class structure. The possibilities are endless.\r\n\r\nThe
+    point is - you can not complain that the reference implementation does not follow
+    your idea of an API, when the reference implementation is there *precisely* to
+    show you how to write another set of models on top of the Schema/Storage/Resultset
+    machinery of DBIC.\r\n\r\nCheers"
+  date: 2013-03-15 13:06:01
+  depth: 4
+  id: 7699
+  parent: 7696
+  url: http://search.cpan.org/~ribasushi/
+- author: Pedro Melo
+  content: "Peter, you're absolutely right: we (or at least I) forget that any class
+    with a inflate_result() method could be used.\r\n\r\nBut my point is that sometime
+    a model of a single concept requires multiple tables. That's why I use models
+    that use DBIC, and not DBIC directly. It also made it very simple to add a Redis
+    layer that caches the entire modelled entity, with data from multiple tables,
+    as a single serialised blob.\r\n\r\nI'm sure you may be able to extend DBIC to
+    do this. In my experience you can extend DBIC to do almost everything I can think
+    of. But I found moving my Model to Moose (and the Moo) classes, that use DBIC
+    for storage, much simpler."
+  date: 2013-03-15 16:23:03
+  depth: 5
+  id: 7700
+  parent: 7699
+  url: http://www.simplicidade.org/
+- author: Dave Cross
+  content: "Pedro,\r\n\r\n\"I never use DBIC as my model\"\r\n\r\nThat's weird, because
+    <a href=\"http://perlhacks.com/2012/10/dbic-vs-dbi/#comment-7197\" rel=\"nofollow\">back
+    in January</a> as part of this very discussion, you said:\r\n\r\n\"All my future
+    projects will use DBIC for sure.\""
+  date: 2013-03-17 08:25:08
+  depth: 4
+  id: 7706
+  parent: 7696
+  url: http://perlhacks.com/
+- author: Pedro Melo
+  content: "And they do, just not as model. They use DBIC as a sane DBI access layer.\r\n\r\nThat's
+    the difference."
+  date: 2013-03-17 09:01:13
+  depth: 5
+  id: 7707
+  parent: 7706
+  url: http://www.simplicidade.org/
+- author: Generalelektrix
+  content: On more reason, The day you will want to expose your database to a team
+    of developpers, you will think twice before giving them DBI. Indeed, are you really
+    sure they are all proficient as you are in SQL?
+  date: 2012-10-22 12:59:04
+  depth: 0
+  id: 6653
+  parent: 0
+  url: ''
+- author: cfedde
+  content: While I understand the lowest common denominator argument, I find it unsatisfying.  Too
+    often we pander to the mean.  Too soon we give up on excellence.
+  date: 2012-10-24 14:36:08
+  depth: 1
+  id: 6711
+  parent: 6653
+  url: ''
+- author: Sharat
+  content: I recently started using DBIC(earlier I used DBI). As a beginner I found
+    syntax and documentation aren't easy to grab. I takes some time to get hang of
+    DBIC!
+  date: 2012-10-22 16:05:33
+  depth: 0
+  id: 6655
+  parent: 0
+  url: ''
+- author: MIchael J
+  content: Although I use DBIC a lot, it doesn't make it easy to do more complex SQL
+    operations.  It's partly an issue with the SQL::Abstract interface, and partly
+    because many queries don't really fit DBIC's resultset/row pattern.  Whilst you
+    can do things like 'SUM'  and 'COUNT' they feel a bit 'bolted-on' to DBIC, and
+    HAVING, GROUP BY etc are very awkward (and are not always possible).  I'd really
+    like something that would use the table information from DBIC to handle JOINs  and
+    inflate values when doing complex queries, subqueries, etc
+  date: 2012-10-24 14:16:56
+  depth: 0
+  id: 6710
+  parent: 0
+  url: ''
+- author: Pedro Melo
+  content: "I used DBIC a lot in a project 3 or 4 years, back. Then I started working
+    in a codebase that is using DBI (with a small in-house wrapper to provide some
+    high-level stuff)...\r\n\r\nAll my future projects will use DBIC for sure. In
+    this last project, the feature I missed the most was the way transactions are
+    actually sane in DBIC... I can use them without having to think about if I have
+    a transaction already going or not. Ahhs, heaven...\r\n\r\nOn the minus side,
+    the fact the my result classes get a huge number of methods I don't need or care
+    is a unfortunate downside. You can $row_obj-&gt;update but I would prefer $schema-&gt;update($row_obj)...
+    Less pollution of my result objects namespace... That's my main gripe with DBIC.\r\n\r\nBest
+    regards,"
+  date: 2013-01-28 16:28:43
+  depth: 0
+  id: 7197
+  parent: 0
+  url: http://www.simplicidade.org/
+- author: Perrin Harkins
+  content: ORMs are great for automating the boring code.  The trick is to know when
+    to do something outside of the ORM because you need advanced SQL features or bulk
+    loading tools.
+  date: 2013-01-28 19:22:43
+  depth: 0
+  id: 7201
+  parent: 0
+  url: ''
+- author: Ross Attrill
+  content: "I have been using DBIx::DataModel and loving it.\r\nVery simple, clean
+    and well put together.    Lighter than DBIC but to me no less powerful:\r\nhttps://metacpan.org/module/DBIx::DataModel"
+  date: 2013-01-29 06:26:50
+  depth: 0
+  id: 7211
+  parent: 0
+  url: ''
+- author: Mark Stosberg
+  content: Anywhere you would use raw DBI, I would recommend using DBIx::Simple instead.
+    It's simpler a nicer low-level API. It can even do some ORM tricks, like returning
+    rows as objects instead of of hashrefs.
+  date: 2013-02-04 17:40:48
+  depth: 0
+  id: 7257
+  parent: 0
+  url: http://mark.stosberg.com/
+- author: Jon John
+  content: |-
+    I'm late to the party here, but I feel it's important people know what they are getting in to before choosing DBIC.
+
+    A project I'm working on has run into *serious* performance issues.  The original designer of the system choose DBIC mostly because he was weak at SQL.  It worked fine, up to the point that the project was finally being used for serious business.  We have to do batch loads constantly into this system.  What would take mere seconds in straight SQL is taking *hours* with DBIC.  This is no exaggeration.  Large chunks of the system are being rewritten now.
+
+    Another weak area of ORM is reporting.  You simply can't do it with any sort of efficiency with DBIC.  So all those nice object relations you work so hard to establish are completely useless in the end.  And that tends to be where they *really* would come in handy.
+
+    So I'm on the fence about when DBIC should ever be used.  On one hand, it makes the simple tedious things easier.  But those were already easy anyway.  So who cares?  And the difficult things are made impossible.
+  date: 2013-02-10 21:26:40
+  depth: 0
+  id: 7332
+  parent: 0
+  url: ''
+- author: Peter Rabbitson
+  content: "Before going for such drastic measures as rewriting your entire project
+    - could you perhaps present some examples (here or on mailing list) of what kind
+    of operation (magnified by several orders of magnitude) can take hours as opposed
+    to seconds?\r\n\r\nYes, there is a perceived image of DBIC not being actively
+    worked on, and especially not caring about performance much. This is not what
+    is happening in reality, but the preference of the core devs has always been to
+    release working code later as opposed semi-working code sooner.\r\n\r\nSo please
+    let us know what use-case are you having problems with, and we can probably devise
+    a reasonable solution in a reasonable time-frame. \r\n\r\nThank you in advance
+    for helping make DBIC better.\r\nCheers"
+  date: 2013-02-10 23:32:58
+  depth: 1
+  id: 7333
+  parent: 7332
+  url: http://search.cpan.org/~ribasushi/
+- author: Ro
+  content: "I'm sorry, but I highly doubt that anyone chooses DBIC because they're
+    \"weak at SQL\".\r\n\r\nI would take this guy's exaggerations with a grain of
+    salt..."
+  date: 2013-02-13 18:34:03
+  depth: 1
+  id: 7390
+  parent: 7332
+  url: ''
+- author: Peter Rabbitson
+  content: 'As promised a long time ago: a faster DBIC http://lists.scsys.co.uk/pipermail/dbix-class/2013-February/011109.html'
+  date: 2013-02-14 09:33:08
+  depth: 0
+  id: 7396
+  parent: 0
+  url: http://search.cpan.org/~ribasushi/
+- author: Chankey Pathak
+  content: I would love to use DBIC but all the 3 organizations I have worked with
+    so far had older products (built with Perl 5.8) and they used DBI.
+  date: 2016-12-29 07:12:42
+  depth: 0
+  id: 52160
+  parent: 0
+  url: https://tutswiki.com

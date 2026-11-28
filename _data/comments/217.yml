@@ -1,0 +1,30 @@
+---
+- author: Zbigniew Lukasiak
+  content: The start, with 'Overriding this is hard', reminds me 'Constructor should
+    not do any real work' as in http://misko.hevery.com/code-reviewers-guide/flaw-constructor-does-real-work/
+    .  Granted your constructor sometimes still does real work - with the _build_scrubber
+    method - but you can easily sidestep that by providing ready made objects to the
+    constructor.
+  date: 2010-10-13 10:43:46
+  depth: 0
+  id: 731
+  parent: 0
+  url: http://perlalchemy.blogspot.com
+- author: Adam
+  content: Any chance of putting the slides up as a PDF-file somewhere? (You can't
+    download the PDF from slideshare without an account.)
+  date: 2010-10-13 16:44:36
+  depth: 0
+  id: 736
+  parent: 0
+  url: ''
+- author: Carey Tilden
+  content: "I only read the slides, so I might have missed something in the talk,
+    but I'm not quite sure you got this right.  A role can implement methods and still
+    be a role.  And a trait is a plain ol' role that's used in a very specific circumstance
+    (applied to a metaclass).  For reference:\r\n\r\nhttp://search.cpan.org/perldoc?Moose::Cookbook::Meta::Recipe3"
+  date: 2010-10-14 04:44:35
+  depth: 0
+  id: 749
+  parent: 0
+  url: ''

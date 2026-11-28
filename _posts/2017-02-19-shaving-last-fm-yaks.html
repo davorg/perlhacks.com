@@ -1,0 +1,29 @@
+---
+categories:
+- Programming
+date: 2017-02-19 17:15:42
+layout: single
+permalink: /2017/02/shaving-last-fm-yaks/
+render_with_liquid: false
+tags:
+- cpan
+- last.fm
+- perlanet
+- planets
+- web feeds
+title: Shaving Last.FM Yaks
+wordpress_id: 1593
+---
+
+<p>Long-time readers might remember that I once had a bit of an obsession with aggregating web feeds on sites that I called "planets". I wrote <a href="https://metacpan.org/release/Perlanet">Perlanet</a> to make this job easier and I registered the domain <a href="http://theplanetarium.org">theplanetarium.org</a> to host these planets.</p>
+<p>The planets I built were of varying levels of usefulness - but of all of them, <a href="http://davorg.theplanetarium.org/">planet davorg</a> was the vanity project. It was simply a way to aggregate all the web feeds that I produced. There were feeds from various blogs along with things like Flickr, Twitter and CPAN.</p>
+<p>One of the things I liked about planets was that they were self-maintaining. Once you've configured a planet, it will just keep on running (well, as long as the cron job is running). If the web feeds they are aggregating have new content, the planet will have new content. And many of the feeds that powered planet davorg were still running.</p>
+<p>But last weekend I found a couple of  problems with it. Firstly, it looked like it was designed by an idiot. Which, to be fair, it was. Web design was never my strong point. But we have <a href="http://getbootstrap.com/">Bootstrap</a> now, so there's no excuse for web sites to look that bad. So that's how I spent the first hour or  so - slapping a bit of Bootstrap paint onto the site. I think it now looks acceptable.</p>
+<p>The second problem was that not all of the feeds were still running some of them (Delicious, for example) were just dead. I can't remember the last time I posted anything to Delicious - can you? So I spent some time tweaking and fixing the feeds (replacing CPAN with MetaCPAN, for example). Most of this was easy.</p>
+<p>However, one feed was a problem. My <a href="https://last.fm/">Last.fm</a> feed was dead. For over ten years I've been "scrobbling" ever song I've listened to and one of the feeds I was aggregating was that list. According to <a href="http://www.last.fm/api/feeds">this page</a> on their web site, my feed is supposed to be at <a href="http://ws.audioscrobbler.com/1.0/user/davorg/recenttracks.rss">http://ws.audioscrobbler.com/1.0/user/davorg/recenttracks.rss</a> - and that was the URL in my Perlanet configuration. But it doesn't work. It returns a 404 error.</p>
+<p>I tried to contact someone at Last.fm to find out what was going on, but I haven't got any kind of response. It looks like they've been running on a skeleton staff since CBS took them over and they don't seem to have the time to support their users (not, I suspect, a recipe for long-term success!)</p>
+<p>But there was one possibility. You can get the same data through their <a href="http://www.last.fm/api">API</a>. And some quick experimentation, revealed that their API hasn't been turned off.</p>
+<p>And CPAN has <a href="https://metacpan.org/pod/Net::LastFM">Net::LastFM</a> which will make the API calls for me. Ok, so it hasn't been updated since 2009, but it still works (I've just noticed that there's also <a href="https://metacpan.org/pod/Net::LastFMAPI">Net::LastFMAPI</a> which is a little more recent).</p>
+<p>So it just took a small amount of work to write a little program which grabs uses the Last.fm API to get some JSON that contains the information that I want and convert it to an Atom feed. In case this is useful to anyone else, I've put <a href="https://github.com/davorg/lastfm-feed">the code on Github</a>. Please let me know if you do anything interesting with it.</p>
+<p>And if anyone from Last.fm reads this. Please either turn the web feeds back on or remove the documentation that still claims they exist.</p>
+

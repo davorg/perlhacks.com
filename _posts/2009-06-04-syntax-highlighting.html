@@ -1,0 +1,30 @@
+---
+categories:
+- Programming
+comments: true
+date: 2009-06-04 13:11:01
+layout: single
+permalink: /2009/06/syntax-highlighting/
+render_with_liquid: false
+tags:
+- highlighting
+- movable type
+- mt
+- perl
+- plugins
+- syntax
+title: Syntax Highlighting
+wordpress_comments: 2
+wordpress_id: 10
+---
+
+<p>One of the nice things about moving away from use.perl to your own site is that you can install whatever toys you want.</p>
+<p>I'll eventually get round to posting code on this blog. And when I do it would be nice if it had some nice syntax highlighting. I could, of course, write my own syntax higlighter (probably based on something like <a href="http://search.cpan.org/dist/PPI-HTML/">PPI:HTML</a>) but that sounds far too much like hard work, so a couple of days ago I decided to poke around to see what prior art was out there.</p>
+<p>Initially, it looked like I was in luck. In the <a href="http://plugins.movabletype.org/">Movable Type plugins directory</a> I found a link to <a href="http://blogspot.makotokw.com/portfolio/mtplugins/syntaxhighlighter/">SyntaxHighlighter for Movable Type</a>, which is an MT wrapper around <a href="http://alexgorbatchev.com/wiki/SyntaxHighlighter">SyntaxHighlighter 2.0</a>. The example output looked rather nice.</p>
+<p>I downloaded it and installed it. And then I prodded at it for an hour or so. But all to no avail. It didn't seem to work as advertised (or, indeed, at all). I fixed one obvious bug in the Perl support but it didn't seem to help. I hope that the problem is just that Perl support hasn't had as much testing as other languages[1]. There's no obvious route for support, so I've left a message for the author on his blog. Hopefully he'll get back to me and we can get this ironed out.</p>
+<p>But, all in all, it looks like I'm not going to be able to be as lazy I'd like to be.</p>
+<p>Unless, dear readers, you know better. Do you know of a syntax highlighting plugin for Movable Type? Have you patched this one to work? Is there an alternative solution that I'm missing completely?</p>
+<p>[1] Which is only to be expected as Perl is, as I'm sure you realise, a dead language :-)</p>
+<p><strong>Update:</strong> Thought I'd take a look at the Javascript to see if I stood any chance of debugging it. <a href="http://perlhacks.com/mt/mt-static/plugins/SyntaxHighlighter/2.0/scripts/shCore.js">Look at this!</a></p>
+<p><strong>Updated update:</strong> People more on the ball than me have pointed out that a) the horrible-looking Javascript has been minified and b) <a href="http://bitbucket.org/alexg/syntaxhighlighter/">the original code</a> is on bitbucket.</p>
+

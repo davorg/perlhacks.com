@@ -1,0 +1,9 @@
+---
+- author: afoolishmanifesto.com
+  content: |
+    I'd be careful recommending TryCatch to anyone at this point.  It *still* doesn't work with 5.12 and no one seems to care enough to fix it.
+  date: 2010-09-13 16:23:04
+  depth: 0
+  id: 136
+  parent: 0
+  url: ''

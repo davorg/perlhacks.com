@@ -1,0 +1,87 @@
+---
+- author: Andrew Solomon
+  content: "The main reason Perl developers are hard to find is that almost no universities
+    are teaching it. (\"Why\" is another question I'm still investigating).\r\n\r\nOne
+    approach that has been taken by companies in need of Perl developers is to recruit
+    developers from other languages and train them in-house. Both Dave and I have
+    been involved in this kind of training and feedback indicates that it has been
+    reasonably successful."
+  date: 2014-12-14 07:56:52
+  depth: 0
+  id: 39071
+  parent: 0
+  url: http://geekuni.com
+- author: Dave Cross
+  content: "I imagine that there are a couple of good reasons why Perl is not being
+    taught in universities.\r\n\r\n1/ The number of Perl jobs out there is tiny compared
+    with the number of Java, PHP and .NET jobs. It would be hard to justify taking
+    time to teach a language that has become such a minority interest. University
+    lecturers are often accused of being out of touch with the needs of the industry
+    - but on this occasion they seem to have it pretty much right.\r\n\r\n2/ As far
+    as I can see, there are no lecturers in British universities who know Perl. I'd
+    certainly be worried about the quality of Perl courses developed by people with
+    next to no knowledge of Perl. When I see the occasional person posting university
+    coursework on Perl Monks or StackOverflow it's almost always some ancient CGI
+    code that doesn't even use CGI.pm to parse parameters. I'd worry that university
+    courses in Perl would do more harm than good."
+  date: 2014-12-14 08:35:48
+  depth: 1
+  id: 39076
+  parent: 39071
+  url: http://perlhacks.com/
+- author: CardiffStudent
+  content: I studied under this lecturer in Cardiff University, but I don't he teaches
+    Perl any more. http://www.cs.cf.ac.uk/Dave/PERL/
+  date: 2014-12-17 15:18:00
+  depth: 2
+  id: 39467
+  parent: 39076
+  url: ''
+- author: Pavel Jurča
+  content: "\"..almost no universities are teaching it\"\r\nI can confirm that, at
+    least here in the Czech Republic. From 95% it's all about PHP and WAMP although
+    teachers themselves admit it's no longer a reasonable option. They're doing it
+    just because of historical and sentimental reasons. And if it comes to Perl they
+    mention, if anything, it was used back then in the beginning of the web and CGI.
+    Even Ruby or Python courses are sometimes missing.\r\n\r\nOn the contrary I have
+    to say that lot's of elder teachers are quite rooted in Perl here but they're
+    not teaching it.."
+  date: 2014-12-15 09:44:57
+  depth: 1
+  id: 39220
+  parent: 39071
+  url: http://jurcapavel.cz/
+- author: vytas
+  content: |-
+    I tried to describe ePerl ( perl for education ) some time ago here -&gt; http://blogs.perl.org/users/vytas/2014/11/rfc-perl-for-education.html
+
+    What I realised since:
+    * Perl foundation should backup such initiatives
+    * Perl should make applications to meet school requirements first, universities are lost business for now..
+  date: 2014-12-18 13:11:24
+  depth: 1
+  id: 39549
+  parent: 39071
+  url: ''
+- author: Hugh Barnard
+  content: "Actually, no-one is giving institutional courses, and the Raspberry Pi
+    and new UK school syllabus is concentrating on Scratch then Python. I think one
+    of the things it needs is reasoned advocacy, people telling prospects why it's
+    a 'good' and rather unusual language. \r\n\r\nAlso, it needs an image makeover,
+    so that people don't see it as a silvery-hair/ponytail/stupid-tee-shirt male language.
+    I'm 64 and a guy, so I can't help with that..."
+  date: 2014-12-15 09:18:23
+  depth: 0
+  id: 39214
+  parent: 0
+  url: http://www.hughbarnard.org
+- author: Jae
+  content: |-
+    as someone who just spent the past 10 years of his life working on a large "enterprise" code base, i have never been happier to leave the language behind.
+
+    between all the ways it allows you to shot yourself in the foot to the lack of any real tools out there to make refactoring a large code base easier, it's no longer wonder no one wants to develop in it anymore.
+  date: 2014-12-21 19:22:29
+  depth: 0
+  id: 39722
+  parent: 0
+  url: ''

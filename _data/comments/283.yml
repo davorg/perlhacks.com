@@ -1,0 +1,40 @@
+---
+- author: Barrie
+  content: er, the bold numbers in the headings all seem to say "6" due to the font
+    Chrome displays this page in.
+  date: 2011-06-21 14:45:05
+  depth: 0
+  id: 2724
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Looks ok here. I'm using Chrome 11.0.696.77 on Fedora 14. You need better
+    fonts :-)
+  date: 2011-06-21 14:58:26
+  depth: 1
+  id: 2725
+  parent: 2724
+  url: http://dave.org.uk/
+- author: eoin
+  content: All is fine here. Chrome 12.0.742.100 on osx.
+  date: 2011-06-21 15:46:03
+  depth: 2
+  id: 2726
+  parent: 2725
+  url: ''
+- author: brian d foy
+  content: I have additional advice in <a href="http://www.effectiveperlprogramming.com/blog/1055"
+    rel="nofollow">Choose the right Perl version for you</a>.
+  date: 2011-06-21 20:12:07
+  depth: 0
+  id: 2727
+  parent: 0
+  url: ''
+- author: josue
+  content: i have perl 5.12 but seek() function doesnt work on mine.now i am trying
+    to update my perl to 5.14
+  date: 2012-04-16 06:09:51
+  depth: 0
+  id: 4326
+  parent: 0
+  url: ''

@@ -1,0 +1,117 @@
+---
+categories:
+- Programming
+comments: true
+date: 2025-05-14 16:22:11
+layout: single
+permalink: /2025/05/turning-ai-into-a-developer-superpower-the-perl5lib-auto-setter/
+render_with_liquid: false
+tags:
+- AI-Assisted Development
+- Developer Productivity
+- perl
+- Shell Scripting
+title: 'Turning AI into a Developer Superpower: The PERL5LIB Auto-Setter'
+wordpress_comments: 1
+wordpress_id: 2309
+---
+
+<p class="" data-start="218" data-end="484">Like most developers, I have a mental folder labelled <strong data-start="272" data-end="324">“useful little tools I’ll probably never build.”</strong> Small utilities, quality-of-life scripts, automations — they’d save time, but not enough to justify the overhead of building them. So they stay stuck in limbo.</p>
+<p class="" data-start="486" data-end="568">That changed when I started using AI as a regular part of my development workflow.</p>
+<p class="" data-start="570" data-end="892">Now, when I hit one of those recurring minor annoyances — something just frictiony enough to slow me down — I open a ChatGPT tab. Twenty minutes later, I usually have a working solution. Not always perfect, but almost always 90% of the way there. And once that initial burst of momentum is going, finishing it off is easy.</p>
+<p class="" data-start="894" data-end="985">It's not quite mind-reading. But it <em data-start="930" data-end="934">is</em> like having a superpowered pair programmer on tap.</p>
+<h2 class="" data-start="992" data-end="1006">The Problem</h2>
+<p class="" data-start="1008" data-end="1309">Obviously, I do a lot of Perl development. When working on a Perl project, it’s common to have one or more <code data-start="1114" data-end="1120">lib/</code> directories in the repo that contain the project's modules. To run test scripts or local tools, I often need to set the <code data-start="1241" data-end="1251">PERL5LIB</code> environment variable so that Perl can find those modules.</p>
+<p class="" data-start="1311" data-end="1466">But I’ve got a lot of Perl projects — often nested in folders like <code data-start="1378" data-end="1385">~/git</code>, and sometimes with extra <code data-start="1412" data-end="1418">lib/</code> directories for testing or shared code.  And I switch between them frequently. Typing:</p>
+<pre class="lang:sh decode:true ">export PERL5LIB=lib</pre>
+<p class="" data-start="1501" data-end="1645">...over and over gets boring fast. And worse, if you forget to do it, your test script breaks with a misleading "Can't locate Foo/Bar.pm" error.</p>
+<p class="" data-start="1647" data-end="1670">What I wanted was this:</p>
+<ul data-start="1672" data-end="2086">
+<li class="" data-start="1672" data-end="1796">
+<p class="" data-start="1674" data-end="1796">Every time I <code data-start="1687" data-end="1691">cd</code> into a directory, if there are any valid <code data-start="1733" data-end="1739">lib/</code> subdirectories beneath it, set <code data-start="1771" data-end="1781">PERL5LIB</code> automatically.</p>
+</li>
+<li class="" data-start="1797" data-end="1858">
+<p class="" data-start="1799" data-end="1858">Only include <code data-start="1812" data-end="1818">lib/</code> dirs that actually contain <code data-start="1846" data-end="1851">.pm</code> files.</p>
+</li>
+<li class="" data-start="1859" data-end="1942">
+<p class="" data-start="1861" data-end="1942">Skip junk like <code data-start="1876" data-end="1885">.vscode</code>, <code data-start="1887" data-end="1894">blib</code>, and old release folders like <code data-start="1925" data-end="1941">MyModule-1.23/</code>.</p>
+</li>
+<li class="" data-start="1943" data-end="2023">
+<p class="" data-start="1945" data-end="2023">Don't scan the entire world if I <code data-start="1978" data-end="1988">cd ~/git</code>, which contains hundreds of repos.</p>
+</li>
+<li class="" data-start="2024" data-end="2086">
+<p class="" data-start="2026" data-end="2086">Show me what it's doing, and let me test it in dry-run mode.</p>
+</li>
+</ul>
+<h2 class="" data-start="2093" data-end="2108">The Solution</h2>
+<p class="" data-start="2110" data-end="2290">With ChatGPT, I built a drop-in Bash function in about half an hour that does exactly that. It's now saved as <a class="" href="https://github.com/davorg/perl5lib_auto" target="_new" rel="noopener" data-start="2220" data-end="2281"><code data-start="2221" data-end="2239">perl5lib_auto.sh</code></a>, and it:</p>
+<ul data-start="2292" data-end="2789">
+<li class="" data-start="2292" data-end="2353">
+<p class="" data-start="2294" data-end="2353">Wraps <code data-start="2300" data-end="2306">cd()</code> to trigger a scan after every directory change</p>
+</li>
+<li class="" data-start="2354" data-end="2425">
+<p class="" data-start="2356" data-end="2425">Finds all qualifying <code data-start="2377" data-end="2383">lib/</code> directories beneath the current directory</p>
+</li>
+<li class="" data-start="2426" data-end="2560">
+<p class="" data-start="2428" data-end="2460">Filters them using simple rules:</p>
+<ul data-start="2463" data-end="2560">
+<li class="" data-start="2463" data-end="2489">
+<p class="" data-start="2465" data-end="2489">Must contain <code data-start="2478" data-end="2483">.pm</code> files</p>
+</li>
+<li class="" data-start="2492" data-end="2560">
+<p class="" data-start="2494" data-end="2560">Must not be under <code data-start="2512" data-end="2522">.vscode/</code>, <code data-start="2524" data-end="2532">.blib/</code>, or versioned build folders</p>
+</li>
+</ul>
+</li>
+<li class="" data-start="2561" data-end="2628">
+<p class="" data-start="2563" data-end="2628">Excludes specific top-level directories (like <code data-start="2609" data-end="2616">~/git</code>) by default</p>
+</li>
+<li class="" data-start="2629" data-end="2686">
+<p class="" data-start="2631" data-end="2686">Lets you configure everything via environment variables</p>
+</li>
+<li class="" data-start="2687" data-end="2735">
+<p class="" data-start="2689" data-end="2735">Offers <code data-start="2696" data-end="2705">verbose</code>, <code data-start="2707" data-end="2716">dry-run</code>, and <code data-start="2722" data-end="2729">force</code> modes</p>
+</li>
+<li class="" data-start="2736" data-end="2789">
+<p class="" data-start="2738" data-end="2789">Can append to or overwrite your existing <code data-start="2779" data-end="2789">PERL5LIB</code></p>
+</li>
+</ul>
+<p class="" data-start="2791" data-end="2896">You drop it in your <code data-start="2811" data-end="2822">~/.bashrc</code> (or wherever you like), and your shell just becomes a little bit smarter.</p>
+<h2 data-start="2791" data-end="2896">Usage Example</h2>
+<pre class="lang:sh decode:true ">source ~/bin/perl5lib_auto.sh
+
+cd ~/code/MyModule
+# =&gt; PERL5LIB set to: /home/user/code/MyModule/lib
+
+PERL5LIB_VERBOSE=1 cd ~/code/AnotherApp
+# =&gt; [PERL5LIB] Found 2 eligible lib dir(s):
+# =&gt;   /home/user/code/AnotherApp/lib
+# =&gt;   /home/user/code/AnotherApp/t/lib
+# =&gt; PERL5LIB set to: /home/user/code/AnotherApp/lib:/home/user/code/AnotherApp/t/lib
+</pre>
+<p>You can also set environment variables to customise behaviour:</p>
+<pre class="lang:sh decode:true ">export PERL5LIB_EXCLUDE_DIRS="$HOME/git:$HOME/legacy"
+export PERL5LIB_EXCLUDE_PATTERNS=".vscode:blib"
+export PERL5LIB_LIB_CAP=5
+export PERL5LIB_APPEND=1
+</pre>
+<p class="" data-start="3516" data-end="3545">Or simulate what it would do:</p>
+<pre class="lang:sh decode:true ">PERL5LIB_DRYRUN=1 cd ~/code/BigProject</pre>
+<h2 class="" data-start="3604" data-end="3622">Try It Yourself</h2>
+<p class="" data-start="3624" data-end="3663">The full script is available on GitHub:</p>
+<p class="" data-start="3665" data-end="3750">👉 <a class="" href="https://github.com/davorg/perl5lib_auto" target="_new" rel="noopener" data-start="3668" data-end="3750">https://github.com/davorg/perl5lib_auto</a></p>
+<p class="" data-start="3752" data-end="3824">I’d love to hear how you use it — or how you’d improve it. Feel free to:</p>
+<ul data-start="3825" data-end="3957">
+<li class="" data-start="3825" data-end="3842">
+<p class="" data-start="3827" data-end="3842">⭐ Star the repo</p>
+</li>
+<li class="" data-start="3843" data-end="3883">
+<p class="" data-start="3845" data-end="3883">🐛 Open issues for suggestions or bugs</p>
+</li>
+<li class="" data-start="3884" data-end="3957">
+<p class="" data-start="3886" data-end="3957">🔀 Send pull requests with fixes, improvements, or completely new ideas</p>
+</li>
+</ul>
+<p class="" data-start="3959" data-end="4172">It's a small tool, but it's already saved me a surprising amount of friction. If you're a Perl hacker who jumps between projects regularly, give it a try — and maybe give AI co-coding a try too while you're at it.</p>
+<p data-start="3959" data-end="4172">What useful little utilities have you written with help from an AI pair-programmer?</p>
+

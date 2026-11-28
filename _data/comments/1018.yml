@@ -1,0 +1,16 @@
+---
+- author: tradej
+  content: "Hi, guys.\r\n\r\nI am a DevAssistant upstream developer, and I'd love
+    to get better Perl support in DA. We indeed don't have anyone dedicated to Perl,
+    and would like to talk to you in order to get something up to date. Please, get
+    in touch with us on mailing lists (devassistant@lists.fedoraproject.org), IRC
+    (#devassistant at freenode), or GitHub (https://github.com/devassistant).\r\n\r\nTomas\r\n\r\nP.
+    S. On a related note, I would like to bring your attention to the new version
+    of DevAssistant, which is currently available for Fedora in COPR: https://copr.fedoraproject.org/coprs/tradej/DevAssistant/.
+    The Perl Assistant's source used therein is available at https://github.com/devassistant/dap-perl
+    ."
+  date: 2014-12-16 11:50:34
+  depth: 0
+  id: 39344
+  parent: 0
+  url: ''

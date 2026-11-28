@@ -1,0 +1,36 @@
+---
+- author: Gabor Szabo
+  content: "Once I also tried to correct his code but when he told me he won't fix
+    his code as his boss is watching his code I gave up.\r\nThe way I think we can
+    fight bad code examples is to publish lots of good code examples and link to each
+    other so people will find our examples and not the bad ones."
+  date: 2012-03-10 14:27:27
+  depth: 0
+  id: 3250
+  parent: 0
+  url: http://szabgab.com/
+- author: Brad
+  content: |-
+    I for one welcome constructive criticism, and that's exactly what you gave him according to your comment. I would continue posting refactorings just on the basis that his Perl was far from well written, and we don't want people new to the language to pick up bad habits then release CPAN modules onto an unsuspecting world. Obnoxious was commenting that your criticism was obnoxious.
+    I hope you don't let this get you down, and continue to help people, Dave. If that is the quality of code people are going to be subject to (http://scriptingmysql.wordpress.com/2011/09/02/convert-csv-file-to-mysql-database-via-perl/), then they are going to need all the help they can get!
+  date: 2012-03-12 11:42:18
+  depth: 0
+  id: 3303
+  parent: 0
+  url: ''
+- author: Ludovic
+  content: Dave - please can you explain why three-argument open() should be preferred
+    to two-argument open()? I've been wondering about that.
+  date: 2013-02-21 10:42:04
+  depth: 0
+  id: 7525
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: <a href="http://modernperlbooks.com/mt/2010/04/three-arg-open-migrating-to-modern-perl.html"
+    rel="nofollow">This article</a rel="nofollow"> by chromatic answers that question.
+  date: 2013-02-21 14:08:41
+  depth: 1
+  id: 7528
+  parent: 7525
+  url: http://perlhacks.com/

@@ -1,0 +1,35 @@
+---
+- author: jonasbn
+  content: "Awesome set of slides, I did however run into an issue with your example
+    when overwriting the install action and I had to manually add the default behavior
+    like so:\r\n\r\ninstall:\r\n    cpanm --quiet --installdeps --notest . &amp;&amp;
+    cpanm --quiet --notest \\    \r\n    Devel::Cover::Report::Coveralls\r\n\r\nJust
+    for the record, take care,\r\n\r\njonasbn"
+  date: 2014-07-29 12:10:30
+  depth: 0
+  id: 25469
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Yeah, you're right I cut that out to save space on the slides. The full
+    version is in <a href="https://blog.afoolishmanifesto.com/posts/use-travis-et-al/"
+    rel="nofollow">the blog post I mentioned</a>. Sorry for any confusion I caused.
+  date: 2014-07-29 12:24:03
+  depth: 1
+  id: 25470
+  parent: 25469
+  url: http://perlhacks.com/
+- author: jonasbn
+  content: "Hi Dave,\r\n\r\nI have had your example of integrating with coveralls
+    running overnight for a single project. I am using Devel::Cover 1.15 and I am
+    not get the same coverage as when using Module::Builds testcover action\r\n\r\nWhen
+    using Module::Build I get 100% and when I use your example I only get 99.6% simply
+    due to the inclusion of prove in the report. cover -test renders the same result
+    as Module::Build, so something weird happens when using prove.\r\n\r\nSo in order
+    to leave prove out of the coverage you need to do something along the lines of:\r\n\r\nPERL5OPT=-MDevel::Cover=\"-coverage,statement,branch,condition,path,subroutine+ignore=prove\"
+    prove -lrsv t\r\n\r\nThanks again for awesome slides,\r\n\r\njonasbn"
+  date: 2014-07-30 12:06:13
+  depth: 0
+  id: 25487
+  parent: 0
+  url: ''

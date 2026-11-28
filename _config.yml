@@ -1,0 +1,50 @@
+title: Perl Hacks
+description: "Just another Perl Hacker's blog"
+url: https://perlhacks.com
+baseurl: ""
+
+remote_theme: mmistakes/minimal-mistakes
+minimal_mistakes_skin: default
+
+locale: en-GB
+timezone: Europe/London
+
+permalink: /:year/:month/:title/
+
+paginate: 10
+paginate_path: /page:num/
+
+search: true
+
+author:
+  name: Dave Cross
+  bio: Perl Hacker
+  location: London, UK
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-sitemap
+
+comments:
+  provider: custom
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      share: true
+      related: true
+      comments: true
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

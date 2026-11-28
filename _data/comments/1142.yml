@@ -1,0 +1,168 @@
+---
+- author: Ed Avis
+  content: "There are two circles of dependency hell.  One is when the RPM has explicit
+    dependencies which you need to install (with dnf, or by building your own package
+    with cpanspec).  But it can also happen that building requires some module not
+    listed in the BuildRequires, so all seems OK until the build or the test suite
+    fails part way through.  Or worse, the module is built OK but fails at runtime
+    with a missing dependency.  This last case is quite rare though.\r\n\r\nI agree
+    with you that rpm scanning all the source files looking for module uses is a kludge,
+    but it does somewhat reduce the risk of not finding a dependency which exists.
+    \ The best behaviour might be to combine both: use the META.yaml file (or Makefile.PL,
+    etc etc) for the dependencies, but also do the source code scan and give a warning
+    if any dependency is found that's not mentioned in the metadata.  If such a finding
+    is a false positive, adding an explicit 'not required' entry in the metadata somehow
+    would quieten the warning."
+  date: 2015-10-10 19:58:46
+  depth: 0
+  id: 49404
+  parent: 0
+  url: http://eda@waniasset.com
+- author: Steve Scaffidi (@hercynium)
+  content: |-
+    I highly recommend FPM, which can quickly and easily build and convert packages from many different sources, including CPAN modules.
+
+    Read more about it here: https://github.com/jordansissel/fpm/wiki/Perl-Packaging-With-FPM
+
+    Building an RPM from a CPAN dist can be as simple as this: `fpm -t rpm -s cpan DateTime # or whatever`
+
+    Installing fpm is easy, as it is packaged as a ruby gem, so you can `gem install fpm`, (and my favorite trick is to use fpm to package itself as an rpm)
+
+    You don't have to be root for any of this, unless the code you're packaging needs it, but IMO you should never build test and package software as root, and IIRC the FPM docs also say so. :)
+  date: 2015-10-11 16:10:38
+  depth: 0
+  id: 49428
+  parent: 0
+  url: http://twitter.com/hercynium
+- author: Ed Avis
+  content: Does FPM create source packages?  It's unclear from the documentation whether
+    it does.
+  date: 2015-10-12 08:57:41
+  depth: 1
+  id: 49440
+  parent: 49428
+  url: https://plus.google.com/118186040566839877291
+- author: '1111'
+  content: I think it temporarily does but discards it.  Who needs it once RPM is
+    built successfully?
+  date: 2015-10-12 19:14:39
+  depth: 2
+  id: 49445
+  parent: 49440
+  url: http://gravatar.com/1111
+- author: Ed Avis
+  content: I want a reproducible build so that I can rebuild the package (with local
+    patches and customizations) when a new upstream version comes out, when needing
+    to apply a new local patch, or when upgrading to a new release of my distribution.  There
+    are certainly tools which let you quickly generate a binary RPM from some files
+    but they don't address one of the main reasons for using RPM to maintain your
+    installed software.  So I will continue using cpanspec to generate a spec file,
+    from which I can make a source package to rebuild whenever I need.
+  date: 2015-10-14 14:57:02
+  depth: 3
+  id: 49479
+  parent: 49445
+  url: http://eda@waniasset.com
+- author: '1111'
+  content: While you can certainly do what you want, my personal best practice is
+    to not touch upstream packages.  If you require local modifications, they are
+    best done by config management toolchain after the RPM is installed, not by patching
+    SRPM and building custom RPMs.
+  date: 2015-10-19 18:05:09
+  depth: 4
+  id: 49563
+  parent: 49479
+  url: http://gravatar.com/1111
+- author: Dean Hamstead (@PerlDean)
+  content: "RPM building is one of the most frustrating and excruciating tasks I have
+    the displeasure to undertake. \r\n\r\ncpanspec is a great boiler plate, but its
+    \"Requires:\" entries tend to need manual intervention. Also building against
+    el6 youre fighting with seriously old packages from the OS which need updating.
+    RedHat doesnt do many favours with the way they package perl either - so its not
+    elegant to update pieces they have bundled with perl itself.\r\n\r\nEpel can save
+    you some time and there are a number of repositories around the internet that
+    you might trust as-is and/or use their spec files (openfusion.com.au/labs/srpms
+    for example). A lot of fedora srpms will compile, and even if the latest wont
+    - you may find that fedora 17 or 18 will and its new enough for what you need.\r\n\r\nmock
+    is a nice enough tool. koji is good in theory but messy in practice. if you can
+    wade through its weirdness and get it running, you can have it serve you quite
+    well doing massive builds and rebuilds. project-builder.org is also very interesting
+    (and in perl) - i need to take a closer look at it.\r\n\r\nIf you can on CentOS
+    and RHEL - perlbrew and cpanm will save you serious serious time and grey hairs.
+    \r\n\r\nRedHat should throw in the towel with rpms and use apt+dpkg - focusing
+    their energy on adding value to their distro rather than maintaining yet another
+    package management system."
+  date: 2015-10-12 13:23:12
+  depth: 0
+  id: 49442
+  parent: 0
+  url: http://twitter.com/PerlDean
+- author: Andrei
+  content: "\"If you can on CentOS and RHEL – perlbrew and cpanm will save you serious
+    serious time and grey hairs.\"\r\n\r\n^^^ THIS x 1000\r\n\r\nMy current task is
+    to migrate from CentOS5 to CentOS7, and along with it our important perl project.
+    The previous devs and sysadmins chose the RPM way of managing dependencies...and
+    now, after the previously assigned dev left the company, in the middle of the
+    migration, I have to pick it up and somehow make it work...\r\n\r\nNot only that
+    my hair will be gray, but I will surely loose it in the process"
+  date: 2015-10-14 14:51:47
+  depth: 1
+  id: 49478
+  parent: 49442
+  url: ''
+- author: mortenb
+  content: "I second FPM, You can take generate the srpm from rpmbuild -s *.spec file
+    that fpm generates.\r\nI have mostly ubuntu and some centos/rhel in my environment.
+    Nice to use the same script.\r\n\r\nBut do not create advanced dependencies. I
+    got into hell because I tried to make one single\r\npackage of everything. \r\n\r\nPrepare
+    a base docker or vagrant image that holds everything you need except for your
+    perl software, that way you can go back in seconds to retry if you get some errors."
+  date: 2015-10-12 19:04:56
+  depth: 0
+  id: 49444
+  parent: 0
+  url: ''
+- author: Andreas Koenig
+  content: 'CPAN::Plugin::Specfile is an alternative specfilewriter. Disclaimer: I
+    wrote it together with Branislav Zahradnik. It is far from being universal, but
+    worth exploring. The main advantage is that it writes specfiles while you''re
+    running the cpan shell and so the timestamps of the spec files already reflect
+    the order that resolves the dependency hell.'
+  date: 2015-10-15 06:04:33
+  depth: 0
+  id: 49492
+  parent: 0
+  url: ''
+- author: Eric L
+  content: This works great.  Thanks for the tip
+  date: 2016-06-06 23:48:07
+  depth: 0
+  id: 51651
+  parent: 0
+  url: ''
+- author: Alex
+  content: Thank you for writing this! I had to create ~50 perl packages at work today,
+    and cpanspec really made that easier.
+  date: 2016-11-03 22:00:46
+  depth: 0
+  id: 52089
+  parent: 0
+  url: ''
+- author: Pablo Rodríguez (@PabloComputing)
+  content: "Great article! And the comments also provide alternatives and suggestions!\r\n\r\nI
+    was trying to automate the rpm build process and also making a repository available
+    via copr (https://fedorahosted.org/copr/)\r\n\r\nperlbrew, plenv and cpanm are
+    good alternatives, but with rpm packages I think I can reach also non-perl people.\r\n\r\nCpanspec,
+    today, is enough for me.\r\n\r\nThank you for the article!"
+  date: 2016-11-20 21:17:49
+  depth: 0
+  id: 52104
+  parent: 0
+  url: http://twitter.com/PabloComputing
+- author: José
+  content: I'm just writing to thank you for this article! Thank you!!!!
+  date: 2019-01-03 15:50:54
+  depth: 0
+  id: 52452
+  parent: 0
+  url: http://gravatar.com/josemdblog

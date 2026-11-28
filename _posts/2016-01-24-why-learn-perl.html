@@ -1,0 +1,31 @@
+---
+categories:
+- Miscellaneous
+comments: true
+date: 2016-01-24 17:48:35
+layout: single
+permalink: /2016/01/why-learn-perl/
+render_with_liquid: false
+title: Why Learn Perl?
+wordpress_comments: 6
+wordpress_id: 1260
+---
+
+<p>A couple of months ago <a href="http://perlhacks.com/2015/11/public-training-in-london-february-2016/">I mentioned some public training courses</a> that I'll be running in London next month. The courses are being organised by <a href="http://www.flossuk.org/">FlossUK</a> and since the courses have been announced the FlossUK crew have been running a marketing campaign to ensure that as many people as possible know about the courses. As part of that campaign they've run some sponsored tweets, so information about the courses will have been displayed to people who previously didn't know about them (that is, after all, the point of marketing).</p>
+<p>And, in a couple of cases, the tweet was shown to people who apparently weren't that interested in the courses.</p>
+<p>https://twitter.com/ely_peddler/status/688680738762440704</p>
+<p>https://twitter.com/juliocesarfort/status/689043436905885696</p>
+<p>As you'll see, both tweets are based on the idea that Perl training is pointless in 2016. Presumably because Perl has no place in the world of modern software development. This idea is, of course, wrong and I thought I'd take some time to explain why it is so wrong.</p>
+<p>In order for training to be relevant, I think that two things need to be true. Firstly the training has to be in a technology that people use and secondly there needs to be an expectation that some people who use that technology aren't as expert in as they would like to be (or as their managers would like them to be). Let's look at those two propositions individually.</p>
+<p>Do people still use Perl? Seems strange that I even have to dignify that question with a response. Of course people still use Perl. I'm a freelance programmer who specialises in Perl and I'm never short of people wanting me to work for them. I won't deny that the pool of Perl-using companies has got smaller in the last ten years, but they are still out there. And they are still running successful businesses based on Perl.</p>
+<p>So there's no question that Perl satisfies the first of our two points. You just have to look at the size of the Perl groups on Facebook or LinkedIn to see that plenty of people are still using Perl. Or come along to a YAPC and see how many companies are desperate to employ Perl programmers.</p>
+<p>I think it's the second part of the question that is more interesting. Because I think that reveals what is really behind the negative attitude that some people have towards Perl. Are there people using Perl who don't know all they need to know about it?</p>
+<p>Think back to Perl's heyday in the second half of the 1990s. A huge majority of dotcoms were using Perl to power their web sites. And because web technologies were so new, most of the Perl behind those sites was of a terrible standard. They were horrible monolithic CGI programs with hard-coded HTML within the Perl code (thereby making it almost impossible for designers to improve the look of the web site). When they talked to databases, they used raw SQL that was also hard-coded into the source. The CGI technology itself meant that as soon as your site became popular, your web server was spawning hundreds of Perl processes every minute and response times ballooned. So we switched to mod_perl which meant rewriting all of the code and in many cases the second version was even more unmaintainable than the first.</p>
+<p>It's not surprising that many people got a bad impression of Perl. But any technology that was being used back then had exactly the same problems. We were all learning on the job.</p>
+<p>Many people turned their backs on Perl at that point. And, crucially, stopped caring what was going on in Perl development. And like British ex-pats who think the UK still works the way it did when they left in the 1960s, these people think the state of the art in Perl web development is those balls of mud they worked on fifteen or twenty years ago.</p>
+<p>And it's not like that at all. Perl has moved on. Perl has all of the tools that you'd expect to see in any modern programming language. Moose is as good as, if not better than, the OO support in any other language. DBIx::Class is as flexible an ORM as you'll find anywhere. Plack and PSGI make writing web apps in Perl as easy as it is in any other language. Perl has always been the magpie language - it would be crazy to assume that it hasn't stolen all the good ideas that have emerged in other languages over the last fifteen years. It has stolen those ideas and in many cases it has improved on them.</p>
+<p>All of which brings us back to my second question. Are there people out there who need to learn more about Perl? Absolutely there are. The two people whose tweets I quoted above are good examples. They appear to have bought into the common misconception that Perl hasn't changed since Perl 5 was released over twenty years ago.</p>
+<p>That's often what I find when I run these courses. There are people out there with ten or fifteen years of Perl experience who haven't been exposed to all of the great Modern Perl tools that have been developed in the last ten years. They think they know Perl, but their eyes are opened after a couple of hours on the course. They go away with long lists of tools that they want to investigate further.</p>
+<p>I'm not saying that everyone should use Perl. If you're comfortable using other technologies to get your job done, then that's fine, of course. But if you haven't followed Perl development for over ten years, then please don't assume that you know the current state of the language. And please try to resist making snarky comments about things that you know nothing about.</p>
+<p>If, on the other hand, you are interesting in seeing how Perl has changed in recent years and getting an overview of the Modern Perl toolset, then we'd love to see you on <a href="http://www.flossuk.org/events/perl-tutorials-2016/">the courses</a>.</p>
+

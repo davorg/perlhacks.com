@@ -1,0 +1,229 @@
+---
+- author: Gabor Szabo
+  content: "Isn't this the right time to invoke the \"Don't fix what's not broken.\"
+    expression managers like so much?\r\nThey have been successfully using Perl in
+    that bank for some time (years?). Isn't that the proof they need to keep using
+    it?"
+  date: 2013-11-29 08:36:59
+  depth: 0
+  id: 23739
+  parent: 0
+  url: https://plus.google.com/102810219707784087582
+- author: Tom Murphy
+  content: I've worked at Bank of America, JP Morgan Chase, Millennium Partners, Morgan
+    Stanley and AIG.  I also know guys that work at Goldman Sachs, Wells Fargo, Blackrock
+    and dozens of hedge funds.  EVERYONE in the financial industry makes EXTENSIVE
+    use of Perl.  At Morgan Stanley they say that "Even the housekeeping staff codes
+    in Perl".
+  date: 2013-11-29 22:48:48
+  depth: 1
+  id: 23755
+  parent: 23739
+  url: ''
+- author: Adam Taylor
+  content: 'It''s only LA and it doesn''t say why they use Perl but there''s a reasonable
+    long list of companies at: http://perl.la/'
+  date: 2013-11-29 09:42:05
+  depth: 0
+  id: 23740
+  parent: 0
+  url: http://ajct.info
+- author: Salve J. Nilsen
+  content: 'I''ve heard from a previois employee of BlackRock.com, that they use Perl
+    for it''s main product line "Aladdin": (They''re certainly looking for Perl people
+    - see search for it on http:// blackrock.jobs/)'
+  date: 2013-11-29 11:17:13
+  depth: 0
+  id: 23742
+  parent: 0
+  url: http://code.foo.no/
+- author: Tony Edwardson
+  content: "I have been actively using and promoting Perl use in banks for around
+    15 years.\r\nPerl is particularly well suited to the banking environment because
+    Banks frequently take over other companies or merge with other financial institutions
+    and so there is often a need to interface between lots of different systems, Perl
+    is wonderful in this respect.\r\nI can personally vouch that the following banks
+    are (or did) using Perl in Production.\r\nMerrill Lynch, HSBC, Commerzbank, LCH
+    Clearnet, JP Morgan, HBOS, Royal Bank of Scotland."
+  date: 2013-11-29 11:26:28
+  depth: 0
+  id: 23743
+  parent: 0
+  url: https://www.facebook.com/tony.edwardson
+- author: Dave's original correspondent
+  content: Thanks Tony. If (and only if) a senior employee of another bank asked for
+    a reference at one or two on that list that could attest to the use of Perl for
+    glue-type application, would you be willing to provide a contact?
+  date: 2013-11-29 14:47:02
+  depth: 1
+  id: 23745
+  parent: 23743
+  url: ''
+- author: Peter Wise
+  content: We at Pirum Systems, reconcile approximately 1/3 of the worlds security
+    lending trades... using Perl.
+  date: 2013-11-29 14:14:05
+  depth: 0
+  id: 23744
+  parent: 0
+  url: http://gravatar.com/vagnerr
+- author: Dave's original correspondent
+  content: Thanks. That is a useful reference
+  date: 2013-11-29 14:48:31
+  depth: 1
+  id: 23746
+  parent: 23744
+  url: ''
+- author: Mario Butter
+  content: Wells Fargo NA uses Perl extensively. Does that count as a big enough bank?
+    Thompson Reuters (fixed income securities division especially) uses Perl extensively.
+  date: 2013-11-29 15:54:32
+  depth: 0
+  id: 23747
+  parent: 0
+  url: https://plus.google.com/+MarioButter
+- author: Dave's original correspondent
+  content: "Great! Asking the same question I posed to Tony: Are you willing to put
+    forward a contactable reference if approached by someone from another bank? Just
+    to confirm Perl is used for data munging in non-trivial production applications.
+    \r\n\r\n(I am merely anticipating the type of follow-on question here, not doubting
+    anyone's word)"
+  date: 2013-11-29 16:55:17
+  depth: 1
+  id: 23749
+  parent: 23747
+  url: ''
+- author: Mario Butter
+  content: Be happy to. I'm not at either of those positions anymore, but I worked
+    at both for years each.
+  date: 2013-11-29 17:05:30
+  depth: 2
+  id: 23750
+  parent: 23749
+  url: https://plus.google.com/+MarioButter
+- author: ether (Karen Etheridge)
+  content: It wasn't a bank, but at my last job I wrote financial transaction software
+    exclusively in Perl that billed individual users via third-party partners, that
+    was responsible for a large proportion of the company's overall revenue, adding
+    up to seven figures of transactions a month.
+  date: 2013-11-29 16:36:14
+  depth: 0
+  id: 23748
+  parent: 0
+  url: ''
+- author: Jeremiah Felt (@jeremiahfelt)
+  content: "On one hand, The Architects *may* have a point.  You may be right to ask
+    them *why* they feel Perl is not right for production usage.  When I have these
+    conversations, unfortunately, some of our leaders simply don't like a language,
+    or they had a bad experience with it previously, or they don't like it because
+    it isn't their preferred stack; this is worse when they are zealous in favor of
+    ruby or java- this is effectively a religious war, and you were better off Doing
+    Good Work by yourself.  Sometimes, they have a legitimate gripe or concern, like
+    long-term supportability (from a pure languages perspective).  \n\nAt the same
+    time, you need to have data-in-hand to back up your arguments as to why it's appropriate.
+    \ These are the discussions that need basis in fact, not feelings.  Some arguments
+    you may run up against are \"It uses too much memory.\" or \"It runs too slowly.\"
+    - make sure you have performance use cases IN HAND, BEFORE these questions are
+    asked.  This data can go a long way with Architecty-type folks.\n\nIn my org,
+    we use perl in both our front-end and our back-end.  Perl does customer-facing
+    or front-line work like managing customer support functions, or order processing
+    (in production).  Perl does operations work, like providing monitoring and log
+    file analysis (in production).  Perl does security work, like orchestrating other
+    tools to scan our networks, and ensure compliance with key systems (in production).
+    \ Like any language, whatever you're implementing needs to be done sanely and
+    efficiently- the language is not largely relevant if your code is garbage.  This
+    is all being done at the level of a Very Big Company.\n\nKeep your code clean,
+    be able to explain what it does, how to rebuild the environment from scratch (if
+    necessary), and provide use-case based factual analysis defending your performance.\n\nThe
+    key is to use the right tool for the job.  If perl happens to be the right tool
+    for your use case, then that is fantastic.  Be open to what Archie has to say-
+    sometimes they have good ideas and points('There's More Than One Way To Do It').
+    \ But stand by your guns."
+  date: 2013-11-29 17:42:59
+  depth: 0
+  id: 23751
+  parent: 0
+  url: http://twitter.com/jeremiahfelt
+- author: Jeremiah Felt (@jeremiahfelt)
+  content: 'Linkback to how I found this post (via Reddit): http://www.reddit.com/r/perl/comments/1rp9ak/perl_in_banks/'
+  date: 2013-11-29 17:51:31
+  depth: 0
+  id: 23752
+  parent: 0
+  url: http://twitter.com/jeremiahfelt
+- author: Quantum Mechanic
+  content: "I recall some of the members of Toronto Perl Mongers (http://to.pm.org/)
+    have or perhaps still work at Morgan Stanley, and probably some other financial
+    institutions.\r\n\r\nFrom the other end of things, it would be a good idea to
+    start your own risk analysis of your applications, both for vulnerability and
+    impact. A loyalty program? What's the worst thing that could happen financially?
+    Reputationally? How secure is the rest of the system? And don't forget to look
+    at assumptions, such as operating system, hardware, experienced coder pool, and
+    complexity. What is the long term SW roadmap?"
+  date: 2013-11-29 20:56:07
+  depth: 0
+  id: 23753
+  parent: 0
+  url: http://gravatar.com/quantummechanic1964
+- author: E. Choroba
+  content: Hired recently by Barclays as a Perl expert.
+  date: 2013-11-29 21:24:43
+  depth: 0
+  id: 23754
+  parent: 0
+  url: https://github.com/choroba
+- author: Vic
+  content: I know Morgan Stanley and Merrill Lynch  use perl as I interviewed at both
+    firms for a perl position. DB uses it also I have heard speaking to recruiters
+    when I am trying to hire perl programmers.  We use it extensively at the Brokerage
+    I work at.
+  date: 2013-11-30 04:38:52
+  depth: 0
+  id: 23756
+  parent: 0
+  url: ''
+- author: Dave's original correspondent
+  content: Thanks to Dave for the post and to all for the feedback.
+  date: 2013-11-30 06:19:01
+  depth: 0
+  id: 23757
+  parent: 0
+  url: ''
+- author: Cd-MaN
+  content: The company which handles ~10% of the Tokyo Stock Exchange flow uses Perl
+    extensively for managing the services (starting / stopping / checking their state).
+    Sorry that I can't give more details, I don't work there anymore.
+  date: 2013-12-01 18:14:35
+  depth: 0
+  id: 23760
+  parent: 0
+  url: http://hype-free.blogspot.com
+- author: Jeffrey Ryan Thalhammer
+  content: Barclays Global Investors (now BlackRock) ran their entire active equity
+    portfolio on Perl.  At its peak, it was about $50 billion in assets under management.  When
+    that division was first started, Perl was chosen *precisely* because they felt
+    it gave them a competitive advantage (mostly rapid development).
+  date: 2013-12-02 19:38:07
+  depth: 0
+  id: 23761
+  parent: 0
+  url: https://stratopan.com
+- author: Interested
+  content: That is very interesting. Was that up until the acquisition? What were
+    the reasons for moving away from Perl?
+  date: 2013-12-03 09:55:50
+  depth: 1
+  id: 23762
+  parent: 23761
+  url: ''
+- author: Tony
+  content: I agree with a couple of the earlier posters - let management present a
+    business case for moving away from Perl. If you already have a system implemented
+    in Perl, they'd need to have a watertight case to move away. I wonder what their
+    concerns were? I'm not sure about banks - but I know Net-a-porter use Perl a lot
+    (and they always seem to be looking for Perl programmers).
+  date: 2013-12-04 16:27:23
+  depth: 0
+  id: 23765
+  parent: 0
+  url: ''

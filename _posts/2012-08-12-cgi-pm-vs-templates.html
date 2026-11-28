@@ -1,0 +1,40 @@
+---
+categories:
+- Programming
+comments: true
+date: 2012-08-12 12:03:09
+layout: single
+permalink: /2012/08/cgi-pm-vs-templates/
+render_with_liquid: false
+tags:
+- cgi
+- cgi.pm
+- html
+- perl
+- programming
+- templates
+title: CGI.pm vs Templates
+wordpress_comments: 6
+wordpress_id: 469
+---
+
+<p>I've just been involved in a <a href="http://www.linkedin.com/groupItem?view=&amp;gid=106254&amp;type=member&amp;item=144682763">discussion on LinkedIn</a> that I thought deserved a wider audience (I have no idea how well that link works if you're not a member or or logged in to LinkedIn).</p>
+<p>A couple of days ago, someone asked for advice on the best way to include HTML in a Perl program. They got a lot of good advice (basically - don't do that, use a templating system instead). And then this morning, someone came in and said:</p>
+<blockquote><p>use CGI module, u don't need to write a single HTML tag..just use CGI Methods...</p></blockquote>
+<p>I did a bit of a double take at that point. I thought we'd all stopped using CGI.pm's HTML generation methods back in the last millennium. I replied saying that, but this chap was adamant that CGI.pm worked for him. He asked me to explain why I was so against his approach.</p>
+<p>This was my reply:</p>
+<blockquote><p>I never said that it didn't work. I just think that it's a really limited way to build things and you'd be better off taking a more flexible approach right from the start.</p>
+<p>My main objection is the separation of concerns. The logic of your application is separate to the display layer. It's quite possible that the display of the application will need to change in the future. And that all becomes easier if the HTML is stored separately from code.</p>
+<p>This leads to other problems too:</p>
+<p>As I hinted at above, CGI.pm only has pretty basic support for HTML. It's really hard to create a great-looking web application using CGI.pm. In fact, I wouldn't be surprised if CGI.pm was largely responsible for the terrible web sites that the Perl community has been building for itself for most of the last twenty years.</p>
+<p>Your project might well have HTML experts who know how to create good looking web pages. Expecting them to do it by editing Perl code is a bad idea. Front end developers need to know HTML, CSS and Javascript. Why force them to understand Perl as well?</p>
+<p>Even if you're the only developer on a project (as I often am for my personal projects) there are advantages to separating your work into "front-end task" and "back-end tasks". I find it really helps me switch my mindset to the appropriate skills if I switch from editing a Perl source file to editing an HTML template.</p>
+<p>It makes your Perl code more complicated than it needs to be. Seriously, try moving the HTML out of the code and into a template. See how much simpler your code becomes.</p>
+<p>It's unlikely that your CGI-generated pages will make up all of the web site. There will almost certainly be static pages too. If you use a tool like the Template Toolkit then you can generate static pages from the same set of templates that your CGI programs use. That way it's easier to maintain a consistent look and feel across all of the pages on the site.</p>
+<p>I'm not saying "don't use CGI.pm" (well, I am a bit - but that's a different story). The CGI bits of CGI.pm (for example the bits that give you access to the incoming parameters or let you set the outgoing headers) are great. It's just the HTML generation stuff that I strongly recommend that you don't use.</p>
+<p>I've just remembered an article that I wrote in 2001 that might also help. The first half is about cookies, but the second half demonstrates using Templates instead of the HTML generation methods. I hope it shows how much simpler it makes things</p>
+<p>See <a href="http://www.linkedin.com/redirect?url=http%3A%2F%2Fmag-sol%2Ecom%2Farticles%2Fcgi3%2Ehtml&amp;urlhash=LYph&amp;_t=tracking_disc" rel="nofollow" target="blank">http://mag-sol.com/articles/cgi3.html</a></p>
+<p>Does that help at all?</p></blockquote>
+<p>I think that pretty much sums up my objections. Did I miss anything obvious? Or am I completely wrong and many of you are still using the HTML generation methods in CGI.pm to do this?</p>
+<p>The Perl community on LinkedIn is a fascinating place. I should really write a blog post about it.</p>
+

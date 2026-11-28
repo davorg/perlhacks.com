@@ -1,0 +1,70 @@
+---
+- author: Sayth Renshaw
+  content: "While i agree with the sentiment of the continuation of corevdevelopment
+    how widespread is its use, last look at the git installer was shipping  5.8.\r\n\r\nIn
+    an odd twist of fate it may havr assigned the Perl 5 resources to Perl 6 and ensure
+    that it came in quicker with more widespread suport.\r\n\r\nShouldn't the Perl
+    community now be pushing for 6 now?"
+  date: 2016-01-25 07:36:09
+  depth: 0
+  id: 50729
+  parent: 0
+  url: https://www.facebook.com/app_scoped_user_id/10153506474437429/
+- author: MattOates
+  content: Should the C community be pushing for C# or C++? The level of difference
+    between Perl 5 and 6 is that sort of schism. Plenty of people who liked C also
+    like C++ or C# but there is still a use for C as it has always been. Rather than
+    the Python 2 vs 3 sort of slow persuasion, Perl has essentially completely reimagined
+    itself as a different language. Ultimately Perl 5 might as well just switch to
+    the middle version number as its actual version, its been that way unofficially
+    for some time now, much like Java did to keep up with version wars. Perl 6 as
+    a language spec is doing lettered versions that are sequential A-Z relating to
+    religious holidays 6.C is the current release and 6.D is already being planned.
+  date: 2016-01-25 11:37:03
+  depth: 1
+  id: 50739
+  parent: 50729
+  url: ''
+- author: Brian Medley
+  content: "I've never been more excited about Perl 5.  I don't think we should be
+    pushing for Perl 6.  They are separate languages.\r\n\r\nWhat is being pushed
+    for is the excitement brewing from the all the work that has transpired via the
+    Modern Perl movement.\r\n\r\nWe have modern web frameworks (Mojolicious, Dancer,
+    PSGI/Plack); YEARLY releases of Perl 5; CPAN has never been easier to work with
+    (cpanm, cpanfile, carton); a healthy and supportive community; and modern infrastructure
+    to work with OO (e.g. Moose).\r\n\r\nThere are several of other things I haven't
+    mentioned."
+  date: 2016-05-05 13:30:22
+  depth: 1
+  id: 51466
+  parent: 50729
+  url: ''
+- author: Paul "LeoNerd" Evans
+  content: "<blockquote>There are people out there with ten or fifteen years of Perl
+    experience who haven’t been exposed to all of the great Modern Perl tools that
+    have been developed in the last ten years.</blockquote>\r\n\r\nIf you haven't
+    been learning new things about a subject for the past ten years, then you don't
+    have ten years of experience in that subject, you just have one year ten times
+    over."
+  date: 2016-01-25 13:34:42
+  depth: 0
+  id: 50741
+  parent: 0
+  url: http://gravatar.com/leonerd
+- author: dreadrocksean
+  content: "So, in essence, learn Perl because the number of Perl codebases are diminishing.
+    \ Got it.\r\n\r\nThere is only one reason to learn Perl.  To got or keep your
+    job."
+  date: 2018-06-04 20:32:17
+  depth: 0
+  id: 52434
+  parent: 0
+  url: http://gravatar.com/dreadrocksean
+- author: Zarul Zakuan
+  content: nope. I learn Perl because it is the only lang that provides me freedom
+    in coding, besides it's simplicity. I'm still laughing at Python and it's whitespaces.
+  date: 2018-07-31 07:18:20
+  depth: 1
+  id: 52435
+  parent: 52434
+  url: ''

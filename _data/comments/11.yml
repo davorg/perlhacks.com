@@ -1,0 +1,17 @@
+---
+- author: 2shortplanks
+  content: |
+    It looks like plain text in my RSS reader.  Which is a bit of a shame really;  My RSS reader will execute JavaScript, won't yours?  (I use NetNewsWire)
+  date: 2009-06-05 11:16:17
+  depth: 0
+  id: 7
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Yeah, Google Reader would run JavaScript too (I think), but I'm not sure
+    I want it too. I like the idea that it degrades to a &lt;pre> tag in the web feed.\r\n"
+  date: 2009-06-05 20:39:52
+  depth: 0
+  id: 8
+  parent: 0
+  url: ''

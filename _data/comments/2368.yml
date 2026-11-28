@@ -1,0 +1,49 @@
+---
+- author: Bachelor of Computing
+  content: How did early dot-com pressures and versioning missteps shape Perl’s unfair
+    reputation, and why does that bias still influence tech leaders today?
+  date: 2025-12-01 04:37:41
+  depth: 0
+  id: 57039
+  parent: 0
+  url: https://bif.telkomuniversity.ac.id/en/syntax-is/
+- author: Andrew
+  content: V.cool.
+  date: 2025-12-01 15:29:10
+  depth: 0
+  id: 57040
+  parent: 0
+  url: ''
+- author: once apon a time corporate code monkey
+  content: 'Perls downfall was caused by two things: poor packaging tools and miserable
+    C++ integration.  Thousands of developers from the 90''s became good enough with
+    perl to write commercial software. But XS is awful, and if you wrote something
+    commercial, the available packaging tools were never stable. Raku is awesome.
+    But I won''t touch it because I can''t package a clean binary with it. At some
+    point every programmer learns they have to eat. The idea that users had their
+    own bills to pay, was never a consideration to the core language development team.'
+  date: 2025-12-05 18:00:51
+  depth: 0
+  id: 57045
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "There are many different things that contributed to Perl's current problems.
+    Anyone who confidentally tells you the one thing that caused it, is definitely
+    missing part of the picture.\r\n\r\n<blockquote>At some point every programmer
+    learns they have to eat.</blockquote>\r\n\r\nI have eaten pretty damn well over
+    the past thirty years (as my BMI will testify to :-/). And I've also paid off
+    two mortages. That's all down to selling Perl expertise to a long list of companies."
+  date: 2025-12-14 17:02:46
+  depth: 1
+  id: 57061
+  parent: 57045
+  url: https:////perlhacks.com/
+- author: RandalSchwartz
+  content: I sold a lot of interest in Perl back in the peak.  But I felt burned out
+    after the 2010-ish timeframe.  Moved on to Flutter and Dart, haven't looked back.
+  date: 2025-12-31 00:34:34
+  depth: 0
+  id: 57088
+  parent: 0
+  url: https://gravatar.com/randalschwartz

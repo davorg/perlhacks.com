@@ -1,0 +1,183 @@
+---
+excerpt: Dave Cross explains how <i>Perl Template Toolkit</i> was written with a large
+  amount of help from the Template Toolkit
+layout: single
+permalink: /articles/perl-com/how-we-wrote-the-template-toolkit-book-using-template-toolkit/
+render_with_liquid: false
+title: How We Wrote The Template Toolkit Book Using Template Toolkit
+wordpress_id: 596
+---
+
+<div>
+<div>
+<div id="abstract">
+Dave Cross explains how <i>Perl Template Toolkit</i> was written with a large amount of help from the Template Toolkit</p>
+<p>This article was originally the <a href="http://www.perl.com/pub/a/2004/01/30/ttbook.html">lead article</a> on <a href="http://www.perl.com/">perl.com</a> in January 2004.
+</div>
+<p>There are a number of tools available for writing books. Many people would immediately reach for their favourite word processor, but having written one book using Microsoft Word I'm very unlikely to repeat the experience. Darren Chamberlain, Andy Wardley, and I are all Perl hackers, so when we got together to write <a href="http://www.oreilly.com/catalog/perltt/">Perl Template Toolkit</a>, it didn't take us long to agree that we wanted to write it using POD (Plain Old Documentation).</p>
+<p>Of course, any chosen format has its pros and cons. With POD we had all the advantages of working with plain text files and all of the existing POD tools were available to convert our text into various other formats, but there were also some disadvantages. These largely stem from the way that books (especially technical books) are written. Authors rarely write the chapters in the order in which they are published in the finished book. In fact, it's very common for the chapters to rearranged a few times before the book is published.</p>
+<p>Now this poses a problem with internal references. It's all very well saying "see chapter Six for further details", but when the book is rearranged and Chapter Six becomes Chapter Four, all of these references are broken. Most word processors will allow you to insert these references as "tags" that get expanded (correctly) as the document is printed. POD and emacs doesn't support this functionality.</p>
+<p>Another common problem with technical books is the discrepancy between the code listings in the book and the code that actually got run to produce the output shown. It's easily done. You create an example program and cut-and-paste the code into the document. You then find a subtle bug in the code and fix it in the version that you're running but forget to fix it in the book. What would be really useful would be if you could just use tags saying "insert this program file here" and even "insert the output of running the program here". That's functionality that no word processor offers.</p>
+<p>Of course, these shortcomings would be simple to solve if you had a powerful templating system at the ready. Luckily Andy, Darren, and I had the Template Toolkit (TT) handy.</p>
+<h3>The Book Templates</h3>
+<p>We produced a series of templates that controlled the book's structure and a Perl program that pulled together each chapter into a single POD file. This program was very similar to the <code>tpage</code> program that comes with TT, but was specialized for our requirements.</p>
+<h4>Separating Code from Code</h4>
+<p>There was one problem we had to address very early on with our book templates. This was the problem of listing TT code within a TT template. We needed a way to distinguish the template directives we were using to produce the book from the template directives we were demonstrating <i>in the book</i>.</p>
+<p>Of course TT provides a simple way to achieve this. You can define the characters that TT uses to recognize template directives. By default it looks for <code>[% ... %]</code>, but there are a number of predefined groups of tags that you can turn on using the <code>TAGS</code> directive. All of our book templates started with the line:</p>
+<p>[text]<br />
+[% TAGS star %]<br />
+[/text]</p>
+<p>When it sees this directive, the TT parser starts to look for template directives that are delimited with <code>[* ... *]</code>. The default delimiters (<code>[% ... %]</code>) are treated as plain text and passed through unaltered. Therefore, by using this directive we can use <code>[% ... %]</code> in our example code and <code>[* ... *]</code> for the template directives that we wanted TT to process.</p>
+<p>Of course, the page where we introduced the <code>TAGS</code> directive and gave examples of its usage was still a little complex.</p>
+<p>In the rest of this article, I'll go back to using the <code>[% ... %]</code> style of tags.</p>
+<h4>Useful Blocks and Macros</h4>
+<p>We defined a number of useful blocks and macros that expanded to useful phrases that would be used throughout the book. For example:</p>
+<p>[text]<br />
+[% TT = 'Template Toolkit';</p>
+<p>versions = {<br />
+  stable = '2.10'<br />
+  developer = '2.10a'<br />
+} %]<br />
+[/text]</p>
+<p>The first of these must have saved each of us many hours of typing time and the second gave us an easy way to keep the text up-to-date if Andy released a new version of TT while we were writing the book. A template using these variables might look like this:</p>
+<p>[text]<br />
+The current stable version of the [% TT %] is [% stable %]<br />
+[/text]</p>
+<h4>Keeping Track of Chapters</h4>
+<p>We used a slightly more complex set of variables and macros to solve the problem of keeping chapter references consistent. First we defined an array that contained details of the chapters (in the current order):</p>
+<p>[text]<br />
+Chapters = [<br />
+    {  name  = 'intro'<br />
+       title = "Introduction to the Template Toolkit"<br />
+    }<br />
+    {  name  = 'web'<br />
+       title = "A Simple Web Site"<br />
+    }<br />
+    {  name  = 'language'<br />
+       title = "The Template Language"<br />
+    }<br />
+    {  name  = 'directives'<br />
+       title = "Template Directives"<br />
+    }<br />
+    {  name  = 'filters'<br />
+       title = "Filters"<br />
+    }<br />
+    {  name  = 'plugins'<br />
+       title = "Plugins"<br />
+    }<br />
+    ... etc ...<br />
+]<br />
+[/text]</p>
+<p>Each entry in this array is a hash with two keys. The name is the name of the directory in our source tree that contains that chapter's files and the title is the human-readable name of the chapter.</p>
+<p>The next step is to convert this into a hash so that we can look up the details of a chapter when given its symbolic name.</p>
+<p>[text]<br />
+FOREACH c = Chapters;<br />
+    c.number = loop.count;<br />
+    Chapter.${c.name} = c;<br />
+END;<br />
+[/text]</p>
+<p>Notice that we are adding a new key to the hash that describes a chapter. We use the <code>loop.count</code> variable to set the chapter number. This means that we can reorder our original <code>Chapters</code> array and the chapter numbers in the <code>Chapter</code> hash will always remain accurate.</p>
+<p>Using this hash, it's now simple to create a macro that lets us reference chapters. It looks like this:</p>
+<p>[text]<br />
+MACRO chref(id) BLOCK;<br />
+    THROW chapter "invalid chapter id: $id"<br />
+      UNLESS (c = Chapter.$id);<br />
+    seen = global.chapter.$id;<br />
+    global.chapter.$id = 1;<br />
+    seen ? "Chapter $c.number"<br />
+         : "Chapter $c.number, I&lt;$c.title&gt;";<br />
+END;<br />
+[/text]</p>
+<p>The macro takes one argument, which is the id of the chapter (this is the unique name from the original array). If this chapter doesn't exist in the <code>Chapter</code> hash then the macro throws an error. If the chapter exists in the hash then the macro displays a reference to the chapter. Notice that we remember when we have seen a particular chapter (using <code>global.chapter.$id</code>) -- this is because O'Reilly's style guide says that a chapter is referenced differently the first time it is mentioned in another chapter. The first time, it is referenced as "Chapter 2, <i>A Simple Web Site</i>", and on subsequent references it is simply called "Chapter 2. "</p>
+<p>So with this mechanism in place, we can have templates that say things like this:</p>
+<p>[text]<br />
+Plugins are covered in more detail in [% chref(plugins) %].<br />
+[/text]</p>
+<p>And TT will convert that to:</p>
+<p>[text]<br />
+Plugins are covered in more detail in Chapter 6, I&lt;Plugins&gt;.<br />
+[/text]</p>
+<p>And if we subsequently reorder the book again, the chapter number will be replaced with the new correct number.</p>
+<h4>Running Example Code</h4>
+<p>The other problem I mentioned above is that of ensuring that sample code and its output remain in step. The solution to this problem is a great example of the power of TT.</p>
+<p>The macro that inserts an example piece of code looks like this:</p>
+<p>[text]<br />
+MACRO example(file, title) BLOCK;<br />
+    global.example = global.example + 1;<br />
+    INCLUDE example<br />
+      title = title or "F&lt;$file&gt;"<br />
+      id    = "$chapter.id/example/$file"<br />
+      file  = "example/$file"</p>
+<p>      n     = global.example;<br />
+    global.exref.$file = global.example;<br />
+END;<br />
+[/text]</p>
+<p>The macro takes two arguments, the name of the file containing the example code and (optionally) a title for the example. If the title is omitted then the filename is used in its place. All of the examples in a particular chapter are numbered sequentially and the <code>global.example</code> variable holds the last used value, which we increment. The macro then works out the path of the example file (the structure of our directory tree is very strict) and <code>INCLUDE</code>s a template called <code>example</code>, passing it various information about the example file. After processing the example, we store the number that is associated with this example by storing it in the hash <code>global.exref.$file</code>.</p>
+<p>The <code>example</code> template looks like this:</p>
+<p>[text]<br />
+[% IF publishing -%]=begin example [% title %]</p>
+<p>  Z&lt;[% id %]&gt;[% INSERT $file FILTER indent(4) +%]</p>
+<p>=end<br />
+[% ELSE -%]<br />
+  B&lt;Example [% n %]: [% title %]&gt;</p>
+<p>  [% INSERT $file FILTER indent(4) +%]</p>
+<p>[% END -%]<br />
+[/text]</p>
+<p>This template looks at a global flag called <code>publishing</code>, which determines if we are processing this file for submission to O'Reilly or just for our own internal use. The <code>Z&lt; ... &gt;</code> POD escape is an O'Reilly extension used to identify the destination of a link anchor (we'll see the link itself later on). Having worked out how to label the example, the template simply inserts it and indents it by four spaces.</p>
+<p>This template is used within our chapter template by adding code like <code>[% example('xpath', 'Processing XML with XPath') %]</code> to your document. That will be expanded to something like, "Example 2: Processing XML with Xpath," followed by the source of the example file, <code>xpath</code>.</p>
+<p>All of that gets the example code into that document. We now have to do two other things. We need to be able to reference the code from the text of the chapter ('As example 3 demonstrates...'), and we also need to include the results of running the code.</p>
+<p>For the first of these there is a macro called <code>exref</code>, which is shown below:</p>
+<p>[text]<br />
+MACRO exref(file) BLOCK;<br />
+    # may be a forward reference to next example<br />
+    SET n = global.example + 1<br />
+      UNLESS (n = global.exref.$file);<br />
+    INCLUDE exref<br />
+      id    = "$chapter.id/example/$file";<br />
+END;<br />
+[/text]</p>
+<p>This works in conjunction with another template, also called <code>exref</code>.</p>
+<p>[text]<br />
+[% IF publishing -%]<br />
+  A&lt;[% id %]&gt;<br />
+  [%- ELSE -%]<br />
+  example [% n %]<br />
+[%- END -%]<br />
+[/text]</p>
+<p>The clever thing about this is that you can use it <i>before</i> you have included the example code. So you can do things like:</p>
+<p>[text]<br />
+This is demonstrated in [% exref('xpath') %].</p>
+<p>[% example('xpath', 'Processing XML with XPath') %]<br />
+[/text]</p>
+<p>As long as you only look at a maximum of one example ahead, it still works. Notice that the <code>A&lt; ... &gt;</code> POD escape is another O'Reilly extension that marks a link anchor. So within the O'Reilly publishing system it's the <code>A&lt;foo&gt;</code> and the associated <code>Z&lt;foo&gt;</code> that make the link between the reference and the actual example code.</p>
+<p>The final thing we need is to be able to run the example code and insert the output into the document. For this we defined a macro called <code>output</code>.</p>
+<p>[text]<br />
+MACRO output(file) BLOCK;<br />
+    n = global.example;<br />
+    "B&lt;Output of example $n:&gt;\n\n";<br />
+    INCLUDE "example/$file" FILTER indent(4);<br />
+END;<br />
+[/text]</p>
+<p>This is pretty simple. The macro is passed the name of the example file. It assumes that this is the most recent example included in the document so it gets the example number from <code>global.example</code>. It then displays a header and <code>INCLUDE</code>s the file. Notice that the major difference between <code>example</code> and <code>output</code> is that <code>example</code> uses <code>INSERT</code> to just insert the file's contents, whereas <code>output</code> uses <code>INCLUDE</code>, which loads the file and processes it.</p>
+<p>With all of these macros and templates, we can now have example code in our document and be sure that the output we show really reflects the output that you would get by running that code. So we can put something like this in the document:</p>
+<p>[text]<br />
+The use of GET and SET is demonstrated in [% exref('get_set') %].</p>
+<p>[% example('get_set', 'GET and SET') %]</p>
+<p>[% output('get_set') %]<br />
+[/text]</p>
+<p>And that will be expanded to the following.</p>
+<p>[text]<br />
+The use of GET and SET is demonstrated in example 1.</p>
+<p>B&lt;Example 1: GET and SET&gt;</p>
+<p>[% SET foo = 'bar -%]<br />
+The variable foo is set to "[% GET foo %]".</p>
+<p>B&lt;Output of example 1:</p>
+<p>The variable foo is set to "bar".<br />
+[/text]</p>
+<p>As another bonus, all of the example code is neatly packaged away in individual files that can easily be made into a tarball for distribution from the book's web site.</p>
+<h4>Other Templates, Blocks, and Macros</h4>
+<p>Once we started creating these timesaving templates, we found a huge numbers of areas where we could make our lives easier. We had macros that inserted references to other books in a standard manner, macros for inserting figures and screenshots, as well as templates that ensured that all our chapters had the same standard structure and warned us if any of the necessary sections were missing. I'm convinced that the TT templates we wrote for the project saved us all a tremendous amount of time that would have otherwise been spent organizing and reorganizing the work of the three authors. I would really recommend a similar approach to other authors.</p>
+<p>The Template Toolkit is often seen as a tool for building web sites, but we have successfully demonstrated one more non-Web area where the Template Toolkit excels.
+</p></div>
+</div>
+

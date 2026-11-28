@@ -1,0 +1,17 @@
+---
+- author: John
+  content: Interesting that this is written in pod - any chance of the pod file as
+    a download - good examples of lots of syntax in here.
+  date: 2014-01-28 09:37:13
+  depth: 0
+  id: 24010
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I'm not sure that I still have the original Pod input files. But I'll have
+    a look and see what I can find.
+  date: 2014-01-28 09:42:23
+  depth: 1
+  id: 24011
+  parent: 24010
+  url: http://perlhacks.com/

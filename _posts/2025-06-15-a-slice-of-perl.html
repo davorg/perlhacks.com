@@ -1,0 +1,133 @@
+---
+categories:
+- Programming
+comments: true
+date: 2025-06-15 11:39:47
+layout: single
+permalink: /2025/06/a-slice-of-perl/
+render_with_liquid: false
+tags:
+- array
+- hash
+- list
+- programming
+- slice
+title: A Slice of Perl
+wordpress_comments: 4
+wordpress_id: 2326
+---
+
+<p>Earlier this week, I <a href="https://www.reddit.com/r/perl/comments/1l91s65/failed_a_perl_interview_because_the_interviewer/">read a post</a> from someone who failed a job interview because they used a <strong>hash slice</strong> in some sample code and the interviewer didn’t believe it would work.</p>
+<p>That’s not just wrong — it’s a <em>teachable moment</em>. Perl has several kinds of slices, and they’re all powerful tools for writing expressive, concise, idiomatic code. If you're not familiar with them, you're missing out on one of Perl's secret superpowers.</p>
+<p>In this post, I’ll walk through all the main types of slices in Perl — from the basics to the modern conveniences added in recent versions — using a consistent, real-world-ish example. Whether you’re new to slices or already slinging <code>%hash{...}</code> like a pro, I hope you’ll find something useful here.</p>
+<hr />
+<h2>The Scenario</h2>
+<p>Let’s imagine you’re writing code to manage employees in a company. You’ve got an array of employee names and a hash of employee details.</p>
+<pre class="lang:perl decode:true">my @employees = qw(alice bob carol dave eve);
+
+my %details = (
+  alice =&gt; 'Engineering',
+  bob   =&gt; 'Marketing',
+  carol =&gt; 'HR',
+  dave  =&gt; 'Engineering',
+  eve   =&gt; 'Sales',
+);</pre>
+<p>We’ll use these throughout to demonstrate each kind of slice.</p>
+<hr />
+<h2>1. List Slices</h2>
+<p>List slices are slices from a <em>literal list</em>. They let you pick multiple values from a list in a single operation:</p>
+<pre class="lang:perl decode:true">my @subset = (qw(alice bob carol dave eve))[1, 3];
+# @subset = ('bob', 'dave')</pre>
+<p>You can also destructure directly:</p>
+<pre class="lang:perl decode:true">my ($employee1, $employee2) = (qw(alice bob carol))[0, 2];
+# $employee1 = 'alice', $employee2 = 'carol'</pre>
+<p>Simple, readable, and no loop required.</p>
+<hr />
+<h2>2. Array Slices</h2>
+<p>Array slices are just like list slices, but from an array variable:</p>
+<pre class="lang:perl decode:true ">my @subset = @employees[0, 2, 4];
+# @subset = ('alice', 'carol', 'eve')</pre>
+<p>You can also assign <em>into</em> an array slice to update multiple elements:</p>
+<pre class="lang:perl decode:true ">@employees[1, 3] = ('beatrice', 'daniel');
+# @employees = ('alice', 'beatrice', 'carol', 'daniel', 'eve')</pre>
+<p>Handy for bulk updates without writing explicit loops.</p>
+<hr />
+<h2>3. Hash Slices</h2>
+<p>This is where some people start to raise eyebrows — but hash slices are perfectly valid Perl and incredibly useful.</p>
+<p>Let’s grab departments for a few employees:</p>
+<pre class="lang:perl decode:true ">my @departments = @details{'alice', 'carol', 'eve'};
+# @departments = ('Engineering', 'HR', 'Sales')</pre>
+<p>The <code>@</code> sigil here indicates that we’re asking for a <em>list</em> of values, even though <code>%details</code> is a hash.</p>
+<p>You can assign into a hash slice just as easily:</p>
+<pre class="lang:perl decode:true ">@details{'bob', 'carol'} = ('Support', 'Legal');</pre>
+<p>This kind of bulk update is especially useful when processing structured data or transforming API responses.</p>
+<hr />
+<h2>4. Index/Value Array Slices (Perl 5.20+)</h2>
+<p>Starting in <strong>Perl 5.20</strong>, you can use <code>%array[...]</code> to return index/value pairs — a very elegant way to extract and preserve positions in a single step.</p>
+<pre class="lang:perl decode:true">my @indexed = %employees[1, 3];
+# @indexed = (1 =&gt; 'bob', 3 =&gt; 'dave')</pre>
+<p>You get a flat list of index/value pairs. This is particularly helpful when mapping or reordering data based on array positions.</p>
+<p>You can even delete from an array this way:</p>
+<pre class="lang:perl decode:true ">my @removed = delete %employees[0, 4];
+# @removed = (0 =&gt; 'alice', 4 =&gt; 'eve')</pre>
+<p>And afterwards you'll have this:</p>
+<pre class="lang:perl decode:true"># @employees = (undef, 'bob', 'carol', 'dave', undef)</pre>
+<p>&nbsp;</p>
+<h2>5. Key/Value Hash Slices (Perl 5.20+)</h2>
+<p>The final type of slice — also added in Perl 5.20 — is the <code>%hash{...}</code> key/value slice. This returns a flat list of key/value pairs, perfect for passing to functions that expect key/value lists.</p>
+<pre class="lang:perl decode:true ">my @kv = %details{'alice', 'dave'};
+# @kv = ('alice', 'Engineering', 'dave', 'Engineering')</pre>
+<p>You can construct a new hash from this easily:</p>
+<pre class="lang:perl decode:true ">my %engineering = (%details{'alice', 'dave'});</pre>
+<p>This avoids intermediate looping and makes your code clear and declarative.</p>
+<hr />
+<h2>Summary: Five Flavours of Slice</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Syntax</th>
+<th>Returns</th>
+<th>Added in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List slice</td>
+<td><code>(list)[@indices]</code></td>
+<td>Values</td>
+<td>Ancient</td>
+</tr>
+<tr>
+<td>Array slice</td>
+<td><code>@array[@indices]</code></td>
+<td>Values</td>
+<td>Ancient</td>
+</tr>
+<tr>
+<td>Hash slice</td>
+<td><code>@hash{@keys}</code></td>
+<td>Values</td>
+<td>Ancient</td>
+</tr>
+<tr>
+<td>Index/value array slice</td>
+<td><code>%array[@indices]</code></td>
+<td>Index-value pairs</td>
+<td>Perl 5.20</td>
+</tr>
+<tr>
+<td>Key/value hash slice</td>
+<td><code>%hash{@keys}</code></td>
+<td>Key-value pairs</td>
+<td>Perl 5.20</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Final Thoughts</h2>
+<p>If someone tells you that <code>@hash{...}</code> or <code>%array[...]</code> doesn’t work — they're either out of date or mistaken. These forms are standard, powerful, and idiomatic Perl.</p>
+<p>Slices make your code cleaner, clearer, and more concise. They let you express what you want directly, without boilerplate. And yes — they’re perfectly interview-appropriate.</p>
+<p>So next time you're reaching for a loop to pluck a few values from a hash or an array, pause and ask: <em>could this be a slice?</em></p>
+<p>If the answer’s yes — go ahead and slice away.</p>
+

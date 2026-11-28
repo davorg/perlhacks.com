@@ -1,0 +1,35 @@
+---
+- author: Fred
+  content: 'Typo: [% debtor.date %] must be [% debtor.due %].'
+  date: 2014-03-17 12:38:09
+  depth: 0
+  id: 24082
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: You're absolutely right. I've fixed it now. Thanks for the correction.
+  date: 2014-03-17 12:56:42
+  depth: 1
+  id: 24083
+  parent: 24082
+  url: http://perlhacks.com/
+- author: Admin
+  content: Smashing, but I use bigger money and I need the format to include two digits
+    to the right of the number, but also a thousands separator according to the locale.
+    Where can I find detailed information on the Format plugin so I can learn how
+    to create "money" to properly handle larger sums of money. Thank you.
+  date: 2020-12-08 13:29:53
+  depth: 0
+  id: 52507
+  parent: 0
+  url: http://imd-one.ca
+- author: Dave Cross
+  content: "All of the standard filters are documented at https://metacpan.org/pod/distribution/Template-Toolkit/lib/Template/Manual/Filters.pod\r\n\r\nBut
+    I'm not sure that the format filter is powerful enough for what you want to do.
+    You might need to write a \"money()\" subroutine in your Perl code which does
+    all the clever formatting and then call that from the template."
+  date: 2020-12-10 14:30:48
+  depth: 1
+  id: 52508
+  parent: 52507
+  url: http:////perlhacks.com/

@@ -1,0 +1,42 @@
+---
+- author: Adam Taylor
+  content: "I fully understand why you chose WordPress. I've made multiple blogs and
+    websites using WordPress - it's just so easy for all the reasons you've mentioned.
+    And I've used GitHub pages/Jekyll - also fairly easy.\r\n\r\nI haven't seen any
+    compelling reason to use a Perl alternative. Agreeing with the \"right tool for
+    the job\" philosophy, one would have to conclude that there is no better tool
+    written in Perl for simple blogs and CMS-powered websites.\r\n\r\nAnd we haven't
+    even mentioned hosting..."
+  date: 2013-08-15 09:37:12
+  depth: 0
+  id: 23406
+  parent: 0
+  url: http://ajct.info
+- author: schiffbruechige
+  content: "I didn't see the talk and I hope there's a video.. From your mention though
+    it sounds a little like he'as asking the wrong question. IMO it's not \"why don't
+    some of our sites run on Perl-based software\", but \"Why aren't people wrting
+    wordpress-kill clones in Perl?\"\r\n\r\nEven better would be though, instead of
+    mourning where it seems PHP is well ahead, pointing out areas Perl is more used
+    and listing those. Competing on covered ground is daft, better to solve soething
+    new. (No, I don't know what it is..)"
+  date: 2013-08-22 09:01:55
+  depth: 0
+  id: 23418
+  parent: 0
+  url: ''
+- author: Michael Baas
+  content: blosxom!
+  date: 2016-07-10 01:29:14
+  depth: 0
+  id: 51691
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: If I was going to go down a Blosxom-like route, then it would almost certainly
+    be Jekyll on Github pages. But that does nothing to address my second point.
+  date: 2016-07-10 06:40:10
+  depth: 1
+  id: 51692
+  parent: 51691
+  url: http://perlhacks.com/

@@ -1,0 +1,48 @@
+---
+- author: Denny
+  content: "\"Since use.perl closed down, the Perl community hasn’t really had a centralised
+    site for that.\"\r\n\r\n:-(\r\n\r\nThat's what we built Perl Is Alive for (ages
+    ago - back when use.perl was still running but was embarrassingly 90s in appearance,
+    and pudge refused to discuss improving its looks).\r\n\r\nI imagine you'll get
+    more attention though."
+  date: 2011-03-17 14:34:26
+  depth: 0
+  id: 2521
+  parent: 0
+  url: http://denny.me
+- author: Dave Cross
+  content: Yeah, I don't know why Perl is Alive never really caught on. But I'm hoping
+    Perl News will get some more traction.
+  date: 2011-03-17 15:14:58
+  depth: 1
+  id: 2522
+  parent: 2521
+  url: http://dave.org.uk/
+- author: Juan Natera
+  content: Why not use a Perl application instead of WordPress, it's kind of ironic.
+    Movable Type / Open Melody are very viable alternatives.
+  date: 2011-03-17 15:52:24
+  depth: 0
+  id: 2523
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "For exactly the same reasons that I moved <a href=\"http://perlhacks.com/2010/10/wordpress/\"
+    rel=\"nofollow\">this blog</a> from Movable Type to WordPress several months ago.\r\n\r\nMT
+    and Melody might be viable options, but they just don't have the ecosystem that
+    WordPress does. I was tired of finding interesting plugins that hadn't been upgraded
+    to the latest version of MT or upgrading MT to find that everything broke.\r\n\r\nWith
+    WordPress, everything just works."
+  date: 2011-03-17 15:58:11
+  depth: 1
+  id: 2524
+  parent: 2523
+  url: http://dave.org.uk/
+- author: Mike Doherty
+  content: Looks like I'm not the only bastard that needs his software to be worth
+    using :D http://hashbang.ca/11/omg-is-that-wordpress
+  date: 2011-03-18 01:34:24
+  depth: 0
+  id: 2526
+  parent: 0
+  url: http://hashbang.ca

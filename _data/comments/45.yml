@@ -1,0 +1,47 @@
+---
+- author: sigzero.myopenid.com
+  content: |
+    Where I bang my head is Fedora has a ton of Perl modules but RHEL has a scant few. It is maddening sometimes.
+    Is there a process by which we can get Red Hat to move modules into the server realm as well?
+  date: 2010-02-08 23:11:21
+  depth: 0
+  id: 107
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    I find Centos (and, therefore, RHEL) unusable without additional repos. I use the <a href="http://fedoraproject.org/wiki/EPEL" rel="nofollow">EPEL</a> which repackages Fedora RPMs for RHEL and its clones. I also find <a href="http://rpmrepo.org/RPMforge" rel="nofollow">RPMForge</a> useful, and there's also my own <a href="http://rpm.mag-sol.com/" rel="nofollow">repo</a>.
+  date: 2010-02-09 06:55:52
+  depth: 0
+  id: 108
+  parent: 0
+  url: ''
+- author: Perl Hacks
+  content: |
+    <strong>META.yml and Building RPMs</strong>
+
+    An email has flooded in. It was in response to my piece about Building RPMs from CPAN Distributions and it was from Andreas Koenig. Andreas runs PAUSE, which is the service CPAN authors use to upload stuff to CPAN, so...
+  date: 2010-02-10 13:57:13
+  depth: 0
+  id: 110
+  parent: 0
+  url: http://perlhacks.com/2010/02/metayml-and-building-rpms.php
+- author: n3npq.jbj
+  content: |
+    The problem is that META.yml exists *only* for CPAN modules. RPM needs a general means to identify dependencies for all *.pl scripts. Hence the rather clunky means of using *RE's applied to *.pl (and all #!/usr/bin/perl) scripts.
+    But if all you wish is full control of deps in CPAN modules, disabling %__perl_requires and %__perl_provides and using META.yml to generate CPAN *.spec files will most definitely "work". Just insufficiently general.
+  date: 2010-02-14 14:42:12
+  depth: 0
+  id: 109
+  parent: 0
+  url: ''
+- author: Johann
+  content: "&gt;n3npq.jbj\r\n\r\nI don't understand why you have to identify dependencies
+    for all *.pl scripts to create RPMs.  Fedora / CentOS packagers are building RPMs
+    for Perl modules, all of which are CPAN modules.  Some CPAN modules may contain
+    *.pl scripts, but Perl developers won't be importing those scripts."
+  date: 2013-01-31 16:34:02
+  depth: 1
+  id: 7247
+  parent: 109
+  url: ''

@@ -1,0 +1,124 @@
+---
+categories:
+- Web
+date: 2025-01-26 16:36:17
+layout: single
+permalink: /2025/01/proposed-perl-changes/
+render_with_liquid: false
+tags:
+- github actions
+- github pages
+- perl 5 porters
+- perl steering council
+- ppcs
+- proposed perl changes
+title: Proposed Perl Changes
+wordpress_id: 2279
+---
+
+<blockquote><p>Many thanks to Dave Cross for providing an initial implementation of a PPC index page.</p>
+<p style="text-align: right;">- <a href="https://blogs.perl.org/users/psc/2025/01/this-week-in-psc-177-2025-01-23.html">Perl Steering Council meeting #177</a></p>
+</blockquote>
+<p>Maybe I should explain that in a little more detail. There's a lot of detail, so it will take a couple of blog posts.</p>
+<p>About two weeks ago, I got a message on Slack from Phillippe Bruhat, a member of the Perl Steering Council. He asked if I would have time to look into building a simple static site based on <a href="https://github.com/Perl/PPCs">the GitHub repo that stores the PPCs</a> that are driving a lot of Perl's development. The PSC thought that reading these important documents on a GitHub page wasn't a great user experience and that turning it into a website might lead to more people reading the proposals and, hence, getting involved in discussions about them.</p>
+<p>I guess they had thought of me as I've written a bit about GitHub Pages and GitHub Actions over the last few years and these were exactly the technologies that would be useful in this project. In fact, I have already created a website that fulfills a similar role for the <a href="https://psc.perlhacks.com/">PSC meeting minutes</a> - and I know they know about that site because they've been <a href="https://github.com/PerlToolsTeam/psc/commit/657ec9c91da6932fbc0c08873070cf0a1e68b274">maintaining it themselves</a> for several months.</p>
+<p>I was about to start working with a new client, but I had a spare day, so I said I'd be happy to help. And the following day, I set to work.</p>
+<p><strong>Reviewing the situation</strong></p>
+<p>I started by looking at what was in the repo.</p>
+<ul>
+<li><a href="https://github.com/Perl/PPCs/blob/main/README.md">A README file</a></li>
+<li><a href="https://github.com/Perl/PPCs/tree/main/ppcs">The PPCs themselves</a></li>
+<li><a href="https://github.com/Perl/PPCs/tree/main/docs">A few other pages of documentation</a></li>
+</ul>
+<p>All of these documents were in Markdown format. The PPCs seemed to have a pretty standardised format.</p>
+<p><strong>Setting a target</strong></p>
+<p>Next, I listed what would be essential parts of the new site.</p>
+<ul>
+<li>An index page containing a list of the PPCs - which links to a page for each of the PPCs</li>
+<li>The PPCs, converted to HTML</li>
+<li>The other documents, also converted to HTML</li>
+<li>The site should be automatically rebuilt whenever a change is made to any of the input files</li>
+</ul>
+<p>This is exactly the kind of use case that a combination of <a href="https://pages.github.com/">GitHub Pages</a> and <a href="https://github.com/features/actions">GitHub Actions</a> is perfect for. Perhaps it's worth briefly describing what those two GitHub features are.</p>
+<p><strong>Introducing GitHub Pages</strong></p>
+<p>GitHub Pages is a way to run a website from a GitHub repo. The feature was initially introduced to make it easy to run a project website alongside your GitHub repo - with the files that make up the website being stored in the same repo as the rest of your code. But, as often happens with useful features, people have been using the feature for all sorts of websites. The only real restriction is that it only supports static sites - you cannot use GitHub's servers to run any kind of back-end processing.</p>
+<p>The simplest way to run a GitHub Pages website is to construct it manually, put the HTML, CSS and other files into a directory inside your repo called <tt>/docs</tt>, commit those files and go to the "Settings -&gt; Pages" settings for your repo to turn on Pages for the repo. Within minutes your site will appear at the address <tt>USERNAME.github.repo/REPONAME</tt>. Almost no-one uses that approach.</p>
+<p>The most common approach is to use a <a href="https://en.wikipedia.org/wiki/Static_site_generator">static site builder</a> to build your website. The most popular is <a href="https://jekyllrb.com/">Jekyll</a> - which is baked into the GitHub Pages build/deploy cycle. You edit Markdown files and some config files. Then each time you commit a change to the repo, GitHub will automatically run Jekyll over your input files, generate your website and deploy that to its web servers. We're not going to do that.</p>
+<p>We'll use the approach I've used for many GitHub Pages sites. We'll use GitHub Actions to do the equivalent of the "running Jekyll over your input files to generate your website" step. This gives us more flexibility and, in particular, allows us to generate the website using Perl.</p>
+<p><strong>Introducing GitHub Actions</strong></p>
+<p>GitHub Actions is another feature that was introduced with one use case in mind but which has expanded to be used for an incredible range of ideas. It was originally intended for CI/CD - a replacement for systems like <a href="https://www.jenkins.io/">Jenkins</a> or <a href="https://www.travis-ci.com/">Travis CI</a> - but that only accounts for about half of the things I use it for.</p>
+<p>A GitHub Actions run starts in response to various triggers. You can then run pretty much any code you want on a virtual machine, generating useful reports, updating databases, releasing code or (as in this case) generating a website.</p>
+<p>GitHub Actions is a huge subject (luckily, <a href="https://actions.davecross.co.uk/">there's a book</a>!) We're only going to touch on one particular way of using it. Our workflow will be:</p>
+<ul>
+<li>Wait for a commit to the repo</li>
+<li>Then regenerate the website</li>
+<li>And publish it to the GitHub Pages web servers</li>
+</ul>
+<p><strong>Making a start</strong></p>
+<p>Let's make a start on creating a GitHub Actions workflow to deal with this. Workflows are defined in YAML files that live in the <tt>.github/workflows</tt> directory in our repo. So I created the relevant directories and a file called <tt>buildsite.yml</tt>.</p>
+<p>There will be various sections in this file. We'll start simply by defining a name for this workflow:</p>
+<pre class="lang:yaml decode:true ">name: Generate website</pre>
+<p>The next section tells GitHub when to trigger this workflow. We want to run it when a commit is pushed to the "main" branch. We'll also add the "workflow_dispatch" trigger, which allows us to manually trigger the workflow - it adds a button to the workflow's page inside the repo:</p>
+<pre class="lang:yaml decode:true">on:
+  push:
+    branches: 'main'
+  workflow_dispatch:</pre>
+<p>The main part of the workflow definition is the next section - the one that defines the jobs and the individual steps within them. The start of that section looks like this:</p>
+<pre class="lang:yaml decode:true ">jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: perl:latest
+
+    steps:
+    - name: Perl version
+      run: perl -v
+
+    - name: Checkout
+      uses: actions/checkout@v4</pre>
+<p>The "build" there is the name of the first job. You can name jobs anything you like - well anything that can be the name of a valid YAML key. We then define the working environment for this job - we're using a Ubuntu virtual machine and on that, we're going to download and run the latest Perl container from the Docker Hub.</p>
+<p>The first step isn't strictly necessary, but I like to have a simple but useful step to ensure that everything is working. This one just prints the Perl version to the workflow log. The second step is one you'll see in just about every GitHub Actions workflow. It uses a standard, prepackaged library (called an "action") to clone the repo to the container.</p>
+<p>The rest of this job will make much more sense once I've described the actual build process in my next post. But here it is for completeness:</p>
+<pre class="lang:yaml decode:true">    - name: Install pandoc and cpanm
+      run: apt-get update &amp;&amp; apt-get install -y pandoc cpanminus
+
+    - name: Install modules
+      run: |
+        cpanm --installdeps --notest .
+
+    - name: Get repo name into environment
+      run: |
+        echo "REPO_NAME=${GITHUB_REPOSITORY#$GITHUB_REPOSITORY_OWNER/}" &gt;&gt; $GITHUB_ENV
+
+    - name: Create pages
+      env:
+        PERL5LIB: lib
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        mkdir -p web
+        perl bin/build $REPO_NAME
+
+    - name: Update pages artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: web/</pre>
+<p>Most of the magic (and all of the Perl - for those of you who were wondering) happens in the "Create pages" step. If you can't wait until the next post, you can find <a href="https://github.com/davorg/PPCs/blob/main/bin/build">the build program</a> and <a href="https://github.com/davorg/PPCs/blob/main/lib/PPC.pm">the class it uses</a> in the repo.</p>
+<p>But for now, let's skim over that and look at the final step in this job. That uses another pre-packaged action to build an artifact (which is just a tarball) which the next job will deploy to the GitHub Pages web server. You can pass it the name of a directory and it will build the artifact from that directory. So you can see that we'll be building the web pages in the <tt>web/</tt> directory.</p>
+<p>The second (and final) job is the one that actually carries out the deployment. It looks like this:</p>
+<pre class="lang:yaml decode:true">  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4</pre>
+<p>It uses another standard, pre-packaged action and most of the code here is configuration. One interesting line is the "need" key. That tells the workflow engine that the "build" job needs to have completed successfully before this job can be run.</p>
+<p>But once it has run, the contents of our <tt>web/</tt> directory will be on the GitHub Pages web server and available for our adoring public to read.</p>
+<p>All that is left is for us to write the steps that will generate the website. And that is what we'll be covering in my next post.</p>
+<p>Oh, and if you want to preview the site itself, it's at <a href="https://davorg.dev/PPCs/">https://davorg.dev/PPCs/</a> and there's <a href="https://github.com/Perl/PPCs/pull/67">an active pull request</a> to merge it into the main repo.</p>
+

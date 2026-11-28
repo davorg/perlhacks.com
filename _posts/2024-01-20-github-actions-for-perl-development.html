@@ -1,0 +1,60 @@
+---
+categories:
+- Programming
+comments: true
+date: 2024-01-20 14:14:42
+layout: single
+permalink: /2024/01/github-actions-for-perl-development/
+render_with_liquid: false
+tags:
+- cd
+- ci
+- github
+- github actions
+- perl
+title: GitHub Actions for Perl Development
+wordpress_comments: 1
+wordpress_id: 2125
+---
+
+<p>You might remember that I've been taking an interest in <a href="https://github.com/features/actions">GitHub Actions</a> for the last year or so (I even <a href="https://actions.davecross.co.uk/">wrote a book on the subject</a>). And at the Perl Conference in Toronto last summer I gave a talk called "GitHub Actions for Perl Development" (here are <a href="https://docs.google.com/presentation/d/e/2PACX-1vT_vwCseMJ_csjJjE79d09ADAE_fuAs59VSlSVY5Fwb-aDfEOpB4hi3-mS3vVX5kjbZzqTGJ4C-DSz7/pub?start=false&amp;loop=false&amp;delayms=3000">the slides</a> and <a href="https://www.youtube.com/watch?v=ol_Qk31v17g">the video</a>).</p>
+<p>During that talk, I mentioned a project I was working on to produce a set of reusable workflows that would make it easier for anyone to start using GitHub Actions in their Perl development. Although (as I said in the talk) things were moving pretty quickly on the project at the time, once I got back to London, several other things became more important and work on this project pretty much stalled. But over the last couple of weeks, I've returned to this project and I've finally got some of the workflows into a state where I've been using them successfully in my GitHub repos and I think they're now ready for you to start using them in yours. There are three workflows that I'd like you to try:</p>
+<ul>
+<li><a href="https://github.com/PerlToolsTeam/github_workflows/blob/main/.github/workflows/cpan-test.yml"><strong>cpan_test:</strong></a> This runs your test suite and reports on the results</li>
+<li><strong><a href="https://github.com/PerlToolsTeam/github_workflows/blob/main/.github/workflows/cpan-coverage.yml">cpan_coverage:</a></strong> This calculates the coverage of your test suite and reports the results. It also uploads the results to <a href="https://coveralls.io/">coveralls.io</a></li>
+<li><a href="https://github.com/PerlToolsTeam/github_workflows/blob/main/.github/workflows/cpan-perlcritic.yml"><strong>cpan_perlcritic:</strong></a> This runs perlcritic over your code and reports on the results</li>
+</ul>
+<p>And using these workflows in your GitHub repos is as simple as creating a new file in the <tt>.github/workflows</tt> directory which contains something like this:</p>
+<pre class="lang:yaml decode:true">name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: PerlToolsTeam/github_workflows/.github/workflows/cpan-test.yml@main
+
+  coverage:
+    uses: PerlToolsTeam/github_workflows/.github/workflows/cpan-coverage.yml@main
+
+  perlcritic:
+    uses: PerlToolsTeam/github_workflows/.github/workflows/cpan-perlcritic.yml@main</pre>
+<p>There are a couple of parameters you can use to change the behaviour of these workflows. In the Toronto talk, I introduced the idea of a matrix of tests, where you can test against three operating systems (Linux, MacOS and Windows) and a list of Perl versions. By default, the cpan-test workflow uses all three operating systems and all production versions of Perl from 5.24 to 5.38. But you can change that by using the <tt>perl_version</tt> and <tt>os</tt> parameters. For example, if you only wanted to test on Ubuntu, using the most recent two versions of Perl, you could use this:</p>
+<pre class="lang:yaml decode:true ">build:
+  uses: PerlToolsTeam/github_workflows/.github/workflows/cpan-test.yml@main
+  with:
+    perl_version: "['5.36', '5.38']"
+    os: "['ubuntu']"</pre>
+<p>Annoyingly, the parameters to a reusable workflow can only be a single scalar value. That's why we have to use a JSON-encoded string representing an array of values. Maybe this will get better in the future.</p>
+<p>The cpan-perlcritic workflow also has a parameter. You can use level to change the level that perlcritic runs at. The default is 5 (the gentlest level) but if you were feeling particularly masochistic, you could do this:</p>
+<pre class="lang:yaml decode:true ">  perlcritic:
+    uses: PerlToolsTeam/github_workflows/.github/workflows/cpan-perlcritic.yml@main
+    with:
+      level: 1</pre>
+<p>The workflows are, of course, <a href="https://github.com/PerlToolsTeam/github_workflows">available on GitHub</a>. It would be great to have some people trying them out and reporting back on their experiences. <a href="https://github.com/PerlToolsTeam/github_workflows/issues">Raising issues</a> and <a href="https://github.com/PerlToolsTeam/github_workflows/pulls">sending pull requests</a> is very much encouraged.</p>
+<p>Please let me know how you get on with them.</p>
+

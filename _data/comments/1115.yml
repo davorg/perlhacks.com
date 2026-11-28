@@ -1,0 +1,18 @@
+---
+- author: Rick Bychowski
+  content: "Gabor Szabo's Perl courses are _impossible_ to find on the site, so I'll
+    link to them here:\r\n\r\nhttps://www.udemy.com/beginner-perl-maven/\r\nhttps://www.udemy.com/beginner-perl-maven-part-2/\r\nhttps://www.udemy.com/advanced-perl-maven/\r\n\r\nMuch
+    of the material has recently been published on his Perl Maven website."
+  date: 2015-09-06 04:05:45
+  depth: 0
+  id: 48514
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Yes, it's strange how Udemy's search doesn't find those courses. The only
+    three Perl courses that you get when searching for "Perl" are really pretty bad.
+  date: 2015-09-06 15:02:17
+  depth: 1
+  id: 48534
+  parent: 48514
+  url: http://perlhacks.com/

@@ -1,0 +1,158 @@
+---
+- author: robin.smidsrod
+  content: |
+    I've been trying to put down some ideas of mine about a publishing system written in Perl that is both flexible and user-friendly. Drupal's clear separation of concerns and easy installation method was something that I wanted to keep, but implemented in perl instead of PHP.
+    More feedback is certainly wanted. Please contribute to the brainstorming over at <a href="http://github.com/robinsmidsrod/unnamed-perl-cms-project" rel="nofollow">http://github.com/robinsmidsrod/unnamed-perl-cms-project</a> or join #perlcms on irc.perl.org if you have some thoughts to add.
+  date: 2009-09-30 14:42:07
+  depth: 0
+  id: 50
+  parent: 0
+  url: ''
+- author: Snarkout
+  content: |
+    [full disclosure: I work for Six Apart, but I am speaking solely for myself.]
+    Dave, did you look at any of the CMS-qua-CMS solutions that come to mind, like Bricolage or Krang, both of which are mature products? Or Spine, which I confess I don't know anything about?
+  date: 2009-09-30 15:50:51
+  depth: 0
+  id: 51
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    I pretty much dismissed Bricolage based on demos that I saw of it many years ago. At that time it seemed far more complex to use than Drupal is now. It's possible that's changed in the intervening  years. Perhaps I'm being unfair on it and should give it another look.
+    I had heard of Krang, but seem to have forgotten about it. I hadn't heard of Spine. I'll take a look at them both.
+    In your opinion, do any of these suggestions approach the ease of a) installation, b) configuration and c) use of products like Drupal and Wordpress?
+  date: 2009-09-30 16:29:31
+  depth: 0
+  id: 52
+  parent: 0
+  url: ''
+- author: https://me.yahoo.com/a/hvt1AYpty9Y0.sv1OUKmwEvqq4GCOA--#3d381
+  content: |
+    you should as well check webgui (http://www.webgui.org/).
+    installation is not that simple, but the system is relatively easy to use for users and has many features.
+  date: 2009-09-30 16:46:34
+  depth: 0
+  id: 53
+  parent: 0
+  url: ''
+- author: jnareb
+  content: |
+    What about <a href="http://ikiwiki.info" rel="nofollow">ikiwiki</a>?  Although it is not CMS, it can be used for wikis and blogs, etc.
+  date: 2009-09-30 17:44:09
+  depth: 0
+  id: 54
+  parent: 0
+  url: ''
+- author: kiffin.gish
+  content: |
+    My experience is that nothing beats Perl when it comes to building web-based applications.  Have a look at Catalyst and you'll quickly understand what I'm talking about. However, Perl is definitely not for the light-hearted. Do you want the average Joe creating a high performing scalable web application using Drupal, Joomla or whatever? I do not think so, I'll stay with good old Perl, thank you.
+  date: 2009-09-30 17:49:07
+  depth: 0
+  id: 55
+  parent: 0
+  url: ''
+- author: Snarkout
+  content: |
+    Kiffin, I don't think Dave wants to <i>build</i> a CMS.
+    I don't have any experience with Krang, and I honestly don't know anything at all about Spine. Both Bricolage and Krang were designed to run periodical-type websites, IIRC (Bricolage for Salon.com, Krang for <i>Motortrend</i>), so they may not be as flexible for general CMS purposes as you want. (WebGUI might be a possibility there!) Like Movable Type, Bricolage builds static pages, which has its upsides and downsides.
+    I haven't used Bricolage since evaluating it in 2006 for a project, so I can't speak to the current state of its UI.
+  date: 2009-09-30 18:07:09
+  depth: 0
+  id: 56
+  parent: 0
+  url: ''
+- author: pshangov.myopenid.com
+  content: |
+    Shameless plug: I just recently released <a href="http://search.cpan.org/dist/Miril" rel="nofollow">Miril</a>.  I wrote it specifically because I found Drupal too cumbersome for most of the tasks I needed, and Bricolage and Krang - too difficult to install. Here are <a href="http://mechanicalrevolution.com/blog/miril_screenshots.html" rel="nofollow">some screenshots</a>.
+  date: 2009-09-30 18:09:15
+  depth: 0
+  id: 57
+  parent: 0
+  url: ''
+- author: phillipadsmith.myopenid.com
+  content: |
+    Regarding Bricolage, you can keep on top of the project's activity -- and there is lots -- via the quarterly newsletters (that I write) <a href="http://www.bricolagecms.org/news/" rel="nofollow">here</a>.
+    However, a comparison of Bricolage to most of the above-mentioned content-management systems is a bit apples and oranges. Wordpress and Movabe Type (until recently) and Melody, are primarily used for blogs. Drupal, though used for a wide-variety of things, also has its roots in blogging and -- at times -- that shows though.
+    Bricolage is best suited to building large sites that require a way for non-technical users to create complex documents. Movable Type, Wordpress, and Drupal have only (comparatively) recently added "custom fields" and "content types" to accommodate these requirements. Bricolage is definitely not well suited to be (primarily) a blog (though several sites do use it as such).
+    And, typically, Bricolage requires far more experience to install. Though, there are <a href="http://www.bricolagecms.org/news/" rel="nofollow">VMware images</a> for those folks that want to give it a try first. And, these days, the installation is possible in about 30 minutes on a Debian server just by following the instructions.
+    If you'd like to see the (AJAX-ified) state of the current Bricolage UI, you can find a short screencast <a href="http://vimeo.com/4968802" rel="nofollow">here</a>.
+    Hope that helps.
+    Phillip.
+  date: 2009-09-30 18:50:46
+  depth: 0
+  id: 58
+  parent: 0
+  url: ''
+- author: pdonelan.myopenid.com
+  content: |
+    <i>Is it ok that we're in danger of losing the low-end web CMS market to PHP systems?</i>
+    Dude we lost it years ago!
+    I use Wordpress for small sites that run on shared hosting, and WebGUI for anything bigger.
+    --patspam.com
+  date: 2009-10-01 00:46:15
+  depth: 0
+  id: 59
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    Kiffin,
+    I've already <a href="http://perlhacks.com/2009/09/the-definitive-guide-to-catalyst.php" rel="nofollow">looked at Catalyst</a>, thanks :-)
+    I'm also well aware of the power of Perl and how well-suited it is for building web applications. My question was more about the applications that had already been built. I wanted to know why Drupal and Wordpress seemed to have the market sown up with no competition from a Perl-based system.
+    From other comments it appears that suitable Perl-based applications may well exist. Which means that we're back to that old problem of marketing.
+  date: 2009-10-01 13:42:01
+  depth: 0
+  id: 60
+  parent: 0
+  url: ''
+- author: ed.pratomo
+  content: |
+    CMS for end users? oracle apex is at the top of my list. a bootstrapped CMS - apex itself is created on apex - bundled with oracle database products.
+  date: 2009-10-01 15:21:57
+  depth: 0
+  id: 61
+  parent: 0
+  url: ''
+- author: lathos
+  content: |
+    Yeah, what they said, we lost it years ago. For low-end CMS stuff, there's nothing that beats Drupal; certainly nothing that compares to it in Perl, in terms of flexibility and ease of use. I shifted my own site over to it a while back because I got tired of maintaining my own software.
+  date: 2009-10-02 07:57:11
+  depth: 0
+  id: 62
+  parent: 0
+  url: ''
+- author: Bill Rose
+  content: |-
+    Right, well the next job in the <b>Perl Renaissance</b> is to get it back! Find some easy-to-install, easy-to-use software. Make it great. And <b>Perl <i>shall</i> rise again!</b>
+
+    So is the answer ShinyCMS, EasyCMS2, WebsiteInABox, MojoMojo or something else?
+
+    Or all of the above?
+  date: 2013-02-22 12:56:03
+  depth: 1
+  id: 7538
+  parent: 62
+  url: ''
+- author: dandv
+  content: |
+    I've also been looking for an open-sourced CMS built with Perl, preferably on top of a modern MVC framework, that I could easily extend, but which would be already built and solid. It was easy to choose <a href="http://en.wikipedia.org/wiki/MojoMojo" rel="nofollow">MojoMojo</a>:
+    <ul><li>built on top of Catalyst, and easy to extend. Adding a formatter to transform {{cpan My::Module}} into a link to search.cpan.org/perldoc?My::Module takes only a few lines of code
+    <li>it's a wiki with a powerful permissions system. This makes it serve as a CMS (no public editing), wiki (public editing, anonymous (w CAPTCHA) or with registration just like any other wiki), or blog (by adding a comment widget - see <a href="http://wiki.dandascalescu.com/essays/english-universal-language" rel="nofollow">example</a>)
+    <li>live preview. The markup that you type (Textile or Markdown) is instantly rendered as it will be displayed to the end user. This simple feature has become so addictive that I write stuff in MojoMojo just so that I can see what it looks like, live.
+    </li></li></li></ul>
+    <a href="http://mojomojo.org" rel="nofollow"><a href="http://mojomojo.org" rel="nofollow">http://mojomojo.org</a></a>
+  date: 2009-10-08 22:37:35
+  depth: 0
+  id: 63
+  parent: 0
+  url: ''
+- author: Bill Rose
+  content: Why is MojoMojo called that? That makes it sound like it's build on top
+    of Mojolicious instead of Catalyst. As I understood it, Mojolicious and Catalyst
+    are unrelated endeavours. Is this correct?
+  date: 2013-02-22 12:57:34
+  depth: 0
+  id: 7539
+  parent: 0
+  url: ''

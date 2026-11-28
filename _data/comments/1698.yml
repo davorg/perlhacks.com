@@ -1,0 +1,28 @@
+---
+- author: Ron Savage
+  content: "Hi Dave\r\n\r\nLooks good! Is there a way for you to activate horizontal
+    scroll in this article, so we can see 'Prince George of Cambridge'?\r\n\r\nAnd,
+    clicking g+ just hangs. I clicked Cancel, so I'm hoping this post gets thru.\r\n\r\nCheers\r\nRon"
+  date: 2017-08-21 03:56:57
+  depth: 0
+  id: 52282
+  parent: 0
+  url: http://savage.net.au
+- author: Dave Cross
+  content: "Hi Ron,\r\n\r\nThere's no more image to scroll to. You're seeing the whole
+    thing. Because I start writing the text at the left of the rectangle, names get
+    clipped if the person's life-span isn't long enough.\r\n\r\nThe solution is to
+    spot when it's going to happen and right-justify the text in those cases. But
+    I haven't done that yet."
+  date: 2017-08-21 06:02:55
+  depth: 1
+  id: 52283
+  parent: 52282
+  url: http://perlhacks.com/
+- author: Ron Savage
+  content: Sorry. I misunderstood.
+  date: 2017-08-21 06:10:59
+  depth: 0
+  id: 52284
+  parent: 0
+  url: http://savage.net.au

@@ -1,0 +1,154 @@
+---
+categories:
+- Perl
+comments: true
+date: 2025-11-30 15:50:59
+layout: single
+permalink: /2025/11/dotcom-survivor-syndrome-how-perls-early-success-created-the-seeds-of-its-downfall/
+render_with_liquid: false
+tags:
+- developer bias
+- dotcom
+- survivor syndrome
+- web development
+title: Dotcom Survivor Syndrome – How Perl’s Early Success Created the Seeds of Its
+  Downfall
+wordpress_comments: 5
+wordpress_id: 2368
+---
+
+<p data-start="403" data-end="642">If you were building web applications during the first dot-com boom, chances are you wrote Perl. And if you're now a CTO, tech lead, or senior architect, you may instinctively steer teams away from it—even if you can’t quite explain why.</p>
+<p data-start="644" data-end="894">This reflexive aversion isn’t just a preference. It’s what I call <strong data-start="710" data-end="743">Dotcom Survivor Syndrome</strong>: a long-standing bias formed by the messy, experimental, high-pressure environment of the early web, where Perl was both a lifeline and a liability.</p>
+<p data-start="896" data-end="1111">Perl wasn’t the problem. The conditions under which we used it were. And unfortunately, those conditions, combined with a separate, prolonged misstep over versioning, continue to distort Perl’s reputation to this day.</p>
+<hr data-start="1113" data-end="1116" />
+<h2 data-start="1118" data-end="1177"><strong data-start="1121" data-end="1175">The Glory Days: Perl at the Heart of the Early Web</strong></h2>
+<p data-start="1179" data-end="1237">In the mid- to late-1990s, Perl was the web’s duct tape.</p>
+<ul data-start="1238" data-end="1435">
+<li data-start="1238" data-end="1283">
+<p data-start="1240" data-end="1283">It powered CGI scripts on Apache servers.</p>
+</li>
+<li data-start="1284" data-end="1338">
+<p data-start="1286" data-end="1338">It automated deployments before DevOps had a name.</p>
+</li>
+<li data-start="1339" data-end="1435">
+<p data-start="1341" data-end="1435">It parsed logs, scraped data, processed form input, and glued together whatever needed glueing.</p>
+</li>
+</ul>
+<p data-start="1437" data-end="1614"><strong data-start="1437" data-end="1447">Perl 5</strong>, released in 1994, introduced real structure: references, modules, and the birth of <strong data-start="1532" data-end="1540">CPAN</strong>, which became one of the most effective software ecosystems in the world.</p>
+<p data-start="1616" data-end="1694">Perl wasn’t just part of the early web—it was <strong data-start="1662" data-end="1693">instrumental in creating it</strong>.</p>
+<hr data-start="1696" data-end="1699" />
+<h2 data-start="1701" data-end="1764"><strong data-start="1704" data-end="1762">The Dotcom Boom: Shipping Fast and Breaking Everything</strong></h2>
+<p data-start="1766" data-end="1876">To understand the long shadow Perl casts, you have to understand the speed and pressure of the dot-com boom.</p>
+<p data-start="1878" data-end="1961">We weren’t just building websites.<br data-start="1912" data-end="1915" />We were inventing <strong data-start="1933" data-end="1940">how</strong> to build websites.</p>
+<p data-start="1963" data-end="2090">Best practices? Mostly unwritten.<br data-start="1996" data-end="1999" />Frameworks? Few existed.<br data-start="2023" data-end="2026" />Code reviews? Uncommon.<br data-start="2049" data-end="2052" />Continuous integration? Still a dream.</p>
+<p data-start="2092" data-end="2228">The pace was frantic. You built something overnight, demoed it in the morning, and deployed it that afternoon. And Perl let you do that.</p>
+<p data-start="2230" data-end="2403">But that same flexibility—its greatest strength—became its greatest weakness in that environment. With deadlines looming and scalability an afterthought, we ended up with:</p>
+<ul data-start="2404" data-end="2603">
+<li data-start="2404" data-end="2454">
+<p data-start="2406" data-end="2454">Thousands of lines of unstructured CGI scripts</p>
+</li>
+<li data-start="2455" data-end="2480">
+<p data-start="2457" data-end="2480">Minimal documentation</p>
+</li>
+<li data-start="2481" data-end="2512">
+<p data-start="2483" data-end="2512">Global variables everywhere</p>
+</li>
+<li data-start="2513" data-end="2554">
+<p data-start="2515" data-end="2554">Inline HTML mixed with business logic</p>
+</li>
+<li data-start="2555" data-end="2603">
+<p data-start="2557" data-end="2603">Security holes you could drive a truck through</p>
+</li>
+</ul>
+<p data-start="2605" data-end="2845">When the crash came, these codebases didn’t age gracefully. The people who inherited them, often the same people who now run engineering orgs, remember Perl not as a powerful tool, but as the source of late-night chaos and technical debt.</p>
+<hr data-start="2847" data-end="2850" />
+<h2 data-start="2852" data-end="2913"><strong data-start="2855" data-end="2911">Dotcom Survivor Syndrome: Bias with a Backstory</strong></h2>
+<p data-start="2915" data-end="3000">Many senior engineers today carry these memories with them. They associate Perl with:</p>
+<ul data-start="3001" data-end="3103">
+<li data-start="3001" data-end="3025">
+<p data-start="3003" data-end="3025">Fragile legacy systems</p>
+</li>
+<li data-start="3026" data-end="3059">
+<p data-start="3028" data-end="3059">Inconsistent, “write-only” code</p>
+</li>
+<li data-start="3060" data-end="3103">
+<p data-start="3062" data-end="3103">The bad old days of early web development</p>
+</li>
+</ul>
+<p data-start="3105" data-end="3258">And that’s understandable. But it also creates a bias—often unconscious—that prevents Perl from getting a fair hearing in modern development discussions.</p>
+<hr data-start="3260" data-end="3263" />
+<h2 data-start="3265" data-end="3317"><strong data-start="3268" data-end="3315">Version Number Paralysis: The Perl 6 Effect</strong></h2>
+<p data-start="3319" data-end="3437">If Dotcom Boom Survivor Syndrome created the emotional case against Perl, then Perl 6 created the optical one.</p>
+<p data-start="3439" data-end="3617">In 2000, Perl 6 was announced as a ground-up redesign of the language. It promised modern syntax, new paradigms, and a bright future. But it didn’t ship—not for a very long time.</p>
+<p data-start="3619" data-end="3635">In the meantime:</p>
+<ul data-start="3636" data-end="3879">
+<li data-start="3636" data-end="3749">
+<p data-start="3638" data-end="3749"><strong data-start="3638" data-end="3676">Perl 5 continued to evolve quietly, </strong>but with the <em data-start="3690" data-end="3711">implied expectation</em> that it would eventually be replaced.</p>
+</li>
+<li data-start="3750" data-end="3879">
+<p data-start="3752" data-end="3879"><strong data-start="3752" data-end="3781">Years turned into decades</strong>, and confusion set in. Was Perl 5 deprecated? Was Perl 6 compatible? What was the future of Perl?</p>
+</li>
+</ul>
+<p data-start="3881" data-end="4132">To outsiders—and even many Perl users—it looked like the language was stalled. Perl 5 releases were labelled 5.8, 5.10, 5.12... but never 6. Perl 6 finally emerged in 2015, but as an entirely different language, not a successor.</p>
+<p data-start="4134" data-end="4250">Eventually, the community admitted what everyone already knew: Perl 6 wasn’t Perl. In 2019, it was renamed Raku.</p>
+<p data-start="4252" data-end="4442">But the damage was done. For nearly two decades, the version number “6” hung over Perl 5 like a storm cloud - a constant reminder that its future was uncertain, even when that wasn’t true.</p>
+<p data-start="4444" data-end="4495">This is what I call <strong data-start="4464" data-end="4492">Version Number Paralysis</strong>:</p>
+<ul data-start="4496" data-end="4714">
+<li data-start="4496" data-end="4561">
+<p data-start="4498" data-end="4561">A stalled major version that made the language look obsolete.</p>
+</li>
+<li data-start="4562" data-end="4631">
+<p data-start="4564" data-end="4631">A missed opportunity to signal continued relevance and evolution.</p>
+</li>
+<li data-start="4632" data-end="4714">
+<p data-start="4634" data-end="4714">A marketing failure that deepened the sense that Perl was a thing of the past.</p>
+</li>
+</ul>
+<p data-start="4716" data-end="4869">Even today, many developers believe Perl is “stuck at version 5,” unaware that modern Perl is actively maintained, well-supported, and quite capable.</p>
+<p data-start="4716" data-end="4869">While Dotcom Survivor Syndrome left many people with an aversion to Perl, Version Number Paralysis gave them an excuse not to look closely at Perl to see if it had changed.</p>
+<hr data-start="4871" data-end="4874" />
+<h2 data-start="4876" data-end="4920"><strong data-start="4879" data-end="4918">What They Missed While Looking Away</strong></h2>
+<p data-start="4922" data-end="4989">While the world was confused or looking elsewhere, Perl 5 gained:</p>
+<ul data-start="4990" data-end="5224">
+<li data-start="4990" data-end="5028">
+<p data-start="4992" data-end="5028">Modern object systems (Moo, Moose)</p>
+</li>
+<li data-start="5029" data-end="5077">
+<p data-start="5031" data-end="5077">A mature testing culture (Test::More, Test2)</p>
+</li>
+<li data-start="5078" data-end="5145">
+<p data-start="5080" data-end="5145">Widespread use of best practices (Perl::Critic, perltidy, etc.)</p>
+</li>
+<li data-start="5146" data-end="5189">
+<p data-start="5148" data-end="5189">Core team stability and annual releases</p>
+</li>
+<li data-start="5190" data-end="5224">
+<p data-start="5192" data-end="5224">Huge CPAN growth and refinements</p>
+</li>
+</ul>
+<p data-start="5226" data-end="5378">But those who weren’t paying attention, especially those still carrying dotcom-era baggage, never saw it. They still think Perl looks like it did in 2002.</p>
+<hr data-start="5380" data-end="5383" />
+<h2 data-start="5385" data-end="5409"><strong data-start="5388" data-end="5407">Can We Move On?</strong></h2>
+<p data-start="5411" data-end="5576">Dotcom Survivor Syndrome is real. So is Version Number Paralysis. Together, they’ve unfairly buried a language that remains fast, expressive, and battle-tested.</p>
+<p data-start="5578" data-end="5615">We can’t change the past. But we can:</p>
+<ul data-start="5616" data-end="5844">
+<li data-start="5616" data-end="5668">
+<p data-start="5618" data-end="5668">Acknowledge the emotional and historical baggage</p>
+</li>
+<li data-start="5669" data-end="5731">
+<p data-start="5671" data-end="5731">Celebrate the role Perl played in inventing the modern web</p>
+</li>
+<li data-start="5732" data-end="5786">
+<p data-start="5734" data-end="5786">Educate developers about what Perl really is today</p>
+</li>
+<li data-start="5787" data-end="5844">
+<p data-start="5789" data-end="5844">Push back against the assumption that old == obsolete</p>
+</li>
+</ul>
+<hr data-start="5846" data-end="5849" />
+<h2 data-start="5851" data-end="5870"><strong data-start="5854" data-end="5868">Conclusion</strong></h2>
+<p data-start="5872" data-end="6127">Perl’s early success was its own undoing. It became the default tool for the first web boom, and in doing so, it took the brunt of that era’s chaos. Then, just as it began to mature, its versioning story confused the industry into thinking it had stalled.</p>
+<p data-start="6129" data-end="6285">But the truth is that modern Perl is thriving quietly in the margins - maintained by a loyal community, used in production, and capable of great things.</p>
+<p data-start="6287" data-end="6451">The only thing holding it back is a generation of developers still haunted by memories of CGI scripts, and a version number that suggested a future that never came.</p>
+<p data-start="6453" data-end="6487">Maybe it’s time we looked again.</p>
+

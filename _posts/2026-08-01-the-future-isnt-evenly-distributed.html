@@ -1,0 +1,96 @@
+---
+categories:
+- Business
+comments: true
+date: 2026-08-01 15:13:07
+layout: single
+permalink: /2026/08/the-future-isnt-evenly-distributed/
+render_with_liquid: false
+tags:
+- archaeology
+- history
+- programming
+- softwareengineering
+- technicaldebt
+- webdev
+title: The Future Isn't Evenly Distributed
+wordpress_comments: 2
+wordpress_id: 2492
+---
+
+<blockquote>
+<p data-start="243" data-end="566"><em data-start="208" data-end="274">"The future is already here — it's just not evenly distributed."</em><br data-start="274" data-end="277" />— William Gibson</p>
+</blockquote>
+<p class="PDq2pG_selectionAnchorContainer" data-start="297" data-end="435">I was reminded of that quote this week when I received a support request for a Perl CGI script I helped write about twenty-five years ago.</p>
+<p data-start="437" data-end="526">If you're a software developer, your immediate reaction is probably the same as mine was.</p>
+<p data-start="528" data-end="559"><em data-start="528" data-end="559">"A Perl CGI script? In 2026?"</em></p>
+<p data-start="561" data-end="698">But the more I thought about it, the more I realised that my surprise said more about me than it did about the person who sent the email.</p>
+<h2 data-section-id="1olfbgj" data-start="700" data-end="739">We assume everyone lives where we do</h2>
+<p data-start="741" data-end="1051">If you spend your days reading Hacker News, watching conference talks and experimenting with AI coding tools, it's easy to believe that everyone is building applications in containers, deploying them to cloud platforms and arguing about which JavaScript framework will replace the current JavaScript framework.</p>
+<p data-start="1053" data-end="1070">That's our world. It isn't everyone else's.</p>
+<p class="PDq2pG_selectionAnchorContainer" data-start="280" data-end="376">One of the hardest lessons for any software engineer is accepting that <strong data-start="351" data-end="375">we are not our users</strong>.</p>
+<p data-start="381" data-end="589">We spend our time talking to other software engineers, reading software engineering blogs and attending software engineering conferences. It's easy to conclude that the whole world is moving at the same pace.</p>
+<p data-start="594" data-end="603">It isn't.</p>
+<p data-start="608" data-end="808">Most businesses don't think in terms of technology at all. They think in terms of problems. The website is there to answer customers' questions when the office is closed. If it does that reliably, they're happy.</p>
+<p data-start="1099" data-end="1376">Most businesses don't employ software engineers. They employ accountants, manufacturers, retailers, charities, estate agents and consultants. Their website isn't their product. It's simply another business expense, somewhere between the telephone system and the office printer.</p>
+<p data-start="1378" data-end="1624">They're not interested in Kubernetes. They don't care whether their site is hosted on Cloud Run or a Raspberry Pi in someone's garage. They certainly aren't waking up each morning wondering whether they should migrate to the latest web framework.</p>
+<p data-start="1626" data-end="1692">They just want the website to keep doing what it's done for years.</p>
+<h2 data-section-id="13h0mgh" data-start="1694" data-end="1731">A support request from another era</h2>
+<p data-start="1733" data-end="1789">The email came from the CEO of a small European company.</p>
+<p data-start="1791" data-end="2054">Their contact form had suddenly stopped working and, after a little digging, they'd discovered that the software processing it was NMS FormMail, part of the NMS project that I helped run around the turn of the millennium. They wanted to know whether I could help.</p>
+<p data-start="2056" data-end="2093">The diagnosis took about two minutes.</p>
+<p data-start="2095" data-end="2319">When the form was submitted, the browser displayed the Perl source code instead of executing it. That meant the program wasn't failing. It wasn't even running. The web server was simply serving the CGI script as a text file.</p>
+<p data-start="2321" data-end="2446">I suggested that the hosting company had almost certainly migrated them to a new server where Perl CGI was no longer enabled.</p>
+<p data-start="2448" data-end="2479">A few hours later they replied.</p>
+<p data-start="2481" data-end="2516">That was exactly what had happened.</p>
+<h2 data-section-id="smr7d" data-start="2518" data-end="2552">The software wasn't the problem</h2>
+<p data-start="2554" data-end="2587">There's an important lesson here.</p>
+<p data-start="2589" data-end="2624">Nothing in the software had broken.</p>
+<p data-start="2626" data-end="2817">The contact form had apparently been working happily for years. The Perl compiler hadn't suddenly forgotten how to execute CGI programs. NMS hadn't developed a bug after twenty-five years.</p>
+<p data-start="2819" data-end="2874">The thing that had changed was the hosting environment.</p>
+<p data-start="2876" data-end="3234">Twenty years ago, almost every budget Linux web host proudly advertised support for Perl CGI. Today, very few do. There simply isn't enough demand to justify it. The overwhelming majority of customers want WordPress, PHP or a managed website builder, and hosting companies naturally invest in the technologies that almost all of their customers actually use.</p>
+<p data-start="3236" data-end="3516">Supporting Perl CGI today means maintaining packages that very few customers need, testing an increasingly niche platform and employing engineers with knowledge that has become correspondingly rare. That's difficult to justify when you're selling hosting for a few pounds a month.</p>
+<p data-start="3518" data-end="3551">The platform quietly disappeared.</p>
+<h2 data-section-id="1oiw0z6" data-start="3553" data-end="3602">Legacy software isn't necessarily bad software</h2>
+<p data-start="3604" data-end="3698">Software developers often talk about "legacy software" as though it's automatically a problem.</p>
+<p data-start="3700" data-end="3716">Sometimes it is. But very often, legacy software is simply software that solved a problem so well nobody felt the need to replace it.</p>
+<p data-start="3836" data-end="3862">Think about the economics.</p>
+<p data-start="3864" data-end="3985">Suppose you'd phoned this company every year for the last twenty years and offered to modernise their website for £2,000.</p>
+<p data-start="3987" data-end="4016">Why would they have said yes? The website worked. The contact form worked. Customers could get in touch. There were no new features they needed.</p>
+<p data-start="4137" data-end="4277">From the business's perspective, spending thousands of pounds to replace something that wasn't causing a problem would have been irrational.</p>
+<p class="PDq2pG_selectionAnchorContainer" data-start="1082" data-end="1144">From my perspective, the website looked like a museum exhibit. From theirs, it looked like a website.</p>
+<p data-start="1192" data-end="1251">That's the difference between software engineers and users. We see technology. They see outcomes.</p>
+<p data-start="1302" data-end="1520">That's why we're often so bad at predicting what people will actually adopt. We assume they'll make technical decisions for technical reasons. In reality, most businesses make technology decisions for economic reasons.</p>
+<h2 data-section-id="1e7k2j" data-start="4445" data-end="4478">Good engineering has a context</h2>
+<p data-start="4480" data-end="4525">One part of the story particularly amused me.</p>
+<p data-start="4527" data-end="4599">The customer mentioned that they'd actually migrated <strong data-start="4580" data-end="4586">to</strong> NMS in 2023.</p>
+<p data-start="4601" data-end="4631">Think about that for a moment.</p>
+<p data-start="4633" data-end="4777">NMS was created around 2000 as a modern replacement for Matt's Script Archive. More than twenty years later, somebody was still upgrading to it.</p>
+<p data-start="4779" data-end="4852">That tells us something about the extraordinary lifespan of web software.</p>
+<p data-start="4854" data-end="4946">It also reminded me that engineering decisions only make sense in the context of their time.</p>
+<p data-start="4948" data-end="5265">One of the improvements NMS made over Matt's original scripts was to use <code data-start="5021" data-end="5029">CGI.pm</code> wherever possible. Back then, that was exactly what experienced Perl programmers recommended. <code data-start="5124" data-end="5132">CGI.pm</code> was part of the standard Perl distribution, thoroughly tested and far preferable to everyone writing their own CGI parameter parser.</p>
+<p data-start="5267" data-end="5581">Today, <code data-start="5274" data-end="5282">CGI.pm</code> isn't installed by default with Perl. It still exists, but as a separate package. Ironically, if you somehow found a web host that still supported Perl CGI, there's a reasonable chance that Matt's original scripts would run immediately while NMS would first complain that <code data-start="5555" data-end="5563">CGI.pm</code> wasn't installed.</p>
+<p data-start="5583" data-end="5628">That doesn't mean we made the wrong decision. It means the world changed.</p>
+<h2 data-section-id="rufira" data-start="5659" data-end="5687">The future really is here</h2>
+<p data-start="5689" data-end="5781">William Gibson's quote is often used when talking about AI, robotics or autonomous vehicles.</p>
+<p data-start="5783" data-end="5840">I think it's even more applicable to enterprise software.</p>
+<p data-start="5842" data-end="5861">The future is here.</p>
+<p data-start="5863" data-end="6090">It's just that it exists alongside Visual Basic applications, Microsoft Access databases, COBOL systems, Classic ASP websites and, until last week, a Perl CGI script quietly sitting in a <code data-start="6050" data-end="6059">cgi-bin</code> directory somewhere in Europe.</p>
+<p data-start="6092" data-end="6151">Those systems aren't still around because people love them.</p>
+<p data-start="6153" data-end="6242">They're still around because they continue to solve the problem they were built to solve.</p>
+<p data-start="6244" data-end="6430">Software engineers tend to imagine technology replacing technology. Businesses replace technology only when the old technology stops delivering value or the ecosystem around it moves on.</p>
+<p data-start="6432" data-end="6466">That's exactly what happened here. The Perl program didn't fail. The web simply stopped expecting it to exist.</p>
+<h2 data-section-id="r01x55" data-start="6546" data-end="6561">Looking back</h2>
+<p class="PDq2pG_selectionAnchorContainer" data-start="1677" data-end="1723">Looking back, the email was a useful reminder.</p>
+<p data-start="1728" data-end="1883">Software engineers spend our careers chasing the future. We get excited by new languages, new frameworks and new deployment models. That's part of the job.</p>
+<p data-start="1888" data-end="1935">But most of the world isn't chasing the future.</p>
+<p data-start="1940" data-end="2021">Most of the world simply wants yesterday's software to carry on working tomorrow.</p>
+<p data-start="2026" data-end="2215">That's why William Gibson's observation resonates so strongly. The future really is here. It's just concentrated in places like conference talks, GitHub repositories and startup incubators.</p>
+<p data-start="2220" data-end="2421">Elsewhere, quietly and without anyone really noticing, there are still Perl CGI scripts processing contact forms, COBOL programs paying pensions and Microsoft Access databases running small businesses.</p>
+<p data-start="2426" data-end="2480">They aren't there because people are afraid of change.</p>
+<p data-start="2485" data-end="2580">They're there because, until something around them changes, they continue to solve the problem.</p>
+<p data-start="2585" data-end="2843">As software engineers, it's worth remembering that <strong data-start="2636" data-end="2660">we are not our users</strong>. The technologies we're excited about today won't become mainstream simply because they're better. They'll become mainstream when replacing yesterday's solution makes economic sense.</p>
+<hr />
+<h2 data-start="2585" data-end="2843">Previously</h2>
+<p>As I previewed this post, I saw that the "related articles" section had found <span style="box-sizing: border-box; margin: 0px; padding: 0px;"><a href="https://perlhacks.com/2024/02/the-present-isnt-evenly-distributed-either/" target="_blank" rel="noopener">the 2024 article "The Present Isn't Evenly Distributed Either</a>."</span> I think my opinions on this have become more nuanced. Previously, I wrote "The present isn't evenly distributed", and now I'm adding, "...because the economics aren't evenly distributed either".</p>
+

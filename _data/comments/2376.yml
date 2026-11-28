@@ -1,0 +1,19 @@
+---
+- author: Emmanuel
+  content: I'm having trouble parsing the sentence "[...] the documentation for EPUB
+    explicitly says that it won’t touch HTML fragments it finds in a Markdown file
+    when converting it to EPUB.". I'm guessing the first 'EPUB' should actually read
+    'pandoc'.
+  date: 2025-12-16 16:53:55
+  depth: 0
+  id: 57068
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I think it means "Pandoc's documentation for EPUB creation". But it could
+    certainly have been clearer. I've fixed it now. Thanks for pointing that out.
+  date: 2025-12-21 17:17:47
+  depth: 1
+  id: 57072
+  parent: 57068
+  url: https:////perlhacks.com/

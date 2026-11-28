@@ -1,0 +1,29 @@
+---
+categories:
+- CPAN
+date: 2016-03-13 16:21:48
+layout: single
+permalink: /2016/03/reviving-wwwshorten/
+render_with_liquid: false
+tags:
+- cpan
+- handoff
+- www::shorten
+title: Reviving WWW::Shorten
+wordpress_id: 1274
+---
+
+<p>Last July I wrote <a href="http://perlhacks.com/2015/07/culling-my-modules/">a post threatening to cull</a> some of my unused CPAN modules. Some people made sensible comments and I never got round to removing the modules (and I'm no longer planning to) but I marked the modules in question as "<a href="http://neilb.org/2013/08/07/adoptme.html">HANDOFF</a>" and waited for the rush of volunteers.</p>
+<p>As predicted in my previous post, I wasn't overwhelmed by the interest, but this week I got an email from <a href="https://metacpan.org/author/CAPOEIRAB">Chase Whitener</a> offering to take over maintenance of my <a href="https://metacpan.org/search?q=WWW%3A%3AShorten&amp;search_type=modules">WWW::Shorten</a> modules. I think the WWW::Shorten modules are a great idea, but (as I said in my previous post) the link-shortening industry moves very quickly and you would need to far more dedicated than I am in order to keep up with it. All too often I'd start getting failures for a module and, on investigation, discover that another link-shortening service had closed down.</p>
+<p>So I was happy to hand over my modules to Chase. And in the week or so since he's taken them over he's been more proactive than I've been in the last five years.</p>
+<ul>
+<li>He's set up a <a href="https://github.com/p5-shorten/">p5-shorten</a> organisation on Github to control the repos for all of the modules (all of my repos are now forks from those repos).</li>
+<li>He has started cleaning up all of the individual modules so that they are all a lot more similar than they have previously been.</li>
+<li>He has improved the documentation.</li>
+<li>He has started to release new versions of some of the modules to CPAN.</li>
+</ul>
+<p>All stuff that I've been promising myself that I'd get round to doing - for about the last five years. So I'm really grateful that the project seems to have been given the shot in the arm that I never had the time to give it. Thanks to Chase for taking it on.</p>
+<p>Looking at CPAN while writing this post, I see that there are two pages of modules in the <a href="https://metacpan.org/search?p=2&amp;q=WWW%3A%3AShorten&amp;search_type=modules">WWW::Shorten</a> namespace - and only about 20% of them are modules that I wrote or inherited from <a href="https://metacpan.org/author/SPOON">SPOON</a>. It's great to see so many modules based on my work. However, I have no idea how many of them still work (services close down, HTML changes - breaking web scrapers). It would be great if the authors could all work together to share best practice on keeping up with this fast-moving industry. Perhaps the p5-shorten Github organisation would be a good place to do that.</p>
+<p>Anyway, that's seven fewer distributions that I own on CPAN. And that makes me happy. Many thanks to Chase for taking them on.</p>
+<p>Now. Who wants <a href="https://metacpan.org/release/Guardian-OpenPlatform-API">Guardian::OpenPlatform::API</a>, <a href="https://metacpan.org/release/Net-Backpack">Net::Backpack</a> or the <a href="https://metacpan.org/release/AudioFile-Info">AudioFile::Info</a> modules?</p>
+

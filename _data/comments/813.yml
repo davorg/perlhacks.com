@@ -1,0 +1,138 @@
+---
+- author: Marcel Grünauer
+  content: They might have just done it between the Python 3 and the Ruby 2.0.0 release,
+    just so as to not look outdated. So anywhere between 2010 and 2012 maybe.
+  date: 2013-09-06 12:42:22
+  depth: 0
+  id: 23550
+  parent: 0
+  url: http://gravatar.com/hanekomu0
+- author: Neil Bowers
+  content: "Hey, it is Friday after all ...\r\nI reckon it should have been the point
+    where the current yearly release strategy was rolling, so 5.12?\r\n\r\nSince it's
+    Friday, you should also have asked \"what should Perl 6 be renamed to, to get
+    it off the tracks of perl 5?\" :-)\r\n\r\nperl++, camelia, nacre (it's a real
+    mother of (a) perl!)"
+  date: 2013-09-06 12:49:47
+  depth: 0
+  id: 23551
+  parent: 0
+  url: http://neilb.org
+- author: Seele
+  content: '''Nacre''? People would hear that as ''knacker''. I know that Perl has
+    been called a ''glue language'', but perhaps that is taking it a little too far...'
+  date: 2013-09-10 21:47:56
+  depth: 1
+  id: 23601
+  parent: 23551
+  url: ''
+- author: Ben D Rogers
+  content: I'd say 5.10 should have been Perl 6, and then subsequent versions would
+    have been 6.NN, I'd say this because in the business environments I've had to
+    use it's been usually 5.8 that's available, and you get 5.10 if you're lucky.
+  date: 2013-09-06 13:10:18
+  depth: 0
+  id: 23553
+  parent: 0
+  url: https://www.facebook.com/highflying
+- author: Gordon Banner
+  content: "As this seemed to be the hot topic at this year's YAPC::EU, I had already
+    worked out my thoughts on this in some detail, before I saw that talk.  It was
+    nice to find that I was perfectly in agreement with Larry.  In that video, the
+    section where Larry speaks from 31:10 to 37:40 is spot on.\r\n\r\nBasically, a
+    major version change usually indicates a break in compatibility.  Although we
+    have a slow deprecation/removal cycle in Perl 5, it hasn't been used for anything
+    major (until smart match, which is annoying me a lot...).  The whole point of
+    continuing development on P5 is that we want to keep the vast existing codebase.
+    \ So any rename to v6 would have been a purely marketing move, and would have
+    (a) annoyed people who don't like being fed a line, and (b) worried casual observers
+    who would think their old scripts were now somehow unsupported.\r\n\r\nPut differently,
+    I'm not aware of any strong proposal for a would-be P6, which needs to break compatibility.
+    \ If someone truly had a need and a plan to develop this, would they really be
+    prevented by a version naming issue?  The project for a P5 MOP didn't stall because
+    they lacked a suitable version number.\r\n\r\nI suppose in this parallel universe,
+    you could have attempted to implement the new stuff in chunks such that you always
+    kept a single working lead version - and perhaps we'd be on Perl 8 by now.  But
+    you'd still have had the problem of extending or rewriting the legacy codebase,
+    and you'd still have a large majority using P5 for compatibility &amp; force of
+    habit."
+  date: 2013-09-07 17:55:54
+  depth: 0
+  id: 23567
+  parent: 0
+  url: ''
+- author: Gabor Szabo
+  content: In that alternate universe we would be all coding in Python or Ruby.
+  date: 2013-09-08 07:49:16
+  depth: 0
+  id: 23584
+  parent: 0
+  url: http://szabgab.com/
+- author: lichtkind
+  content: "no freedom never dies :)\r\n\r\nbut yes the only valid comment I see is
+    that the panel (I was there) was really on sided. But if you listen andreii (I
+    like him personally ver much, but) was pretty uneducated as we all are with most
+    things. there are so many good things happen now like the p2/p11 thing which reini
+    does, the new mop-redux, signatures finally may land. I just want to remind you
+    that meaningful discussion can only take place if we know of these things and
+    set an ineligible course.\r\n\r\nIn this parallel universe, where 5.10 might be
+    the Perl 6 many major issues would not be solved like there are (sometimes partially)
+    solved with rakudo, so no thanks I stay here :) unless someones gives me the secret
+    agent mission to bring P6 to that universe, or is jonathan actually from another
+    .. hold on Larry's main point is like Elvis: \"a little less conversation, a little
+    more action\". I mean enduring, hasn't have to be something big. But if you really
+    wnat to improve things stick the one itch you really found important through the
+    years to come up with something really wise.\r\n\r\nLarry did this with Perl 6
+    and so should we. amen."
+  date: 2013-09-09 14:10:58
+  depth: 1
+  id: 23598
+  parent: 23584
+  url: http://www.lichtkind.de/
+- author: Joseph Brenner
+  content: "I would agree that 5.10 would've made a good \"perl 6\": the\r\nintroduction
+    of \"say\" is a small but very visible difference\r\nthat deserves to be highlighted.\r\n\r\n(There's
+    one perl re-naming proposal that's fully\r\nLarry-compliant: continue using the
+    present numbering scheme for\r\ninternal discussion purposes, but use \"perl \"
+    for external\r\nannouncements of major releases.  This handles the PR problem,\r\nclearly
+    stating \"this is this year's perl (and perl isn't dead)\",\r\nwithout denying
+    the possibility that someday a Perl 6 release\r\nmight be this year's perl.  It
+    does nothing for the people who\r\nwant excuses to break backwards compatibility,
+    but that's an\r\nurge I'd rather not see catered to anyway.)"
+  date: 2013-09-10 19:14:32
+  depth: 0
+  id: 23599
+  parent: 0
+  url: http://obsidianrook.com/map
+- author: Joseph Brenner
+  content: 'My apologies: I was trying to suggest using "perl YEAR" for external announcements.'
+  date: 2013-09-10 19:16:12
+  depth: 0
+  id: 23600
+  parent: 0
+  url: http://obsidianrook.com/map
+- author: xdg
+  content: "Off the cuff, I have three thoughts.  (1) it would have been 5.10, when
+    feature.pm was introduced to have a convoluted mechanism for avoiding breakage;
+    (2) 5.12 when strict became the default (albeit requiring \"use v5.12\") and pluggable
+    keywords were introduced as another kludge to allow innovation without leaving
+    Perl 5 behind — at that point, tools like PPI effectively became useless because
+    the language is now truly unparsable except by perl (3) around 5.14 when there
+    were a lot of Unicode related changes (including regex stringification) and a
+    bunch of new features, some of which (like auto-deref) wound up suboptimal because
+    of the need to preserve backcompatibility with polymorphic keywords like keys/value/each.\r\n\r\nBut
+    this counterfaction is all sort of beside the point.  Whole classes of innovation
+    were probably never attempted in part because of the need to preserve compatibility.
+    \ We have kludges upon kludges because a clean break is impossible."
+  date: 2013-09-10 23:25:21
+  depth: 0
+  id: 23603
+  parent: 0
+  url: ''
+- author: '@zenbutchr'
+  content: '5.010'
+  date: 2013-09-11 02:09:23
+  depth: 0
+  id: 23604
+  parent: 0
+  url: http://zenbutcher.com

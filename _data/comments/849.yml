@@ -1,0 +1,70 @@
+---
+- author: brian d foy
+  content: "For the idea of acting as if it returns as array, the easy retort is that
+    you can't use the returned value as an argument to the array operators such as
+    shift.\r\n\r\nAn array is a variable. A list is data. An array stores a list.\r\n\r\nYou
+    can mutate an array. You can't mutate a list."
+  date: 2013-12-22 16:11:58
+  depth: 0
+  id: 23782
+  parent: 0
+  url: ''
+- author: odyniec
+  content: |-
+    "An array is a variable. A list is data. An array stores a list."
+
+    I think every explanation of this subject should start with this. It's an analogy that's easy to understand for anyone who grasps variables, and once you get it, everything else becomes more or less obvious.
+  date: 2013-12-23 23:41:41
+  depth: 1
+  id: 23788
+  parent: 23782
+  url: http://odyniec.net/
+- author: Brad Gilbert
+  content: "I think there would have been fewer posts if your comment had said something
+    along the lines of:\r\n\r\n<blockquote><code>grep</code> happens to return the
+    same thing as if it was a normal subroutine that ended with <code>return @array;</code>,
+    but only because that was the most useful thing it could have done. Expecting
+    any subroutine, whether built-in or not, to act the same way is misguided. You
+    should read the documentation for every subroutine, method, or built-in that you
+    use at least once.</blockquote>"
+  date: 2013-12-22 16:59:00
+  depth: 0
+  id: 23783
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Perhaps. But I think you underestimate the ability of LinkedIn discussions
+    to drag on and on even when definitive answers have been given.
+  date: 2013-12-22 17:29:27
+  depth: 1
+  id: 23784
+  parent: 23783
+  url: http://perlhacks.com/
+- author: Marc Mims
+  content: Last week I gave a talk on perl at work. It covered context. Although I
+    explained it correctly, I could have explained in more concisely and coherently
+    had I read this first. Thanks for the great post!
+  date: 2013-12-23 13:59:37
+  depth: 0
+  id: 23786
+  parent: 0
+  url: ''
+- author: Abigail
+  content: "This misunderstanding (or rather, unwillingness to actually read the documentation)
+    isn't just happening outside the echo chamber. I've had many of those discussion,
+    with similar arguments on Perlmonks and Usenet.\r\n\r\nDid anyone bring up the
+    \"default behaviour of a list in scalar context\" argument? Quite a popular theory
+    on Perlmonks, even among the regulars."
+  date: 2013-12-24 09:54:36
+  depth: 0
+  id: 23789
+  parent: 0
+  url: ''
+- author: Mike Friedman
+  content: Thanks for plugging my Arrays vs. Lists post. That was the culmination
+    of about a decade's worth of thinking I understood stuff until I realized I didn't.
+  date: 2013-12-30 19:54:04
+  depth: 0
+  id: 23800
+  parent: 0
+  url: http://gravatar.com/friedo

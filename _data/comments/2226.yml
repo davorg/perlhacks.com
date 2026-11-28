@@ -1,0 +1,31 @@
+---
+- author: jmcgnh
+  content: Thanks for this post, Dave. It makes me feel a lot better about some of
+    the issues I run into; I'd be willing to help fix them if my skills were up to
+    it, but for now I'm just hoping to point out actual problems rather than ones
+    that I introduced myself.
+  date: 2024-08-31 02:50:36
+  depth: 0
+  id: 56272
+  parent: 0
+  url: ''
+- author: Kevin Spencer
+  content: Great post.  I don't write much code these days (eeek, management).  But
+    this has inspired me to dust off the cobwebs and give the new syntax a try.
+  date: 2024-09-05 03:49:25
+  depth: 0
+  id: 56278
+  parent: 0
+  url: https://kevinspencer.org
+- author: HAX
+  content: Dave, I've recently started uploading modules to CPAN and have decided
+    that all of the new stuff I write will use the class feature. I'm having a blast
+    with it to be honest. I think I will just stay nearer the bleeding edge and require
+    an appropriately up to date perl version in my dists. For a hobbyist writing new
+    stuff, there's no need to make it support old versions of perl. I watched the
+    work on Amazon::Sites and it was inspiring.
+  date: 2024-09-16 02:56:18
+  depth: 0
+  id: 56290
+  parent: 0
+  url: ''

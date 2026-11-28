@@ -1,0 +1,88 @@
+---
+categories:
+- Programming
+comments: true
+date: 2014-12-14 11:12:50
+layout: single
+permalink: /2014/12/dev-assistant/
+render_with_liquid: false
+tags:
+- devassistant
+- object oriented perl
+- programming
+title: Dev Assistant
+wordpress_comments: 1
+wordpress_id: 1018
+---
+
+<p>A couple of days ago, I updated to my laptop to <a href="https://getfedora.org/">Fedora 21</a>. One of the new features was an application called <a href="http://devassistant.org/">DevAssistant</a> which claimed that:</p>
+<blockquote><p>It does not matter if you only recently discovered the world of software development, or if you have been coding for two decades, there's always something DevAssistant can do to make your life easier.</p></blockquote>
+<p>I thought it was worth investigating - particularly when I saw that it had support for Perl.</p>
+<p>Starting the GUI and pressing the Perl button gives me two options: "Basic Class" and "Dancer". I chose the "Basic Class" option. That gave me an dialogue box where I could give my new project a name. I chose "MyClass" (it's only an example!) This created a directory called MyClass in my home directory and put two files in that directory. Here are the contents of those two files.</p>
+<p><strong>main.pl</strong></p>
+<pre class="lang:perl decode:1 ">#!/usr/bin/perl
+
+#use strict;
+use warnings;
+
+use POSIX qw(strftime);
+
+use myClass;
+
+my $myClass = new myClass( "Holiday", "Baker Street", "Sherlock Holmes");
+my $tm = strftime "%m/%d/%Y", localtime;
+$myClass-&gt;enterBookedDate($tm);
+
+print ("The hotel name is ". $myClass-&gt;getHotelName() . "\n");
+print ("The hotel street is ". $myClass-&gt;getStreet() . "\n");
+print ("The hotel is booked on the name ". $myClass-&gt;getGuestName() . "\n");
+print ("Accomodation starts at " . $myClass-&gt;getBookedDate() . "\n");</pre>
+<p><strong>myClass.pm</strong></p>
+<pre class="lang:perl decode:1 ">package myClass;
+
+use strict;
+use warnings;
+
+sub new {
+    my $class = shift;
+    my $self = {
+        _hotelName =&gt; shift,
+        _street =&gt; shift,
+        _name =&gt; shift,
+        _date =&gt; undef
+    };
+    bless $self, $class;
+    return $self;
+}
+
+sub enterBookedDate {
+    my ($self) = shift;
+    my $date = shift;
+    $self-&gt;{_date} = $date;
+}
+
+sub getHotelName {
+    my $self = shift;
+    return $self-&gt;{_hotelName};
+}
+
+sub getStreet {
+    my $self = shift;
+    return $self-&gt;{_street};
+}
+
+sub getGuestName {
+    my $self = shift;
+    return $self-&gt;{_name};
+}
+
+sub getBookedDate {
+    my $self = shift;
+    return $self-&gt;{_date};
+}
+
+1;</pre>
+<p>It's great, of course, that the project wants to support Perl. I think that we should do everything we can to help them. But it's clear to me that they don't have anyone on the team who knows anything about modern Perl practices.</p>
+<p>So who wants to volunteer to help them?</p>
+<p><strong>Update:</strong> So it turns out that the dev team are <a href="https://github.com/devassistant/dap-perl/pulls?q=is%3Apr+is%3Aclosed">really responsive to pull requests</a> :-)</p>
+

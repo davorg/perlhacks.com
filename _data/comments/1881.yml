@@ -1,0 +1,70 @@
+---
+- author: Larry Sherwood
+  content: 'There still is a lot of legacy CGI out there: I run into it often on internal
+    networks.  I didn''t see Dave as extolling the benefits of superannuated technology.'
+  date: 2018-11-20 16:11:57
+  depth: 0
+  id: 52448
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: You're right, of course. There's an awful lot of legacy code out there.
+    My intention in writing this article was to prevent that pile getting too much
+    larger.
+  date: 2018-11-22 11:20:17
+  depth: 1
+  id: 52449
+  parent: 52448
+  url: http:////perlhacks.com/
+- author: Nick Tonkin
+  content: "Hi Dave, I think you should remove that image. In the first place, as
+    your own article and comments point out, it's not a open and shut case and a giant
+    red X symbolizing \"do not enter\" is off the mark. Secondly, while removal of
+    CGI from core and placing warning messages in the distro and throughout the perlosphere
+    may have been a necessary part of steering new developers to modern tools, we
+    should all be careful not to disparage the legacy of something that was so useful
+    for so long, and again, a giant red X is more on the disparaging side than the
+    respecting side. And finally, your screenshot includes a photo of the current
+    maintainer of the module and it's wildly inappropriate to use his likeness in
+    a picture doctored with a giant red X, which has now been distributed all over
+    the internet (I came here because of seeing it elsewhere).\r\n\r\nI think your
+    article is spot on as far as the advice it imparts. And I certainly understand
+    and share your frustration that new Perl devs are so often led into painting themselves
+    into a corner with CGI. But all we can do is *patiently* continue to point people
+    to the better alternatives and the warnings in the module, etc. I bet you could
+    come up with an image that showed the path forward in a positive way rather than
+    one that looks like graffiti sprayed on public property!"
+  date: 2018-12-06 16:51:44
+  depth: 0
+  id: 52451
+  parent: 0
+  url: ''
+- author: Dec
+  content: I use cgi and Perl on some websites because they are much faster and cleaner.
+    All these new fancy websites take way to long to load when in areas with bad internet
+    connection.
+  date: 2020-09-25 00:10:34
+  depth: 0
+  id: 52501
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "And nothing I've written should be taken as implying that you shouldn't
+    go on using CGI programs if you want to.\r\n\r\nHowever... I think you're in danger
+    of confusing a few things.\r\n\r\nThe speed at which your web site loads is determined
+    by two things - the time the web server takes to compose the response and the
+    sheer amount of data that the server sends back.\r\n\r\nAs a CGI program starts
+    up the Perl compiler each time it responds to a request, that will be the slowest
+    way for a web server to build a response. It's obviously going to be quicker using
+    mod_perl, FastCGI or a standalone server process, as in those cases the process
+    that is running your Perl code is persistent and doesn't have to be restarted
+    for each request.\r\n\r\nThe other factor (the size of the data) is completely
+    in the hands of the programmer. There's no reason why a Catalyst app should return
+    more data than the same code written using CGI.pm.\r\n\r\nSo, all other things
+    being equal, I expect that the CGI solution will be the slowest option, not the
+    fastest as you suggest."
+  date: 2020-10-14 16:17:30
+  depth: 1
+  id: 52505
+  parent: 52501
+  url: http:////perlhacks.com/

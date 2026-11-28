@@ -1,0 +1,30 @@
+---
+categories:
+- Community
+comments: true
+date: 2014-01-22 14:30:39
+layout: single
+permalink: /2014/01/blogs-perl-org/
+render_with_liquid: false
+tags:
+- blogs.perl.org
+- hacked
+title: blogs.perl.org
+wordpress_comments: 23
+wordpress_id: 886
+---
+
+<p>It seems that last night <a href="http://blogs.perl.org/">blogs.perl.org</a> was hacked. I first became aware of it when someone pointed me at <a href="http://hackersnewsbulletin.com/2014/01/perl-official-blog-hacked-defaced-3000-users-info-leaked.html">this story</a> a few hours ago. As you'll see, the contents of the mt_author table have been made public.</p>
+<p>We're still investigating the extent of the hack. But, as a precaution, we have configured the site so that all dynamic pages return a 404 response. This will, unfortunately, prevent you from logging on to the site.</p>
+<p>We will publish more information when we have it.</p>
+<p>Apologies for the inconvenience.</p>
+<p><strong>Update:</strong></p>
+<ul>
+<li>As I said, the mt_author table was leaked</li>
+<li>This contains both your username and password</li>
+<li>The password is salted and encrypted (with <tt>crypt</tt>)</li>
+<li>If you use your blogs.perl.org password elsewhere, we strongly recommend that you change it</li>
+</ul>
+<p><strong>Update 2:</strong><br />
+<a href="https://dl.dropboxusercontent.com/u/1110708/names.txt">Here's a cut-down version of the published data</a> that includes only the name columns. Hopefully you can use this to work out whether or not you have an account on the system.</p>
+

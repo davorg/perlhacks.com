@@ -1,0 +1,102 @@
+---
+- author: Jess Robinson
+  content: Of course you've just given all the bad examples a dose of googlejuice
+    by linking to them here, since google can't tell you meant them as negative examples.
+    How about turning the links into plain text in this article instead?
+  date: 2011-10-25 13:27:18
+  depth: 0
+  id: 2897
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I've just added rel="nofollow" to all the dodgy links. That should stem
+    the flow of Googlejuice.
+  date: 2011-10-25 13:31:58
+  depth: 1
+  id: 2898
+  parent: 2897
+  url: http://dave.org.uk/
+- author: Denny
+  content: They've got nofollow set.
+  date: 2011-10-25 13:34:55
+  depth: 1
+  id: 2901
+  parent: 2897
+  url: http://denny.me
+- author: Denny
+  content: Ah  :)
+  date: 2011-10-25 13:35:27
+  depth: 2
+  id: 2902
+  parent: 2901
+  url: http://denny.me
+- author: David Dorward
+  content: Or stick rel=nofollow on them.
+  date: 2011-10-25 13:33:30
+  depth: 0
+  id: 2899
+  parent: 0
+  url: http://dorward.co.uk/
+- author: Dave Cross
+  content: Just beat you to it :)
+  date: 2011-10-25 13:34:54
+  depth: 1
+  id: 2900
+  parent: 2899
+  url: http://dave.org.uk/
+- author: Avi
+  content: learn.perl.org might get more hits if the page contained the word "tutorial"
+  date: 2011-10-25 15:55:37
+  depth: 0
+  id: 2906
+  parent: 0
+  url: http://arctangential.com
+- author: Pradeep
+  content: http://www.tutorialspoint.com/perl/
+  date: 2011-10-25 17:26:45
+  depth: 0
+  id: 2907
+  parent: 0
+  url: http://ppant.wordpress.com
+- author: Dave Cross
+  content: To a first order of approximation, any tutorial that calls the language
+    "PERL" is probably best ignored. However, on taking a quick look at this one it
+    does seem to be a little better than some of the examples above.
+  date: 2011-10-25 22:33:42
+  depth: 1
+  id: 2909
+  parent: 2907
+  url: http://dave.org.uk/
+- author: Gabor Szabo
+  content: "Oh thanks for your support. \nThis means I'll have to restart publishing
+    the further entries of that tutorial.\n\nEveryone else: It would be awesome if
+    you could link to that page with the anchor text \"Perl tutorial\" or \"Perl tutorial
+    series\"."
+  date: 2011-10-25 19:29:50
+  depth: 0
+  id: 2908
+  parent: 0
+  url: http://szabgab.com/
+- author: Ahmad M. Zawawi
+  content: I Google+-ed all the useful tutorial links in question. Have fun :)
+  date: 2011-10-26 06:58:23
+  depth: 1
+  id: 2910
+  parent: 2908
+  url: http://ahmadzawawi.blogspot.com
+- author: Gabor Szabo
+  content: Oh that's another terrific suggestion. Go through the first 3-5 pages of
+    results and Google+ the ones you think are good. After a while they will probably
+    move up. At least in Google.
+  date: 2011-10-26 10:09:28
+  depth: 2
+  id: 2912
+  parent: 2910
+  url: http://szabgab.com/
+- author: Gaurav Gupta
+  content: This is exactly why I built hackr.io
+  date: 2015-02-23 16:47:22
+  depth: 0
+  id: 41880
+  parent: 0
+  url: http://www.gauravgupta.in

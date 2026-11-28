@@ -1,0 +1,93 @@
+---
+categories:
+- CPAN
+date: 2026-08-23 12:26:30
+layout: single
+permalink: /2026/08/accidentally-building-a-cpan-web-platform/
+render_with_liquid: false
+tags:
+- cpan
+- documentation
+- github
+- markdown
+- metacpan
+- Open Source
+- perl
+- website
+title: Accidentally Building a CPAN Web Platform
+wordpress_id: 2503
+---
+
+<p>Sometimes you design a system. And sometimes you make a series of vaguely related decisions over five years and eventually realise that, quite by accident, you've designed a system.</p>
+<p>I think I've just done the latter.</p>
+<p>Back in February 2021, Gabor Szabo wrote an article called <a href="https://dev.to/szabgab/perl-modules-with-their-own-web-site-2gmo"><em>Perl modules with their own web sites</em></a>. He pointed out that a number of the larger Perl projects had websites of their own, in addition to their pages on MetaCPAN, and wondered whether this was something that more CPAN modules could benefit from.</p>
+<p>I liked the idea. In fact, I liked it enough that later the same day I wrote <a href="https://dev.to/davorg/simple-cpan-module-web-sites-with-github-pages-29ka"><em>Simple CPAN module web sites with GitHub Pages</em></a>.</p>
+<p>My argument was basically that GitHub Pages made this almost embarrassingly easy. If your CPAN distribution was already on GitHub, then you already had almost everything you needed. Turn on GitHub Pages, put some content in the repository, and a few minutes later your module could have a website.</p>
+<p>At the time I wrote:</p>
+<blockquote><p>I think that anything which increases the amount of up-to-date Perl content on the web is a good idea.</p></blockquote>
+<p>Five years later, I still think that's true.</p>
+<h2>Attempt one: automate everything</h2>
+<p>Of course, being a programmer, I immediately decided that something which took less than five minutes clearly needed automating.</p>
+<p>A few months later I released <a href="https://metacpan.org/dist/App-CPANModuleSite"><code inline="">App::CPANModuleSite</code></a>, which attempted to generate a useful website for a CPAN distribution. I wrote about it in <a href="https://dev.to/davorg/easier-web-sites-for-cpan-modules-1nn4"><em>Easier web sites for CPAN modules</em></a>.</p>
+<p>It worked.</p>
+<p>Nobody used it.</p>
+<p>That's fine. Not every experiment needs to become an indispensable part of the Perl ecosystem. <code inline="">App::CPANModuleSite</code> is one of those projects that seemed like a good idea at the time but didn't really go anywhere.</p>
+<p>But the underlying idea never quite went away.</p>
+<h2>Meanwhile, the modules moved house</h2>
+<p>A couple of years later I made another, apparently unrelated, change.</p>
+<p>For years, the Git repositories for my CPAN distributions had lived alongside everything else in my personal GitHub account. In 2023 I decided that wasn't particularly useful, so I created a GitHub organisation called <a href="https://github.com/davorg-cpan"><code inline="">davorg-cpan</code></a> and started moving my CPAN repositories there.</p>
+<p>I wrote about the reasons for doing that in <a href="https://perlhacks.com/2023/08/github-organisations/"><em>GitHub Organisations</em></a>.</p>
+<p>It separated my CPAN work from all the other random things in my GitHub account and gave the distributions a useful identity of their own.</p>
+<p>And, importantly for what happened later, GitHub organisations get GitHub Pages sites just like users do.</p>
+<p>So I created one.</p>
+<p>Eventually I gave the organisation site a custom domain: it lives at <a href="https://cpan.perlhacks.com/">cpan.perlhacks.com</a></p>
+<p>I didn't do very much with it. It existed. It listed some modules. That was about it.</p>
+<p>But one useful piece of infrastructure was now in place.</p>
+<h2>Your README is already a website</h2>
+<p>Earlier this year I returned to another idea I'd been playing with: for many small software projects, the README already contains almost everything you would want on a simple project website.</p>
+<p>So why maintain both?</p>
+<p>I wrote a GitHub Action called <a href="https://github.com/marketplace/actions/readme-to-index-html"><code inline="">readme-to-index</code></a>. I described the idea in <a href="https://dev.to/davorg/your-readme-is-already-a-website-dg7"><em>Your README is Already a Website</em></a>.</p>
+<p>It takes a repository's README, runs it through <a href="https://pandoc.org/">Pandoc</a>, adds <a href="https://simplecss.org/">Simple.css</a> and publishes the result as a very simple single-page website using GitHub Pages.</p>
+<p>There's deliberately not much to it. No Jekyll configuration. No theme to maintain. No second copy of the documentation. The README remains the source of truth. Push a change to the README and the website changes with it.</p>
+<p>I've now used it on several of my CPAN distributions, including <a href="https://cpan.perlhacks.com/app-httpthis/"><code inline="">App::HTTPThis</code></a>, <a href="https://cpan.perlhacks.com/moox-role-seotags/"><code inline="">MooX::Role::SEOTags</code></a> and <a href="https://cpan.perlhacks.com/webserver-dirindex/"><code inline="">WebServer::DirIndex</code></a>.</p>
+<p>And that's when I noticed something rather pleasing.</p>
+<h2>The bit I hadn't planned</h2>
+<p>A GitHub organisation Pages site normally lives at:</p>
+<p><code inline="">https://organisation.github.io/</code></p>
+<p>A project site within that organisation lives underneath it:</p>
+<p><code inline="">https://organisation.github.io/project/</code></p>
+<p>But GitHub Pages also lets the organisation site have a custom domain.</p>
+<p>Mine is:</p>
+<p><code inline="">https://cpan.perlhacks.com/</code></p>
+<p>And the individual project sites don't have their own <code inline="">CNAME</code> files. That means they simply inherit the organisation site's domain. So the module sites automatically appear at addresses like:</p>
+<p><code inline="">https://cpan.perlhacks.com/app-httpthis/</code></p>
+<p><code inline="">https://cpan.perlhacks.com/moox-role-seotags/</code></p>
+<p><code inline="">https://cpan.perlhacks.com/webserver-dirindex/</code></p>
+<p>No additional DNS configuration. No new domains. No <code inline="">CNAME</code> management for individual projects. Move a CPAN distribution into the organisation, add the <code inline="">readme-to-index</code> workflow, enable GitHub Pages, and it becomes another part of the same family of sites.</p>
+<p>And suddenly I realised I'd accidentally built almost exactly the thing I was looking for in 2021.</p>
+<h2>A CPAN neighbourhood</h2>
+<p>MetaCPAN remains the canonical place to find information about my distributions. I'm certainly not trying to replace it.</p>
+<p>But MetaCPAN has to present every distribution in approximately the same way. That's one of its strengths.</p>
+<p>A project's own site serves a slightly different purpose. It's somewhere I can send someone who just wants to know what this thing is and how to use it. It can emphasise examples and introductions rather than package metadata. And, perhaps most importantly, it gives the project a URL that looks like it belongs to the project rather than to a hosting service.</p>
+<p>What I particularly like about the current arrangement is that the individual sites also clearly belong together.</p>
+<p>They're not a collection of unrelated domains. They're a little CPAN neighbourhood: <a href="https://cpan.perlhacks.com/">cpan.perlhacks.com </a>with each distribution living underneath it.</p>
+<p>The organisation provides the namespace and domain. GitHub provides the hosting and deployment infrastructure. <code inline="">readme-to-index</code> turns documentation I'm already maintaining into the website.</p>
+<p>There's very little left to maintain.</p>
+<h2>Five years of accidental architecture</h2>
+<p>None of this was planned.</p>
+<p>In 2021, I experimented with GitHub Pages because Gabor suggested that more CPAN modules should have websites.</p>
+<p>Then I wrote a tool to automate that and discovered that nobody particularly wanted it.</p>
+<p>In 2023, for largely unrelated reasons, I moved my CPAN repositories into a GitHub organisation.</p>
+<p>Then I created an organisation Pages site.</p>
+<p>Then I attached a custom domain to it.</p>
+<p>Then, earlier this year, I wrote a GitHub Action for turning READMEs into tiny project websites.</p>
+<p>Each decision made sense on its own.</p>
+<p>Put them together and I now have a system where adding a website to one of my CPAN distributions is almost trivial, and every new site automatically becomes part of a consistent collection under <code inline="">cpan.perlhacks.com</code>.</p>
+<p>Sometimes architecture comes from diagrams, planning meetings and carefully written requirements. And sometimes you look back at five years of tinkering and discover that you've accidentally built something useful.</p>
+<p>So over the next few weeks I'm going to start adding <code inline="">readme-to-index</code> to more of the distributions in the <code inline="">davorg-cpan</code> organisation and putting a bit more effort into the organisation site itself.</p>
+<p>But perhaps you could do the same thing.</p>
+<p>I bet your CPAN distribution already has a README. It might even be written in Markdown. If so, why not spend fifteen minutes turning it into a website?</p>
+<p>You don't need to design anything. You don't need to maintain another copy of your documentation. And you don't even need to pay for hosting.</p>
+<p>Your README is already a website.</p>
+<p>You just need to publish it.</p>
+

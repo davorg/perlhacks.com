@@ -1,0 +1,63 @@
+---
+- author: Kevin Spencer
+  content: From your list I'd say that Data::Dumper, three arg open, and defined-or
+    are my most used.  Never did take the plunge and use say instead of print mind
+    you.  Some old habits die hard.
+  date: 2013-05-10 19:45:23
+  depth: 0
+  id: 8535
+  parent: 0
+  url: http://kevinspencer.org
+- author: Hermen Lesscher
+  content: 'For me: namens captures sjouwde be in thuis list als wel..'
+  date: 2013-05-11 16:26:06
+  depth: 0
+  id: 8668
+  parent: 0
+  url: ''
+- author: worldmind
+  content: Smart matching like 'in' operator
+  date: 2013-05-13 11:17:13
+  depth: 0
+  id: 8914
+  parent: 0
+  url: ''
+- author: PeterH
+  content: For me the defined or  // operator was the most useful innovation in recent
+    Perl, followed by (infrequent but great when you need them) state variables.
+  date: 2013-05-13 13:40:45
+  depth: 0
+  id: 8929
+  parent: 0
+  url: ''
+- author: Abigail
+  content: "1995, that means everything that was introduced in 5.000b or later. So,
+    it will be quite a list, but there would not be a lot that I regular use that
+    was introduced after 5.6 (there were a few things in 5.10 (say, state, //, named
+    captures, (?|)) that I use). There's nothing past 5.10 that I use.\r\n\r\nAs for
+    five years between 5.000b and 5.6.0, it would be autovivifying filehandles (lexical
+    filehandles were possible in 5.000, hence 1994), our, my on for loops, while ()
+    with implicit defined, regexp features that have been experimental for more than
+    a decade, lexical warnings, use VERSION, /x on regular expressions, 3-arg open.
+    Probably a handful that I either don't realize, or don't realize they weren't
+    in 5.000 yet.\r\n\r\nBut the majority of my coderuns with minimal changes on 5.000."
+  date: 2013-05-13 14:48:35
+  depth: 0
+  id: 8931
+  parent: 0
+  url: ''
+- author: dagolden
+  content: s///r in v5.14
+  date: 2013-05-13 17:30:30
+  depth: 0
+  id: 8940
+  parent: 0
+  url: http://www.dagolden.com/
+- author: Hermen Lesscher
+  content: 'Sorry about previous non-sense: "For me: Named captures should be in this
+    list as well" (Kids turned iPhone to Dutch...)'
+  date: 2013-05-14 10:48:04
+  depth: 0
+  id: 9012
+  parent: 0
+  url: ''

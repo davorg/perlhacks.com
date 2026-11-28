@@ -1,0 +1,31 @@
+---
+- author: Matthew Persico
+  content: "package WebServer::DirIndex;\r\n# The package declaration might seem\r\n#
+    superfluous. However it prevents \r\n# errors when using an older CPAN\r\n# version
+    that doesn’t yet understand\r\n# class. It can be removed when the\r\n# entire
+    planet (and maybe even the ISS)\r\n# are using Module::Metadata 1.000038\r\n#
+    or greater."
+  date: 2026-03-21 12:17:06
+  depth: 0
+  id: 57384
+  parent: 0
+  url: ''
+- author: Arne Johannessen
+  content: "If you use Dist::Zilla to publish your module, there's a plugin that will
+    insert the redundant package declaration for you at dist build time, keeping your
+    actual sources nice and clean.\r\n\r\nDist::Zilla::Plugin::ExplicitPackageForClass\r\n\r\n(The
+    plugin happens to have been written by me because I ran into this same issue a
+    few years ago. Mentioning it here on the off chance it might help somebody.)"
+  date: 2026-07-06 08:51:19
+  depth: 0
+  id: 57623
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Thanks. That might be useful to some readers. Personally, I every time
+    I've gone near Dist::Zilla I've ended up in a spiral of confusion :-)
+  date: 2026-07-11 10:23:21
+  depth: 1
+  id: 57629
+  parent: 57623
+  url: https:////perlhacks.com/

@@ -1,0 +1,30 @@
+---
+categories:
+- Programming
+date: 2023-08-09 13:47:06
+layout: single
+permalink: /2023/08/github-organisations/
+render_with_liquid: false
+tags:
+- cpan
+- github
+- github-organisations
+- perl
+title: GitHub Organisations
+wordpress_id: 2118
+---
+
+<p>I've mentioned before how much I enjoyed Olaf Alders' talk, <a href="https://www.youtube.com/watch?v=areXIy7UKyA"><em>Whither Perl</em></a>, at the Perl and Raku Conference in Toronto last month. I think it's well worth spending forty minutes watching it. It triggered a few ideas that I'll be writing about over the coming weeks and, today, I wanted to start by talking briefly about the idea of <a href="https://docs.github.com/organizations">GitHub Organisations</a> and introducing a couple of organisations that I've recently set up.</p>
+<p>Olaf talks about GitHub Organisations as a way to ensure the continuity of your projects. And I think that's a very important point. I've written a few times over recent years about the problems of getting fixes into CPAN modules when the maintainer has gone missing. This is also true of non-CPAN projects that members of the community might find useful. By setting up an organisation and inviting a few trusted people to join it, you can share the responsibility of looking after your projects. So if you lose interest or drift away, there's a better chance that someone else will be able to take up the reins.</p>
+<p>It's actually a thought that I had before going to Toronto. A couple of months ago, I set up the <a href="https://github.com/PerlToolsTeam">Perl Tools Team</a> organisation and transferred ownership of four of my repos.</p>
+<ul>
+<li><a href="https://github.com/PerlToolsTeam/dashboard">dashboard</a> is the code that runs <a href="https://cpandashboard.com/">CPAN Dashboard</a></li>
+<li><a href="https://github.com/PerlToolsTeam/planetperl">planetperl</a> has the code that drives <a href="https://perl.theplanetarium.org/">Planet Perl</a> (ok, actually, it contains the configuration for that site - most of the actual work is done by <a href="https://metacpan.org/dist/Perlanet">Perlanet</a> - and see below for more about that)</li>
+<li><a href="https://github.com/PerlToolsTeam/psc">psc</a> is used to generate my list of <a href="https://psc.perlhacks.com/">Perl Steering Council meetings</a> - which should probably be updated</li>
+<li><a href="https://github.com/PerlToolsTeam/perlsearch">perlsearch</a> is the <a href="https://search.perlhacks.com/">Perl Search Engine</a> - which I haven't looked at for years</li>
+</ul>
+<p>There will, no doubt, be other repos that I'll want to transfer over to this organisation in time. And, of course, if you have a tool that is used by the Perl community, I'll be happy to add it to the list. Just get in touch and we can talk about it.</p>
+<p>The <a href="https://github.com/davorg-cpan">other organisation</a> (and I set this up just this morning) now owns all of the repos for <a href="https://metacpan.org/author/DAVECROSS">my CPAN modules</a>. I won't be adding anybody else's repos to this organisation, but if you send PRs to any of these projects (and I'm looking at you, Mohammad) then don't be surprised if you get added to the organisation too! If you've watched my talk on <a href="https://www.youtube.com/watch?v=ol_Qk31v17g"><em>GitHub Actions for Perl Development</em></a>, then you might remember that I was developing a GitHub Workflow definition for releasing modules to CPAN. That's still a work in progress, but now I'm thinking that I could add my PAUSE credentials to the GitHub secrets store for this organisation and the GitHub workflow could release the code to CPAN using my credentials without my input (but, obviously, I'm still considering the security implications of that - it would certainly only ever be available to me and a few trusted lieutenants).</p>
+<p>This is still all very new and it will definitely develop in several directions over the coming months. But it feels like the a move in the right direction. After twenty years of CPAN releases, it feels like I'm turning my work into a "proper" project. And, hopefully, it can serve as a template that other people can follow. I'll let you know how it goes.</p>
+<p>So, what do you think? Is this the right model for CPAN development (and, also, Perl infrastructure development) moving forward? Would you be interested in joining either of these organisations? Do you have any tools that the Perl Tools Team could maintain for you?</p>
+

@@ -1,0 +1,15 @@
+---
+- author: Matt Latusek
+  content: "The `strptime` – `strftime` loop seems to be overkill if the day of week
+    can be calculated with just two statements:\r\n\r\n<pre>\r\nforeach my $i (1900
+    .. 2019)\r\n{\r\n\tforeach ([1, 'Jan'], [3, 'Mar'], [5, 'May'], [7, 'Jul'], [8,
+    'Aug'],\r\n\t\t [10, 'Oct'], [12, 'Dec'])\r\n\t{\r\n\t\tmy ($y, $m, $d) = ($i,
+    $_-&gt;[0], 1);\r\n\t\t$d += $m [1] $i\\n\")\r\n\t\t\t unless (int ($y / 4) -
+    int ($y / 100) + int ($y / 400) +\r\n\t\t\t int (23 * $m / 9) + $d + 6) % 7;\r\n\t}\r\n}\r\n</pre>\r\n\r\nThis
+    particular formula comes from http://www.cadaeic.net/calendar.htm but there are
+    others like https://cs.uwaterloo.ca/~alopez-o/math-faq/mathtext/node39.html"
+  date: 2019-08-01 20:34:25
+  depth: 0
+  id: 52477
+  parent: 0
+  url: https://matlibhax.com/~matlib/

@@ -1,0 +1,97 @@
+---
+categories:
+- Programming
+date: 2025-06-08 17:40:04
+layout: single
+permalink: /2025/06/generating-content-with-chatgpt/
+render_with_liquid: false
+tags:
+- ai
+- chatgpt
+- programing
+title: Generating Content with ChatGPT
+wordpress_id: 2318
+---
+
+<p>Back in January, I wrote a blog post about adding JSON-LD to your web pages to make it easier for Google to understand what they were about. The example I used was my <a href="https://readabooker.com/">ReadABooker</a> site, which encourages people to read more Booker Prize shortlisted novels (and to do so by buying them using my Amazon Associate links).</p>
+<p>I'm slightly sad to report that in the five months since I implemented that change, visits to the website have remained pretty much static and I have yet to make my fortune from Amazon kickbacks. But that's ok, we just use it as an excuse to learn more about SEO and to apply more tweaks to the website.</p>
+<p>I've been using the most excellent <a href="https://ahrefs.com/">ARefs</a> site to get information about how good the on-page SEO is for many of my sites. Every couple of weeks, ARefs crawls the site and will give me a list of suggestions of things I can improve. And for a long time, I had been putting off dealing with one of the biggest issues - because it seemed so difficult.</p>
+<p>The site didn't have enough text on it. You could get lists of Booker years, authors and books. And, eventually, you'd end up on a book page where, hopefully, you'd be tempted to buy a book. But the book pages were pretty bare - just the title, author, year they were short-listed and an image of the cover. Oh, and the all-important "Buy from Amazon" button. AHrefs was insistent that I needed more text (at least a hundred words) on a page in order for Google to take an interest in it. And given that my database of Booker books included hundreds of books by hundreds of authors, that seemed like a big job to take on.</p>
+<p>But, a few days ago, I saw a solution to that problem - I could ask ChatGPT for the text.</p>
+<p>I wrote <a href="https://perlhacks.com/2025/04/finding-cool-stuff-with-chatgpt/">a blog post in April about generating a daily-updating website</a> using ChatGPT. This would be similar, but instead of writing the text directly to a Jekyll website, I'd write it to the database and add it to the templates that generate the website.</p>
+<p>Adapting the code was very quick. Here's <a href="https://github.com/davorg/readabooker/blob/main/bin/describe_book">the finished version for the book blurbs</a>.</p>
+<pre class="lang:perl decode:true ">#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use builtin qw[trim];
+use feature 'say';
+
+use OpenAPI::Client::OpenAI;
+use Time::Piece;
+use Encode qw[encode];
+
+use Booker::Schema;
+
+my $sch = Booker::Schema-&gt;get_schema;
+
+my $count = 0;
+my $books = $sch-&gt;resultset('Book');
+
+while ($count &lt; 20 and my $book = $books-&gt;next) {
+  next if defined $book-&gt;blurb;
+  ++$count;
+  my $blurb = describe_title($book);
+  $book-&gt;update({ blurb =&gt; $blurb });
+}
+
+sub describe_title {
+  my ($book) = @_;
+
+  my ($title, $author) = ($book-&gt;title, $book-&gt;author-&gt;name);
+
+  my $debug = 1;
+
+  my $api_key = $ENV{"OPENAI_API_KEY"} or die "OPENAI_API_KEY is not set\n";
+
+  my $client = OpenAPI::Client::OpenAI-&gt;new;
+
+  my $prompt = join " ",
+    'Produce a 100-200 word description for the book',
+    "'$title' by $author",
+    'Do not mention the fact that the book was short-listed for (or won)',
+    'the Booker Prize';
+
+  my $res = $client-&gt;createChatCompletion({
+    body =&gt; {
+      model =&gt; 'gpt-4o',
+      # model =&gt; 'gpt-4.1-nano',
+      messages =&gt; [
+          { role =&gt; 'system', content =&gt; 'You are someone who knows a lot about popular literature.' },
+          { role =&gt; 'user', content =&gt; $prompt },
+      ],
+      temperature =&gt; 1.0,
+    },
+  });
+
+  my $text = $res-&gt;res-&gt;json-&gt;{choices}[0]{message}{content};
+  $text = encode('UTF-8', $text);
+
+  say $text if $debug;
+
+  return $text;
+}</pre>
+<p>There are a couple of points to note:</p>
+<ol>
+<li>I have DBIC classes to deal with the database interaction, so that's all really simple. Before running this code, I added new columns to the relevant tables and re-ran my process for generating the DBIC classes</li>
+<li>I put a throttle on the processing, so each run would only update twenty books - I slightly paranoid about using too many requests and annoying OpenAI. That wasn't a problem at all</li>
+<li>The hardest thing (not that it was very hard at all) was to tweak the prompt to give me exactly what I wanted</li>
+</ol>
+<p>I then produced <a href="https://github.com/davorg/readabooker/blob/main/bin/describe_person">a similar program that did the same thing for authors</a>. It's similar enough that the next time I  need something like this, I'll spend some time turning it into a generic program.</p>
+<p>I then added the new database fields to the <a href="https://github.com/davorg/readabooker/blob/main/src/title/title.html.tt">book</a> and <a href="https://github.com/davorg/readabooker/blob/main/src/author/author.html.tt">author</a> templates and re-published the site. You can see the results in, for example, the pages for <a href="https://readabooker.com/author/salman-rushdie/">Salman Rushie</a> and <a href="https://readabooker.com/title/midnights-children/"><em>Midnight's Children</em></a>.</p>
+<p>I had one more slight concern going into this project. I pay for access to the ChatGPT API. I usually have about $10 in my pre-paid account and I really had no idea how much this was going to cost me. I needed have worried. Here's a graph showing the bump in my API usage on the day I ran the code for all books and authors:</p>
+<p>[caption id="attachment_2319" align="alignleft" width="234"]<a href="https://perlhacks.com/wp-content/uploads/2025/06/Screenshot-2025-06-08-183234.png"><img class="size-medium wp-image-2319" src="https://perlhacks.com/wp-content/uploads/2025/06/Screenshot-2025-06-08-183234-234x300.png" alt="ChatGPT API usage" width="234" height="300" /></a> ChatGPT API usage[/caption]</p>
+<p>But you can also see that my total costs for the month so far are $0.01!</p>
+<p>So, all-in-all, I call that a success and I'll be using similar techniques to generate content for some other websites.</p>
+

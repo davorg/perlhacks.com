@@ -1,0 +1,161 @@
+---
+categories:
+- Programming
+comments: true
+date: 2026-03-21 11:14:06
+layout: single
+permalink: /2026/03/still-on-the-bleading-edge/
+render_with_liquid: false
+tags:
+- cpan
+- docker
+- module metadata
+- perl
+title: Still on the [b]leading edge
+wordpress_comments: 3
+wordpress_id: 2413
+---
+
+<p data-start="349" data-end="680">About eighteen months ago, I wrote a post called <a class="decorated-link" href="https://perlhacks.com/2024/08/on-the-bleading-edge/" target="_new" rel="noopener" data-start="398" data-end="475"><em data-start="399" data-end="421">On the Bleading Edge</em></a> about my decision to start using Perl’s new <code data-start="520" data-end="527">class</code> feature in real code. I knew I was getting ahead of parts of the ecosystem. I knew there would be occasional pain. I decided the benefits were worth it.</p>
+<p data-start="682" data-end="708">I still think that’s true.</p>
+<p data-start="710" data-end="785">But every now and then, the bleading edge reminds you why it’s called that.</p>
+<p data-start="787" data-end="1016">Recently, I lost a couple of days to a bug that turned out not to be in my code, not in the module I was installing, and not even in the module that module depended on — but in the installer’s understanding of modern Perl syntax.</p>
+<p data-start="1018" data-end="1036">This is the story.</p>
+<h2 data-section-id="vf7x19" data-start="1038" data-end="1052">The Symptom</h2>
+<p data-start="1054" data-end="1265">I was building a Docker image for <a href="https://aphra.perlhacks.com/">Aphra</a>. As part of the build, I needed to install <a href="https://metacpan.org/pod/App::HTTPThis">App::HTTPThis</a>, which depends on <a href="https://metacpan.org/pod/Plack::App::DirectoryIndex">Plack::App::DirectoryIndex</a>, which depends on <a href="https://metacpan.org/pod/WebServer::DirIndex">WebServer::DirIndex</a>.</p>
+<p data-start="1267" data-end="1307">The Docker build failed with this error:</p>
+<pre class="lang:default decode:true ">#13 45.66 --&gt; Working on WebServer::DirIndex
+#13 45.66 Fetching https://www.cpan.org/authors/id/D/DA/DAVECROSS/WebServer-DirIndex-0.1.3.tar.gz ... OK
+#13 45.83 Configuring WebServer-DirIndex-v0.1.3 ... OK
+#13 46.21 Building WebServer-DirIndex-v0.1.3 ... OK
+#13 46.75 Successfully installed WebServer-DirIndex-v0.1.3
+#13 46.84 ! Installing the dependencies failed: Installed version (undef) of WebServer::DirIndex is not in range 'v0.1.0'
+#13 46.84 ! Bailing out the installation for Plack-App-DirectoryIndex-v0.2.1.</pre>
+<p data-start="1834" data-end="1879">Now, that’s a deeply confusing error message.</p>
+<p data-start="1881" data-end="2046">It clearly says that WebServer::DirIndex was successfully installed. And then immediately says that the installed version is <code data-start="2008" data-end="2015">undef</code> and not in the required range.</p>
+<p data-start="2048" data-end="2195">At this point you start wondering if you’ve somehow broken version numbering, or if there’s a packaging error, or if the dependency chain is wrong.</p>
+<p data-start="2197" data-end="2316">But the version number in WebServer::DirIndex was fine. The module built. The tests passed. Everything looked normal.</p>
+<p data-start="2318" data-end="2373">So why did the installer think the version was <code data-start="2365" data-end="2372">undef</code>?</p>
+<h2 data-section-id="1qj34oz" data-start="2375" data-end="2399">When This Bug Appears</h2>
+<p data-start="2401" data-end="2451">This only shows up in a fairly specific situation:</p>
+<ul data-start="2453" data-end="2825">
+<li data-section-id="14t2040" data-start="2453" data-end="2495">A module uses modern Perl <code data-start="2481" data-end="2488">class</code> syntax</li>
+<li data-section-id="1t2er2a" data-start="2496" data-end="2529">The module defines a <code data-start="2519" data-end="2529">$VERSION</code></li>
+<li data-section-id="14f6awz" data-start="2530" data-end="2606">Another module declares a prerequisite with a specific version requirement</li>
+<li data-section-id="1noiju1" data-start="2607" data-end="2686">The installer tries to check the installed version without loading the module</li>
+<li data-section-id="1713qy" data-start="2687" data-end="2737">It uses <a href="https://metacpan.org/pod/Module::Metadata">Module::Metadata</a> to extract <code data-start="2727" data-end="2737">$VERSION</code></li>
+<li data-section-id="1jsln84" data-start="2738" data-end="2825">And the version of Module::Metadata it is using doesn’t properly understand <code data-start="2818" data-end="2825">class</code></li>
+</ul>
+<p data-start="2827" data-end="3100">If you don’t specify a version requirement, you’ll probably never see this. Which is why I hadn’t seen it before. I don’t often pin minimum versions of my own modules, but in this case, the modules are more tightly coupled than I’d like, and specific versions are required.</p>
+<p data-start="3102" data-end="3144">So this bug only appears when you combine:</p>
+<blockquote data-start="3146" data-end="3201">
+<p data-start="3148" data-end="3201">modern Perl syntax + version checks + older toolchain</p>
+</blockquote>
+<p data-start="3203" data-end="3258">Which is pretty much the definition of “bleading edge”.</p>
+<h2 data-section-id="1fxbvyb" data-start="3260" data-end="3279">The Real Culprit</h2>
+<p data-start="3281" data-end="3386">The problem turned out to be an older version of Module::Metadata that had been fatpacked into <code data-start="3378" data-end="3385">cpanm</code>.</p>
+<p data-start="3388" data-end="3637"><code data-start="3388" data-end="3395">cpanm</code> uses <code data-start="3401" data-end="3419">Module::Metadata</code> to inspect modules and extract <code data-start="3451" data-end="3461">$VERSION</code> without loading the module. But the older <code data-start="3504" data-end="3522">Module::Metadata</code> didn’t correctly understand the <code data-start="3555" data-end="3562">class</code> keyword, so it couldn’t work out which package the <code data-start="3614" data-end="3624">$VERSION</code> belonged to.</p>
+<p data-start="3639" data-end="3699">So when it checked the installed version, it found… nothing.</p>
+<p data-start="3701" data-end="3707">Hence:</p>
+<blockquote data-start="3709" data-end="3784">
+<p data-start="3711" data-end="3784">Installed version (undef) of WebServer::DirIndex is not in range 'v0.1.0'</p>
+</blockquote>
+<p data-start="3786" data-end="3847">The version wasn’t wrong. The installer just couldn’t see it.</p>
+<p data-start="3786" data-end="3847">An aside, you may find it amusing to hear an anecdote from my attempts to debug this problem.</p>
+<p data-start="3786" data-end="3847">I spun up a new Ubuntu Docker container, installed <code>cpanm</code> and tried to install Plack::App::DirectoryIndex. Initially, this gave the same error message. At least the problem was easily reproducible.</p>
+<p data-start="3786" data-end="3847">I then ran code that was very similar to the code <code>cpanm</code> uses to work out what a module's version is.</p>
+<pre class="lang:perl decode:true">$ perl -MModule::Metadata -E'say Module::Metadata-&gt;new_from_module("WebServer::DirIndex")-&gt;version'</pre>
+<p>This displayed an empty string. I was really onto something here. Module::Metadata couldn't find the version.</p>
+<p>I was using Module::Metadata version 1.000037 and, looking at the change log on CPAN, I saw this:</p>
+<blockquote>
+<div class="line number3 index2 alt2"><code class="cpanchanges constants">1.000038  2023-04-28 11:25:40Z</code></div>
+<div class="line number4 index3 alt1"><code class="cpanchanges functions">-</code> <code class="cpanchanges plain">detects "class" syntax</code></div>
+</blockquote>
+<div>I installed 1.000038 and reran my command.</div>
+<div></div>
+<div>
+<pre class="lang:perl decode:true ">$ perl -MModule::Metadata -E'say Module::Metadata-&gt;new_from_module("WebServer::DirIndex")-&gt;version'
+0.1.3</pre>
+<p>That seemed conclusive. Excitedly, I reran the Docker build.</p>
+<p>It failed again.</p>
+<p>You've probably worked out why. But it took me a frustrating half an hour to work it out.</p>
+<p><code>cpanm</code> doesn't use the installed version of Module::Metadata. It uses its own, fatpacked version. Updating Module::Metadata wouldn't fix my problem.</p>
+</div>
+<h2 data-section-id="1is82ri" data-start="3849" data-end="3866">The Workaround</h2>
+<p data-start="3868" data-end="4067">I found a workaround. That was to add a redundant <code data-start="3918" data-end="3927">package</code> declaration alongside the <code data-start="3954" data-end="3961">class</code> declaration, so older versions of Module::Metadata can still identify the package that owns <code data-start="4056" data-end="4066">$VERSION</code>.</p>
+<p data-start="4069" data-end="4093">So instead of just this:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="pointer-events-none absolute inset-x-4 top-12 bottom-4">
+<div class="pointer-events-none sticky z-40 shrink-0 z-1!">
+<div class="sticky bg-token-border-light">
+<pre class="lang:perl decode:true">class WebServer::DirIndex {
+  our $VERSION = '0.1.3';
+  ...
+}</pre>
+<p>I now have this:</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="pointer-events-none absolute inset-x-4 top-12 bottom-4">
+<div class="pointer-events-none sticky z-40 shrink-0 z-1!">
+<div class="sticky bg-token-border-light">
+<pre class="lang:perl decode:true">package WebServer::DirIndex;
+
+class WebServer::DirIndex {
+  our $VERSION = '0.1.3';
+  ...
+}</pre>
+<p>It looks unnecessary. And in a perfect world, it would be unnecessary.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="4373" data-end="4474">But it allows older tooling to work out the version correctly, and everything installs cleanly again.</p>
+<h2 data-section-id="1qco1hd" data-start="4476" data-end="4493">The Proper Fix</h2>
+<p data-start="4495" data-end="4547">Of course, the real fix was to update the toolchain.</p>
+<p data-start="4549" data-end="4706">So I <a href="https://github.com/miyagawa/cpanminus/issues/697">raised an issue against App::cpanminus</a>, pointing out that the fatpacked Module::Metadata was too old to cope properly with modules that use <code data-start="4698" data-end="4705">class</code>.</p>
+<p data-start="4708" data-end="4815">Tatsuhiko Miyagawa responded very quickly, and a new release of <code data-start="4772" data-end="4779">cpanm</code> appeared with an updated version of Module::Metadata.</p>
+<p data-start="4817" data-end="4954">This is one of the nice things about the Perl ecosystem. Sometimes you report a problem and the right person fixes it almost immediately.</p>
+<h2 data-section-id="16mnfbl" data-start="4956" data-end="4991">When Do I Remove the Workaround?</h2>
+<p data-start="4993" data-end="5037">This leaves me with an interesting question.</p>
+<p data-start="5039" data-end="5081">The correct fix is “use a recent <code data-start="5072" data-end="5079">cpanm</code>”.</p>
+<p data-start="5083" data-end="5176">But the workaround is “add a redundant <code data-start="5122" data-end="5131">package</code> line so older tooling doesn’t get confused”.</p>
+<p data-start="5178" data-end="5213">So when do I remove the workaround?</p>
+<p data-start="5215" data-end="5247">The answer is probably: not yet.</p>
+<p data-start="5249" data-end="5483">Because although a fixed <code data-start="5274" data-end="5281">cpanm</code> exists, that doesn’t mean everyone is using it. Old Docker base images, CI environments, bootstrap scripts, and long-lived servers can all have surprisingly ancient versions of <code data-start="5459" data-end="5466">cpanm</code> lurking in them.</p>
+<p data-start="5485" data-end="5563">And the workaround is harmless. It just offends my sense of neatness slightly.</p>
+<p data-start="5565" data-end="5720">So for now, the redundant <code data-start="5591" data-end="5600">package</code> line stays. Not because modern Perl needs it, but because parts of the world around modern Perl are still catching up.</p>
+<h2 data-section-id="1ca3cnq" data-start="5722" data-end="5750">Life on the Bleading Edge</h2>
+<p data-start="5752" data-end="5811">This is what life on the bleading edge actually looks like.</p>
+<p data-start="5813" data-end="5880">Not dramatic crashes. Not language bugs. Not catastrophic failures.</p>
+<p data-start="5882" data-end="6041">Just a tool, somewhere in the install chain, that looks at perfectly valid modern Perl code and quietly decides that your module doesn’t have a version number.</p>
+<p data-start="6043" data-end="6115">And then you lose two days proving that you are not, in fact, going mad.</p>
+<p data-start="6117" data-end="6171">But I’m still using <code data-start="6137" data-end="6144">class</code>. And I’m still happy I am.</p>
+<p data-start="6173" data-end="6324">You just have to keep an eye on the whole toolchain — not just the language — when you decide to live a little closer to the future than everyone else.</p>
+

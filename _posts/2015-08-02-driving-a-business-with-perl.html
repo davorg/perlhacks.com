@@ -1,0 +1,28 @@
+---
+categories:
+- Programming
+comments: true
+date: 2015-08-02 17:12:11
+layout: single
+permalink: /2015/08/driving-a-business-with-perl/
+render_with_liquid: false
+tags:
+- code
+- github
+- invoice
+- magnum solutions
+- programming
+title: Driving a Business with Perl
+wordpress_comments: 3
+wordpress_id: 1109
+---
+
+<p>I've been a freelance programmer for over twenty years. One really important part of the job is getting paid for the work I do. Back in 1995 when I started out there wasn't all of the accounting software available that you get now and (if I recall correctly) the little that was available was all pretty expensive stuff.</p>
+<p>At some point I thought to myself "I don't need to buy one of these expensive systems, I'll write something myself". So I sat down and sketched out a database schema and wrote a few Perl programs to insert data about the work I had done and generate invoices from that data.</p>
+<p>I don't remember much about the early versions. I do remember coming to the conclusion that the easiest way to generate PDFs of the invoices was using LaTex and then wasting a lot of time trying to bend LaTeX to my will. I got something that looked vaguely ok eventually, but it was always incredibly painful if I ever needed to edit it in any way. These days, I use <a href="http://wkhtmltopdf.org/">wkhtmltopdf</a> and my life is far easier. I understand HTML and CSS in a way that I will never understand LaTeX.</p>
+<p>Why am I telling you this, twenty years after I started using this code? Well, during this last week, I finally decided it was time to put the code on <a href="https://github.com/davorg/magnum">Github</a>. There were two reasons for this. Firstly, I thought that it might be useful for other people. And secondly, I'm ashamed to admit that this is the first time that the code has ever been put under any kind of version control (and, yes, this is an embarrassing case of "<a href="http://perlhacks.com/2012/03/you-must-hate-version-control-systems/">do as I say, not as I do</a>"). I have no excuses. The software I used to drive my business was in a few files on a single hard drive. Files that I was hacking away at with gay abandon when I thought they needed changing. I am a terrible role model.</p>
+<p>Other than all the obvious reasons, I'm sad that it wasn't in version control as it would have been interesting to trace the evolution of the software over the last twenty years. For example, the database access started as raw DBI, spent a brief time using Class::DBI and at some point all got moved to DBIx::Class. It's likely that I wasn't using the Template Toolkit when I started - but I can't remember what I was using in its place.</p>
+<p>Anyway, the code is there now. I don't give any guarantees for its quality, but it does the job for me. Let me know if you find any of it interesting or useful (or, even, laughable).</p>
+<p>p.s. An interesting side effect of putting it under (public) version control - since I uploaded it to Github I have been constantly tweaking it. The potential embarrassment of having my code available for anyone to see means that I've made more improvements to it in the last week that I have in the previous five years. I'm even considering replacing all the command line programs with a Dancer app.</p>
+<p>p.p.s. I actually use <a href="http://www.freeagent.com/">FreeAgent</a> for all my accounting these days. It's wonderful and I highly recommend it. But I still use my own system to generate invoices.</p>
+

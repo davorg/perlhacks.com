@@ -1,0 +1,99 @@
+---
+- author: Ben D Rogers
+  content: "Interesting and not really surprising to see perl down the bottom there
+    (at least it was listed!)\r\n\r\nWas node.js not listed explicitly, or have you
+    included that in the count for javascript?"
+  date: 2014-07-28 14:29:54
+  depth: 0
+  id: 25441
+  parent: 0
+  url: https://www.facebook.com/highflying
+- author: Dave Cross
+  content: I was interested in languages, not frameworks. So any mention of "Node"
+    or "Angular" was rolled up into "Javascript".
+  date: 2014-07-29 09:44:33
+  depth: 1
+  id: 25465
+  parent: 25441
+  url: http://perlhacks.com/
+- author: Alex
+  content: 'So which was the Perl company? We weren''t there in May but we have been
+    to 2 Silicon Milkroundabout events (#1 and #5) where we were proudly flying the
+    Perl flag of course :) They are fantastic and I highly recommend them to anybody
+    hiring or looking for work in London.'
+  date: 2014-07-29 05:24:41
+  depth: 0
+  id: 25459
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: The only company mentioning Perl in their tech stack was Bossa Studios
+    - http://www.bossastudios.com/.
+  date: 2014-07-29 09:45:41
+  depth: 1
+  id: 25466
+  parent: 25459
+  url: http://perlhacks.com/
+- author: Alex
+  content: Ah hah, cool. Thanks Dave :)
+  date: 2014-07-29 09:48:37
+  depth: 2
+  id: 25467
+  parent: 25466
+  url: ''
+- author: neilbowers
+  content: "Here's a recent small survey of 231 job postings, to see what \"tech skills\"
+    were wanted. Perl has a slightly better standing - about 6% of jobs, by the look
+    of it.\r\n\r\nhttp://www.talentbuddy.co/blog/top-tech-skills-required-for-entry-level-programming-jobs"
+  date: 2014-07-29 22:20:33
+  depth: 0
+  id: 25477
+  parent: 0
+  url: http://
+- author: John Napiorkowski
+  content: "Not sure if this could be accurate, I've worked for companies that used
+    Perl a lot but would not report usage since some managers felt Perl's negative
+    reputation outside the community would 'scare off' recruitment efforts.\r\n\r\nNode
+    is hot right now so no surprise to see JS at the top."
+  date: 2014-07-30 20:01:50
+  depth: 0
+  id: 25490
+  parent: 0
+  url: https://www.facebook.com/john.napiorkowski
+- author: Tony
+  content: I think the only thing that surprised me there was seeing Lua on the list!
+  date: 2014-08-06 07:57:13
+  depth: 0
+  id: 25790
+  parent: 0
+  url: ''
+- author: James Cronin
+  content: We (Venda) were there and proudly mentioned Perl in our materials.
+  date: 2014-08-10 18:40:17
+  depth: 0
+  id: 25895
+  parent: 0
+  url: http://www.venda.com/
+- author: Dave Cross
+  content: Actually, James, I'm not sure if it was an error or not, but in the booklet
+    your tech stack was listed as "ask us for details".
+  date: 2014-08-10 18:48:05
+  depth: 1
+  id: 25896
+  parent: 25895
+  url: http://perlhacks.com/
+- author: Jozef
+  content: Do you consider <a href=" http://www.indeed.com/jobtrends/perl%2C+php%2C+python%2C+ruby.html"
+    rel="nofollow">this graph</a> relevant?
+  date: 2014-08-11 13:41:46
+  depth: 0
+  id: 25920
+  parent: 0
+  url: http://gravatar.com/jozrei
+- author: Dave Cross
+  content: That's certainly an impressive slide over the last few years :-(
+  date: 2014-08-11 13:48:28
+  depth: 1
+  id: 25921
+  parent: 25920
+  url: http://perlhacks.com/

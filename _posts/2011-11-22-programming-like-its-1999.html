@@ -1,0 +1,71 @@
+---
+categories:
+- Programming
+comments: true
+date: 2011-11-22 19:28:10
+layout: single
+permalink: /2011/11/programming-like-its-1999/
+render_with_liquid: false
+tags:
+- imdb
+- programming
+title: Programming Like It's 1999
+wordpress_comments: 12
+wordpress_id: 370
+---
+
+<p><a href="http://bobbelderbos.com/2011/11/movie-database-imdb-api-perl/">This article</a> was published yesterday. It shows a way to extract data about a film from IMDB and put it into a local database. Actually, it doesn't even do that. It produces SQL that you can then run to insert the data.</p>
+<p>It's all rather nasty stuff and indicative of the fact that most people using Perl are still using idioms that would have made us shudder ten years ago.</p>
+<p>There were a few things that I didn't like about the code. The use of <code>curl</code> to grab data from the web site, the indirect object syntax when creating the XML::Simple object and, in particular, the huge amount of repetitive code used to create the SQL statements.</p>
+<p>So I did what anyone would do in my situation. I rewrote it. Here's my version.</p>
+<pre class="lang:perl decode:1 " >
+#!/usr/bin/perl
+
+use strict; 
+use warnings;
+
+use XML::Simple;
+use LWP::Simple;
+
+@ARGV or die "Please provide movie title in quotes\n";
+
+my $movie = shift;
+$movie =~ s/\s/+/g;
+
+my $movieData = get "http://www.imdbapi.com/?r=XML&t=$movie";
+my $data = XMLin( $movieData );
+
+my @fields = qw[released rating director genre writer runtime plot id
+                title votes poster year rated actors];
+
+my %film = %{$data->{movie}};
+
+foreach (@fields) {
+  $film{$_} =~ s/'/\\'/g;
+}
+
+my $tstamp = time();
+
+my $sql = 'INSERT INTO movie_collection (';
+$sql .= join ', ', @fields;
+$sql .= ') VALUES (';
+$sql .= join ', ', map { qq['$film{$_}'] } @fields;
+$sql .= ",'" . time . "');\n";
+
+print $sql;
+</pre>
+<p>I haven't actually changed that much. I've tidied up a bit. Switched to using LWP::Simple, removed some unnecessary escaping, things like that. I have made two pretty big changes. I've got rid of all of the nasty variables containing data about a film. A film is a single object and therefore should be stored in a single variable. And, happily enough, the $data you get back from <code>XMLin</code> contains a hash that does the trick perfectly.</p>
+<p>The second change I made was to rejig the way that the SQL is created. By using an array that contains the names of all of the columns in the table, I can generate the SQL programmatically without all of that repetitive code. I've even made the SQL a little safer by explicitly listing the columns that we are inserting data into (this has the side effect of no longer needing to insert a NULL into the id column).</p>
+<p>Of course, this would just be a first step. The whole idea of generating SQL to run against the database is ugly. You'd really want to use <a href="https://metacpan.org/module/DBIx::Class">DBIx::Class</a> (or, at the very least, <a href="https://metacpan.org/module/DBI">DBI</a>) to insert the data directly into the database. And why mess around with raw XML when you can us something like <a href="https://metacpan.org/module/IMDB::Film">IMDB::Film</a> to do it?</p>
+<p>At that point in my thought process I had an epiphany. You don't need the database at all. The IMDB data changes all the time. Why take a local copy? Why not just use the web service directly with IMDB::Film (or perhaps <a href="https://metacpan.org/module/WebService::IMDB">WebService::IMDB</a> - I haven't used either of them so I have no strong opinions on this).</p>
+<p>In general, I think that the original code was too complicated. Which made it hard to maintain. My version is better (but I am, of course, biased) but it can be made even better by using more from <a href="http://metacpan.org/">CPAN</a>.</p>
+<p>CPAN is Perl's killer app. If you're not using CPAN then you're not using half the power of Perl.</p>
+<p>What do you think? How would you write this program?</p>
+<p><strong>Update:</strong> A few people have mentioned the fact that I'm directly interpolating random data into my SQL statements - which is generally seen as a bad thing as it opens the door to <a href="http://en.wikipedia.org/wiki/SQL_injection">SQL injection</a> attacks. In my defence, I'd like to make a couple of points.</p>
+<p>Firstly, the data I'm using isn't just any old data. It's data that is returned from the IMDB API. So it would be hard to use this for a malicious attack on the system (at least until Hollywood makes a film about the life of <a href="http://xkcd.com/327/">Bobby Tables</a>).</p>
+<p>Secondly, I am cleaning the data before using it. I'm escaping any single quotes in the input data. I think that removes the possibility of attack. I could be wrong though, if that's the case, please let me know what I'm missing.</p>
+<p>But, in general, I agree that this approach is dangerous. This is one of the major advantages of using DBI. By using <a href="https://metacpan.org/module/DBI#Placeholders-and-Bind-Values">bound parameters</a> in your SQL statements you can remove possibility of SQL injection attacks.</p>
+<p><strong>Update 2:</strong> You can, of course, rely on Zefram to point out the issues here. <a href="http://perlhacks.com/2011/11/programming-like-its-1999/#comment-2995">His comment</a> is well worth reading.</p>
+<p>Other people (on IRC) raised the potential of other Unicode characters that databases treat as quote characters but that aren't covered by my substitution.</p>
+<p><strong>Update 3:</strong> <a href="http://perlhacks.com/code/getMovieData">Here's a local copy of the original code.</a></p>
+

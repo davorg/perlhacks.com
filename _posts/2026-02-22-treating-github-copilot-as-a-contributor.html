@@ -1,0 +1,226 @@
+---
+categories:
+- Miscellaneous
+comments: true
+date: 2026-02-22 11:51:15
+layout: single
+permalink: /2026/02/treating-github-copilot-as-a-contributor/
+render_with_liquid: false
+title: Treating GitHub Copilot as a Contributor
+wordpress_comments: 3
+wordpress_id: 2404
+---
+
+<p data-start="394" data-end="481">For some time, we’ve talked about GitHub Copilot as if it were a clever autocomplete engine.</p>
+<p data-start="483" data-end="492">It isn’t.</p>
+<p data-start="494" data-end="549">Or rather, that's not all it is.</p>
+<p data-start="551" data-end="671">The interesting thing — the thing that genuinely changes how you work — is that you can assign GitHub issues to Copilot.</p>
+<p data-start="673" data-end="707">And it behaves like a contributor.</p>
+<p data-start="709" data-end="1031">Over the past day, I’ve been doing exactly that on my new CPAN module, <a href="https://metacpan.org/pod/WebServer::DirIndex">WebServer::DirIndex</a>. I’ve opened issues, assigned them to Copilot, and watched a steady stream of pull requests land. Ten issues closed in about a day, each one implemented via a Copilot-generated PR, reviewed and merged like any other contribution.</p>
+<p data-start="1033" data-end="1069">That still feels faintly futuristic. But it’s not “vibe coding”. It’s surprisingly structured.</p>
+<p data-start="1131" data-end="1159">Let me explain how it works.</p>
+<hr />
+<h2 data-start="1166" data-end="1198">It Starts With a Proper Issue</h2>
+<p data-start="1200" data-end="1236">This workflow depends on discipline. You don’t type “please refactor this” into a chat window. You create a proper GitHub issue. The sort you would assign to another human maintainer. For example, here are some of the recent issues Copilot handled in WebServer::DirIndex:</p>
+<ul>
+<li data-start="1200" data-end="1236">Add CPAN scaffolding</li>
+<li data-start="1200" data-end="1236">Update the classes to use Feature::Compat::Class</li>
+<li data-start="1200" data-end="1236">Replace DirHandle</li>
+<li data-start="1200" data-end="1236">Add WebServer::DirIndex::File</li>
+<li data-start="1200" data-end="1236">Move <code data-start="1625" data-end="1635">render()</code> method</li>
+<li data-start="1200" data-end="1236">Use <code data-start="1651" data-end="1660">:reader</code> attribute where useful</li>
+<li data-start="1200" data-end="1236">Remove dependency on Plack</li>
+</ul>
+<p data-start="1718" data-end="1764">Each one was a focused, bounded piece of work. Each one had clear expectations.</p>
+<p data-start="1800" data-end="1886">The key is this: Copilot works best when you behave like a maintainer, not a magician.</p>
+<p data-start="1888" data-end="2032">You describe the change precisely. You state constraints. You mention compatibility requirements. You indicate whether tests need to be updated.</p>
+<p data-start="2034" data-end="2071">Then you assign the issue to Copilot.</p>
+<p data-start="2073" data-end="2082">And wait.</p>
+<hr />
+<h2 data-start="2089" data-end="2116">The Pull Request Arrives</h2>
+<p data-start="2118" data-end="2222">After a few minutes — sometimes ten, sometimes less — Copilot creates a branch and opens a pull request.</p>
+<p data-start="2224" data-end="2240">The PR contains:</p>
+<ul>
+<li data-start="2224" data-end="2240">Code changes</li>
+<li data-start="2224" data-end="2240">Updated or new tests</li>
+<li data-start="2224" data-end="2240">A descriptive PR message</li>
+</ul>
+<p data-start="2314" data-end="2434">And because it’s a real PR, your CI runs automatically. The code is evaluated in the same way as any other contribution.</p>
+<p data-start="2436" data-end="2558">This is already a major improvement over editor-based prompting. The work is isolated, reviewable, and properly versioned.</p>
+<p data-start="2560" data-end="2628">But the most interesting part is what happens in the background.</p>
+<hr />
+<h2 data-start="2635" data-end="2660">Watching Copilot Think</h2>
+<p data-start="2662" data-end="2761">If you visit the <strong data-start="2679" data-end="2689">Agents</strong> tab in the repository, you can see Copilot reasoning through the issue.</p>
+<p data-start="2763" data-end="2821">It reads like a junior developer narrating their approach:</p>
+<ul>
+<li data-start="2763" data-end="2821">Interpreting the problem</li>
+<li data-start="2763" data-end="2821">Identifying the relevant files</li>
+<li data-start="2763" data-end="2821">Planning changes</li>
+<li data-start="2763" data-end="2821">Considering test updates</li>
+<li data-start="2763" data-end="2821">Running validation steps</li>
+</ul>
+<p data-start="2957" data-end="2982">And you can interrupt it.</p>
+<p data-start="2984" data-end="3088">If it starts drifting toward unnecessary abstraction or broad refactoring, you can comment and steer it:</p>
+<ul>
+<li data-start="3092" data-end="3127">Please don’t change the public API.</li>
+<li data-start="3092" data-end="3127">Avoid experimental Perl features.</li>
+<li data-start="3092" data-end="3127">This must remain compatible with Perl 5.40.</li>
+</ul>
+<p data-start="3213" data-end="3244">It responds. It adjusts course.</p>
+<p data-start="3246" data-end="3403">This ability to intervene mid-flight is one of the most useful aspects of the system. You are not passively accepting generated code — you’re supervising it.</p>
+<hr />
+<h2 data-start="3410" data-end="3448">Teaching Copilot About Your Project</h2>
+<p data-start="3450" data-end="3562">Out of the box, Copilot doesn’t really know how your repository works. It sees code, but it doesn’t know policy.</p>
+<p data-start="3564" data-end="3626">That’s where repository-level configuration becomes useful.</p>
+<h3 data-start="3628" data-end="3665">1. Custom Repository Instructions</h3>
+<p data-start="3667" data-end="3824">GitHub allows you to provide a <code data-start="3698" data-end="3731">.github/copilot-instructions.md</code> file that gives Copilot repository-specific guidance. The documentation for this lives here:</p>
+<ul>
+<li data-start="3826" data-end="3929">
+<p id="title-h1" class="border-bottom-0"><a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions">Adding repository custom instructions for GitHub Copilot</a></p>
+</li>
+</ul>
+<p data-start="3931" data-end="3989">When GitHub offers to generate this file for you, say yes.</p>
+<p data-start="3991" data-end="4018">Then customise it properly.</p>
+<p data-start="4020" data-end="4056">In a CPAN module, I tend to include:</p>
+<ul>
+<li data-start="4020" data-end="4056">Minimum supported Perl version</li>
+<li data-start="4020" data-end="4056">Whether Feature::Compat::Class is preferred</li>
+<li data-start="4020" data-end="4056">Whether experimental features are forbidden</li>
+<li data-start="4020" data-end="4056">CPAN layout expectations (<code data-start="4213" data-end="4219">lib/</code>, <code data-start="4221" data-end="4225">t/</code>, etc.)</li>
+<li data-start="4020" data-end="4056">Test conventions (Test::More, no stray diagnostics)</li>
+<li data-start="4020" data-end="4056">A strong preference for not breaking the public API</li>
+</ul>
+<p data-start="4342" data-end="4377">Without this file, Copilot guesses.</p>
+<p data-start="4379" data-end="4439">With this file, Copilot aligns itself with your house style.</p>
+<p data-start="4441" data-end="4469">That difference is impressive.</p>
+<h3 data-start="4476" data-end="4530">2. Customising the Copilot Development Environment</h3>
+<p data-start="4532" data-end="4647">There’s another piece that many people miss: Copilot can run a special workflow event called <code data-start="4625" data-end="4646">copilot_agent_setup</code>.</p>
+<p data-start="4649" data-end="4750">You can define a workflow that prepares the environment Copilot works in. GitHub documents this here:</p>
+<ul>
+<li data-start="4649" data-end="4750">
+<p id="title-h1" class="border-bottom-0"><a href="ttps://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment">Customizing the development environment for GitHub Copilot coding agent</a></p>
+</li>
+</ul>
+<p data-start="4863" data-end="4910">In my Perl projects, I use this standard setup:</p>
+<div class="w-full my-4">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border corner-superellipse/1.1 border-token-border-light bg-token-bg-elevated-secondary rounded-3xl">
+<div class="pointer-events-none absolute inset-x-4 top-12 bottom-4">
+<div class="pointer-events-none sticky z-40 shrink-0 z-1!">
+<div class="sticky bg-token-border-light">
+<pre class="lang:yaml decode:true ">name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+  steps:
+    - name: Check out repository
+      uses: actions/checkout@v4
+
+    - name: Set up Perl 5.40
+      uses: shogo82148/actions-setup-perl@v1
+      with:
+        perl-version: '5.40'
+
+    - name: Install dependencies
+      run: cpanm --installdeps --with-develop --notest .</pre>
+<p>(Obviously, that was originally written for me by Copilot!)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="">
+<div class="">This does two important things.</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="5403" data-end="5470">Firstly, it ensures Copilot is working with the correct Perl version.</p>
+<p data-start="5472" data-end="5621">Secondly, it installs the distribution dependencies, meaning Copilot can reason in a context that actually resembles my real development environment.</p>
+<p data-start="5623" data-end="5690">Without this workflow, Copilot operates in a kind of generic space.</p>
+<p data-start="5692" data-end="5791">With it, Copilot behaves like a contributor who has actually checked out your code and run <code data-start="5783" data-end="5790">cpanm</code>.</p>
+<p data-start="5793" data-end="5824">That’s a useful difference.</p>
+<hr />
+<h2 data-start="5831" data-end="5852">Reviewing the Work</h2>
+<p data-start="5854" data-end="5915">This is the part where it’s important not to get starry-eyed.</p>
+<p data-start="5917" data-end="5951">I still review the PR carefully.</p>
+<p data-start="5953" data-end="5969">I still check:</p>
+<ul>
+<li data-start="5953" data-end="5969">Has it changed behaviour unintentionally?</li>
+<li data-start="5953" data-end="5969">Has it introduced unnecessary abstraction?</li>
+<li data-start="5953" data-end="5969">Are the tests meaningful?</li>
+<li data-start="5953" data-end="5969">Has it expanded scope beyond the issue?</li>
+</ul>
+<p>I check out the branch and run the tests. Exactly as I would with a PR from a human co-worker.</p>
+<p data-start="6131" data-end="6213">You can request changes and reassign the PR to Copilot. It will revise its branch.</p>
+<p data-start="6215" data-end="6282">The loop is fast. Faster than traditional asynchronous code review.</p>
+<p data-start="6284" data-end="6320">But the responsibility is unchanged. You are still the maintainer.</p>
+<hr />
+<h2 data-start="6358" data-end="6385">Why This Feels Different</h2>
+<p data-start="6387" data-end="6438">What’s happening here isn’t just “AI writing code”. It’s AI integrated into the contribution workflow:</p>
+<ul>
+<li data-start="6387" data-end="6438">Issues</li>
+<li data-start="6387" data-end="6438">Structured reasoning</li>
+<li data-start="6387" data-end="6438">Pull requests</li>
+<li data-start="6387" data-end="6438">CI</li>
+<li data-start="6387" data-end="6438">Review cycles</li>
+</ul>
+<p data-start="6572" data-end="6598">That architecture matters.</p>
+<p data-start="6600" data-end="6660">It means you can use Copilot in a controlled, auditable way.</p>
+<p data-start="6662" data-end="6746">In my experience with WebServer::DirIndex, this model works particularly well for:</p>
+<ul>
+<li data-start="6662" data-end="6746">Mechanical refactors</li>
+<li data-start="6662" data-end="6746">Adding attributes (e.g. <code data-start="6799" data-end="6808">:reader</code> where appropriate)</li>
+<li data-start="6662" data-end="6746">Removing dependencies</li>
+<li data-start="6662" data-end="6746">Moving methods cleanly</li>
+<li data-start="6662" data-end="6746">Adding new internal classes</li>
+</ul>
+<p data-start="6916" data-end="7037">It is less strong when the issue itself is vague or architectural. Copilot cannot infer the intent you didn’t articulate.</p>
+<p data-start="7039" data-end="7177">But given a clear issue, it’s remarkably capable — even with modern Perl using tools like Feature::Compat::Class.</p>
+<hr />
+<h2 data-start="7184" data-end="7237">A Small but Important Point for the Perl Community</h2>
+<p data-start="7239" data-end="7302">I've seen people saying that AI tools don’t handle Perl well. That has not been my experience.</p>
+<p data-start="7338" data-end="7466">With a properly described issue, repository instructions, and a defined development environment, Copilot works competently with:</p>
+<ul>
+<li data-start="7338" data-end="7466">Modern Perl syntax</li>
+<li data-start="7338" data-end="7466">CPAN distribution layouts</li>
+<li data-start="7338" data-end="7466">Test suites</li>
+<li data-start="7338" data-end="7466">Feature::Compat::Class (or whatever OO framework I'm using on a particular project)</li>
+</ul>
+<p data-start="7571" data-end="7605">The constraint isn’t the language. It’s how clearly you explain the task.</p>
+<hr />
+<h2 data-start="7652" data-end="7669">The Real Shift</h2>
+<p data-start="7671" data-end="7734">The most interesting thing here isn’t that Copilot writes Perl. It’s that GitHub allows you to treat AI as a contributor.</p>
+<ul>
+<li data-start="7795" data-end="7813">You file an issue.</li>
+<li data-start="7815" data-end="7829">You assign it.</li>
+<li data-start="7831" data-end="7859">You supervise its reasoning.</li>
+<li data-start="7861" data-end="7879">You review its PR.</li>
+</ul>
+<p data-start="7881" data-end="7903">It’s not autocomplete. It’s not magic. It’s just another developer on the project. One who works quickly, doesn’t argue, and reads your documentation very carefully.</p>
+<p data-start="7881" data-end="7903">Have you been using AI tools to write or maintain Perl code? What successes (or failures!) have you had? Are there other tools I should be using?</p>
+<hr />
+<h2 data-start="7881" data-end="7903">Links</h2>
+<p>If you want to have a closer look at the issues and PRs I'm talking about, here are some links?</p>
+<ul>
+<li><a href="https://github.com/davorg-cpan/webserver-dirindex">WebServer::DirIndex repo</a></li>
+<li><a href="https://github.com/davorg-cpan/webserver-dirindex/issues?q=is%3Aissue%20state%3Aclosed">Closed issues</a></li>
+<li><a href="https://github.com/davorg-cpan/webserver-dirindex/pulls?q=is%3Apr+is%3Aclosed">Closed PRs</a></li>
+</ul>
+

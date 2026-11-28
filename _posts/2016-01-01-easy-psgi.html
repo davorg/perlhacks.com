@@ -1,0 +1,45 @@
+---
+categories:
+- Programming
+comments: true
+date: 2016-01-01 17:21:43
+layout: single
+permalink: /2016/01/easy-psgi/
+render_with_liquid: false
+tags:
+- cgi
+- psgi
+- web
+title: Easy PSGI
+wordpress_comments: 10
+wordpress_id: 1249
+---
+
+<p>When I write replies to questions on StackOverflow and places like that recommending that people abandon CGI programs in favour of something that uses PSGI, I often get some push-back from people claiming that PSGI makes things far too complicated.</p>
+<p>I don't believe that's true. But I think I know why they say it. I think they say it because most of the time when we say "you should really port that code to PSGI" we follow up with links to Dancer, Catalyst or Mojolicious tutorials.</p>
+<p>I know why we do that. I know that a web framework is usually going to make writing a web app far simpler. And, yes, I know that in the <a href="https://metacpan.org/pod/Plack::Request">Plack::Request documentation</a>, Miyagawa explicitly says:</p>
+<blockquote><p>Note that this module is intended to be used by Plack middleware developers and web application framework developers rather than application developers (end users).</p>
+<p>Writing your web application directly using Plack::Request is certainly possible but not recommended: it's like doing so with mod_perl's Apache::Request: yet too low level.</p>
+<p>If you're writing a web application, not a framework, then you're encouraged to use one of the web application frameworks that support PSGI (<a href="http://plackperl.org/#frameworks">http://plackperl.org/#frameworks</a>), or see modules like <a href="https://metacpan.org/pod/HTTP::Engine">HTTP::Engine</a> to provide higher level Request and Response API on top of PSGI.</p></blockquote>
+<p>And, in general, I agree with him wholeheartedly. But I think that when we're trying to persuade people to switch to PSGI, these suggestions can get in the way. <span class="pullquote">People see switching their grungy old CGI programs to a web framework as a big job</span>. I don't think it's as scary as they might think, but I agree it's often a non-trivial task.</p>
+<p>Even without using a web framework, I think that you can get benefits from moving software to PSGI. When I'm running training courses on PSGI, I emphasise three advantages that PSGI gives you over other Perl web development environments.</p>
+<ol>
+<li>PSGI applications are easier to debug and test.</li>
+<li>PSGI applications can be deployed in any environment you want without changing a line of code.</li>
+<li>Plack Middleware</li>
+</ol>
+<p>And I think that you can benefit from all of these features pretty easily, without moving to a framework. I've been thinking about the best way to do this and I think I've come up with a simple plan:</p>
+<ul>
+<li>Change your shebang line to <tt>/usr/bin/plackup</tt> (or equivalent)</li>
+<li>Put all of your code inside <tt>my $app = sub { ... }</tt></li>
+<li>Switch to using Plack::Request to access all of your input parameters</li>
+<li>Build up your response output in a variable</li>
+<li>At the end of the code, create and return the required Plack response (either using <a href="https://metacpan.org/pod/Plack::Response">Plack::Response</a> or just creating the correct array reference).</li>
+</ul>
+<p>That's all you need. You can drop your new program into your cgi-bin directory and it will just start working. You can immediately benefit from easier testing and later on, you can easily deploy your application in a different environment or start adding in middleware.</p>
+<p>As an experiment to find how easy this was, I've been porting some old CGI programs. Back in 2000, I wrote <a href="//perlhacks.com/articles/cgi-programming/">three articles introducing CGI programming</a> for <em>Linux Format</em>. I've gone back to those articles and converted the CGI programs to PSGI (well, so far I've done the programs from the first two articles - I'll finish the last one in the next day or so, I hope).</p>
+<p>It's not the nicest of code. I was still using the CGI's HTML generation functions back then. I've replaced those calls with <a href="https://metacpan.org/pod/HTML::Tiny">HTML::Tiny</a>. And they aren't very complicated programs at all (they were aimed at complete beginners). But I hope they'll be a useful guide to how easy it is to start using PSGI.</p>
+<p>My <a href="https://github.com/davorg/easy-psgi">programs are on Github</a>. Please let me know what you think.</p>
+<p>If you're interested in modern Perl Web Development Techniques, you might find it useful to attend my <a href="http://learnperl.co.uk/upcoming/">upcoming two-day course</a> on the subject.</p>
+<p><strong>Update:</strong> On Twitter, Miyagawa <a href="https://twitter.com/miyagawa/status/683019308402782208">reminds</a> <a href="https://twitter.com/miyagawa/status/683019624451969024">me</a> that you can use <a href="https://metacpan.org/pod/CGI::Emulate::PSGI">CGI::Emulate::PSGI</a> or <a href="https://metacpan.org/pod/CGI::PSGI">CGI::PSGI</a> to run CGI programs under PSGI without changing them at all (or, at least, changing them a lot less than I'm suggesting here). And that's what I'd probably do if I had a large amount of CGI code that I wanted to to move to PSGI quickly. But I still think it's worth showing people that simple PSGI programs really aren't any more complicated than simple CGI programs.</p>
+

@@ -1,0 +1,344 @@
+---
+- author: Torsten Raudssus
+  content: The only problem is missing Applications...... it is as simple as that.....
+  date: 2014-09-28 12:40:09
+  depth: 0
+  id: 28878
+  parent: 0
+  url: https://raudss.us/
+- author: Luke
+  content: Spot on. There is no problem within the language. Only a lack of polished,
+    ready to use products, that people can put to use. One web framework that comes
+    with a set of nice looking HTML/CSS templates and a decent tutorial is worth more
+    than 20 state of the art blog engines that look like shit out of the box.
+  date: 2014-09-28 16:16:10
+  depth: 1
+  id: 28892
+  parent: 28878
+  url: ''
+- author: Denny
+  content: Front-end themes for ShinyCMS will be gratefully received.  Documentation
+    patches also.  :)
+  date: 2014-09-28 16:28:44
+  depth: 2
+  id: 28895
+  parent: 28892
+  url: http://denny.me
+- author: Luke
+  content: I will take you up on that offer :)
+  date: 2014-09-28 18:23:17
+  depth: 3
+  id: 28908
+  parent: 28895
+  url: ''
+- author: Sebastian Riedel
+  content: I tend to disagree with Torsten on just about anything, but this time he
+    gets it totally right.
+  date: 2014-09-28 17:11:11
+  depth: 1
+  id: 28898
+  parent: 28878
+  url: http://mojolicio.us
+- author: arodland
+  content: Getty, the apps don't exist because the developers don't exist to write
+    them.
+  date: 2014-09-28 23:34:55
+  depth: 1
+  id: 28941
+  parent: 28878
+  url: ''
+- author: Resuna
+  content: I was really excited by Perl 6 when it was first announced. I thought this
+    would finally clean up all the chaotic nonsense that makes Perl such a toxic swamp...
+    but no, it's got a whole new set of gratuitous Englishisms.
+  date: 2014-09-28 13:10:07
+  depth: 0
+  id: 28879
+  parent: 0
+  url: ''
+- author: junk science
+  content: "sigils....yeah, I think you just internalize them, shrug and move on\r\n\r\nbut
+    context (wantarray etc?). to me, discovering this years ago was like discovering
+    gold"
+  date: 2014-09-28 16:16:22
+  depth: 0
+  id: 28893
+  parent: 0
+  url: http://gravatar.com/worldshots
+- author: Su-Shee
+  content: "Applications. \r\n\r\nI'm with Torsten too on this one. \r\n\r\nSince
+    bugzilla and nagios basically nothing really happened in that department and I
+    have to get my wordpress, forum, docker, jenkins, trello, buildbot, chef, puppet,
+    you name it fix elsewhere. \r\n\r\nAlso, why do Haskell and Python have a versioning
+    system and we don't? \r\n\r\nOh, wait, I think we have a Wiki. ;)\r\n\r\n(And
+    yes, I'm aware of projects like Movable Type and WebGUI.)"
+  date: 2014-09-28 17:36:29
+  depth: 0
+  id: 28901
+  parent: 0
+  url: ''
+- author: Nami Doc
+  content: "<blockquote>Context – Does any other programming language have the concept
+    of context?\r\n</blockquote>\r\n\r\nOh, yeah, c++ does now :D. (reference and
+    rvalue reference modifiers on methods)"
+  date: 2014-09-28 18:50:15
+  depth: 0
+  id: 28913
+  parent: 0
+  url: https://plus.google.com/105448430211764527839
+- author: Tony
+  content: Hmm, Dave you seem to be blaming Perl's failings on one guy's sloppy code
+    - I'm not sure that's entirely fair! ;) Also, when I think of Perl, I don't things
+    sigils are the issue are they? I actually quite like them as they give some differentiation.
+    Likewise I always thought of context as a wonderful aspect of the language. Where
+    I think Perl's syntax falls down is when you try to scale or write more complex
+    programs (which of course Perl was never really designed for). So for example,
+    the references syntax is frankly horrific. Attempting to process complex data
+    structures, such as parsing XML documents, results in a horrible "arrow/brace
+    soup", that makes my eyes bleed. It's all just so much less painful in Python
+    or PHP. And apologies for going off topic, but as I mention PHP, I think it has
+    now been given a new lease of life through FB's release of Hack/HHVM. Not so sure
+    about Perl 6.
+  date: 2014-09-29 06:36:55
+  depth: 0
+  id: 28970
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "<blockquote>you seem to be blaming Perl’s failings on one guy’s sloppy
+    code</blockquote>\r\n\r\nWell, Matt's scripts are only one of the reasons I mention.
+    And even then it's not so much the fact that Matt wrote such bad code, but that
+    so many people copied it. Also, I tried to make it clear that without people like
+    Matt I'm not sure that Perl would ever have achieved the ubiquity it once had
+    in Web programming.\r\n\r\nAnd, yes, for experienced Perl programmers sigils and
+    context are (usually) great. I'm just pointing out that they are often a big stumbling
+    block to people coming to Perl from other languages."
+  date: 2014-09-29 08:40:14
+  depth: 1
+  id: 28979
+  parent: 28970
+  url: http://perlhacks.com/
+- author: Geoff
+  content: "I think that whoever first said we need to leapfrog Perl around version
+    6 and just go to version 7 was right.  Instead of Perl 5.22, we should just declare
+    victory and call it 7.0.  Bring forward the stuff out of Perl 6 that makes sense,
+    but keep the basic core 5.x stuff.\r\n\r\nI have no reason to believe 6.x will
+    ever become usable, production code with widespread adoption.  I have every reason
+    to believe that a Perl 7.x based on the advances made since the original version
+    5 came out would be at least a moderate success.\r\n\r\nWill we ever return back
+    to the glory days for Perl?  No.  That ship has sailed.  There are too many viable
+    competitors out there now that have gained mindshare, and too much inertia in
+    the idea that Perl is in decline.  We may be able to slow the perception of the
+    decline, maybe even bring it to the point where it is stabilized, but it is not
+    going to once again become the de facto glue of the Internet.  \r\n\r\nWe stand
+    a decent chance of losing momentum on Perl altogether.  The revitalization of
+    the 5.x stuff around 5.10 prevented the language from the fate of QBasic, but
+    it won't be enough unless we start generating some new buzz and creating some
+    new mindshare as a result.  If things continue along their present course and
+    speed, we will lose the developers we regained.  It's important we don't allow
+    that to happen.\r\n\r\nVersion numbers are a silly thing to rally around, it is
+    true.  They are completely arbitrary and really are not technically important.
+    \ But version numbers are what non-gearheads understand.  They will \"get it\"
+    if we move Perl to 7.x.  The message will be clear: Perl remains a force to be
+    reckoned with, a supported language that you can bet your next project on, a language
+    that has a large feature set, the power of CPAN behind it, and thousands upon
+    thousands of trained programmers.\r\n\r\nIt's time to declare victory.  It's time
+    for Perl 7."
+  date: 2014-09-29 12:59:51
+  depth: 0
+  id: 29003
+  parent: 0
+  url: http://theacclaimcometh.wordpress.com/
+- author: Gerald
+  content: 'Three things make Perl look archaic next to Ruby and Python - unrolling
+    @_, the boilerplate required to get subroutine signatures working and the dearth
+    of new books. Even when a book does appear it''s usually yet another general language
+    guide. Compare that with applied programming titles such as: "RubyMotion", "The
+    RSPec Book" and "Sinatra Up and Running". "Perl Cookbook" is now 11 years old
+    which kind of sums up the state of Perl.'
+  date: 2014-09-29 13:16:59
+  depth: 0
+  id: 29005
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I think you may be confusing cause and effect when it comes to books. No-one
+    is going to publish a book that they don't think there is a market for.
+  date: 2014-09-29 13:33:15
+  depth: 1
+  id: 29007
+  parent: 29005
+  url: http://perlhacks.com/
+- author: Gerald
+  content: Are you saying there's no market for the Perl programming language?
+  date: 2014-09-29 13:43:04
+  depth: 2
+  id: 29010
+  parent: 29007
+  url: ''
+- author: Dave Cross
+  content: "I'm saying that publishers believe that there is no market for books about
+    Perl.\r\n\r\n(There are exceptions, of course, O'Reilly still update some of their
+    Perl books regularly - but I can't remember the last brand new Perl book they
+    published.)"
+  date: 2014-09-29 13:46:07
+  depth: 3
+  id: 29012
+  parent: 29010
+  url: http://perlhacks.com/
+- author: R. Guy
+  content: 'Boilerplate like:  use feature ''signatures'';  ?'
+  date: 2014-09-29 20:54:01
+  depth: 1
+  id: 29050
+  parent: 29005
+  url: ''
+- author: Gerald
+  content: "use 5.020;\r\nuse feature 'signatures';\r\nno warnings 'experimental::signatures';\r\n\r\nEven
+    worse, you still have to tell Perl 6 to \"use v6;\". I despair."
+  date: 2014-09-29 22:58:49
+  depth: 2
+  id: 29060
+  parent: 29050
+  url: ''
+- author: mouq
+  content: Erm, you don't need to tell Perl 6 to "use v6;". That's just a best practice,
+    like "use strict;" in Perl 5, so that if you try to run a Perl 6 script with Perl
+    5 it'll fail quickly
+  date: 2014-10-01 14:27:12
+  depth: 3
+  id: 29244
+  parent: 29060
+  url: http://gravatar.com/mouq
+- author: x
+  content: use experimental 'signatures';
+  date: 2014-10-02 12:44:05
+  depth: 3
+  id: 29399
+  parent: 29060
+  url: ''
+- author: Miguel Prz
+  content: 'I agree with the idea of Perl 7. Things it need to include: a decent MOP
+    (meta-object protocol) and a deep revision of the standard library shipped with
+    the core, who has to be rewritten on top of the new mop. The main problem for
+    Perl ... that is what Ruby and Python offers us nowadays'
+  date: 2014-09-29 13:40:34
+  depth: 0
+  id: 29009
+  parent: 0
+  url: https://www.facebook.com/miguel.perl
+- author: Dave Cross
+  content: Perl 7 sounds like a good idea. Until you realise that by skipping past
+    Perl 6 you let people think that it was a failure.
+  date: 2014-09-29 13:50:27
+  depth: 1
+  id: 29013
+  parent: 29009
+  url: http://perlhacks.com/
+- author: anonymous
+  content: "(Preface: If I seem particularly angry or passionate here, it's because
+    I've seen that Perl can be used to make great things. There are some brilliant
+    people in the Perl community pouring their hearts into excellent projects. Seeing
+    the language struggle makes me sad.)\r\n\r\nI am in complete agreement with your
+    points. I've come to program professionally in Perl after having learned programming
+    using Python and various lisp family languages. Perl's reputation among non Perl
+    programmers is horrible. Whether it's \"People still use Perl?\" or \"Perl is
+    line noise\" or \"Perl violates every aspect of language design,\" I am always
+    on the defensive when explaining my use of it.\r\n\r\nI have never been able to
+    explain how context helps the programmer. Why not just create another function,
+    instead of opening up the doors to all sorts of weird bugs? Automatic list flattening,
+    as well, could have simply been a function and then dealing with nested data structures
+    (which any web programmer is doing constantly, thanks to JSON) wouldn't be a nightmare
+    anymore. Yes, I'm at the point now where the @{}s and -&gt;s happen automatically,
+    but it was a big part of the learning curve and is completely unnecessary in competitor
+    languages.\r\n\r\nIt would be one thing if Perl had some kind of killer app that
+    would motivate people to take it up, but I think it's telling that people are
+    more willing to learn a completely different paradigm such as functional programming
+    in Clojure, Scala, or even straight up Haskell than to learn yet another scripting
+    language so that they can use Mojo instead of Flask -- despite the seeming awesomeness
+    of Mojo, PDL, etc.\r\n\r\nAnother barrier to entry for beginners is the lack of
+    a featureful bundled REPL, which pretty much every other dynamic language (and
+    even some static languages like Haskell) have. A REPL is critical for learning
+    and experimentation. I know there are some modules that do this, but as I witnessed
+    in IRC some of them have broken or unclear instructions that only resulted in
+    the poor newbie getting flamed by many for not having \"RTFM\".\r\n\r\nIn regards
+    to Perl 6 as the future: in the same way that Rails made Ruby popular through
+    making MVC easy, Perl 6 needs to seize the fact that many developers are struggling
+    with async and concurrency and show them that it has the tools to handle those
+    problems in a straightforward yet powerful way. As far as I am aware, this is
+    something that is a fairly big problem in both Python and Ruby.\r\n\r\nUnfortunately,
+    I'm not certain if even this will be enough because P6 still has list flattening
+    (albeit only in list context -- ugh, context again) and syntax that rivals the
+    Scala DSLs of old. But I do think that Perl 6 is the best chance for a language
+    with Perl in the name to really gain back mindshare and thus to start seeing the
+    kinds of high profile projects developed that can bring in new programmers. That
+    being said, in the limited amount of free time I have to study and contribute
+    and work on my own career, I have a very difficult time justifying putting effort
+    into Perl 5 or Perl 6, given the uncertainty of their futures."
+  date: 2014-09-29 14:23:45
+  depth: 0
+  id: 29018
+  parent: 0
+  url: ''
+- author: xenoterracide
+  content: "I gotta be honest, until I can build full API's in perl faster than I
+    can in Java (http://www.xenoterracide.com/2014/09/using-spring-to-create-full-rest-api-in.html)...
+    Perl just isn't going to cut it. \r\n\r\nIt doesn't matter whether or not the
+    language is ok, it matters that I feel that for the last 5 years, the language
+    hasn't made a lot of stable progress (the best new features are still experimental).
+    The work on ORM's and Web Frameworks has been insufficient, and unintegrated,
+    PSGI is great, but not enough.\r\n\r\nAlso things like Padre are cool (not having
+    really tried it) but major IDE support would be a good idea. Being able to hack
+    up Perl 5/6 in IDEA, would be great."
+  date: 2014-09-29 15:48:36
+  depth: 0
+  id: 29024
+  parent: 0
+  url: ''
+- author: Chris Stith
+  content: If you're worried that Perl needs a killer app then perhaps you should
+    try to write one.
+  date: 2014-09-29 16:04:22
+  depth: 0
+  id: 29026
+  parent: 0
+  url: https://plus.google.com/111181953412159139576
+- author: Mike
+  content: I'd say we know the problems, so that is good.  One problem I don't see
+    listed is alienating Windows people.  Windows is a bad operating system, but at
+    least it installs correctly.  And no matter how bad it is, you need to cater to
+    it if you plan to be the biggest and best software language.  To this day it is
+    too hard to get a module off of CPAN on my Activestate system.
+  date: 2014-10-01 11:36:21
+  depth: 0
+  id: 29234
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |-
+    Mike,
+
+    I suspect that part of your problem is that you're using Activestate. If you switched to using <a href="http://strawberryperl.com/" rel="nofollow">Strawberry Perl</a> then I think you'd have a lot more luck. One of the main goals of the Strawberry Perl project was to make Perl on Windows look as much as possible like Perl on Unix.
+  date: 2014-10-01 12:05:04
+  depth: 1
+  id: 29236
+  parent: 29234
+  url: http://perlhacks.com/
+- author: Jim Hall
+  content: "Just a quick note:\r\n\r\nI got and read Mastering Perl and Modern Perl
+    and the two books got me interested in Perl again. They are pretty recent adds
+    to the publishing space."
+  date: 2014-10-03 12:46:00
+  depth: 0
+  id: 29523
+  parent: 0
+  url: ''
+- author: Gerald
+  content: Case in point - these are both general Perl language books and only updates
+    of existing publications at that. Where are the new, relevant applied Perl equivalents
+    of "Mastering Clojure Data Analysis" or "Command Line Applications in Ruby"?
+  date: 2014-10-04 20:58:43
+  depth: 1
+  id: 29762
+  parent: 29523
+  url: ''

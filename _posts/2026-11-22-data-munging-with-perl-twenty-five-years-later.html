@@ -1,0 +1,57 @@
+---
+categories:
+- Books
+date: 2026-11-22 12:13:38
+layout: single
+permalink: /2026/11/data-munging-with-perl-twenty-five-years-later/
+render_with_liquid: false
+tags:
+- books
+- data munging
+- perl
+- perl school
+title: 'Data Munging with Perl: Twenty-Five Years Later'
+wordpress_id: 2524
+---
+
+<p>Twenty-five years after the first edition, the second edition of <a href="https://perlschool.com/books/data-munging/"><em>Data Munging with Perl</em></a> is published. It went on sale on 21 November, the day of the London Perl Workshop.</p>
+<p>The problem hasn't changed. Data turns up in the wrong shape, and someone has to turn it into the right one. Perl is still very good at that. Almost everything around the problem has changed, though, and I thought it might be fun to look at some of it.</p>
+<h2>The weather page that went missing</h2>
+<p>The first edition finished its tour of HTML parsing with a worked example: getting a weather forecast. I fetched Yahoo!'s UK weather page for London and used HTML::TokeParser to pick the forecast out of it. The outlook was in the first <tt>&lt;font&gt;</tt> tag after the sixth <tt>&lt;table&gt;</tt> tag, and the high and low temperatures were in the next two <tt>&lt;b&gt;</tt> tags.</p>
+<p>It worked fine on the day I wrote it. I even added a footnote warning that web pages change very frequently, and that by the time you read this, Yahoo! may well have changed the design of the page and rendered the program useless.</p>
+<p>It did, of course. The page's HTML changed several times over the following years, and each time the forecast moved somewhere else. Then, at some point in the last twenty-five years, the page disappeared altogether. There is nothing left for the program to fetch.</p>
+<p>Swapping in another weather site would only have started the clock again, and the page vanishing is the whole point. A web page is written for people, not programs, and nobody has promised that its structure will stay the same. Worse, scrapers often fail quietly, carrying on and returning the wrong data without an error.</p>
+<p>So the second edition replaces the example with a cautionary tale about why scraping is fragile and what to do instead. Chapter 10 then gets the same London forecast from a weather API (<a href="https://open-meteo.com/">Open-Meteo</a>, which needs no signup or API key) in less code than the scraper needed and without any HTML archaeology.</p>
+<h2>What was exciting in 2001</h2>
+<p>Rereading the first edition has been an education. Some of the things I thought were worth a section have become so ordinary that nobody mentions them, and some have vanished.</p>
+<ul>
+<li><strong>MP3</strong>. The first edition had a whole section on reading ID3 tags from MP3 files, introduced as a format "that has been getting a lot of publicity recently", causing "a whole new drain on Internet bandwidth as people upload their favourite tracks to their web sites". The section is still there, because ID3 tags are still a nice binary format to learn from. The publicity isn't.</li>
+<li><strong>RSS.</strong> I described a "community of RSS-swapping", with My Netscape and Slashdot as two of the biggest sites using it. These days it's a feed format you either love or have forgotten about.</li>
+<li><strong>XML</strong><strong> everywhere.</strong> I wrote that HTML and XML "have become two of the most common data formats over recent years" and that there was "every reason to believe that they will continue to grow in popularity". I also said that the DOM was "rapidly becoming a standard method to parse and access XML documents". In the new edition, XML is one format among several; XML::LibXML does the job, and YAML and JSON have taken most of the space XML used to fill.</li>
+<li><strong>Unicode</strong><strong>.</strong> The first edition's treatment of Unicode was a few lines. It noted that multibyte characters might turn up "if you are dealing with data from a country where these characters are commonplace (like China or Japan)", and that Perl 5.6 included some support through "the new utf8 module". The new edition has far more detailed coverage, because these days nobody gets to ignore it.</li>
+<li><strong>GIF.</strong> I steered readers away from creating GIFs because the owners of the compression patent were enforcing it, and used PNG instead. The patent expired worldwide in 2004. The new edition says so, but still uses PNG, whose chunk format makes a better teaching example.</li>
+<li><strong>The benchmark machine.</strong> The Benchmark examples were run on "a rather old 200 MHz P6 with 64 MB of RAM, running Microsoft Windows 98 and ActivePerl build 521."</li>
+</ul>
+<h2>What hasn't changed</h2>
+<p>Not everything dated, and at least one section came through the rewrite almost untouched.</p>
+<p>Chapter 2 has a section called "Use UNIX 'filter' model". It argues that programs should read from <tt>STDIN</tt> and write to <tt>STDOUT</tt>, so that they can be chained together, and that UNIX can supply "a large number of small, simple utilities, each of which do one task and do it well", with complex tasks done "by plugging a number of these utilities together". That is the first edition's text. I compared the section with the new edition's and about 93% of the words are the same. The differences are mostly in the code. The listings now start with <tt>use v5.36</tt> instead of <tt>-w</tt>, and use lexical filehandles instead of barewords like <tt>IN</tt> and <tt>OUT</tt>. The idea itself needed no changes at all.</p>
+<p>I was reminded of it at the London Perl Workshop, where Paul Evans gave a talk that was largely about this same philosophy: lots of small tools, each doing one thing well, and the power of stringing them together. It's a design philosophy he tries to bring to his work on adding features to Perl. It's the same idea I was writing about in 2001, and it has held as well as anything else in the book. The modules, formats and fashions come and go, and programs that read from standard input and write to standard output keep working.</p>
+<h2>What changed in the book</h2>
+<p>The new edition is a full update, not a light revision. In rough terms, there are three kinds of change.</p>
+<p><strong>Perl has changed.</strong> The code uses the features added over the last twenty-five years. I'm particularly fond of subroutine signatures and postfix dereferencing, which make a lot of the examples shorter and easier to read. Every example has now been run on every Perl from 5.36 to 5.44.</p>
+<p><strong>CPAN has changed.</strong> A lot of the modules I used in 2001 have gently passed into obsolescence. I reviewed every module in the book and replaced the ones that had gone stale. The new edition uses Path::Tiny for files, Test2 for tests, HTTP::Tiny and LWP for the web, Web::Query for scraping HTML, XML::LibXML for XML, and JSON::MaybeXS and YAML::PP for the formats that have taken XML's place. Appendix B now has a table of which modules to install for each chapter, and which ones already come with Perl.</p>
+<p><strong>Data has changed.</strong> There is far less XML and much more JSON and YAML. The coverage of Unicode is much fuller. Chapter 6 has a new worked example, finding out when you write code from the timestamps in a git history, which replaces one that used a module that hasn't been updated since 2003.</p>
+<p>It also has an index, which is a first for a Perl School book.</p>
+<h2>Where to get it</h2>
+<ul>
+<li><strong>Paperback:</strong> Amazon</li>
+<li><strong>Kindle:</strong> Amazon</li>
+<li><strong>PDF and EPUB, with no DRM:</strong> Leanpub (And if you bought the work-in-progress edition there, you already have the final version)</li>
+</ul>
+<p>You can find links to both sites from the <a href="https://perlschool.com/books/data-munging/">book's page</a> on the Perl School website. And that's also where to go to download the book's example code and to report any errors you find.</p>
+<p>If you read it and like it, a review on Amazon or Leanpub is the best way to help other people find it.</p>
+<h2>What's next?</h2>
+<p>On the current schedule, expect a third edition in 2051.</p>
+<p>I'm going to take a rest from writing books for a while. But when I'm refreshed, I think I'll look at a new edition of <a href="https://actions.davecross.co.uk/"><i>GitHub Actions Essentials</i></a> and writing its companion piece, <i>GitHub Pages Essentials</i>.</p>
+<p>As far as <a href="https://perlschool.com/">Perl School</a> is concerned, Mohammad is writing a book on DBIx::Class that should be available early next year. And I have three or four other authors who will hopefully have books released in 2027.</p>
+

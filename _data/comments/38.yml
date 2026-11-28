@@ -1,0 +1,13 @@
+---
+- author: j1n3l0.myopenid.com
+  content: |
+    As a CPAN user I:
+    * regularly update all my installed modules
+    * stay just behind what the community considers the "bleeding edge"
+    * treat modules flag as experimental by their authors as such
+    I would not stop using a module because the author added "bleeding/cutting edge" dependencies unless it broke my own software. I tend to believe most CPAN authors know what they are doing. <b><i>I do however</i></b>, hope that CPAN authors use "bleeding/cutting edge" technologies out of neccessity and not just because all the cool kids are doing it ;)
+  date: 2009-12-15 17:05:22
+  depth: 0
+  id: 92
+  parent: 0
+  url: ''

@@ -1,0 +1,109 @@
+---
+categories:
+- Databases
+comments: true
+date: 2026-06-28 09:24:43
+layout: single
+permalink: /2026/06/choosing-the-right-database-abstraction/
+render_with_liquid: false
+tags:
+- database
+- dbi
+- dbix::class
+- mojolicious
+- orm
+- Software Architecture
+title: Choosing the Right Database Abstraction
+wordpress_comments: 1
+wordpress_id: 2461
+---
+
+<p>A question came up recently in the Perl community asking whether, in a Mojolicious application, it's better to use <a href="https://metacpan.org/pod/DBIx::Class">DBIx::Class</a> or a Mojolicious-specific module like <a href="https://metacpan.org/pod/Mojo::Pg">Mojo::Pg</a>.</p>
+<p>It's an interesting question, but I think it's asking the wrong thing.</p>
+<p>I've spent almost forty years moving <strong>up</strong> the stack of database abstractions. Every few years, someone invents a new layer, and every few years, experienced programmers explain that they don't need it because they're perfectly capable of working at the layer below. I've watched exactly the same argument play out over CGI, web frameworks, ORMs, containers and now AI-assisted coding.</p>
+<p>Sometimes the new abstraction turns out to be a dead end. More often, it's simply another step that lets us spend less time on plumbing and more time solving the problems our users actually care about.</p>
+<p>I think that's what's really going on here.</p>
+<h2>You're comparing different layers</h2>
+<p>The first thing that struck me about the discussion was that it jumped straight from DBIx::Class to Mojo::Pg, as though they were equivalent choices. I don't think they are.</p>
+<p>If you zoom out a little, there are several layers involved in database access:</p>
+<ul>
+<li>Application</li>
+<li>DBIx::Class / DBIO (ORM)</li>
+<li>DBI</li>
+<li>DBD::Pg / DBD::SQLite / DBD::MariaDB</li>
+<li>Database</li>
+</ul>
+<p>Each layer builds on the one below it. DBIx::Class sits on top of DBI, DBI sits on top of a database driver, and the driver talks to the database itself. Every layer gives you a slightly richer abstraction whilst hiding a little more of the mechanics.</p>
+<p>Mojo::Pg occupies a rather different place. It's a PostgreSQL library designed specifically for Mojolicious. That's a perfectly sensible design if you've already decided you're using both PostgreSQL and Mojolicious, but it couples together decisions that I'd normally prefer to keep separate.</p>
+<p>Personally, I like choosing my web framework independently of my database, and my database independently of my data access layer. The more independent those decisions are, the easier it is to change one without affecting the others.</p>
+<h2>Why I moved up the stack</h2>
+<p>I started writing embedded SQL in C in the late 1980s. When I moved to Perl in 1996, I used <a href="https://metacpan.org/pod/sybperl">Sybperl</a>, which was a thin layer over the proprietary Sybase database API. When I discovered <a href="https://metacpan.org/pod/DBI">DBI</a>, I adopted it enthusiastically because it removed an enormous amount of repetitive code whilst remaining database-independent. Later, when DBIx::Class became mature enough for production systems, I happily moved another level up the stack.</p>
+<p>None of those decisions happened because I couldn't write SQL. I've been writing SQL since 1988 and I'm perfectly happy doing so.</p>
+<p>The point was that I no longer wanted to spend my time writing the same joins, the same foreign key lookups and the same bits of boilerplate over and over again. Those aren't the interesting parts of my applications. They're necessary, but they're plumbing. Good abstractions let me write that plumbing once and then think about the domain I'm modelling instead.</p>
+<h2>This isn't just about databases</h2>
+<p>A few weeks ago, I wrote about <a href="https://perlhacks.com/2026/05/the-long-road-from-cgi-to-containers/"><em>The Long Road from CGI to Containers</em></a>. The point of that article was that the history of web development is largely the history of building better abstractions.</p>
+<p>We moved from CGI scripts to web frameworks. From hand-written deployment procedures to containers. Every step let us express our intent at a higher level whilst worrying less about the implementation details.</p>
+<p>Database programming has followed exactly the same path.</p>
+<h2>But I like writing SQL</h2>
+<p>Whenever I recommend an ORM, someone inevitably assumes it's because I don't know SQL.</p>
+<p>Nothing could be further from the truth.</p>
+<p>SQL is probably the programming language I've been writing the longest. I enjoy writing SQL. But I don't enjoy writing the same SQL repeatedly.</p>
+<p>I don't want every controller containing another join between the same tables. I don't want to duplicate the same <code inline="">WHERE</code> clause in half a dozen places. I don't want to remember every foreign key relationship every time I touch the code.</p>
+<p>Those things aren't business logic; they're plumbing.</p>
+<p>An ORM lets me move that plumbing into one place and give it names.</p>
+<h2>What DBIx::Class gives me</h2>
+<p>For me, the biggest advantage of DBIx::Class isn't that it generates SQL.</p>
+<p>It's that it models my application.</p>
+<ul>
+<li>A Person has many Titles.</li>
+<li>A Title belongs to a Person.</li>
+<li>A User has many Orders.</li>
+</ul>
+<p>Those relationships become part of the vocabulary of the application. Queries become reusable methods. Business rules become object methods instead of comments beside SQL statements.</p>
+<p>Instead of thinking about joins, I'm thinking about people, titles and orders.</p>
+<p>That's a much nicer level of abstraction.</p>
+<h2>Isn't it slower?</h2>
+<p>One criticism often levelled at DBIx::Class is performance.</p>
+<p>That's not entirely unfair. It's perfectly possible to write inefficient DBIx::Class code. I know because I've done it.</p>
+<p>While recently carrying out some optimisation on my <a href="https://lineofsuccession.co.uk/">Line of Succession</a> application, I discovered one page was generating hundreds of unnecessary database queries. The solution wasn't to abandon DBIx::Class and replace it with hand-written SQL. The solution was to understand the ORM better.</p>
+<p>Adding a couple of well-placed <code inline="">prefetch</code> clauses reduced the number of queries dramatically with almost no change to the surrounding code.</p>
+<p>The ORM wasn't the problem; my use of the ORM was.</p>
+<p>That's a useful lesson. Every abstraction has a learning curve. If you don't understand how it's working underneath, you'll eventually hit performance problems. But once you do understand it, you can often achieve dramatic improvements without sacrificing the higher-level API that made you choose the abstraction in the first place.</p>
+<h2>What if I just want to write SQL?</h2>
+<p>One thing that struck me about the original discussion is that it jumped straight from DBIx::Class to Mojo::Pg, as though those were the only two choices.</p>
+<p>I don't think they are.</p>
+<p>If all I wanted was to execute SQL from a Mojolicious application, I'd probably start by looking for a DBI-based solution rather than one that's tied specifically to PostgreSQL. Something like <a href="https://metacpan.org/pod/Mojolicious::Plugin::Database">Mojolicious::Plugin::Database</a> seems like a more natural fit, as it lets me use the standard Perl database abstraction whilst integrating cleanly with Mojolicious.</p>
+<p>That still leaves me free to choose PostgreSQL, SQLite, MariaDB or whatever other database makes sense for the project.</p>
+<p>By contrast, choosing Mojo::Pg bakes the decision to use PostgreSQL into your application at a deeper level than I'd be comfortable with.</p>
+<p>Good abstractions should reduce coupling, not increase it.</p>
+<h2>The model layer</h2>
+<p>Of course, in larger applications, there's usually another abstraction on top of the ORM itself. My controllers don't generally talk directly to DBIx::Class resultsets; they ask domain-level questions such as "Who was sovereign on this date?" The fact that the answer currently comes from DBIx::Class is an implementation detail. That's another useful abstraction—but it's probably a topic for another article.</p>
+<div class="aside">
+<h3>Aside: What happened to DBIx::Class?</h3>
+<p>For a long time, this was the awkward question.</p>
+<p>Around a decade ago, active development effectively stopped. This wasn't because the technology had failed or because the community lost interest. The maintainer had explicitly stopped development, and measures such as the CPAN <code inline="">NOXFER</code> co-maintainer flag prevented the normal open source succession process from happening.</p>
+<p>For years, that left DBIx::Class in an uncomfortable position. It remained stable and widely used, but there was understandable uncertainty about its long-term future.</p>
+<p>Fortunately, that situation finally appears to be changing. <a href="https://metacpan.org/pod/DBIO">DBIO</a> appeared on CPAN just a few days ago. It has taken the hard-fork route, preserving the ideas that made DBIx::Class successful whilst allowing active development to resume.</p>
+<p>Whether DBIO ultimately becomes the successor to DBIx::Class isn't really the important point.</p>
+<p>The important point is that these ideas are still valuable enough that people are prepared to invest significant effort in carrying them forward.</p>
+</div>
+<h2>Choosing your abstraction</h2>
+<p>I don't think this is fundamentally a question about Mojolicious.</p>
+<p>I'd happily use DBIx::Class with Mojolicious, Dancer2 or any other web framework. I'd happily use DBI with all of them too. The web framework and the data access layer are largely independent architectural decisions, and I generally prefer to keep them that way.</p>
+<p>The important decision isn't the framework.</p>
+<p>It isn't even the database.</p>
+<p>It's deciding where you want your application to live.</p>
+<p>Do you want to think in terms of SQL?</p>
+<p>Do you want to think in terms of tables?</p>
+<p>Or do you want to think in terms of the concepts that make up your application's domain?</p>
+<p>After nearly forty years of writing SQL, I know which one I'd rather spend my day thinking about.</p>
+<p>The best abstraction isn't the one that hides the most detail.</p>
+<p>It's the one that lets you spend most of your time thinking about the problem you're actually trying to solve.</p>
+<h2>Further reading</h2>
+<p>I've written about different aspects of this topic before:</p>
+<ul>
+<li><a href="https://perlhacks.com/2012/10/dbic-vs-dbi/"><strong>DBIx::Class vs DBI</strong></a> (2012) — why I prefer to use an ORM over raw SQL.</li>
+<li><a href="https://perlhacks.com/2015/09/the-joy-of-prefetch/"><strong>The Joy of Prefetch</strong></a> (2015) — how understanding your ORM can transform performance.</li>
+<li><a href="https://perlhacks.com/2026/05/the-long-road-from-cgi-to-containers/"><strong>The Long Road from CGI to Containers</strong></a> (2026) — why software engineering is really the story of building better abstractions.</li>
+</ul>
+

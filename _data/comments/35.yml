@@ -1,0 +1,74 @@
+---
+- author: perlgeek.de
+  content: |
+    Wow,  that looks beautiful and usable - congratulations.
+    It's exactly what I had in mind for perlblog.org, but I didn't have the JFDI attitude and time. Still if you want that as an alternate domain, feel free to contact me.
+  date: 2009-11-20 10:07:31
+  depth: 0
+  id: 74
+  parent: 0
+  url: ''
+- author: https://www.google.com/accounts/o8/id?id=AItOawmJUhPx84xDFG8UFIFVtKpeGc1NYMjoGVI
+  content: |
+    Firstly, this is brilliant. I've been waiting and hoping someone would finally do this so I have somewhere to leave use.perl for.
+    A couple of questions.
+    1. Is there any way to bring across my use.perl posts (there's several years worth of stuff in there).
+    2. If, as seems to be inevitable, my corporate fun filter decides that blogs.perl.org is social media and should be blocked, is there any way I can set up a CNAME or similar from journal.ali.as or whatever to the blog, so that I can evade it?
+  date: 2009-11-22 01:30:07
+  depth: 0
+  id: 75
+  parent: 0
+  url: ''
+- author: https://www.google.com/accounts/o8/id?id=AItOawmJUhPx84xDFG8UFIFVtKpeGc1NYMjoGVI
+  content: |
+    I haz some issues with my new account. Posts are posted without any stylesheets... not sure if that's my problem of someone else's
+  date: 2009-11-22 02:25:14
+  depth: 0
+  id: 76
+  parent: 0
+  url: ''
+- author: mstevens
+  content: |
+    Looks pretty cool.
+    Got a server error on attempting registration, though, assume that's part of the problems you mentioned.
+  date: 2009-11-23 16:18:05
+  depth: 0
+  id: 77
+  parent: 0
+  url: ''
+- author: adam.trickett
+  content: |
+    Cool.
+    My Google login seems to have worked too.
+  date: 2009-11-25 11:39:54
+  depth: 0
+  id: 78
+  parent: 0
+  url: ''
+- author: friedo.com
+  content: |
+    Hey Dave,
+    I'm getting a "Can't Fork" error when trying to set up a new blog, apparently when MT is attempting to send the confirmation email.
+  date: 2009-11-28 04:31:44
+  depth: 0
+  id: 79
+  parent: 0
+  url: ''
+- author: friedo.com
+  content: |
+    It seems to be working now. I'm getting the same issue mentioned above about stylesheets -- the .css files linked from my index page appear to all be 404ing.
+    Still, much appreciation for all the effort you put into this. I'm a big fan of MT. (And Perl. :) )
+  date: 2009-11-28 05:23:52
+  depth: 0
+  id: 80
+  parent: 0
+  url: ''
+- author: stephen.scaffidi.name
+  content: |
+    Is there any particular place to file a bug report with the site? If so, perhaps it would be helpful to put that address/url on any error pages that come up.
+    I currently can not sign in to blogs.perl.org using my openid.
+  date: 2009-11-28 22:37:26
+  depth: 0
+  id: 81
+  parent: 0
+  url: ''

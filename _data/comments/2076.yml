@@ -1,0 +1,38 @@
+---
+- author: derek
+  content: Cool site. The site https://theplanetarium.org/ contains several planet
+    home pages, and each has its own RSS feed. However, the alternate link at the
+    html head are all pointing to one feed "http://planetbalham.org.uk/atom.xml".
+    This makes the automatic feed discovery not working. Can you please fix the alternate
+    link in the head section?
+  date: 2022-10-06 14:42:01
+  depth: 0
+  id: 56176
+  parent: 0
+  url: http://gravatar.com/derek3qinus
+- author: Dave Cross
+  content: "Wow, yes. I guess that's because those planets were all built at different
+    times and the initial configs were all copied from older ones. But I think I've
+    fixed them all now (once they've all rebuilt themselves).\r\n\r\nThanks for pointing
+    it out."
+  date: 2022-10-10 10:57:40
+  depth: 1
+  id: 56177
+  parent: 56176
+  url: http:////perlhacks.com/
+- author: derek3qinus
+  content: 'Thanks.There is still one problem: the link rel=alternate is "http://..."
+    but the RSS link in the homepage is "https://..." I am guessing you want to use
+    the https version, but a tool can''t deduce that.'
+  date: 2022-10-10 13:39:45
+  depth: 0
+  id: 56178
+  parent: 0
+  url: http://gravatar.com/derek3qinus
+- author: Dave Cross
+  content: No, that was also me being a bit of an idiot. Fixed now.
+  date: 2022-10-10 15:36:47
+  depth: 1
+  id: 56179
+  parent: 56178
+  url: http:////perlhacks.com/

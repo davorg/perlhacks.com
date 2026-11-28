@@ -1,0 +1,15 @@
+---
+- author: Dave Baker
+  content: "I am absolutely delighted to learn about the .env method of setting environment
+    variables depending upon whether the code is running in the /production directory
+    (which has its own .env file) or the /dev directory (which has its own .env file).\r\n\r\nHonestly,
+    I never quite understood how to run a \"development server\" that has files which,
+    after testing, are copied over to the production server, without one having to
+    manually change configuration settings ( Readonly my $LOG_DIR =&gt; '/www/cgi-bin/dev';
+    ) in the new-version-thats-ready-to-be-moved-to-production files (and being sure
+    to change each and every one of those settings)."
+  date: 2024-05-29 17:38:59
+  depth: 0
+  id: 56239
+  parent: 0
+  url: http://benefitslink.com

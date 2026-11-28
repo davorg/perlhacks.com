@@ -1,0 +1,31 @@
+---
+- author: Iñigo
+  content: "Hi,\r\n\r\nFirst: thanks for sharing!\r\n\r\nSecond: I'm very happy to
+    see notices I didn't know, like the HTTP::Tiny in core, etc too many time without
+    read delta or brew new versions...\r\n\r\nGreetings!"
+  date: 2011-11-13 21:48:56
+  depth: 0
+  id: 2963
+  parent: 0
+  url: http://poisonbit.wordpress.com
+- author: Martin J. Evans
+  content: "Slide 24 of 61 Smart Match Examples\r\n\r\nIn Perl 5.10.0\r\nperl -le
+    '@a=(1,2,3); print \"found\\n\" if @a ~~ 2;'\r\nfound\r\n\r\nperl -le '@a=(1,2,3);
+    print \"found\\n\" if 2 ~~ @a;'\r\nfound\r\n\r\nIn Perl 5.10.1 and above:\r\n\r\nperl
+    -le '@a=(1,2,3); print \"found\\n\" if @a ~~ 2;'\r\nperl -le '@a=(1,2,3); print
+    \"found\\n\" if 2 ~~ @a;'\r\nfound\r\n\r\nYou example uses @foo ~~ bar which does
+    not work since 5.10.0. To find scalar in array the array has to be the second."
+  date: 2011-11-14 13:16:12
+  depth: 0
+  id: 2966
+  parent: 0
+  url: http://www.martin-evans.me.uk
+- author: Dave Cross
+  content: "You're absolutely right, of course. In my defence, that slide is in the
+    5.10 section, so the code does work.\r\n\r\nBut I should reverse the order of
+    the operands in all of those examples.\r\n\r\nThanks."
+  date: 2011-11-14 13:30:49
+  depth: 1
+  id: 2967
+  parent: 2966
+  url: http://dave.org.uk/

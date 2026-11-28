@@ -1,0 +1,25 @@
+---
+categories:
+- Programming
+comments: true
+date: 2017-06-03 10:02:15
+layout: single
+permalink: /2017/06/i-wrote-some-perl/
+render_with_liquid: false
+tags:
+- hacking
+- patches
+- perl
+- perl 5.26
+title: I Wrote Some Perl
+wordpress_comments: 2
+wordpress_id: 1677
+---
+
+<p>Ok, yes, I've been writing Perl for over twenty years. But <a href="https://metacpan.org/pod/release/XSAWYERX/perl-5.26.0/pod/perldelta.pod">Perl 5.26</a> was released this week and for the first time, my name is mentioned in the release notes. Because I have not one, but two fixes in this release of Perl.</p>
+<p>The first is <a href="https://github.com/Perl/perl5/commit/7c280bee056f2462f4b4aa2150a160fb9176601e">this commit</a> which fixes a piece of documentation to make it clear that <tt>grep()</tt> returns a list, not an array.</p>
+<p>The second is <a href="https://github.com/Perl/perl5/commit/83cad6954f449afbbab19c7edd8045745aae6345">this commit</a> which fixes some sample code so that it runs without warnings under <tt>use strict</tt>.</p>
+<p>It's a small start, I admit, but I have a taste for it now. In a years time, I hope to report that I have more than two commits in Perl 5.28.</p>
+<p>And you can help too. Instructions on how to contribute are in the <a href="https://metacpan.org/pod/distribution/perl/pod/perlhack.pod">perlhack</a> manual page. There is more information in <a href="https://metacpan.org/pod/distribution/perl/pod/perlhacktips.pod">perlhacktips</a> and <a href="https://metacpan.org/pod/distribution/perl/pod/perlhacktut.pod">perlhacktut</a>.</p>
+<p>The people working on Perl all do a great job. But it's a hard job and it might just get a little easier if more of us helped out.</p>
+

@@ -1,0 +1,123 @@
+---
+comments: true
+excerpt: In the third of his articles about "probably the best set of free documentation
+  for any software currently available", Dave Cross explains how to write documentation
+  for your own Perl code.
+layout: single
+permalink: /articles/rtfm/writing-plain-old-documentation/
+render_with_liquid: false
+title: Writing Plain Old Documentation
+wordpress_comments: 2
+wordpress_id: 730
+---
+
+<p>Many people are discovering that the scripting language Perl is the most useful language for getting many computing tasks done. Many of them fail to discover the vast amount of documentation that comes with the language. In the third of his articles about "probably the best set of free documentation for any software currently available", Dave Cross explains how to write documentation for your own Perl code.</p>
+<p>This article first appeared in the July 1999 issue of the online Perl magazine PerlMonth (which no longer seems to be online).</p>
+<p><strong>Note:</strong> All of the articles in the RTFM series are really old. It's likely that many of the links no longer work. I'm leaving these articles online for historical reasons, but these days you should visit <a href="https://perl.org/">perl.org</a> for links to the best current Perl resources.</p>
+<h3>Introduction</h3>
+<p>Over the last couple of months we've been looking at the documentation that comes with every distribution of Perl. This month I want to move on a bit and look at writing documentation for Perl code that you write.</p>
+<p>As I've mentioned in passing in previous columns, Perl documentation is usually written using Plain Old Documentation (or POD). POD is a simple markup language that aims to make it a simple as possible for programmers to add documentation to their programs and modules. As you'd expect, the standard Perl documentation set contains a file that discusses POD in some detail. If you want to jump straight into that, try typing</p>
+<p>[text]<br />
+perldoc perlpod<br />
+[/text]</p>
+<p>at your command line. (Windows users should look for perlpod in the list of Core Perl Docs in the ActivePerl documentation index page.) There is also a section on how POD interacts with standard Perl syntax in the perlsyn POD file.</p>
+<h3>Why Should I Use POD?</h3>
+<p>This question can be interpreted in two different ways. If it means 'Why should I document my code?' then an answer is beyond the scope of this column. Please go and read a standard text on software engineering! If, on the other hand, it means 'Why should I use POD instead of &lt;insert name of favourite word processor here&gt;?' then there are a number of good reasons.</p>
+<p>Firstly, as I said above, POD tries to make it as easy as possible for programmers to document their code. One of the ways that it does this is to allow you to embed your documentation within your code. You can intermix Perl code and POD in the same file. You can do this because the Perl interpreter understands POD and therefore knows which bits of the file to ignore. We'll discuss POD syntax in detail soon, but basically, if the Perl interpreter sees a line starting with an equals sign ('=') it will ignore that line and all following lines until it finds one that begins with '=cut', at which point it will start processing the code again.</p>
+<p>The second good reason for using POD rather than any other method is the number of tools that exist for processing POD and turning it into all sorts of other formats. As a standard part of the Perl distribution, you get <code>pod2text</code>, <code>pod2html</code> and <code>pod2man</code> which turn your POD into plain text, HTML and Unix man pages respectively. At the other end of the spectrum you can get filters that will turn your POD into industrial strength XML DTDs like DocBook. In fact some of the most respected Perl books were written in POD. The Perl Cookbook is one example. This column is also written in POD and then passed through pod2html before being sent to the editor.</p>
+<h3>What does POD look like?</h3>
+<p>POD was intended to be as simple as possible to use. You can learn the entire syntax in about fifteen minutes. There are three kinds of paragraph in a POD file. Paragraphs must be separated by a completely blank line.</p>
+<ul>
+<li><strong>Text Paragraphs</strong><br />
+These will make up the majority of most POD files. This is a plain text paragraph that a POD formatter is allowed to reformat to its own specifications - possibly changing line lengths or justification.</li>
+<li><strong>Verbatim Paragraphs</strong><br />
+These are text paragraphs that need to be formatted precisely to the author's specifications. A POD formatter is not allowed to change any of the formatting. A verbatim paragraph is created by putting at least one space at the start of each line.</li>
+<li><strong>Command Paragraphs</strong><br />
+A command paragraph instructs a POD foramtter to handle subsequent text in a certain specialised way. Each POD command starts with an equals sign which is followed immediately by a command word and optionally some text. Here is a complete list of POD commands.</p>
+<ul>
+<li><tt>=pod</tt><br />
+Indicates the start of a sequence of POD in a file that goes though to the next <em>=cut</em> line. Formatters will start to process text at this point. The Perl interpreter will ignore text until the <em>=cut</em> line. Most formatters will also take any other recognised POD command as the start of a POD sequence.</li>
+<li><tt>=cut</tt><br />
+Indicates the end of a sequence of POD in a file. Formatters will ignore text until the next POD command. The Perl interpreter will start to process text again.</li>
+<li><tt>=head1 <em>header text</em><br />
+=head2 <em>header text</em></tt><br />
+Introduces a first or second level header. The text following the tag is formatted appropriately for the requested kind of header.</li>
+<li><tt>=over <em>n</em></tt><br />
+Introduces a list where <em>n</em> is the depth of the indent from the surrounding text. List items are denoted with the <em>=item</em> tag. The list is closed with a <em>=back</em> tag.</li>
+<li><tt>=item <em>text</em></tt><br />
+Introduces a list item where <em>text</em> is used to denote the type of list item. Often an asterisk is used for an unordered list and a number is used for an ordered list. An <em>=item</em> tag hould only appear between a pair of <em>=over</em>/<em>=back</em> tags.</li>
+<li><tt>=back</tt><br />
+Closes the innermost list and moves the margin back the number of characters given on the <em>=over</em> tag that started the list.</li>
+<li><tt>=for <em>format</em><br />
+=begin <em>format</em><br />
+=end</tt><br />
+These tags can be used to set aside a piece of text as only being used by one particular formatter. For example if you have some markup that should only be seen if the file is being processed by an HTML formatter, then you can put either</p>
+<pre class="lang:perl decode:1 ">=for html
+&lt;!-- some sort of clever HTML here --&gt;
+</pre>
+<p>or</p>
+<pre class="lang:perl decode:1 ">=begin html
+&lt;!-- some sort of clever HTML here --&gt;
+=end html
+</pre>
+<p>in your file. The difference between the <em>=for</em> and <em>=begin</em>/<em>=end</em> is that <em>=for</em> will only apply to the next paragraph, whereas <em>=begin</em> will effect all paragraphs until the <em>=end</em> is found.</li>
+</ul>
+<p>And that's all the command paragraphs there are. The only other complication to get to grips with are the list of interior sequences that can be used within any paragraph. Here is the complete list of these sequences.</p>
+<ul>
+<li><strong>I&lt;text</strong>&gt; italic text</li>
+<li><strong>B&lt;text</strong>&gt; bold text</li>
+<li><strong>S&lt;text</strong>&gt; text contains non-breaking spaces</li>
+<li><strong>C&lt;code</strong>&gt; literal code</li>
+<li><strong>L&lt;name</strong>&gt; a link (cross reference) to name</li>
+<li>
+<ul>
+<li><strong>L&lt;name</strong>&gt; man page</li>
+<li><strong>L&lt;name/ident</strong>&gt; item in man page</li>
+<li><strong>L&lt;name/"sec"</strong>&gt; section in another man page</li>
+<li><strong>L&lt;"sec"</strong>&gt; section in this man page (the quotes are optional)</li>
+<li><strong>L&lt;/"sec"</strong>&gt; as above</li>
+</ul>
+</li>
+<li><strong>F&lt;file&gt;</strong> filename</li>
+<li><strong>X&lt;index</strong>&gt; index entry</li>
+<li><strong>Z&lt;</strong>&gt; zero-width character</li>
+<li><strong>E&lt;escape</strong>&gt; named character</li>
+<li>
+<ul>
+<li><strong>E&lt;lt</strong>&gt; literal &lt;</li>
+<li><strong>E&lt;gt</strong>&gt; literal &gt;</li>
+<li><strong>E&lt;n</strong>&gt; character number n (probably an ASCII number)</li>
+<li><strong>E&lt;html</strong>&gt; a non-numeric HTML entity, e.g. E&lt;copy&gt;</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>And that's really all you need to know about the syntax of POD. Simple isn't it?</p>
+<h3>Automated POD with h2xs</h3>
+<p>One of the utilities that comes with with Perl is something called <em>h2xs</em>. It was originally devised as a way to simplify the creation of Perl modules that are interfaces to libraries written in C (it takes C header files and creates XS files which form the glue layer between the Perl module and the C library - hence the name h2xs) but it has become a very useful to create any kind of Perl module as one of the things it does is generate a stub module file. This is easier to explain with an example. Suppose you wanted to write a module called MyModule.pm (possibly not the best name if you wanted to share it with anyone else but, hey, it's only an example). Change to a directory where you want to work on the new module and at the command line type</p>
+<p>[text]<br />
+h2xs -X -n MyModule<br />
+[/text]</p>
+<p>I'll quickly explain those command line options. -X prevents the command from generating any of the clever XS stuff, effectively saying 'This will be a plain Perl module', and -n allows you to give a name to your module.</p>
+<p>This command will create a new subdirectory called MyModule and in it you will find a number of files. I don't have room here to discuss what all of these files are, but probably the most important one is called MyModule.pm. If you open up this file in your favourite editor, you'll see that it is a fully functional (albeit not very useful) module. For the purposes of this column the most important section is at the end where you'll see some POD.</p>
+<p>There are examples of all three types of POD paragraph in this short section. You will see a number of command paragraphs. These all start with '='. most of them are <em>=head1</em> tags, but the final command is a <em>=cut</em>. Most of the paragraphs are plain text paragraphs that will be reformatted by whichever formatter you use to process the file, but the one after the SYNOPSIS line is a verbatim paragraph as the lines all start with a space.</p>
+<p>There are many advantages to using h2xs to create your modules, not least because automatically does as much as it can to create the documentation. The makefile that is created includes commands to run <em>pod2man</em> on your module to create Unix man pages. This means that when your module is complete and you install it (or other people install it after downloading it from CPAN) you can get the documentation at any time by typing</p>
+<p>[text]<br />
+man MyModule<br />
+[/text]</p>
+<p>or</p>
+<p>[text]<br />
+perldoc MyModule<br />
+[/text]</p>
+<p>at your command line and you module will look every bit as professional as any other module you have installed. The downside is, of course, that the stub documentation that is put in the module file is pretty uncomplimentary about authors that don't change the text, so you'd better make sure that you do edit it.</p>
+<p>Why not use the MyModule.pm file to experiment with POD and the standard POD formatters. Change the text a bit and try formatting the file using pod2html or pod2text. Remember, if you need any more help on using these utilities, help is always available from perldoc.</p>
+<p>[text]<br />
+perldoc pod2html<br />
+perldoc pod2text<br />
+[/text]</p>
+<p>are the commands you'll need.</p>
+<h3>Conclusion</h3>
+<p>Documenting your code is obviously a good thing. you won't necessarily be the next person to edit your module and you should leave as many clues as possible for the people who will be using or editing your code. With POD we are lucky enough to have a system that integrates your documentation very closely with your code and makes it as easy as possible to extract that documentation in a number of formats.</p>
+<p>Happy documenting!</p>
+

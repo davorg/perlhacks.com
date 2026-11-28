@@ -1,0 +1,34 @@
+---
+categories:
+- Programming
+date: 2013-02-19 13:43:34
+layout: single
+permalink: /2013/02/texinfo-5-0-in-perl/
+render_with_liquid: false
+tags:
+- perl. programming
+- texinfo
+title: Texinfo 5.0 in Perl
+wordpress_id: 558
+---
+
+<p>There was <a href="http://news.slashdot.org/story/13/02/17/2126208/gnu-texinfo-50-released">a story on Slashdot</a> on Sunday saying that the new version of <a href="http://www.gnu.org/software/texinfo/">Texinfo</a> had replaced the old, C, implementation of <tt>makeinfo</tt> with one written in Perl.</p>
+<p>I thought it would be interesting to look at the Perl they've written. This is, after all, a reasonably large example of Perl code that will be getting a bit of attention in the open source[1] world. If you want to look too, you can download <a href="http://ftp.gnu.org/gnu/texinfo/">the tarball</a> or <a href="http://cvs.savannah.gnu.org/viewvc/texinfo/texinfo">browse the CVS repository</a>. In both cases, the Perl code is in the directory called 'tp'.</p>
+<p>This first thing to note is that this is obviously code which has been written by programmers who know their craft. This has not been written by script kiddies. There are, however, some rather bizarre touches which imply that the authors don't know Perl as well as they might hope.</p>
+<ul>
+<li>The code is nicely partitioned into modules. And many of the modules are really classes. But some of the modules (the ones in the init directory) have no package statement. So they are more like Perl4-style libraries than what we'd recognise as modules.</li>
+<li>Many (in fact it might be all) of the subroutines in the modules have prototypes. In many cases, that doesn't do any harm (although Perl prototypes <a href="http://stackoverflow.com/questions/297034/why-are-perl-5s-function-prototypes-bad">don't really address the issues</a> that most people assume they address). But many of these subroutines are called as methods. And <a href="http://perldoc.perl.org/perlsub.html#Prototypes">prototypes have no effect on method calls</a> at all.</li>
+<li>There is rather more use of package variables (instead of lexical variables) than I'd be comfortable using in my code.</li>
+<li>I can see no use of CPAN modules. Perhaps there are no CPAN modules that help with this code. But I'd find that surprising in a project of this size.</li>
+</ul>
+<p>Then I started to wonder which version of Perl they were targetting. So I searched for "use 5.xxx" statements. And found quite a range. Many of the files insist on 5.006 and most of the rest want 5.00405 - which I consider a scarily old version of Perl to try and support. There was one file that wanted 5.007_003. Then in one file (Texinfo::Parser) I found this:</p>
+<pre class="lang:perl decode:1 " >
+# We need the unicode stuff.
+use 5.006;
+</pre>
+<p>Reading the original Slashdot story, it claimed that one of the improvements in this new version was its Unicode support. And suggesting that you need Perl 5.006 for decent Unicode shows some major misunderstanding. Perl 5.006 was probably the point at which the Perl 5 Porters started to take Unicode seriously. It took until 5.12 or 5.14 before they got it right. Trying to support Unicode properly on anything earlier is almost certainly doomed to failure.</p>
+<p>It's great that another heavily-used project has started to use Perl. But it's a shame that people might mistake this 5.6-era code for state of the art Perl. I can't help wondering if this is a symptom of the "Perl 5 can't have a new version number" problem that I've been reading about recently</p>
+<p>I'll get in touch with the Texinfo team and make some suggestions to them, of course.</p>
+<p><strong>Update:</strong> I emailed the Texinfo mailing list with a link to this blog post. I got a reply from Patrick Dumas who wrote most of this Perl code. His <a href="http://lists.gnu.org/archive/html/bug-texinfo/2013-02/msg00042.html">reply is available</a> on the mailing list archives.</p>
+<p>[1] Sorry, it's a GNU project so obviously I mean "free", not "open source".</p>
+

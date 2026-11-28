@@ -1,0 +1,20 @@
+---
+- author: oylenshpeegul
+  content: "Terrific talks! Thanks for sharing!\r\n\r\nI think we can all agree that
+    LinkedIn is terrible. Does it follow that it's something that needs to be fixed?
+    Maybe if we ignore it it will go away."
+  date: 2013-09-21 18:07:50
+  depth: 0
+  id: 23627
+  parent: 0
+  url: http://oylenshpeegul.wordpress.com/
+- author: Dave Cross
+  content: But the LinkedIn groups are a great way to talk to people who don't consider
+    themselves part of the Perl community. If we can use that to spread information
+    about up to date Perl practices then it's got to be worth taking all the crap,
+    hasn't it?
+  date: 2013-09-21 18:32:57
+  depth: 1
+  id: 23628
+  parent: 23627
+  url: http://perlhacks.com/

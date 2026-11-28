@@ -1,0 +1,84 @@
+---
+categories:
+- CPAN
+date: 2026-07-05 09:13:21
+layout: single
+permalink: /2026/07/how-one-pull-request-took-apphttpthis-to-version-1-0/
+render_with_liquid: false
+tags:
+- cpan
+- networking
+- Open Source
+- perl
+- security
+- semantic versioning
+- wsl
+title: How One Pull Request Took App::HTTPThis to Version 1.0
+wordpress_id: 2480
+---
+
+<p><a href="https://perlhacks.com/2026/01/apphttpthis-the-tiny-web-server-i-keep-reaching-for/">Back in January I wrote</a> about <a href="https://metacpan.org/pod/App::HTTPThis">App::HTTPThis</a>, the tiny web server I seem to reach for whenever I need to share the contents of a directory over HTTP. It's a deliberately simple tool, wrapping <code inline="">Plack::App::DirectoryIndex</code> in a command-line interface that gets out of your way.</p>
+<p>This week, thanks to a blog post from Olaf Alders, I discovered that it wasn't behaving quite the way I thought it was.</p>
+<p>Well... not quite. It wasn't behaving the way I <em>used</em> it.</p>
+<p>And that led to three releases in quick succession.</p>
+<h2>It wasn't really serving "localhost"</h2>
+<p>When you started <code inline="">http_this</code>, it printed something like this:</p>
+<pre><code class="language-text">Exporting '.', available at:
+
+    http://localhost:7007/
+</code></pre>
+<p>Like most people, I took that at face value. If a program tells me it's serving on <code inline="">localhost</code>, I naturally assume it's only accessible from my own machine.</p>
+<p>In reality, that wasn't always what it was doing.</p>
+<p>To be clear, <code inline="">http_this</code> has long had a <code inline="">--host</code> option. If you explicitly supplied a host address, everything behaved exactly as you'd expect—it binds to the named network interface. The surprising behaviour only occurred when <code inline="">--host</code> was omitted—which, as it happens, is exactly how I always used the tool.</p>
+<p>In that case, the server actually listened on every network interface (<code inline="">0.0.0.0</code>). On many machines, a firewall would prevent anyone else from connecting, so most users would never notice. But the output was misleading. The software was saying one thing while doing another.</p>
+<p>Olaf spotted this, wrote about it in his post <a href="https://www.olafalders.com/2026/06/30/keep-it-local/"><em>Keep it Local</em></a>, and submitted a pull request.</p>
+<h2>The first fix</h2>
+<p>Interestingly, Olaf's pull request didn't change the server's behaviour. It simply made the output truthful.</p>
+<p>If the server was listening on every interface, then the startup message should say so, together with a warning that other machines on the local network may be able to connect.</p>
+<p>That was a worthwhile improvement in its own right.</p>
+<p>But reviewing the change immediately prompted a more important question.</p>
+<h2>Should this really be the default?</h2>
+<p>Once the output accurately described the behaviour, I had to ask whether the behaviour itself was actually sensible.</p>
+<p>For the vast majority of people, <code inline="">http_this</code> is a quick way to preview a local website, browse some generated documentation, or inspect the output from a static site generator.</p>
+<p>None of those use cases requires the server to be visible to every machine on the local network.</p>
+<p>So in the next release, I changed the default. If you don't specify <code inline="">--host</code>, <code inline="">http_this</code> now binds to <code inline="">127.0.0.1</code>.</p>
+<p>If you genuinely want the previous behaviour, you can now ask for it explicitly using <code inline="">--all</code>. That option also has an alias: <code inline="">--promiscuous</code>.</p>
+<p>I rather like that alias. It's technically accurate, but it also makes you stop for a moment and think about whether exposing your server on every network interface is really what you intended.</p>
+<p>To me, that's a much better design. Software should generally do the safest reasonable thing unless the user explicitly asks for something different.</p>
+<h2>Breaking changes aren't always bad</h2>
+<p>Changing a long-standing default like this is, by definition, a breaking change. Anyone who had come to rely on the previous behaviour would suddenly find that their workflow had changed.</p>
+<p>That's exactly what semantic versioning is for.</p>
+<p>Rather than quietly slipping the change into a minor release, I bumped the major version number and released App::HTTPThis 1.0.0. The module has taken rather longer than most to reach a 1.0.0 release, but changing a long-established default seemed like an appropriate milestone.</p>
+<p>I also made sure the documentation was very explicit about the behavioural change so existing users wouldn't be caught by surprise.</p>
+<p>(There's now a 1.0.1 release too, but that's just a small follow-up fix.)</p>
+<h2>Unfortunately, the first person I broke was me</h2>
+<p>I was feeling rather pleased with myself.</p>
+<p>Then I tried using <code inline="">http_this</code> from WSL.</p>
+<p>One of the nice things about WSL is being able to run development tools under Linux while using a browser running on Windows. That's a workflow I use every day.</p>
+<p>Unfortunately, binding to <code inline="">127.0.0.1</code> inside WSL isn't quite the same thing as making the server available to Windows. By fixing the default behaviour, I'd accidentally made my own development workflow considerably less convenient.</p>
+<p>Fortunately, I didn't need to back out the security improvement.</p>
+<p>Instead, I added a <code inline="">--wsl</code> option (which can also be enabled in your configuration file). Rather than listening on every interface, it determines the appropriate WSL network address and binds specifically to that interface instead.</p>
+<p>The result is that <code inline="">http_this</code> now has three distinct modes:</p>
+<ul>
+<li>the default, which binds only to <code inline="">127.0.0.1</code>;</li>
+<li><code inline="">--wsl</code>, which binds to the interface Windows can actually reach; and</li>
+<li><code inline="">--all</code> (or <code inline="">--promiscuous</code>), which exposes the server on every network interface.</li>
+</ul>
+<p>That feels like a much better balance between security and convenience.</p>
+<h2>A nice example of open source collaboration</h2>
+<p>One thing I particularly like about this sequence of events is how neatly it illustrates the way good open source software evolves.</p>
+<p>Olaf didn't arrive with a proposal to redesign the module. He noticed that the program's output didn't accurately describe what it was doing and submitted a focused pull request to correct that.</p>
+<p>Reviewing his contribution naturally led me to question whether the underlying behaviour was actually the right default. Fixing that exposed an edge case in my own WSL workflow, which in turn led to a better solution for WSL users.</p>
+<p>Looking back over the week, one small pull request ended up making the module more honest about what it was doing, safer by default, and more convenient to use in one of my favourite development environments.</p>
+<p>Not bad for a week's work.</p>
+<p>Sometimes the best bug reports don't just fix one bug. They make you realise there's a better way for the software to behave.</p>
+<p>Oh, and if reading this post makes you think I'm not really someone you wouldn't want to trust with your network configuration—you're probably right!</p>
+<h2>Further reading</h2>
+<ul data-spread="false">
+<li>My original article: <a href="https://perlhacks.com/2026/01/apphttpthis-the-tiny-web-server-i-keep-reaching-for/"><strong>App::HTTPThis – the Tiny Web Server I Keep Reaching For</strong></a></li>
+<li>Olaf Alders: <a href="https://www.olafalders.com/2026/06/30/keep-it-local/"><strong>Keep it Local</strong></a></li>
+<li>The <a href="https://github.com/davorg-cpan/app-httpthis/pull/13">pull request that corrected the startup message</a></li>
+<li>The <a href="https://github.com/davorg-cpan/app-httpthis/pull/15">pull request that changed the default behaviour to bind to localhost</a></li>
+<li>The <a href="https://github.com/davorg-cpan/app-httpthis/commit/5ba2303e2408e9cd7b6e1da8da9ef1cb14c4b195">follow-up commit adding WSL support</a></li>
+</ul>
+

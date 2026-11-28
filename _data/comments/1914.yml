@@ -1,0 +1,106 @@
+---
+- author: Mark Fowler
+  content: PerlCritic would have caught that.
+  date: 2019-01-10 21:45:38
+  depth: 0
+  id: 52454
+  parent: 0
+  url: http://twoshortplanks.com
+- author: Dave Cross
+  content: "Are you sure?\r\n\r\n<pre class=\"lang:sh decode:true \">\r\n$ cat open\r\nuse
+    strict;\r\nuse warnings;\r\n\r\nopen my $fh, '<', 'not.there' || die $!;\r\n$
+    perlcritic --brutal open\r\nCode not contained in explicit package at line 1,
+    column 1.  Violates encapsulation.  (Severity: 4)\r\nNo package-scoped \"$VERSION\"
+    variable found at line 1, column 1.  See page 404 of PBP.  (Severity: 2)\r\nClose
+    filehandles as soon as possible after opening them at line 4, column 1.  See page
+    209 of PBP.  (Severity: 4)\r\nModule does not end with \"1;\" at line 4, column
+    1.  Must end with a recognizable true value.  (Severity: 4)\r\n\"die\" used instead
+    of \"croak\" at line 4, column 34.  See page 283 of PBP.  (Severity: 3)\r\nMagic
+    punctuation variable $! used at line 4, column 38.  See page 79 of PBP.  (Severity:
+    2)\r\n</pre>"
+  date: 2019-01-11 13:15:47
+  depth: 1
+  id: 52456
+  parent: 52454
+  url: http:////perlhacks.com/
+- author: Antred
+  content: I always use parentheses for argument lists and little understanding for
+    why so many Perl coders insist on not doing so.
+  date: 2019-01-11 00:44:34
+  depth: 0
+  id: 52455
+  parent: 0
+  url: ''
+- author: Andrew DeFaria
+  content: Really? Do you parenthesize Perl's print or die statements. They are functions.
+    I don't and I don't for functions I write 'cept when required to disambiguate
+    situations like this (that I always use the "or" word for anyway).
+  date: 2019-01-14 14:22:22
+  depth: 1
+  id: 52458
+  parent: 52455
+  url: https://defaria.com
+- author: Bill Costa
+  content: "As a matter of fact -- I do.  When I looked at the example, the first
+    thing I wanted to do is add parentheses.  Larry likes omitting parentheses because
+    (I guess) it makes Perl more like a natural language.  But I always use them because
+    I don't want to have to remember when you can leave them out and when you can't,
+    and the rules for precedence.\r\n\r\nI also think it makes the code *easier* not
+    harder to read.\r\n\r\nBut then again, I like Lisp."
+  date: 2019-01-15 03:58:01
+  depth: 2
+  id: 52461
+  parent: 52458
+  url: ''
+- author: Jim Bacon (BOFTX)
+  content: This bug is as old as Perl itself. I recall seeing it pointed out back
+    in the very early 90s. It is a BIG reason why I almost always use parens for built-ins
+    even though they are not needed just so the order of precedence is visible to
+    less experienced coders.
+  date: 2019-01-14 05:04:14
+  depth: 0
+  id: 52457
+  parent: 0
+  url: ''
+- author: ysth
+  content: The answer is not to add parentheses (though you certainly can), the answer
+    is to always use the low precedence not, and, or, and xor for flow control.
+  date: 2019-01-14 14:27:19
+  depth: 0
+  id: 52459
+  parent: 0
+  url: http://gravatar.com/ysth
+- author: Jessica K McIntosh
+  content: I use parenthesis most of the time just so I don't have to think about
+    situations like that. I got used to it when I learned Perl and was reinforced
+    when I learned Lisp. It's not that much more typing. I can also never remember
+    operator precedence so I really have to.
+  date: 2019-01-14 22:40:04
+  depth: 0
+  id: 52460
+  parent: 0
+  url: ''
+- author: jonasbn
+  content: 'Hi Dave, Thanks for a marvelous article. I have implemented a first shot
+    at a policy to detect this bug available on GitHub. Feedback, pull-requests etc.
+    most welcome check it out: https://github.com/jonasbn/perl-critic-policy-inputoutput-prohibitlogicaloperatorerrorhandling
+    - BTW suggestions for a better name are most welcome :-)'
+  date: 2019-01-30 19:59:33
+  depth: 0
+  id: 52462
+  parent: 0
+  url: http://lastmover.wordpress.com
+- author: polettix
+  content: '... to say nothing about file "0"...'
+  date: 2019-02-04 17:55:16
+  depth: 0
+  id: 52463
+  parent: 0
+  url: https://blog.polettix.it/
+- author: Dave Cross
+  content: I did mention that in the post.
+  date: 2019-02-05 10:26:05
+  depth: 1
+  id: 52464
+  parent: 52463
+  url: http:////perlhacks.com/

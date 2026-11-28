@@ -1,0 +1,60 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2017-08-20 09:58:54
+layout: single
+permalink: /2017/08/genealogical-timelines-perl-svg/
+render_with_liquid: false
+tags:
+- cpan
+- genealogy
+- svg
+- svg::timeline::genealogy
+title: Genealogical Timelines in Perl and SVG
+wordpress_comments: 3
+wordpress_id: 1698
+---
+
+<p>If you ever read my (mostly dead) more general blog, you might know that I'm a bit of <a href="https://blog.dave.org.uk/tag/genealogy">an amateur genealogist</a>. I've been tracing my family for over twenty-five years and I've got some branches of it back to the 1700s (actually, I have one branch back to the late 1600s).</p>
+<p>One problem in genealogy is how to present data in a readable and easily-understandable way. Family trees are messy things. Both the roots and the branches can get very tangled. A good way to cut through all of that is to ignore unnecessary branches and just show the ancestors of a given person on the tree.</p>
+<p>And that's what the image at the top of this post shows. In the right-hand side of the image, halfway down, you will see Prince George of Cambridge (ok actually, you'll see "Princ", that's a bug that I need to fix - it works when someone's lifespan is long enough to fit their name in!) Above and below him (at a quarter and three-quarters of the way down the page) you'll see his parents. And so on back through time until on the left of the page you'll see his great, great, grandparents - most of whom were born back in the nineteenth century.</p>
+<p>It's all created with a Perl program, of course. I've just uploaded <a href="https://metacpan.org/pod/SVG::Timeline::Genealogy">SVG::Timeline::Genealogy</a> to CPAN (it should be there at some point later today) and that can be used to draw these diagrams.</p>
+<p>The module is very similar to <a href="https://metacpan.org/pod/SVG::Timeline">SVG::Timeline</a> which I <a href="//perlhacks.com/2017/08/timeline-diagrams-perl/">wrote about a couple of weeks ago</a>. And that's completely unsurprising as it's a sub-class of that module. Interestingly, early drafts of this module pre-date SVG::Timeline, but I recently realised that it should be a sub-class so I spent yesterday re-implementing it (and making more than a few changes to SVG::Timeline as some idiot had made it hard to sub-class!)</p>
+<p>There are two ways to use the module. The hard way involves writing your own code:</p>
+<pre class="lang:perl decode:true">use SVG::Timeline::Genealogy;
+
+my $tree = SVG::Timeline::Genealogy-&gt;new;
+
+$tree-&gt;add_person({
+  ahnen =&gt; 1,
+  text =&gt; 'Joe Bloggs',
+  start =&gt; 2000,
+});
+
+$tree-&gt;add_person({
+  ahnen =&gt; 2,
+  text =&gt; 'Mr Bloggs',
+  start =&gt; 1975,
+  end =&gt; 2005,
+});
+
+$tree-&gt;add_person({
+  ahnen =&gt; 3,
+  text =&gt; 'Joe Bloggs',
+  start =&gt; 1975,
+});
+
+print $tree-&gt;draw;</pre>
+<p>The easy way involves putting the information in a data file and using the <tt>treeline</tt> program that is included in the distribution.</p>
+<pre class="lang:sh decode:true">$ cat bloggs.dat
+1   Joe Bloggs  2000
+2   Mr Bloggs    1975    2005
+3   Mrs Bloggs  1975
+$ treeline bloggs.dat &gt; bloggs.svg</pre>
+<p>The fields in the data are separated by tabs.</p>
+<p>The important bit to get right is the "ahnen" attribute. "Ahnen" is short for "Ahnentafel Number" and it's a concept that is common in genealogy. You take a person in your family tree (say you for example) and give that person a number of 1. Your father then has a number of 2 and your mother is 3. Carry on with that scheme through the generations. You paternal grandparents are 4 and 5, your maternal grandparents are 6 and 7... and so on.</p>
+<p>These numbers have a couple of interesting properties. Firstly, if a person has an Ahnentafel Number of <tt>$x</tt>, then their parents are <tt>2 * $x</tt> and <tt>2 * $x + 1</tt>. Secondly, with the exception of person 1 (who can obviously be of either sex) all the men have even numbered Ahnentafel Numbers and the women all have odd numbers.</p>
+<p>It is therefore these numbers that allow us to convert a flat data file into a tree structure. They tie the records together in the correct order. If you want to know more, I have a module called <a href="https://metacpan.org/pod/Genealogy::Ahnentafel">Genealogy::Ahnentafel</a> which allows you to manipulate these numbers in various ways.</p>
+<p>So that's, <a href="https://metacpan.org/pod/SVG::Timeline::Genealogy">SVG::Timeline::Genealogy</a>. Hope you find it useful. Please share any interesting genealogies that you find.</p>
+

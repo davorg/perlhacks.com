@@ -1,0 +1,57 @@
+---
+categories:
+- Training
+date: 2016-07-31 09:44:10
+layout: single
+permalink: /2016/07/intended-audience/
+render_with_liquid: false
+tags:
+- dancer2
+- training
+- web
+- yapceu2016
+title: Intended Audience
+wordpress_id: 1335
+---
+
+<p>I thought I'd pretty much finished blogging about my upcoming <a href="http://act.yapc.eu/ye2016/training-dave.html">Modern Web Development with Perl and Dancer</a> training course. But a couple of days ago I saw a tweet that reminded me about an aspect that I'd completely forgotten.</p>
+<p>https://twitter.com/_confuseAcat_/status/759082032697860097</p>
+<p>And he's right, of course. I haven't mentioned that at all. Let's put that right.</p>
+<p>As it happens, yesterday I pretty much finished writing the slides for the course. So that means that I know what I'll be covering and, therefore, what the attendees will need to know.</p>
+<h2>What You'll Need To Know</h2>
+<p>To start with, I need to make it clear that this is not a "beginning Perl" course. There's a lot of new topics to cover and if Perl itself was on the list then it would need to be a two or three day course.</p>
+<p>So you'll need to know Perl. But to what level?</p>
+<p>If you've read <em>Intermediate Perl</em> then you'll be fine. That means you'll need to understand how to use modules, packages and references. Probably the most advanced Perl concept we'll need is subroutine references. But, to be honest, if you're not completely comfortable with them, that won't be a problem.</p>
+<p>You'll need to know a bit about how web pages are made - so a little bit of HTML and CSS. We'll be using Bootstrap to deal with most of our CSS, so you won't need to do anything at all complicated with CSS. If you understand the difference between a class and an id in CSS terms then you'll be fine.</p>
+<p>We'll be using quite a lot of Javascript - specifically jQuery with Mustache. I'm no Javascript expert, so it's likely that many of the people in the class will know more than me. If you've never used jQuery, then I recommend that you spend a couple of hours looking into it before coming to the class. You don't need to know anything about Mustache before the course.</p>
+<p>There will be a database at the back-end of the app. I'll be running MySQL (actually, probably MariaDB), but any of the popular database systems will work - just as long as Perl's DBI supports it. I'll supply SQL to set up the database and insert some test data and we'll be using DBIx::Class which will remove the need to know any SQL. But it would be good if you were familiar with whatever database system you're using - to the extent that you can run queries against your local database.</p>
+<h2>What You'll Need to Bring</h2>
+<p>You'll need a laptop. I'm assuming that we'll have access to WiFi at the training venue, but it would be great if you could install as much as possible of the required software before the day - just so we save a bit of time.</p>
+<p>My laptop runs Windows 10, but I do all of my development in a virtual machine running Fedora 24. I'm happy for you to work in Windows or OSX, but the level of support I can provide for people not running Linux will be limited.</p>
+<p>You'll need Perl installed. Linux and OSX will already have a version of Perl installed. For Windows users, I recommend Strawberry Perl. Get the most recent version of Perl that you can install. The current version is 5.24. I think my laptop has 5.22. Anything  earlier than 5.10 is unlikely to be particularly useful.</p>
+<p>You'll need some CPAN modules installed. These are all pretty common modules:</p>
+<ul>
+<li>Dancer2</li>
+<li>Dancer2::Plugin::DBIC</li>
+<li>DBIx::Class</li>
+<li>DBIx::Class::Schema::Loader</li>
+<li>DBI</li>
+<li>DBD::* (for whatever database you are using - e.g. DBD::mysql)</li>
+<li>Moose</li>
+<li>MooseX::NonMoose</li>
+<li>MooseX::MarkAsMethods</li>
+<li>DateTime</li>
+<li>DateTime::Format::Strptime</li>
+<li>Template</li>
+</ul>
+<p>You'll need a database server installed on your laptop. As I mentioned above, any of the popular database engines will work - but I'll be using MariaDB. Make sure that you know how to start the database server and connect to it using a command line program.</p>
+<p>You'll need a Git client so that you can clone the Git repository that contains the source code for the course. You'll want to ensure the the repository is cloned to your laptop before turning up to the course. You might even want to glance through some of the code to get a head-start on the rest of the attendees.</p>
+<p>You can find the course code at</p>
+<ul>
+<li><a href="https://github.com/davorg/webdev-workshop">https://github.com/davorg/webdev-workshop</a></li>
+</ul>
+<p>The CSS and Javascript libraries are all included in the Git repository.</p>
+<p>I think that's about all you need to know. Please let me know if you have any further questions.</p>
+<p>I've been really pleased with the reaction to this course. We already have a large number of people signed up. So many, in fact, that I need to start thinking about the number of people I have room for. I think we can get another five (perhaps ten) people in. So if you're thinking of signing up, please do it soon to avoid disappointment (trainers say stuff like this for every course - but this time it's really true).</p>
+<p>Hope to see some of you in Cluj-Napoca.</p>
+

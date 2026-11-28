@@ -1,0 +1,24 @@
+---
+- author: Bill Costa
+  content: What a gem!  Thanks for adopting this brilliant little app.  It solves
+    a common itch with a minimum muss, fuss, and bother.
+  date: 2026-01-04 16:24:13
+  depth: 0
+  id: 57093
+  parent: 0
+  url: https://gravatar.com/billcosta
+- author: SREagle
+  content: "Thanks for letting me know about this one, I'll keep that in my arsenal...\r\n\r\nIn
+    the spirit of TIMTOWTDI: As a fan of Mojolicious, I also tried to use it for the
+    \"little web server\" use case (hammer -&gt; nail syndrome?). The following oneliner
+    also works as simple webserver:\r\n\r\nperl -Mojo -e 'app-&gt;static-&gt;paths-&gt;[0]=f;
+    app-&gt;start' daemon -l http://*:8000\r\n\r\nThe 'script' part (-e) only adds
+    the current directory as static path and starts the app.\r\nSufficient for most
+    of my needs. Other than App::HTTPThis, there's no directory listing or automatic
+    index page on '/', though. But with a little scripting, you can config and enrich
+    this with features easily and tailor it to your needs."
+  date: 2026-01-09 08:28:37
+  depth: 0
+  id: 57099
+  parent: 0
+  url: ''

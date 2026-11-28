@@ -1,0 +1,75 @@
+---
+- author: Ricky
+  content: 'From the print documentation: "Be careful not to follow the print keyword
+    with a left parenthesis unless you want the corresponding right parenthesis to
+    terminate the arguments to the print; put parentheses around all arguments (or
+    interpose a +, but that doesn''t look as good)."'
+  date: 2019-03-28 14:45:54
+  depth: 0
+  id: 52466
+  parent: 0
+  url: ''
+- author: Abigail
+  content: That's a very puzzling piece of documentation. Not because it isn't true,
+    but because in this aspect, print isn't different from any other function or subroutine
+    in Perl. Why the documentation feels the need to warn for this at print() is just
+    baffling.
+  date: 2019-03-29 13:16:30
+  depth: 1
+  id: 52470
+  parent: 52466
+  url: ''
+- author: Mark Fowler
+  content: "<code>perl -MAcme::FizzBuzz -e ''</code>\r\n\r\nOr\r\n\r\n<code>perl -E
+    'say for 1,2,fizz,4,buzz,fizz,7,8,fizz,buzz,10,11,fizz,13,14,fizzbuzz,16,17,fizz,19,buzz'</code>\r\n\r\nYou
+    need to put the + after the say because if you don't the program won't work."
+  date: 2019-03-28 14:58:51
+  depth: 0
+  id: 52467
+  parent: 0
+  url: ''
+- author: Abigail
+  content: Replacing `(fizz)[$_ % 3]` by `("fizz" x !($_ % 3))` makes it warnings
+    free.
+  date: 2019-03-28 20:24:52
+  depth: 0
+  id: 52468
+  parent: 0
+  url: ''
+- author: Abigail
+  content: "Building off your solution:\r\n\r\n`perl -E 'say join (\" \", grep {$_}
+    (\"fizz\" x !($_ % 3)), (\"buzz\" x !($_ % 5))) || $_ for 1 .. 20'`"
+  date: 2019-03-28 20:34:22
+  depth: 0
+  id: 52469
+  parent: 0
+  url: ''
+- author: Matt Latusek
+  content: "Seems like everybody except me knew about tr and y returning number of
+    matches instead of just 1 and undef \U0001F614 I'm proposing the following challenge
+    for week III: to find where this is documented in perlop \U0001F60A\r\n\r\n#2
+    oneliner can be written as\r\n\r\n<code>perl -E 'say((join\" \",$_%3?():\"fizz\",$_%5?():\"buzz\")||$_)for(1..20)'</code>\r\n\r\nwithout
+    the need for grep.\r\n\r\n\r\nMy solution for #1 is:\r\n\r\n<code>perl -pe \"s/.*/('-;-,}k:@+,$^?@&gt;,@@.]&gt;{#'^'}^_@]&lt;_%@@]~|(_@,%@:[[|&#039;)/e;s/([e_])/\\$i++,\\$1eq&#039;e&#039;?&#039;E&#039;:--\\$i/ge&quot;&lt;&lt;&lt;&quot;&quot;</code>"
+  date: 2019-04-01 20:34:35
+  depth: 0
+  id: 52471
+  parent: 0
+  url: https://matlibhax.com/~matlib/
+- author: Abigail
+  content: "I'm a bit confused about the update regarding the space between `fizz`
+    and `buzz`. Looking back at the challenge, it says:\r\n\r\n    Those numbers that
+    are both divisible by 3 and 5 become ‘fizzbuzz’.\r\n\r\nI don't see a space between
+    `fizz` and `buzz`."
+  date: 2019-04-04 11:06:26
+  depth: 0
+  id: 52472
+  parent: 0
+  url: ''
+- author: Matt Latusek
+  content: It used to be fizz buzz. It's even quoted as such in <a href="https://perlweeklychallenge.org/blog/philippe-bruhat-challenge-001/"
+    rel="nofollow">Philippe's post</a>
+  date: 2019-04-07 14:04:03
+  depth: 1
+  id: 52473
+  parent: 52472
+  url: https://matlibhax.com/~matlib/

@@ -1,0 +1,85 @@
+---
+- author: nxadm
+  content: |
+    Maybe irrelevant to the discussion, but debian/ubuntu dpkg format does have the "recommends" and the "depends on one of those" notion:
+    claudio@amsterdam:~$ apt-cache show libroxen-xmlutils |grep 'Depends:'Depends: roxen3, pike (>= 0.6) | pike7 (>= 7.0.36) | pike7.2 | pike7.6
+    claudio@amsterdam:~$ apt-cache show libjson-perl |grep 'Recommends:'
+    Recommends: libjson-xs-perl (>= 2.24)
+    claudio
+  date: 2010-02-10 15:42:42
+  depth: 0
+  id: 111
+  parent: 0
+  url: ''
+- author: jquelin
+  content: |
+    rpm supports optional dependencies with Suggests:
+    i'm currently facing the same problem for (official) mandriva rpms. i'm trying to move the prereqs extraction from using perl.req to a new perl.req-from-meta if meta.yml and/or meta.json is packaged (it defaults to using perl.req otherwise).
+    it's a work in progress though...
+  date: 2010-02-10 16:22:57
+  depth: 0
+  id: 112
+  parent: 0
+  url: ''
+- author: jnareb
+  content: |
+    <b>"Choose One" requirements</b>
+    In RPM (and I guess also in dpkg format) the problem of depending on one of possible implementations is solved via metapackages.  JSON::XS, JSON::DWIW and JSON would have 'Provides: perl-JSON-implementation' (or something like that), and JSON::Any would require such metapackage, i.e. 'Requires: perl-JSON-implementation'.
+    This is used for example if given program requires web server, or mail daemon, but it doesn't matter to it what exactly package / program is installed.
+    See subsection "Virtual Packages" in /usr/share/doc/rpm-*/dependencies
+  date: 2010-02-10 16:26:47
+  depth: 0
+  id: 113
+  parent: 0
+  url: ''
+- author: jquelin
+  content: |
+    note also that mymeta.yml is not currently supported by eumm... this is enough to stop the idea of using mymeta (for now).
+  date: 2010-02-10 16:46:57
+  depth: 0
+  id: 114
+  parent: 0
+  url: ''
+- author: dagolden
+  content: |
+    <p>MYMETA was agreed upon at the Oslo Hackthon as part of the <a href="http://use.perl.org/~Alias/journal/36128" rel="nofollow">Oslo Consensus</a>.  It was called METALOCAL at the time, but subsequent discussions have renamed it MYMETA.  The goal is to standardize how the toolchain can communicate post-configuration information instead of tools having to independently scrape Makefile.PL or _build/prereqs.  It doesn't do anything new -- it just does it in a standard way.  CPAN(PLUS) in Perl 5.10.1 already support MYMETA if it exists after configuration.</p>
+    <p>There was a <a href="http://www.dagolden.com/index.php/538/summary-of-cpan-meta-spec-public-discussions/" rel="nofollow">proposal and review process</a> for the definition of a CPAN Meta Spec 2.0.  That has been <a href="http://www.dagolden.com/index.php/642/etoomanyprojects/" rel="nofollow">postponed pending other high priority projects</a> from the Pumpking and Perl NOC.</p>
+    <p>After 2.0 is finalized, I expect MYMETA to be implemented for ExtUtils::MakeMaker (and/or Module::Install), though CPAN Meta 2.0 will be represented in JSON, not YAML, due to inconsistencies in YAML implementation.</p>
+    <p>Hope that clarifies the current state of affairs..</p>
+    <p>-- <a href="http://www.dagolden.com/" rel="nofollow">dagolden</a></p>
+  date: 2010-02-10 17:17:15
+  depth: 0
+  id: 115
+  parent: 0
+  url: ''
+- author: mirod.myopenid.com
+  content: |
+    <blockquote>This seems to be somewhere where I have philosophical differences with the Fedora RPM packaging team. I believe that all of these modules should be seen as optional and there for shouldn't be listed as dependencies in the META.yml or the RPM. The Fedora team disagrees. They want each RPM to depend on all of the modules it needs in order to have as many features as possible, The Template-XML RPM therefore requires all of the XML processing modules I listed above. That seems wrong to me.</blockquote>
+    <p>I don't think you and the Fedora Team have philosophical differences, you're just in 2 different places. The CPAN culture is to minimize dependencies. Or our users complain loudly. On the other hand, packagers control the repository, they have all the dependencies available, they can make sure they install properly, and they only have one shot at installing all that's needed for a package to work, unless they break it up in several packages. So it makes sense for them to err on the side of caution and include as many dependencies as possible. Or their users complain loudly.</p>
+    <p>That's especially true for RPMs, which don't seem to have (yet?) Debian's notion of optional but recommended dependencies.</p>
+    <p>Of course this doesn't apply to the cases you describe of alternate dependencies, but the current packaging systems would have to deal with those by creating alternate packages: Plack-Apache1 and Plack-Apache2 for example.</p>
+    <p>As a side note I am not sure the CPAN culture of minimizing dependencies is that healthy, and I like the fact that distributions don't hesitate to install plenty of code at once.</p>
+    <p>In the end, it doesn't really matter what option is chosen, users will still complain loudly ;--)</p>
+  date: 2010-02-10 18:12:33
+  depth: 0
+  id: 116
+  parent: 0
+  url: ''
+- author: chris.weyl
+  content: |
+    "The Fedora RPM for this module takes a weird approach and makes JSON::XS a required dependency."
+    How is this a "weird approach"?  We needed to pick _something_ to use as a RPM dependency or perl-JSON-Any wouldn't be guaranteed to be functional after installed, and JSON::XS was the fastest (at the time, anyways).  Is there a better approach that we could reasonably have taken?
+  date: 2010-02-18 05:07:28
+  depth: 0
+  id: 117
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    "Is there a better approach that we could reasonably have taken?"
+    Yes, the approach suggested by jnareb <a href="http://perlhacks.com/2010/02/metayml-and-building-rpms.php#comment-109" rel="nofollow">here</a> seems to me to be a good way round this issue.
+  date: 2010-02-18 13:06:19
+  depth: 0
+  id: 118
+  parent: 0
+  url: ''

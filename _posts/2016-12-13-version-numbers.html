@@ -1,0 +1,38 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2016-12-13 11:12:49
+layout: single
+permalink: /2016/12/version-numbers/
+render_with_liquid: false
+tags:
+- cpan
+- semantic versioning
+- semver
+- version
+title: Version Numbers
+wordpress_comments: 15
+wordpress_id: 1530
+---
+
+<p><a href="http://perlhacks.com/2016/12/hacking-symbolapproxsub/">Last week I mentioned</a> how I had uploaded a new version of <a href="https://metacpan.org/release/Symbol-Approx-Sub">Symbol::Approx::Sub</a>. Because there were pretty major changes to the inner workings of the module (although the interface still looked the same) I decided that I would move it from version 2.07 to version 3. At the same time, I decided that I would switch to a <a href="http://semver.org/">semantic versioning</a> scheme.</p>
+<p>Later in the week, I released minor updates to a few more of my modules. And I decided to apply semantic versioning to those as well. But as I was only making minor packaging fixes to these modules, I didn't increment the major version number. For example, Array::Compare went from 12.2 to 12.2.1.</p>
+<p>It turns out that was a mistake.</p>
+<p>Well, I don't really think it was a mistake. I think it was the right thing to do. But it appears that my opinion is at odds with what some parts of the Perl toolchain think.</p>
+<p>Last night I got <a href="https://rt.cpan.org/Public/Bug/Display.html?id=119216">this bug report</a>. It seems that by switching to three-part semantic versions, the version number can (in some quite common circumstances) appear to decrease.</p>
+<p>To my mind, a version number is a dot-separated sequence of numbers. So 12.2 is smaller than 12.2.1. Any sane version number comparison will separate the two strings on dots and compare the individual components. Any missing components (12.2 is, for example, one component shorter than 12.2.1) should be assumed to be zero.</p>
+<p>But that's not what the Perl toolchain does. Observe:</p>
+<pre class="lang:sh decode:true">$ perl -Mversion -E"say version-&gt;parse('2.12')-&gt;normal"
+v2.120.0
+$ perl -Mversion -E"say version-&gt;parse('2.12.1')-&gt;normal"
+v2.12.1
+$ perl -Mversion -E"say version-&gt;parse('2.12') &lt;=&gt; version-&gt;parse('2.12.1')"
+1</pre>
+<p>When the version number with two components (2.12) is split into components, the second component is bizarrely treated as a three-digit number so it becomes 120 instead of 12 and when it is compared with the second component of the three-component version, 120 is obviously larger than 12 and any tool which relies on this behaviour to work out which version of a module is the most recent will get the wrong answer.</p>
+<p>This leads to other "interesting" effects. In my head, versions 1.1, 1.01 and 1.001 are all the same version. The leading zeroes mean nothing. But under this scheme, they are very different version numbers.</p>
+<p>I know that versioning isn't as easy as it should be and I know that some people use bizarre versioning systems. And I'm pretty sure that no matter how bizarre a versioning system is, you'll almost certainly find an example of it on CPAN. So I suppose that this behaviour was a "least worse" scenario that was chosen to make the most sense given CPAN's wide range of versioning schemes.</p>
+<p>Personally, I see it as a bug in <a href="https://metacpan.org/pod/version">version.pm</a>. But I'm not going to report it as such as I'm sure the Perl toolchain gang know what they're doing and have very good reasons for adopting this seemingly broken behaviour.</p>
+<p>I just need to remember to be more careful when switching my modules to semantic versioning. Using a minor or patch level version change when switching to semantic versioning is likely to lead to confusion and bug reports. Only a major level change (as I did with Symbol::Approx::Sub) is guaranteed to work.</p>
+<p>And, I suppose, I'll need to release Array::Compare 3.0.0 to CPAN pretty soon.</p>
+

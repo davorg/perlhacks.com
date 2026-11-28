@@ -1,0 +1,338 @@
+---
+- author: alaricsp
+  content: "As a programming language design nerd, I look forward to hearing your
+    opinions on the reasons for the downfall of Perl - be they technical aspects of
+    the language, or social aspects of the community. I (as a Smug Lisp Weenie) always
+    felt that Perl was technically weak, but that its community was tremendous, and
+    more than made up for the failings of the language itself... So I'm interested
+    to hear how that's failed to keep it going.\r\n\r\nBut, certainly, from my \"outside\"
+    perspective, I note that fellow Smug Lisp Weenies I talk to these days don't complain
+    about Perl any more. Once, it was all the rage to complain about Perl. Now, they
+    complain about PHP, Ruby, and Javascript instead.\r\n\r\nI never liked Perl, but
+    I like a lot of people who like Perl, so I still feel saddened by its decline
+    - and I am interested in knowing more about what happened!"
+  date: 2014-08-10 17:47:20
+  depth: 0
+  id: 25893
+  parent: 0
+  url: ''
+- author: We are the problem
+  content: And at the same time you are bashing projects like Mojolicious, that actually
+    have reached outside the Perl echo chamber and bring new folks into the community,
+    on IRC. You are a big part of the problem.
+  date: 2014-08-10 18:08:15
+  depth: 0
+  id: 25894
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "I'm flattered, of course, by your estimation of my influence, but I think
+    that Perl's problems go way beyond my opinion of a particular framework.\r\n\r\nAnd,
+    to be clear here, I have no objections at all to Mojolicious. My wariness towards
+    it is completely down to its author's previous behaviour on similar projects."
+  date: 2014-08-10 18:51:03
+  depth: 1
+  id: 25897
+  parent: 25894
+  url: http://perlhacks.com/
+- author: Joel Bernstein
+  content: This is nonsense. I don't see Dave bashing Mojolicious. Mojolicious seems
+    to have such a persecution complex - perhaps due in part to its leadership. It
+    is an example of the kind of app or platform that Perl should be replete with
+    but in fact barely exist. If there were 100 or 1000 mojolicious type apps or frameworks
+    to point to, in heavy use by hobbyists and companies, we wouldn't be discussing
+    why Perl died, because it wouldn't be dead.
+  date: 2014-08-19 10:47:00
+  depth: 1
+  id: 26112
+  parent: 25894
+  url: http://gravatar.com/joelbernstein
+- author: DreadPirateR
+  content: I've managed to flip between Perl and Java projects over the years.  I
+    keep seeing established Perlbeing re-written in Java.  I see new services which
+    could be implemented as psgi's using Node instead.  I see ops tools (amazing ops
+    tools) being implented in Ruby. I keep seeing teams coding in Perl, where many
+    members no longer 'want' to - because there are other more popular and blogged
+    about techs.  It saddens me.. Most ppl I've worked with didn't 'care' about Perl,
+    PBP or the community.  Perl was amazing to them because they could knock up code
+    which would return business value (and keep them in employment.)  C'est la vie.  Personally,
+    I blame community snobbishness and Perl 6 for the death of Perl &gt;=5.
+  date: 2014-08-10 19:36:03
+  depth: 0
+  id: 25898
+  parent: 0
+  url: ''
+- author: Tony
+  content: Interesting point that about Perl 6. I think I know what you mean. I wouldn't
+    blame it for the (commercial) death of Perl, but it seemed to create confusion
+    and uncertainty somehow...
+  date: 2014-08-11 14:10:59
+  depth: 1
+  id: 25922
+  parent: 25898
+  url: ''
+- author: Neil Bowers (@neilbowers)
+  content: "One of the reasons for reduced numbers coming to perl is that there are
+    no cool things being created in Perl. Where cool means getting hyped on places
+    like HN etc, where the (wannabe) cool kids hang out. The kind of systems / services
+    where people look at them and think/say \"hey, this is/looks cool, how's it created?\"
+    Cool things aren't being created in Perl, so the young guns who want to work on
+    cool things aren't interested in Perl.\r\n\r\nAnd I think many Perlers aren't
+    interested in creating cool things, they're too busy getting things done, or having
+    their own fun. And so it goes."
+  date: 2014-08-10 20:08:15
+  depth: 0
+  id: 25899
+  parent: 0
+  url: http://twitter.com/neilbowers
+- author: Neil Bowers (@neilbowers)
+  content: "Look at the <a href=\"http://en.wikipedia.org/wiki/Hype_cycle\" rel=\"nofollow\">hype
+    cycle</a>. The trough of disillusionment came some time in the 2000's, when Perl
+    5 development had stalled, and people then realised that Perl 6 wasn't coming
+    any time soon. Perl lost mindshare, and developers, and at the same time other
+    languages were maturing, and perhaps hitting their peaks.\r\n\r\nThe slope of
+    enlightenment is when the Perl 5 development engine started running smoothly again,
+    and we've hit the current plateau of productivity. But I guess your question is
+    \"what's the gradient on that 'plateau'?\" :-)"
+  date: 2014-08-10 21:31:12
+  depth: 0
+  id: 25900
+  parent: 0
+  url: http://twitter.com/neilbowers
+- author: phpr
+  content: "I will finish my career using PHP no matter how great Hack becomes ...
+    I just want to be paid for a few more years. IMHO the hard and interesting coding
+    by humans has mostly been done and questions like \"is Javascript better than
+    Dart?\" are just coke vs. pepsi questions that don't interest most developpers.
+    Frankly, a lot of languages seem academic and ill suited to the commercial interests
+    of established companies: C# .NET et. al. are likely the future there. Since 99%
+    of the 135 companies you surveyed likely won't exist in 5 years, who cares if
+    they use Perl or end up inside GOOG, ORCL, or MSFT?\r\n\r\nCompared to Javascript,
+    \ Ruby and Python,  Perl (especially Perl6) seems equally well designed and positioned
+    for the future of computing where most \"software development\" will be done by
+    non compsci domain specialists using slangs and DSL. In fact it seems much more
+    future oriented than even the perl community gives it credit for."
+  date: 2014-08-11 03:53:39
+  depth: 0
+  id: 25908
+  parent: 0
+  url: http://php.net
+- author: David Escribano Garcia
+  content: "Clearly the Perl problem is marketing.\r\n\r\nLet's think about anyone
+    outside Perl looking for the appropriate language to implement a new project.\r\nWhat
+    will they see about Perl?\r\n\r\nThe first thing they will see is that the last
+    version is Perl 6, then they will realize it has been in development for more
+    than 10 years and still is not out. This clearly points out that the language
+    is dead or near to be dead.\r\nIf the new possible Perl users doesn't quit at
+    this point they might go to perl6 to check what is going on. First impression
+    there is that Perl 6 is a language for kids or something like that. How can Perl
+    6 be taken seriously when the web looks like that?\r\n\r\nThe Perl 6 problem has
+    a clear solution. Change the name of Perl 5 to Perl 7, or Perl 20, 22, ... (removing
+    the 5. part). That way when someone looks for the last version of Perl will see
+    that is Perl 20 and it is active.\r\n(So he won't run away)\r\n\r\nApart from
+    that problem the new possible users will find places like www.perl.org, www.perlmonks.org
+    or search.cpan.org, www.irc.perl.org... And the impression anyone will receive
+    from those places is that Perl is abandoned, all those places are ugly, really
+    ugly, looks like nobody has maintained them since the 90's.\r\nThey might be great
+    places, but the appearance is clearly telling you \"run away\".\r\n\r\nMarketing,
+    tons of marketing needed."
+  date: 2014-08-11 09:08:43
+  depth: 0
+  id: 25911
+  parent: 0
+  url: ''
+- author: Aaron Wells
+  content: "Totally agree. I got into programming in general just a few years ago
+    with Java, b/c it was THE language to learn (college CS majors buddies told me
+    so... probably b/c they were CS majors and learned on it). I tinkered with C,
+    picked up HTML/CSS &amp; JavaScript and got excited about front-endy JavaScripty
+    stuff. Then I heard that Python was an \"amazing language\" and \"easy to program,
+    so I picked up a little there. While on that journey, I read an article from 1999
+    about a guy who built a parser in Python and raved about how much easier it was
+    to pick up than Perl and how many fewer errors he made in the development process.
+    Then I looked around  at other commentary on Perl. All this stuff made it sound
+    like Python was so much cleaner a language and that it had already superceded
+    Perl.\r\n\r\nTime passes.. I get a job as a Java developer.. Then I'm picking
+    through some log files on the servers at work using grep and sed, so I decide
+    to look at AWK. It's a nice, declarative language for text munging, but it's got
+    some serious deficiencies in data structure support.. I learn Larry wrote Perl
+    to supercede AWK, so maybe it's a better choice. I was amazed by how easy it was
+    to pick up, the power it gave me in text processing.. but more than that, it's
+    an easy language to think with. Maybe this is just me, but it has been much more
+    of a joy to learn than Python. Yet, I shied away from it for 3 years because I
+    was under the impression it was an old, clunky, out-of-date language like PHP
+    (why the h*ll is PHP so popular?). Total 180. I also love Perl's philosophy: there's
+    more than one way to do it (here's the tools; you're responsible for what you
+    do with them)\r\n\r\nHowever, it really does bug me that I passed Perl by because
+    there wasn't enough \"cool\" Perl stuff around to help me see past the hype. But
+    you know what? It's a programmer's language. Not a designer's language. JavaScript
+    is a designer's language, well, mostly because it's the only browser lang everyone
+    could agree on. PHP is popular because the first time you see it when you try
+    to hack your Wordpress installation. Java.. write once, run anywhere.. like every
+    other modern language.\r\n\r\nBut what does Perl give you? There's more than one
+    way to do it. That's it? Yeah. It's great, but that's what you know about it.
+    For me, this is a dream. My code comes to life at my fingertips.. But when I knew
+    nothing about building software, I wanted to learn the right way to do it. There
+    must have been a right way, and I wanted to learn that. What language does that
+    sound like? Few choices and restricted freedom, but most people out there WANT
+    someone else to tell them what to do and how to do it. So it goes.\r\n\r\nWhat
+    do we Perlers do to reverse this perception that Perl just isn't in? Probably
+    we start showing off. Probably we start publishing tutorials and github style
+    promo sites that push this or that Perl library as just how such-and-such a thing
+    is done. I just had a guy ask me how I implemented a couple web crawlers: \"Did
+    you use Scrapy?\" he asked. This guy doesn't know the first thing about programming,
+    let alone HTML scraping, but he has this idea in his head that Scrapy is just
+    the thing you use to do that. I have to admit, though Mojo::DOM, HTML::TreeBuilder,
+    and HTML::Parser are probably much easier to use, it was pretty tough to figure
+    out that these were the tools to use. Go to scrapy's website, and you get this
+    little description: \"An open source and collaborative framework for extracting
+    the data you need from websites. In a fast, simple, yet extensible way.\" I don't
+    have to be a programmer to know what that means. Well, I guess Python is the language
+    to learn if I want to web scrape.\r\n\r\nBut why can't it be this way for Perl?
+    Probably because Perl is a great language for the text enthusiastic. Perl 6 is
+    here. Let's make it the new \"tool to use\"."
+  date: 2016-01-11 07:17:50
+  depth: 1
+  id: 50471
+  parent: 25911
+  url: ''
+- author: Tony
+  content: "Having to be aware of dozens of global variables with clueless names like
+    $a, $b, $_, $!, $^wut does not help.\r\n\r\nhttp://perldoc.perl.org/ explanations
+    could be better as well - a wikipedia-like collaboration schema could improve
+    them? As they are now they feel sometimes incomplete, sometimes unstructured,
+    sometimes just unclear.\r\n\r\nPerl 6 removes part of the accidental complexity
+    of Perl 5, but introduces a few other completely arbitrary one-char symbols to
+    memorize.\r\n\r\nThis is not 1970 anymore. It is preferable to have longer function
+    names if that makes them more readable.\r\n\r\nI find it sad when you ask for
+    help in Perl and the answers look like a hieroglyphic.\r\n\r\nThen, yes, utf8
+    support in Perl is fine. But very few of us last enough using Perl to realise.\r\n\r\nI
+    think the key is making Perl easier to read and write than its competitors as
+    of _today_. Of course Perl is better on 2016 than PHP, Python, and others were
+    on 2006."
+  date: 2016-01-11 09:11:32
+  depth: 2
+  id: 50473
+  parent: 50471
+  url: ''
+- author: Su-Shee
+  content: "Every time I brought those arguments (and more) I got laughed at, yelled
+    at and always got the CPAN growth argument shoved in my face.\r\n\r\nEvery time
+    when I say why Wikipedia isn't made on Perl, why Perl didn't do projects like
+    Vagrant or Docker or why there is no Builbot or Jenkins in Perl I get \"I rather
+    provide the modules do people could write it!\" Nobody ever does it seems. \r\n\r\nBeing
+    a pacemaker or participiating in hypes because people are excited? No Perl in
+    the big data hype. That one will go to Python. Like natural language processing
+    and all academia did. And if you're going to mention PDL now - excellent. Show
+    me the tutorials and the real world usage and the equivalent to rStudio and iPython
+    to use with it. \r\n\r\nSzagab has a list of Perl projects. It makes me cry for
+    the most part.. age, code quality, UI and usability, installation.. you name it.\r\n\r\nThe
+    Perl job market is non existent anymore in many countries, especially outside
+    England. Unless you want to work on a 15 years old mod_perl code base for the
+    rest of your life.\r\n\r\nAnd a vibrant community? Get back to me with \"vibrant\"
+    or alive when your events are sold out in minutes (JavaScript) or over a 100 women
+    run your weekend coding event over (Railsgirls, Ruby). When 50 kids show up at
+    Coder Dojos (Arduino, Python). That is what \"alive\" and \"vibrant\" gets measured
+    by these days. In a city like mine I can attend amazing tech events every evening
+    of the week in amazing locations with very cool people and interesting projects:
+    NONE of it is in Perl. NONE.\r\n\r\nBut technicians still use Perl I get then
+    and then I have to ask why Perl isn't the main language to write bindings in anymore,
+    why I don't have an embed Perl, Perl for microcontrollers and on my smartphone.
+    This realm is going to JavaScript these days. A cute project like the Tessel does
+    not come with Perl.\r\n\r\nPerl used to have amazing documentation and books.
+    Is there a great book of.. \"Knock yourself out with events and async\"? or \"Avanced
+    web development in Perl\"? No. When I look in the Catalyst tutorial I'm told \"how
+    to do stuff with JavaScript is out of the scope of this tutorial\" which then
+    moves on explaining installing the vm stuff..\r\n\r\nAnd no matter how great Moose
+    may be - many people don't like it. That never gets accepted or even dealt with.
+    It's completely ignored. I get told \"it has a better object system than Ruby\"
+    - great. \r\n\r\nAnd how many people really NEED that AND are willing to put in
+    the time to learn this great system which they won't encounter anywhere else or
+    use ever again, because almost nobody does ONLY Perl? The \"technical superiority\"
+    argument does not work (see Lisp) - especially not if you have to explain it first
+    in great detail. It's like \"worse is better\" was never written. The argument
+    is moved onto a plane which is of almost no relevance to the every day programmer.
+    Or beginners. Or newcomers. \r\n\r\nI really like Perl. I would found my startup
+    on it. But I really wish it would face reality instead of always putting lipstick
+    on the ugly facts pig.\r\n\r\nAnd getting a hype back.. well. Look at vim, Lisp
+    with Clojure, or recent articles about make. And JavaScript in particular.\r\n\r\nWe
+    could learn so much of it."
+  date: 2014-08-11 09:20:32
+  depth: 0
+  id: 25912
+  parent: 0
+  url: ''
+- author: Tony
+  content: Couldn't agree more!
+  date: 2014-08-11 14:18:12
+  depth: 1
+  id: 25923
+  parent: 25912
+  url: ''
+- author: Joel Bernstein
+  content: The Perl community's inward-facing echo-chamber effect is indeed a big
+    problem and the major factor in the death of Perl. Not sure that any marketing
+    based on the current dead horse is going to get anywhere.
+  date: 2014-08-19 10:48:40
+  depth: 1
+  id: 26113
+  parent: 25912
+  url: http://gravatar.com/joelbernstein
+- author: Craig DeForest
+  content: "I dunno, dude.  I've been using Perl for 22 years, and for at least 18
+    of them the zeitgeist has been \"Perl is a dead language, it was replaced by \".
+    \ PHP, Visual Basic, Java, Javascript, C++, C#, Python, Matlab, Ruby, and Haskell
+    have all been named as replacements.  But somehow Perl continues to grow, to attract
+    very strong talent, and to be *relevant* in the language-design world, despite
+    being ancient by the short-lifetime standards of programming languages.\r\n\r\n(Moose
+    is one example of Perl remaining best-in-class despite a large competing community
+    elsewhere.  PDL is another -- PDL's development team is 10 people, more or less,
+    and for raw power and flexibility it still outshines what the Mongolian hordes
+    of Numpy/Scipy developers have achieved...)\r\n\r\nI think a lot of the hysteria
+    comes from Perl having a small growth time-derivative, and/or not being the default
+    language taught in computer science courses.  \r\n\r\nI suppose there's an issue
+    with different definitions of being \"dead\".   If there's a thriving, relevant
+    community of coders and new stuff being developed both with a language and in
+    that language, it's not really fair to call it \"dead\".  On the other hand, if
+    your definition of \"dead\" is \"not the one language I should choose to learn
+    in school\", then sure, Perl is dead.  Always has been."
+  date: 2014-08-11 15:50:21
+  depth: 0
+  id: 25924
+  parent: 0
+  url: https://www.facebook.com/craig.deforest
+- author: Joel Bernstein
+  content: "\"I suppose there’s an issue with different definitions of being “dead”.
+    If there’s a thriving, relevant community of coders and new stuff being developed
+    both with a language and in that language, it’s not really fair to call it “dead”.
+    On the other hand, if your definition of “dead” is “not the one language I should
+    choose to learn in school”, then sure, Perl is dead. Always has been.\"\r\n\r\nWell,
+    then Perl is dead on both metrics. Thriving, relevant community? It's shrinking
+    and it's not been \"relevant\" in any meaningful relation to the wider world of
+    programming for a very long time. New stuff being developed in/with Perl? Not
+    like with Ruby, say, no.\r\n\r\nThis sort of answer is exactly the inward facing
+    denialism that Dave Cross is highlighting as an issue."
+  date: 2014-08-19 10:44:27
+  depth: 1
+  id: 26111
+  parent: 25924
+  url: http://gravatar.com/joelbernstein
+- author: Samantha
+  content: |-
+    I've been using Perl for 9 months now. I still don't get the advantages of explicit usage of array-arrayref, and hash-hashref, and the dozen of possible sintaxes for acessing them. For me it's just a source of bugs. Neither Python, JS, PHP expose this thing; they manage that automatically.
+
+    This is the only thing that prevents me from recommending Perl to friends.
+  date: 2014-08-24 13:15:23
+  depth: 0
+  id: 26243
+  parent: 0
+  url: ''
+- author: Ron
+  content: "i totally agree with David above. Marketing. The simple truth is Perl
+    is a nice language. But no one knows it.  Name a language which doesnt have ugly
+    features..\r\ngreat blog post."
+  date: 2014-10-03 10:03:08
+  depth: 0
+  id: 29501
+  parent: 0
+  url: http://rajyaseva.in

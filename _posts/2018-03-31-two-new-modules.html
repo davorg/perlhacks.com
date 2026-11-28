@@ -1,0 +1,34 @@
+---
+categories:
+- CPAN
+date: 2018-03-31 10:57:49
+layout: single
+permalink: /2018/03/two-new-modules/
+render_with_liquid: false
+tags:
+- cpan
+- genealogy
+- json-ld
+- modules
+title: Two New Modules
+wordpress_id: 1812
+---
+
+<p>There was a London Perl Mongers meeting at ZPG about ten days ago. I gave a short talk explaining why (and how) a republican like me came to be running a site about the <a href="https://lineofsuccession.co.uk/">Line of Succession to the British Throne</a>. The meeting was great (as they always are) and I think my talk went well (I'm told the videos are imminent). The photo shows the final slide from my talk. I left it up so it was a backdrop for a number of announcements that various people gave just before the break.</p>
+<p>In order to write my talk, I revisited the <a href="https://github.com/davorg/succession">source code for my site</a> and, in doing so, I realised that there were a couple of chunks of logic that I could (and should) carve out into separate distributions that I could put on CPAN. I've done that over the last couple of days and the modules are now available.</p>
+<h2>MooX::Role::JSON_LD</h2>
+<p>The first is called <a href="https://metacpan.org/release/MooX-Role-JSON_LD">MooX::Role::JSON_LD</a>. It's a Moo role that you can add to your classes in order to make it easy to generate JSON-LD from your objects. What's JSON-LD? I hear you ask. Well, it's <a href="https://en.wikipedia.org/wiki/JSON-LD">JavaScript Object Notation for Linked Data</a>. The most popular use for it is to add structured data to web sites. Adding structured data to your web site makes it easy for Google (other search engines are available) to understand what your web site is about and that, in turn, will hopefully persuade Google to list your site higher than it otherwise would. You can see JSON-LD in action on a couple of my recent projects - <a href="https://lineofsuccession.co.uk/">https://lineofsuccession.co.uk/</a> and <a href="https://towerbridge.dave.org.uk/">https://towerbridge.dave.org.uk/</a> (you'll need to look at the source to see it).</p>
+<p>I've written the module as a Moo role, which means it should be usable in Moose classes too. To add JSON-LD to your class, you need to do three things:</p>
+<ul>
+<li>Add the role to your class</li>
+<li>Define a method called <tt>json_ld_type()</tt> which defines the type of JSON-LD object that you want to generate (see <a href="https://schema.org/">Schema.Org</a> for a list of types)</li>
+<li>Define a method called <tt>json_ld_fields()</tt> which defines the fields that you want to include in your JSON-LD. There are a few ways to define that which allow you to do things like mapping an output field to a method of a different name. The details are <a href="https://metacpan.org/pod/MooX::Role::JSON_LD">in the documentation</a>.</li>
+</ul>
+<p>Your class inherits two methods from the role - <tt>json_ld_data()</tt> returns the data structure which will be encoded into JSON (it's provided in case you want to massage the data before encoding it) and <tt>json_ld()</tt> which returns the actual encoded JSON in a format that's suitable for embedding in a web page.</p>
+<h2>Genealogy::Relationship</h2>
+<p>One of the most satisfying parts of the Line of Succession site to write was the code that shows the relationship between a person in the line and the current sovereign. Prince Charles (currently first in line) is the son of the sovereign and Tāne Lewis (currently thirtieth in line) is the first cousin twice removed of the sovereign.</p>
+<p>That code might be useful to other people, so it's now on CPAN as <a href="https://metacpan.org/release/Genealogy-Relationship">Genealogy::Relationship</a>. To be honest, I'm not sure exactly how useful it will be. The Line of Succession is a rather specialised version of a family tree - because we're tracing a bloodline, we're only interested in one parent (which is unlike normal genealogy where we'd be interested in both). It also might be too closely tied to the data model I use on my site - but I have plans to fix that soon.</p>
+<p>Currently, because of the requirements of my site, it only goes as far as third cousins (that's people who share the same great, great grandparents). That's five generations. But I have an idea to build a site which shows the relationship between any two English or British monarchs back to 1066. I think that's around forty generations - so I'll need to expand the coverage somewhat!</p>
+<p>But anyway, it's there and I'd be happy if you tried it and let me know whether it works for you. <a href="https://metacpan.org/pod/Genealogy::Relationship">The documentation</a> should explain all you need to know.</p>
+<p>The Line of Succession site doesn't get much traffic yet - I really need to do more marketing for it. So it's satisfying to know that some of the code might, at least, be useful outside of the project.</p>
+

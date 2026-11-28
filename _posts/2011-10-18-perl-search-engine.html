@@ -1,0 +1,34 @@
+---
+categories:
+- Programming
+comments: true
+date: 2011-10-18 13:49:37
+layout: single
+permalink: /2011/10/perl-search-engine/
+render_with_liquid: false
+tags:
+- google
+- perl
+- search
+title: Perl Search Engine
+wordpress_comments: 3
+wordpress_id: 325
+---
+
+<p>Often on sites like StackOverflow you'll see questions that people could have answered for themselves if they had just searched the right web sites (usually perldoc or CPAN). But instead, they just went straight for Google and ended up with some dodgy, out of date information that just left them confused.</p>
+<p>In order to get round that, I've created a Google Custom Search Engine which searches known Perl web sites. You can try it out <a href="http://perlhacks.com/search/">here</a>.</p>
+<p>If you want to use this search engine on your site, the code is below.</p>
+<pre class="lang:javascript decode:1 " >
+&lt;div id=&quot;cse&quot; style=&quot;width: 100%;&quot;&gt;Loading&lt;/div&gt;
+ &lt;script src=&quot;//www.google.co.uk/jsapi&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+ &lt;script type=&quot;text/javascript&quot;&gt;
+ google.load('search', '1', {language : 'en'});
+ google.setOnLoadCallback(function() {
+ var customSearchControl = new google.search.CustomSearchControl('008350714774536055976:a2zesuxuecs');
+ customSearchControl.setResultSetSize(google.search.Search.FILTERED_CSE_RESULTSET);
+ customSearchControl.draw('cse');
+ }, true);
+ &lt;/script&gt;
+ &lt;link rel=&quot;stylesheet&quot; href=&quot;//www.google.com/cse/style/look/default.css&quot; type=&quot;text/css&quot; /&gt;
+</pre>
+

@@ -1,0 +1,34 @@
+---
+- author: Aaron Baugher
+  content: "I know just what you mean.  I've been programming in Perl for about the
+    same amount of time, and recently decided to put some of the tools I've created
+    for my own use on GitLab, for others' use and to promote myself as a freelancer.
+    \ It was a little embarrassing to realize that none of them were really anything
+    I'd want to represent me.  Most were un- or badly documented.  They might have
+    debugging prints inserted here and there.  If they were older, they contained
+    code that worked, but wasn't anything I wanted to use to demonstrate my current
+    abilities.  None were ready to act as a portfolio of the kind of work I do for
+    pay.\r\n\r\nSo I've been going through them and adding POD documentation and bringing
+    them up to snuff on current practices.  Sometimes I think it takes longer than
+    writing the original working code, because as you say, once you start on that
+    knowing others will see it, it's easy to keep trying to make it perfect."
+  date: 2015-08-02 23:02:18
+  depth: 0
+  id: 47555
+  parent: 0
+  url: http://blogs.perl.org/users/aaron_baugher/
+- author: Jakub Narębski (@jnareb)
+  content: You should add README / README.md with the description of your project
+    (more than one line of project description), and there really should be LICENSE.
+  date: 2015-08-18 19:42:37
+  depth: 0
+  id: 47997
+  parent: 0
+  url: http://twitter.com/jnareb
+- author: Dave Cross
+  content: Really can't argue with any of that :-/
+  date: 2015-08-20 10:51:23
+  depth: 1
+  id: 48017
+  parent: 47997
+  url: http://perlhacks.com/

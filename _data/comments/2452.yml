@@ -1,0 +1,31 @@
+---
+- author: Curtis “Ovid” Poe
+  content: "When you wrote that you can use anything after the ID, I would urge caution:\r\n\r\n```\r\n/p/2b5998-the-prince-william-prince-of-wales\r\n/p/2b5998-prince-billy\r\n/p/2b5998-fred\r\n```\r\n\r\nI
+    hit this same issue with a very large company (most readers would know their name)
+    where someone who didn't understand Catalyst wrote their own router. It simply
+    dropped segments it didn't recognize. That meant, for this very public company,
+    I could share the url, https://very.public.company/categories/curtis-poe-is-an-idiot/1234,
+    and as long as \"1234\" was a valid category id, the URL would properly resolve.\r\n\r\nI
+    have tested this on your website and you have the same issue. You can visit https://lineofsuccession.co.uk/p/2b5998-the-prince-william-prince-of-wales-is-a-very-fine-gentleman
+    and it works. Or you can replace '-is-a-very-fine-gentleman` with something less,
+    um, appropriate, and you potentially have a PR disaster on your hands.\r\n\r\nFor
+    your site, maybe not a big deal. For a huge public company, it's a very big deal.
+    (Note: that very public company has had this bug for years because the person
+    who wrote the custom router rejected a request to fix it)"
+  date: 2026-06-14 11:03:26
+  depth: 0
+  id: 57589
+  parent: 0
+  url: https://curtispoe.org/
+- author: Dave Cross
+  content: "I agree completely. I wrote about this very problem fifteen years ago.\r\n\r\nhttps://blog.dave.org.uk/2011/04/independent-urls.html\r\n\r\nThe
+    fix I mentioned above gets halfway to fixing this (it stops Google from indexing
+    the wrong slug) but, yes, it really needs another level where the page redirects
+    to the correct URL.\r\n\r\nAnd I notice that the <i>Independent</i> story that
+    I was writing about still exists on their website - but the incorrect URL now
+    redirects to the correct one."
+  date: 2026-06-23 07:59:54
+  depth: 1
+  id: 57598
+  parent: 57589
+  url: https:////perlhacks.com/

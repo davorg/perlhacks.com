@@ -1,0 +1,29 @@
+---
+- author: domm
+  content: I like how the first cool-site is https://example.org, published on April
+    1st.
+  date: 2025-04-03 22:04:43
+  depth: 0
+  id: 56537
+  parent: 0
+  url: https://domm.plix.at
+- author: myse71
+  content: Interesting, thanks. I had a look at some of the sites, and wonder if there
+    is any way to add domain checking to your script, or maybe prompt. http://www.notpron.org/
+    from 20/7/2025 doesn't currently exist. Small niggle though.
+  date: 2025-07-29 13:19:13
+  depth: 0
+  id: 56754
+  parent: 0
+  url: http://hortonfarm.wordpress.com
+- author: Dave Cross
+  content: "Yes, as time goes on, this problem gets worse. I'll need to look into
+    it soon.\r\n\r\nIt also has an annoying habit of repeating sites by using slightly
+    different versions of the URLs.\r\n\r\nI'm realising that ChatGPT can be a lot
+    like those genies in stories that do all they can within the rules to prevent
+    you getting what you actually want :-)"
+  date: 2025-07-31 09:17:31
+  depth: 1
+  id: 56755
+  parent: 56754
+  url: https:////perlhacks.com/

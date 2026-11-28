@@ -1,0 +1,210 @@
+---
+- author: haarg
+  content: "As you suspect, there is a good reason for this behavior in version.pm.
+    \ Classically, perl version numbers were just decimal numbers.  The translation
+    between dotted-integer versions and decimal versions was established at least
+    as far back as perl 3, with the $] variable.  $] still uses this numeric form,
+    with perl 5.22.1 represented in $] as 5.022001.  $VERSION followed along in this,
+    initially just being used for numeric comparisons.  version.pm and proper conversions
+    between the two forms didn't come along until perl 5.10.  Having version.pm (and
+    perl core's version comparisons) treat the existing numeric forms as dotted-integers
+    would have broken modules, so they had to continue being treated as decimal numbers.\r\n\r\nWithout
+    the second dot, version.pm assumes it is using a decimal form version.  Using
+    a leading v (\"v2.12\") will allow specifying a dotted-integer style version without
+    needing a second dot.\r\n\r\nFor my own code, I generally try to follow semver-style
+    major, minor, and patch versions, but formatting them as perl decimal style versions.
+    \ So Moo's version is 2.003000, representing v2.3.0.  This is because various
+    parts of the toolchain have treated dotted-integer style versions badly, especially
+    in older versions, and I'm usually writing modules with extensive backwards compatibility
+    in mind."
+  date: 2016-12-13 14:05:38
+  depth: 0
+  id: 52135
+  parent: 0
+  url: http://gravatar.com/haarg
+- author: Alexander Hartmaier (abraxxa)
+  content: "I use the same version number scheme for my modules, mainly darkpan, too
+    and only had one issue with it:\r\nfor example 2.003000 isn't picked up by CPANPLUS
+    if 2.002003 exists because of the order of filenames in package.txt in my CPANPLUS
+    custom-source directory."
+  date: 2016-12-14 17:58:30
+  depth: 1
+  id: 52138
+  parent: 52135
+  url: ''
+- author: Ron Savage
+  content: "Sorry Dave, but I have to disagree with you here. You refused (for whatever
+    reason) to go from 2.12 to 2.13. Doing so would make life so easy. That was the
+    2nd mistake. Your 1st :-) was to forget the complexity of Perl's version numbering
+    mess, err, methodology. Give your vast knowledge of Perl you /must/ have known
+    about the 'odd' interpretation of the middle value of the 3 part system. And changing
+    mid-stream from a 2-part to a 3-part system? Oh, dear.\r\nAnd another problem.
+    I clicked g+ but gave up waiting for a response. And I /know/ I'm logged into
+    g+ because I logged in just 5 mins ago. Another mystery.\r\nCheers\r\nRon."
+  date: 2016-12-13 21:28:18
+  depth: 0
+  id: 52136
+  parent: 0
+  url: http://savage.net.au
+- author: Dave Cross
+  content: "<blockquote>You refused (for whatever reason) to go from 2.12 to 2.13.
+    Doing so would make life so easy</blockquote>\r\n\r\nWell, as I said, I wanted
+    to switch to semantic versioning. And going from 2.12 (which I, wrongly, assumed
+    would be treated as 2.12.0) to 2.12.1 correctly reflected the level of change
+    in the release.\r\n\r\nAnd going from 2.12 to 2.13.0 wouldn't have worked either
+    as 2.12 is interpreted as 2.120 and 2.13.0 is interpreted as 2.013000.\r\n\r\nSaying
+    that I \"/must/ have known\" this doesn't really help. Clearly I didn't, or I
+    wouldn't have written this post. I've never changed version number schemes before,
+    so I've never needed to know this.\r\n\r\nI'll have a look at your G+ issues."
+  date: 2016-12-14 06:55:54
+  depth: 1
+  id: 52137
+  parent: 52136
+  url: http://perlhacks.com/
+- author: Darren Duncan
+  content: As a second comment, I believe the proper way to change versioning schemes
+    mid-stream, when not using a new major, is just to read the old 2.12 as if it
+    had been 2.120, and then the next "minor" version would be 2.121000; I have done
+    this myself.
+  date: 2016-12-14 21:49:16
+  depth: 2
+  id: 52140
+  parent: 52137
+  url: http://muldis.com
+- author: Dave Cross
+  content: "But I didn't want to increment the minor version, I wanted to increment
+    the patch version. So that would have been 2.120001 (or 2.120.1). But that \"120\"
+    offends my sense of aesthetics. 120 is far too large for a version number!\r\n\r\nNo,
+    I'm pretty sure that 2.12.1 was the version number that I wanted. But because
+    of how Perl interprets version numbers (which I still don't agree with) I was
+    forced to go to 3.0.0."
+  date: 2016-12-16 07:15:32
+  depth: 3
+  id: 52142
+  parent: 52140
+  url: http://perlhacks.com/
+- author: Darren Duncan
+  content: I would argue that 120 isn't too large necessarily.  What that means is
+    you managed to have 120 releases without backwards-incompatible changes, which
+    can be done.  But the only time I would argue for that is that SEMANTICS are correct
+    relative to the times when you weren't using semantic versioning.  This all being
+    said, I fully agree that simply going to version 3.0.0 was the best course of
+    action here.  See, I believe that one should be allowed to increase the major
+    for marketing reasons even if semantics wouldn't require it.  The only time I
+    see the major being required is if a backwards-incompatible change was made.  But
+    the 3.0.0 is a clean break, and nothing wrong with it.
+  date: 2016-12-16 08:26:09
+  depth: 4
+  id: 52145
+  parent: 52142
+  url: http://muldis.com
+- author: Dave Cross
+  content: "<blockquote>I would argue that 120 isn’t too large necessarily.</blockquote>\r\n\r\nI
+    did say that my objections were aesthetic :-)\r\n\r\n<blockquote>What that means
+    is you managed to have 120 releases without backwards-incompatible changes, which
+    can be done.</blockquote>\r\n\r\nBut it's not what I've done. I've had twelve
+    releases without backwards-incompatible changes. So 2.120.1 is a lie.\r\n\r\nAnd
+    (putting aside my aesthetic objections) if 120 isn't too large for a version,
+    why draw the line at 999? Surely it's possible to consider a version number like
+    2.1234.5678. The three-digit constrain imposed by Perl can't support this.\r\n\r\nBut
+    this is all academic. I'm unlikely to go to version numbers that large. And I
+    have a scheme that works within the constraints of the Perl versioning system.
+    So everyone is happy. I think."
+  date: 2016-12-17 05:28:47
+  depth: 4
+  id: 52149
+  parent: 52142
+  url: http://perlhacks.com/
+- author: Darren Duncan
+  content: 'Dave Cross:  For those wanting to do semantic versioning, which includes
+    me, I have found from experience the best way in Perl 5 is strictly within the
+    classic scheme, for example write 12.002001 everywhere, period.  Do NOT use version.pm
+    or any other added complexity, at all; plain Perl should be all that is used for
+    this.  The semantics are more important than the syntax, just look at X.YYYZZZ
+    as being the Perl 5 syntax.  Also, the legacy scheme does leave room to add extra
+    positions, say X.YYYZZZ_W for example if one wants to indicate a non-production
+    version without messing up your numbering scheme.'
+  date: 2016-12-14 21:33:05
+  depth: 0
+  id: 52139
+  parent: 0
+  url: http://muldis.com
+- author: Dave Cross
+  content: "I didn't use version.pm. Or, at least, not explicitly. I assume that's
+    what Perl is using internally to deal with semantic version numbers.\r\n\r\n12.002001
+    is not (as far as I'm concerned) a semantic version number. Oh, sure you can say
+    that there's a semantic version number hidden within it. But part of the point
+    of semantic versioning is to make the level of changes as clear as possible. 12.2.1
+    does that, 12.002001 doesn't."
+  date: 2016-12-16 07:18:38
+  depth: 1
+  id: 52143
+  parent: 52139
+  url: http://perlhacks.com/
+- author: Darren Duncan
+  content: I would say that 12.002001 is as valid a semantic version number as 20161215
+    is valid as a date.  Sure, there are no separator characters, but when fields
+    are fixed width and there are leading zeroes its not too hard to follow.  The
+    key thing is that the correct SEMANTICS are preserved.  Perl 5 can't do X.Y.Z
+    properly due to legacy, so we accept that and do the next best thing under the
+    circumstances.  Here's also an opinion question for you, does it have to be periods?  Would
+    "12,2,1" be just as reasonable of a semantic version as "12.2.1"?  They mean the
+    same, a sequence of integers where each left-side integer is a namespace for interpreting
+    the next one to its right, but the format is like what is more common for specifying
+    a list, such as in Perl would be "[12,2,1]".
+  date: 2016-12-16 08:32:13
+  depth: 2
+  id: 52146
+  parent: 52143
+  url: http://muldis.com
+- author: Dave Cross
+  content: "<blockquote>Here’s also an opinion question for you, does it have to be
+    periods? Would “12,2,1” be just as reasonable of a semantic version as “12.2.1”?</blockquote>\r\n\r\nThe
+    <a href=\"http://semver.org/\" rel=\"nofollow\">definition of semantic versioning</a>
+    is very clear on this point:\r\n\r\n<blockquote>A normal version number MUST take
+    the form X.Y.Z where X, Y, and Z are non-negative integers, and MUST NOT contain
+    leading zeroes. X is the major version, Y is the minor version, and Z is the patch
+    version. Each element MUST increase numerically. For instance: 1.9.0 -> 1.10.0
+    -> 1.11.0.</blockquote>\r\n\r\nSo, yes. It does have to be periods."
+  date: 2016-12-17 05:22:15
+  depth: 3
+  id: 52148
+  parent: 52146
+  url: http://perlhacks.com/
+- author: Darren Duncan
+  content: I should clarify that my proposal is strictly concerning the $VERSION that
+    Perl 5 sees and any Perl code that does direct comparisons with it.  In contrast,
+    the version "12.002001" that is the declared $VERSION can reasonably be derived
+    to the form "12.2.1" externally where packagers such as RHEL or whatever use.  But
+    the conversion should be at the fringes, while the Perl 5 native form internally
+    would be the simple rational number that doesn't require version.pm or anything
+    complicated to understand for Perl 5's internal logic that simply compares less
+    than or greater than.
+  date: 2016-12-16 08:39:02
+  depth: 0
+  id: 52147
+  parent: 0
+  url: http://muldis.com
+- author: Neil Bowers (@neilbowers)
+  content: I'm curious about the bit where you said "In my head, versions 1.1, 1.01
+    and 1.001 are all the same version". Really? But as floating point numbers, those
+    are different, so I'm wondering what thought process led to this? I'm guessing
+    it was something along the lines of "leading zeroes before integers don't count,
+    and dotted triples aren't floating point numbers, so let's say that each number
+    in the triple is an independent integer, so zeroes don't count there. Roughly
+    right?
+  date: 2016-12-18 09:47:41
+  depth: 0
+  id: 52152
+  parent: 0
+  url: http://twitter.com/neilbowers
+- author: Dave Cross
+  content: |-
+    Yeah. That's exactly right. I see version numbers as a dot-separated sequence of integers. So leading zeroes are meaningless.
+
+    (Sorry for the delay in replying - I was on holiday and then my server crashed!)
+  date: 2017-01-06 05:00:30
+  depth: 1
+  id: 52163
+  parent: 52152
+  url: http://perlhacks.com/

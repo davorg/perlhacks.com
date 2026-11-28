@@ -1,0 +1,24 @@
+---
+- author: Dave Rolsky
+  content: I don't know if I'm cleverer than you but I did write a migration tool
+    some time back. Check out https://metacpan.org/release/RTx-ToGitHub
+  date: 2020-12-06 16:04:15
+  depth: 0
+  id: 52506
+  parent: 0
+  url: https://blog.urth.org/
+- author: Matt Wilson
+  content: 'As another alternative, GitLab offers their top license tier for free
+    to qualifying OSS projects, of which I suspect many Perl modules are: https://about.gitlab.com/solutions/open-source/join/
+    This license includes issue tracking, our integrated CI/CD, and a suite of security
+    tools. Full disclosure: I work GitLab as a Product Manager. I spent my pre-product
+    career writing quite a bit of Perl and have never lost my fondness for it. I do
+    still casually follow the community news and am sad to see some of the old systems
+    and infrastructure fading away. I''m posting this in hopes that GitLab might provide
+    a soft landing to at least a few projects who find our OSS offering compelling
+    and might not have be aware of what we do.'
+  date: 2020-12-21 17:03:13
+  depth: 0
+  id: 52514
+  parent: 0
+  url: https://www.linkedin.com/in/matt-wilson-gtx/

@@ -1,0 +1,41 @@
+---
+- author: Jay Buffington
+  content: "Neat!  I've never heard of the flip-flop operator. Thanks for posting
+    this.\r\n\r\nYour example block of:\r\n\r\n<pre>my $process_this = 0;\r\nwhile
+    () {\r\n  $process_this = 1 if /START/;\r\n  $process_this = 0 if /END/;\r\n  process_this_line($_)
+    if $process_this;\r\n}</pre>\r\n\r\nis not functionality equivalent to using the
+    flip-flop operator:\r\n\r\n<pre>while () {\r\n  process_this_line($_) if /START/
+    .. /END/;\r\n}</pre>\r\n\r\nThe flip-flop operator would process the line matching
+    END, where as the naive example wouldn't.  You need to move the if /END/ line
+    to the end of the while block to make them equivalent."
+  date: 2014-01-21 17:22:04
+  depth: 0
+  id: 23958
+  parent: 0
+  url: https://plus.google.com/100931187696727129131
+- author: Dave Cross
+  content: "You're absolutely right, of course. I was debating with myself whether
+    I needed to explain that, and decided that I needed to stop somewhere.\r\n\r\nThanks
+    for pointing it out."
+  date: 2014-01-21 17:28:04
+  depth: 1
+  id: 23959
+  parent: 23958
+  url: http://perlhacks.com/
+- author: don fong
+  content: "&gt; I was debating with myself whether I needed to explain that, and
+    decided that I needed to stop somewhere.\r\n\r\nyou posted an update about yada
+    yada, but not about this discrepancy?\r\n\r\nteaching people how to code, correctness
+    is paramount.\r\n\r\nif you were explaining to someone how to write a for loop
+    but used &lt;= where &lt; is needed, you&#039;d be off by one.  it&#039;s the
+    same deal here, off by one, and it&#039;s a serious problem.\r\n\r\nthe flip-flop
+    technique looks elegant, but it is less pretty when the boundary case needs special
+    handling.\r\n\r\nthe question isn&#039;t where to stop explaining, but (i think)
+    where to start.  you started with an example that doesn&#039;t quite match the
+    behavior of flip-flop.  if you start with a more appropriate example, then you
+    don&#039;t need to wander into an extended discussion of how the behavior differs."
+  date: 2020-02-12 18:32:43
+  depth: 0
+  id: 52484
+  parent: 0
+  url: ''

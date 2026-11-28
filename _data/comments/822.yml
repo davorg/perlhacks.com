@@ -1,0 +1,40 @@
+---
+- author: Michael J
+  content: You've not put a link to the repo?  https://github.com/davorg/perlsearch  (
+    Have found a bug already!)
+  date: 2013-09-30 12:59:18
+  depth: 0
+  id: 23644
+  parent: 0
+  url: ''
+- author: Lukas
+  content: Can I construct query string manually (to define it as custom search engine)?
+  date: 2013-09-30 19:04:17
+  depth: 0
+  id: 23645
+  parent: 0
+  url: ''
+- author: JZC
+  content: Second this. I would like to use this custom search engine in my Firefox's
+    address bar. Therefore it would be great if we can use it by manually build the
+    query url.
+  date: 2013-10-07 18:26:24
+  depth: 1
+  id: 23673
+  parent: 23645
+  url: ''
+- author: John Napiorkowski
+  content: Excellent!  I'll be recommending it!
+  date: 2013-10-03 18:29:18
+  depth: 0
+  id: 23654
+  parent: 0
+  url: https://www.facebook.com/john.napiorkowski
+- author: Buddy Burden
+  content: Excellent!  I've added this to my Firefox search engines.  Now all you
+    need is a cool logo for it ... ;-&gt;
+  date: 2013-10-15 19:01:53
+  depth: 0
+  id: 23703
+  parent: 0
+  url: https://plus.google.com/102019321120982448292

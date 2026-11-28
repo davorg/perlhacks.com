@@ -1,0 +1,41 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2017-07-22 13:59:41
+layout: single
+permalink: /2017/07/drawing-traffic-lights-perl/
+render_with_liquid: false
+tags:
+- cpan
+- module
+- perl
+- programming
+- svg
+- svg::trafficlight
+- traffic lights
+title: Drawing Traffic Lights With Perl
+wordpress_comments: 3
+wordpress_id: 1689
+---
+
+<p>For a thing (that you may hear more about at some point in the future) I needed diagrams of traffic lights. But <a href="https://www.google.co.uk/search?q=traffic+lights&amp;tbm=isch">Google Image Search</a> didn't really have what I was looking for. Everything was either too realistic or not CC-licensed so I couldn't use the images how I wanted.</p>
+<p>So I decided to do it myself. But I'm not exactly artistic. I far prefer it when I can get computers to draw images for me. I've dabbled with SVG before and it seemed like the perfect tool for the job. And there's <a href="https://metacpan.org/pod/SVG">a module from CPAN</a> that makes it simple to create SVG images from Perl.</p>
+<p>It only took an hour or so before I was drawing images like the one above - which was exactly what I was looking for.</p>
+<p>Initially, I <a href="https://gist.github.com/davorg/b550a07384813ac19217def4d37d1ef3">shared my code as a Gist</a>, but since then I've extracted the useful bits into a module which I've uploaded to CPAN as <a href="https://metacpan.org/pod/SVG::TrafficLight">SVG::TrafficLight</a>. I've tried to make it as configurable as possible, so you should be able to use it for all your traffic light drawing needs as well.</p>
+<p>Starting to use it is pretty simple.</p>
+<pre class="lang:perl decode:true " title="Basic use of SVG::TrafficLight">use SVG::TrafficLight;
+
+my $tl = SVG::TrafficLight-&gt;new; # default image
+print $some_file_handle $tl-&gt;xmlify;</pre>
+<p>The default sequence of lights shows the UK's standard traffic light sequence (green,  amber, red, red and amber, green) but it's simple enough to produce a different sequence (even one that you would never see on the roads).</p>
+<pre class="lang:perl decode:true" title="A different sequence of lights">my $tl2 = SVG::TrafficLight-&gt;new({
+  sequence =&gt; [
+    { red =&gt; 1, amber =&gt; 1, green =&gt; 1 }, # all lights on
+    { red =&gt; 0, amber =&gt; 0, green =&gt; 0 }, # all lights off
+  ],
+});</pre>
+<p>If you <a href="https://metacpan.org/pod/SVG::TrafficLight">read the documentation</a>, you'll see how you can customise pretty much anything in the diagram - the size of the lights, the padding between them, even the colours used.</p>
+<p>Let me know if you find it all at useful. SVG is fun. I'll think I'll investigate it some more.</p>
+<p>&nbsp;</p>
+

@@ -1,0 +1,21 @@
+---
+- author: ilan
+  content: are there an option to add the following options support of https to App::HTTPThis
+    (i.e --ssl 443) and the server will run under ssl  2.--log filepath which includes
+    the source address 2.debug option or --log which log the timestamp,source address
+    and the request url
+  date: 2023-06-05 17:20:29
+  depth: 0
+  id: 56191
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "App::HTTPSThis also exists as a separate module - https://metacpan.org/dist/App-HTTPSThis/view/script/https_this.
+    But, yes, it's worth thinking about combining the two into a single distribution.\r\n\r\nA
+    --log option sounds interesting.\r\n\r\nThe best way to make sure I don't forget
+    about these suggestions is to raise them as an issue on the GitHub repo - https://github.com/davorg/app-httpthis/issues"
+  date: 2023-07-18 14:43:16
+  depth: 1
+  id: 56193
+  parent: 56191
+  url: http:////perlhacks.com/

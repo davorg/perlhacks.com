@@ -1,0 +1,141 @@
+---
+- author: Dave Rolsky
+  content: I really don't think showing the direct insertion of strings from an outside
+    source in SQL is a good idea. You can do the same thing with placeholders fairly
+    easily, and the code will be much safer.
+  date: 2011-11-22 20:05:15
+  depth: 0
+  id: 2989
+  parent: 0
+  url: http://blog.urth.org
+- author: Dave Cross
+  content: "Oh, you're absolutely right. And I considered rewriting it to use DBI
+    for exactly that reason. But then I thought that  as the data is coming back from
+    the IMDB API, the danger is minimal.\r\n\r\nAt the  very least, I can say that
+    I haven't added any new insecurities :-)"
+  date: 2011-11-22 20:44:59
+  depth: 1
+  id: 2990
+  parent: 2989
+  url: http://dave.org.uk/
+- author: Stefan
+  content: "http://xkcd.com/327/ \r\nno more comments needed."
+  date: 2011-11-22 21:05:27
+  depth: 0
+  id: 2991
+  parent: 0
+  url: ''
+- author: Name
+  content: Bobby Tables!  I don't even have to click the link
+  date: 2011-12-19 02:30:08
+  depth: 1
+  id: 3058
+  parent: 2991
+  url: ''
+- author: Ed Avis
+  content: "Escaping single quotes *might* be enough to avoid SQL injection attacks,
+    or it might not be.  Are you comfortable relying on it?  I would prefer something
+    more paranoid like\r\n<pre>\r\nforeach (@fields) {\r\n    $film{$_} = tr/A-Za-z0-9
+    /_/cs;\r\n}\r\n</pre>\r\nOK that might be a bit extreme, but you can be confident
+    it is safe."
+  date: 2011-11-23 11:30:24
+  depth: 0
+  id: 2993
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "I can be confident that your version will break a lot of the data I get
+    back from the API :) See <a href=\"http://www.imdbapi.com/?r=XML&t=tintin\" rel=\"nofollow\">an
+    example</a>. See how much non-alphanumeric data it includes?\r\n\r\nI'm becoming
+    more confident in my solution. The argument goes like this. You can only do nasty
+    things to me if you can close my SQL statement and open a new one. All of my interpolated
+    data is within single-quoted strings. Therefore, to start a new statement you
+    need to close my string. But by escaping any single quotes in the data I'm preventing
+    you from doing that.\r\n\r\nWhat am I missing?"
+  date: 2011-11-23 11:41:01
+  depth: 1
+  id: 2994
+  parent: 2993
+  url: http://dave.org.uk/
+- author: Ed Avis
+  content: 'Zefram gave an example of a case that your code misses.  The point is
+    that by ''enumerating badness'', you make sure that if you''ve overlooked something
+    it will be a vulnerability.  Better to fail safe by rejecting anything not in
+    a list of characters you know to be okay.  Both solutions (yours and mine) need
+    extending to handle additional characters: yours does not handle backslash correctly,
+    and mine doesn''t do accented characters.  But the consequences of that omission
+    are different.  You need to write the test so that even if you have missed something
+    out (which will inevitably happen), it won''t leave you with SQL injection bugs.  Losing
+    some accented characters is a much more benign failure mode IMHO.'
+  date: 2011-11-24 19:59:41
+  depth: 2
+  id: 3001
+  parent: 2994
+  url: ''
+- author: Zefram
+  content: "Your single-quote escaping is *not* sufficient to avoid SQL injection.
+    \ Most obviously, backslashes also need to be escaped.  Specific exploit: I give
+    you the string <code>q{\\');drop database imdb;-- }</code>.  You escape the single
+    quote yielding <code>q{\\\\');drop database imdb;-- }</code>, and then stick it
+    into quotes yielding <code>q{insert into movie (...) values ('\\\\');drop database
+    imdb;-- ', ...);}</code>.  The <code>q{'\\\\'}</code> parses as a complete string
+    literal, representing a string containing a single backslash.  You lose.\r\n\r\nThe
+    right way to embed data in SQL is to have a function whose input is a data object
+    (in whatever form you're dealing with in Perl space) and whose output is a string
+    of SQL source constituting an expression that will evaluate to the in-database
+    representation of the same data.  If you're dealing with a string (or anything
+    that you represent as a string in SQL space) then you'd expect that output expression
+    to be in the form of an SQL string literal.  The concept generalises to all SQL
+    data types, including ones that don't have a literal syntax, and to all types
+    of object that you deal with in Perl space.\r\n\r\nHere's the specific logic that
+    I developed at $ork to represent a Perl octet string as an SQL octet string:\r\n<pre>\r\nmy
+    %char_escape = ( \"\\0\" =&gt; \"\\\\0\", \"'\" =&gt; \"\\\\'\", \"\\\\\" =&gt;
+    \"\\\\\\\\\" );\r\nsub sql_octetstring($) {\r\n    my($value) = @_;\r\n    die
+    \"not an octet string\"\r\n      unless Params::Classify::is_string($value)\r\n
+    \     &amp;&amp; $value =~ /\\A[\\x00-\\xff]*\\z/;\r\n    $value =~ s(([\\0\\'\\\\]))($char_escape{$1})eg;\r\n
+    \   return \"'$value'\";\r\n}\r\n</pre>\r\nThis is specifically for MySQL; you
+    need to experiment to write the correct equivalent for your particular database.
+    \ Also, obviously, if you're dealing with general Unicode then you'll need an
+    encoding layer on top of this.\r\n\r\nYou use it like \"<code>where title=@{[sql_octetstring($title)]}</code>\"
+    or \"<code>values (@{[join(q(, ), map { sql_octetstring($film{$_}) } @fields)]})</code>\".
+    \ The babycart operator is brilliant for this sort of thing, because it gives
+    you all the right cues about the nesting that is logically occurring."
+  date: 2011-11-23 12:05:02
+  depth: 0
+  id: 2995
+  parent: 0
+  url: ''
+- author: Toby Inkster
+  content: "The SQL standard way of escaping single quotes is not to backslash them,
+    but to double them up. That is:\r\n\r\ns{'}{''}g\r\n\r\nOf course, many SQL databases
+    support backslash escaping instead of or as well as the SQL standard method."
+  date: 2011-11-23 17:07:08
+  depth: 0
+  id: 2997
+  parent: 0
+  url: http://tobyinkster.co.uk/
+- author: Alex
+  content: This is a good example for newbies how things should happen in modern perl.
+    I am going to show it to my students. But can you make a copy of original script,
+    because it can dissappear.
+  date: 2011-11-24 14:12:05
+  depth: 0
+  id: 2999
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Good idea. <a href="http://perlhacks.com/code/getMovieData" rel="nofollow">See
+    here</a>.
+  date: 2011-11-24 14:20:04
+  depth: 1
+  id: 3000
+  parent: 2999
+  url: http://dave.org.uk/
+- author: mike
+  content: "I'd love to see an example of how this looks on a site/page php/html\r\nanyone
+    have a link?"
+  date: 2012-02-11 10:44:13
+  depth: 0
+  id: 3159
+  parent: 0
+  url: ''

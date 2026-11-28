@@ -1,0 +1,67 @@
+---
+- author: Joseph Brenner
+  content: "I keep meaning to write something some day about the code that generates
+    my browser homepage from link data in some postgresql tables...\r\n\r\nhttp://obsidianrook.com/spots/mah_moz_ohm.html"
+  date: 2024-03-09 19:46:23
+  depth: 0
+  id: 56224
+  parent: 0
+  url: http://obsidianrook.com/map
+- author: ninjacherepashka
+  content: You are doing most of us are unable to do -- you completing your projects.
+    You get them to the point its a usable product. Me, and many people I know drop
+    ideas once most interesting technical part is implemented :(
+  date: 2024-03-10 09:04:46
+  depth: 0
+  id: 56225
+  parent: 0
+  url: http://worldofcards.wordpress.com
+- author: pd
+  content: "You're absolutely not alone and I'm not convinced you're sick either.
+    Of course, it's all relative to how much time you have available. Unfortunately,
+    web browsers have not improved default bookmark handling for over a quarter century.
+    Meanwhile sites are bloated, making them harder to archive and there's no real
+    good, universal archive standard either. Is it any wonder people are having to
+    write their own code for trying to make some sort of sense of the plethora of
+    data dumped into our lives over the last 25+ years?\r\n\r\nMeanwhile everyone
+    tries to make their little passion hobby effort available to others ... via Docker.
+    *sigh*. I know I'm not the only person who doesn't want to touch Docker. Although
+    to be fair I don't fully understand why."
+  date: 2024-03-11 02:38:46
+  depth: 0
+  id: 56226
+  parent: 0
+  url: ''
+- author: Herbert
+  content: 'If you use it yourself and enjoy it, it is never pointless. Just the luxury
+    to drive around in a self assembled car is priceless. My current one is: https://github.com/lichtkind/App-Goto-Dir'
+  date: 2024-03-11 09:35:33
+  depth: 0
+  id: 56227
+  parent: 0
+  url: http://lichtkind.de
+- author: Packy Anderson
+  content: "I used to have pointless side projects in tech, but since I've been involved
+    in community theater, most of my pointless side project time has been consumed
+    with that.\r\n\r\nI miss having coding pointless side project time."
+  date: 2024-03-13 04:02:40
+  depth: 0
+  id: 56229
+  parent: 0
+  url: http://packy.dardan.com
+- author: Paul
+  content: "I wouldn't say pointless, but I have built simple web apps for running
+    polls to select a date (Pick a Date) and managing bookmarks in one place (Viking
+    Mind). I enjoyed building them and I learnt a few things about a PHP framework
+    which are useful in my commercial work. I don't spend much time on them as they
+    are intentionally simple and more or less feature-complete - the only thing I
+    do every few weeks is bump any third party dependencies with updates.\r\n\r\nI
+    built both apps because I was fed up with the alternatives not respecting privacy
+    or accessibility and taking ages to load (massive amounts of unnecessary JavaScript,
+    HTML and cookies, dozens of requests for a simple poll). I have a few other ideas
+    for similar simple apps."
+  date: 2024-03-22 15:55:34
+  depth: 0
+  id: 56230
+  parent: 0
+  url: https://www.phpdeveloper.org.uk

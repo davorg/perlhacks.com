@@ -1,0 +1,74 @@
+---
+- author: Greg
+  content: I use CGI.pm all the time to generate html , just not complicated html
+    , it has it's usage. But  for  a complicated  web site with lots of  formatting  you
+    can't beat  a template system of some type. HTML::Template.pm is my go to method
+    of creating a web site. It's nice to be able to separate  the look and feel from
+    the core logic .
+  date: 2012-08-14 05:31:08
+  depth: 0
+  id: 6239
+  parent: 0
+  url: ''
+- author: Mark Stosberg
+  content: I maintain CGI.pm, and I don't use or recommend the HTML generation functions.
+    Minimal work is being done to keep them up to date with changing HTML specs. For
+    that matter,  I would recommend folks consider solutions based on PSGI before
+    starting a project now with CGI.pm
+  date: 2012-08-16 18:19:09
+  depth: 0
+  id: 6303
+  parent: 0
+  url: http://mark.stosberg.com/
+- author: Tim Lank
+  content: "Hi Dave,\r\nThanks for your cogent arguments.  If I were an actual web
+    developer developing for the general public on any website of decent size, I would
+    bother to learn some sort of templating framework like you mention.  Heck, I would
+    take the time and effort to learn a modern web programming language that is actually
+    in use these days. The websites that I develop have a low concurrent user count,
+    relatively small apps (scripts are not large or very complicated), and are primarily
+    all HTML2&amp;3 basic stuff and black text on white background.  My userbase loves
+    the the ease of raw functionality of this 90's era stuff to get the job done quickly
+    and easily and does not need the latest bells and whistles. Its very rare that
+    I really need anything from HTML5.  Wanted to provide a use-case here that still
+    exists and probably will as long as all browsers continue to fully support the
+    HTML2&amp;3 features.  Until that stops, CGI::HTML::Functions should still continue
+    to exist.  I'm not saying they need to be updated at all, just continue to exist
+    in their current form."
+  date: 2024-10-01 14:57:07
+  depth: 0
+  id: 56301
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Hi Tim, thanks for your input.\r\n\r\nJust to be clear, the fact that
+    your code uses the HTML generation functions doesn't effect your users at all.
+    It is only the people who are maintaining your sites who even know how they are
+    written.\r\n\r\nI have no objections at all to people wanting to use basic-looking
+    HTML to build their sites. But even on a site like that, I strongly believe that
+    using the HTML generation functions makes things more complicated than they need
+    to be - and switching to a templating system would make the site easier to maintain
+    (I do, however, realise that there's going to be a small effort required to get
+    upto speed on the templating system)."
+  date: 2024-10-08 13:22:35
+  depth: 1
+  id: 56307
+  parent: 56301
+  url: http:////perlhacks.com/
+- author: observantec0aec0851
+  content: Dave - what is the easiest, quickest to learn templating system out there
+    now that would handle the basic HTML2&amp;3 stuff?  I want to spend absolutely
+    minimal effort on this if I'm going to do it.
+  date: 2024-10-08 18:30:55
+  depth: 0
+  id: 56308
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I would always recommend the Template Toolkit. But I suspect that Text::Template
+    might be easier - not least because the templating language is Perl.
+  date: 2024-10-20 14:51:07
+  depth: 1
+  id: 56320
+  parent: 56308
+  url: http:////perlhacks.com/

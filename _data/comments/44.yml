@@ -1,0 +1,89 @@
+---
+- author: xsawyerx
+  content: |
+    I would definitely be interested in it. I don't personally know a lot of Perl programmers in the community (hi, by the way :) so I'm not sure I could help write about anything.
+    But I can say I'll definitely be interested in it.
+  date: 2010-02-02 15:40:24
+  depth: 0
+  id: 98
+  parent: 0
+  url: ''
+- author: szabgab.com
+  content: |
+    Wait, where are the others? Are they all dead or could you link to them?
+  date: 2010-02-02 15:49:53
+  depth: 0
+  id: 99
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    "Others" is a slight exaggeration on my part. There was one other. It was called <a href="http://proudtouseperl.com/" rel="nofollow">Proud to use Perl</a>. It's also desperately in need of some love and attention, but that's not as urgent as Cultured Perl.
+  date: 2010-02-02 15:54:22
+  depth: 0
+  id: 100
+  parent: 0
+  url: ''
+- author: https://www.google.com/accounts/o8/id?id=AItOawmkTH8ioZy-Ar6rp88OKI4zgLt2c2bIZoI
+  content: |
+    Yes I would like to read Cultured Perl , definitely!
+    I don't think I would qualify to write about it.
+    A blog about cultured programming in general sounds really interesting!
+  date: 2010-02-02 16:15:45
+  depth: 0
+  id: 101
+  parent: 0
+  url: ''
+- author: dagolden.com
+  content: |
+    I'm less interested in another blog as I am in a better way for the Perl blog community to more consistently tag entries and aggregate them.  For example, if I've written about Perl culture, then I could tag it "perl_culture" and some other site could aggregate it.  It would be more topical aggregation than happens with the Iron Man project feed.
+  date: 2010-02-02 17:05:03
+  depth: 0
+  id: 102
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    "A blog about cultured programming in general sounds really interesting!"
+    This is one of the problems we had the last time I tried to get this going. It was hard to get agreement as to what "Perl culture" was. I'm pretty sure that the most interesting interpretation of the phrase is the culture of the Perl community. I'm not sure what "cultured programming" even means, but I'm pretty sure that's not what we'd be covering :-)
+    On the other hand, perhaps I should just give the domain (with MT installed) to a group of interested people and let them decide what it's about.
+  date: 2010-02-02 17:25:17
+  depth: 0
+  id: 103
+  parent: 0
+  url: ''
+- author: chris.prather.org
+  content: |
+    I would be interested in both reading and writing for a blog like that. I'm not in a position where I feel I could organize others, but a weekly (or biweekly) post about the communities I participate in (Moose, POE, irc.perl.org, Orlando.pm/Dahut.pm/PM Leaders, Conference Organizers) I could easily contribute to.
+    -Chris
+  date: 2010-02-02 17:33:16
+  depth: 0
+  id: 104
+  parent: 0
+  url: ''
+- author: Doubi
+  content: |
+    Without anyone having laid it out more specifically yet, I think it'd be too hard to write continuously about "Perl Culture" as a whole, because it <em>is</em> so widely varied.
+    Chris's comment above was the first thing to spark my interest. I think a blog aggregating news about the various sub-communities would be a good thing. Not just bugs squashed this week, but how projects are progressing, the state of Perl and open source IT generally in different cities and regions, ideas, worries, links with other projects, cool uses that have come up, that kind of thing. This approach could have a few benefits:
+    <ul>
+    <li><em>Delegation!</em> - Rather waiting for individual authors to step up, it'll mean you can head to specific IRC channels or mailing lists and ask them to contribute :-)</li>
+    <li>It could draw more attention to various parts of the Perl ecosystem that deserve newcomers' attention from a programming point of view, but which might not otherwise be well signposted or accessible (Moose, POE, PDL etc).</li>
+    <li>In showcasing sub-communities it could make people aware of subcultures which might suit their particular interests and personality.</li>
+    <li>Finally, the push to put together a post for a Perl sub-community blog like this might encourage these sub-communities to get together once a week or fortnight and take stock and chat about how they're all feeling about the work. Which would be Nice.</li>
+    </ul>
+    That's my take on it. Chris +1, basically.
+  date: 2010-02-02 23:33:56
+  depth: 0
+  id: 105
+  parent: 0
+  url: ''
+- author: mark.keating
+  content: |
+    I like the idea and would probably contribute the occasional article. But I want to make these notes (also repeated in my Ironman Post this week :) ):
+    1. I generally use my mdk.per.ly blog for the same sort of things, but, it is an Ironman blog so I also try to focus an article that I think is suitable for that competition. So I would have some crossover but hopefully complimentary ones.
+    2. As to dagolden.com/doubi, you may be interested to hear we are building an aggregator (firstly it will aggregate/collect Ironman posts) that will be called all.things.per.ly (currently it is in a restricted testing state), and is based upon the Perlanet from the good Master Dave. If you want to know more hang out in #northwestengland.pm.org on irc.perl.org and ask questions. The idea is to eventually aggregate results based on a selection of criteria such as date, category, tag, topic, person etc.
+  date: 2010-02-03 13:38:27
+  depth: 0
+  id: 106
+  parent: 0
+  url: ''

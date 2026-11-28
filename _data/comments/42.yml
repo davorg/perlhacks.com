@@ -1,0 +1,21 @@
+---
+- author: uberVU - social comments
+  content: |
+    <strong>Social comments and analytics for this post</strong>
+
+    This post was mentioned on Twitter by PlanetPerl: Perl Web Server: Coming a little late to this game, but I understand there are some concerns in the Perl comm... http://bit.ly/4zpDZD #perl
+  date: 2010-01-22 15:06:49
+  depth: 0
+  id: 97
+  parent: 0
+  url: http://www.ubervu.com/conversations/perlhacks.com/2010/01/perl-web-server.php
+- author: bill.ruppert.myopenid.com
+  content: |
+    The HTML title of <a href="http://plackperl.org/" rel="nofollow">http://plackperl.org/</a> is "PSGI/Plack - Perl Superglue for Web Frameworks and Web Servers."  It would rank better for "Perl Web Server" if that was in the title, for example "Plack - Perl Web Server Interface".
+    In fact, the exact phrase "Perl Web Server" does not appear anywhere in the text of the page, so it is unlikely that Google would ever rank it well for that phrase.  Adding that phrase a couple of times to the text would help.
+    Also, there is an f-bomb in the quote from Matt Trout.  It should be obscured. "*&@%ing awesome" would make the point as well.
+  date: 2010-01-22 19:48:07
+  depth: 0
+  id: 96
+  parent: 0
+  url: ''

@@ -1,0 +1,112 @@
+---
+- author: audaxing
+  content: "I am not in the top flight of perl programmers but I ported an old old
+    old CGI program (a SSO system) from old style cgi to plackup in a weekend.  I
+    hadn't seen plack before that weekend, but after a couple of days work the program
+    - which was being used as part of a load test environment - was up running hundreds
+    of concurrent connections\r\nThe plack documentation is really excellent and if
+    you want to dig into the underlying plack programs they are easy to read too"
+  date: 2016-01-01 17:27:03
+  depth: 0
+  id: 50388
+  parent: 0
+  url: http://audaxing.wordpress.com
+- author: Iain C Docherty
+  content: "If you were to point someone at a 'framework', other than Mojolicious,
+    Dancer, Catalyst then Twiggy might be an option.\r\n\r\nI am increasingly using
+    this for micro-websites lately simply because it is so easy to set up and is blindingly
+    fast."
+  date: 2016-01-01 18:09:26
+  depth: 0
+  id: 50389
+  parent: 0
+  url: https://www.facebook.com/app_scoped_user_id/10153760908888150/
+- author: Iain C Docherty
+  content: Correction, Twiggy is not really a 'framework' it is a Server.
+  date: 2016-01-01 18:12:16
+  depth: 1
+  id: 50390
+  parent: 50389
+  url: https://www.facebook.com/app_scoped_user_id/10153760908888150/
+- author: Debi
+  content: But how can we do this on a shared server?  I don't believe they offer
+    plack.  I'm always told I need to pay for a VPS if I want to install it myself.  It
+    really seems that shared hosts are an anchor that's holding us back.
+  date: 2016-01-04 15:54:57
+  depth: 0
+  id: 50391
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Hi Debi,\r\n\r\nI can't really argue with that. There will always be nasty
+    cheap hosting companies that don't offer decent support for modern programming
+    practices. In fact, as I <a href=\"http://perlhacks.com/2015/12/long-death-cgi-pm/\"
+    rel=\"nofollow\">wrote last month</a>, it's likely that many of these cheap hosting
+    companies already won't have CGI.pm installed (if they're using Centos 6 or later).\r\n\r\nI
+    think we need to approach this in two ways:\r\n<ul><li>Firstly, it would be great
+    if some \"official-sounding\" Perl body produced information for these hosting
+    companies explaining clearly the best way to support Perl web development. It's
+    really not hard - this stuff is already pre-packaged for all of the distributions
+    that these companies use. This is something I'm currently thinking about</li>\r\n<li>Secondly,
+    I think people need to vote with their feet. If your hosting company doesn't give
+    you what you want,  then find another one that does</li></ul>"
+  date: 2016-01-04 16:17:22
+  depth: 1
+  id: 50394
+  parent: 50391
+  url: http://perlhacks.com/
+- author: Tatsuhiko Miyagawa
+  content: "They don't need to offer Plack. Your application can install any CPAN
+    dependencies as long as they're pure perl, by using local::lib or its equivalent
+    and copy them all via FTP/rsync. Plack doesn't have a mandatory C extension in
+    its deps.\r\n\r\nThat said, for such environments it would be even easier to actually
+    choose a lightweight framework such as Mojolicious or Web::Simple, since they
+    have even smaller dependencies. (Isn't it ironic that using frameworks would have
+    a fewer deps than using raw Plack at all?)\r\n\r\nAnd then to run the PSGI app
+    you just created, on a shared server, you can use the CGI environment - don't
+    confuse with CGI.pm - you don't need to use CGI.pm to run programs in a CGI environment.
+    Plack offers a CGI handler that doesn't have any non-core dependencies https://metacpan.org/source/MIYAGAWA/Plack-1.0039/lib/Plack/Handler/CGI.pm
+    so you just copy the file into your lib path, then run `Plack::Handler::CGI-&gt;new-&gt;run($app)`.\r\n\r\nWhat's
+    the benefit of converting your CGI.pm apps to PSGI and then run it again on CGI?
+    You now have a better testability, power of Plack middleware, and then have a
+    forward compatibility when you decide to move off of your shared host server:
+    your code now doesn't need to be modified at all, to run on your dedicated server
+    with a standalone server such as Starman."
+  date: 2016-01-04 19:23:45
+  depth: 1
+  id: 50395
+  parent: 50391
+  url: http://gravatar.com/miyagawa
+- author: adam lounds
+  content: I have also had much success with this pattern - Plack::Request is really
+    easy to work with and not a million miles away from the cgi interface. Plack::Response
+    is the CGI object you always wished you had - response headers are no longer set
+    in stone as soon as you call $cgi-&gt;headers() and it's really easy to subclass
+    or encapsulate when you want to add features to the response object.
+  date: 2016-01-04 16:05:31
+  depth: 0
+  id: 50392
+  parent: 0
+  url: ''
+- author: Will S
+  content: Great way to lead by example, thank you for the sample programs.
+  date: 2016-01-04 16:08:52
+  depth: 0
+  id: 50393
+  parent: 0
+  url: ''
+- author: Mark
+  content: Great article. Thanks!
+  date: 2016-01-05 02:28:16
+  depth: 0
+  id: 50396
+  parent: 0
+  url: http://twitter.com/bytemeorg
+- author: Dave Baker
+  content: "“PSGI applications are easier to debug and test.”\r\n\r\nCould you please
+    elaborate and provide an example?"
+  date: 2024-04-20 02:04:38
+  depth: 0
+  id: 56237
+  parent: 0
+  url: ''

@@ -1,0 +1,27 @@
+---
+categories:
+- CPAN
+date: 2010-01-02 14:23:55
+layout: single
+permalink: /2010/01/import-spamassassin-up/
+render_with_liquid: false
+tags:
+- cpan
+- email
+- spamassassin
+title: Important SpamAssassin Update
+wordpress_id: 40
+---
+
+<p>Do you run <a href="http://search.cpan.org/dist/Mail-SpamAssassin/">SpamAssassin</a> to remove spam from your mailbox? Have you noticed a fall in the amount of mail you've received in the last couple of days? I mean all mail, not just spam.</p>
+<p>You might well be falling foul of <a href="https://issues.apache.org/SpamAssassin/show_bug.cgi?id=6269">this problem</a>. The rules in the latest version of SpamAssassin available from CPAN include this rule.</p>
+<pre>##{ FH_DATE_PAST_20XXheader   FH_DATE_PAST_20XX      Date =~ /20[1-9][0-9]/ [if-unset: 2006]
+describe FH_DATE_PAST_20XX      The date is grossly in the future.
+##} FH_DATE_PAST_20XX</pre>
+<p>And here are the scores for that rule:</p>
+<pre>score FH_DATE_PAST_20XX 2.075 3.384 3.554 3.188 # n=2</pre>
+<p>Basically, any mail with a date header greater than 2009 is given a score of about 3. Depending on your local configuration and other rules that the mail might trigger, that might well increase the chance of legitimate mail being marked as spam.</p>
+<p>So have a look in your spam folder. You might find some good stuff in there.</p>
+<p>Of course, I might be the only person who has been caught by this. It's possible that you all knew of the existence of <a href="http://wiki.apache.org/spamassassin/RuleUpdates">sa-update</a> and you've all got it running in a cronjob so you're using the latest rules and not the eighteen month old set that I have. I'll be setting that up today.</p>
+<p>This has been a public service announcement for people who are as stupid as me.</p>
+

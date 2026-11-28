@@ -1,0 +1,19 @@
+---
+- author: my name
+  content: "\"To many people Modern Perl means big CPAN modules like Moose, DBIx::Class
+    and Catalyst.\"\r\n\r\nTo me, at least, capital-m-modern Perl is about a bunch
+    of pathetic self-promoters trying to sell their books, courses, etc.  Perl used
+    to be about getting a job done; \"Modern\" Perl is a fashion show."
+  date: 2012-01-04 23:03:21
+  depth: 0
+  id: 3084
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I think you're probably looking for <a href="http://perlhacks.com/perl-vogue/"
+    rel="nofollow">Perl Vogue</a> :-)
+  date: 2012-01-05 07:00:17
+  depth: 1
+  id: 3085
+  parent: 3084
+  url: http://perlhacks.com/

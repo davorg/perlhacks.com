@@ -1,0 +1,228 @@
+---
+categories:
+- Programming
+date: 2026-05-30 09:58:02
+layout: single
+permalink: /2026/05/teaching-ai-about-the-british-monarchy-with-mcp/
+render_with_liquid: false
+tags:
+- ai
+- dancer2
+- line of succession
+- mcp
+- perl
+title: Teaching AI About the British Monarchy with MCP
+wordpress_id: 2445
+---
+
+<p class="isSelectedEnd">One of the more interesting additions I've made recently to <a href="https://lineofsuccession.co.uk/">the Line of Succession website</a> is support for the <a href="https://en.wikipedia.org/wiki/Model_Context_Protocol">Model Context Protocol (MCP)</a>.</p>
+<p class="isSelectedEnd">If you've spent any time around AI tooling recently, you've probably seen people talking about MCP. It's often described as "USB for AI", which is perhaps a little overblown, but the basic idea is sound. MCP provides a standard way for AI assistants to discover and use external tools and data sources.</p>
+<p class="isSelectedEnd">In practical terms, it means that instead of building bespoke integrations for ChatGPT, Claude, Gemini and whatever comes next, you expose a standard MCP endpoint and let the AI clients do the rest.</p>
+<p class="isSelectedEnd">For a data-driven site like Line of Succession, that seemed like an obvious experiment.</p>
+<h2>What is MCP?</h2>
+<p class="isSelectedEnd">The Model Context Protocol was originally developed by Anthropic and has rapidly become one of the emerging standards in the AI ecosystem.</p>
+<p class="isSelectedEnd">An MCP server exposes:</p>
+<ul data-spread="false">
+<li>Information about itself</li>
+<li>A list of available tools</li>
+<li>Schemas describing how those tools should be called</li>
+<li>The results returned by those tools</li>
+</ul>
+<p class="isSelectedEnd">An AI client can connect to the server, discover the available tools and invoke them when needed.</p>
+<p class="isSelectedEnd">Instead of scraping web pages or attempting to infer information from HTML, the AI gets access to structured data.</p>
+<p class="isSelectedEnd">That's exactly the kind of thing Line of Succession is good at.</p>
+<h2>Why Add MCP?</h2>
+<p class="isSelectedEnd">The site already exposes information through a traditional web interface and a JSON API.</p>
+<p class="isSelectedEnd">But those interfaces were designed for humans and developers respectively.</p>
+<p class="isSelectedEnd">MCP gives AI systems a much cleaner integration point.</p>
+<p class="isSelectedEnd">For example, an AI assistant can now answer questions like:</p>
+<ul data-spread="false">
+<li>Who was the British sovereign on 14 November 1948?</li>
+<li>What did the line of succession look like in 1980?</li>
+<li>Who was next in line when Queen Victoria died?</li>
+</ul>
+<p class="isSelectedEnd">without having to scrape pages or understand the site's internal URLs.</p>
+<p class="isSelectedEnd">More importantly, it ensures that the information comes directly from the same database that powers the website.</p>
+<p class="isSelectedEnd">The AI isn't guessing.</p>
+<p class="isSelectedEnd">It's querying the source of truth.</p>
+<p class="isSelectedEnd">As someone who runs a reference website, that's a pretty attractive proposition.</p>
+<h2>The Initial Design</h2>
+<p class="isSelectedEnd">My first goal was to keep things simple.</p>
+<p class="isSelectedEnd">Rather than exposing dozens of narrowly-focused tools, I started with just two:</p>
+<ul data-spread="false">
+<li><code dir="ltr">sovereign_on_date</code></li>
+<li><code dir="ltr">line_of_succession</code></li>
+</ul>
+<p class="isSelectedEnd">Those two tools cover a surprisingly large proportion of the questions people are likely to ask.</p>
+<p class="isSelectedEnd">The first returns the sovereign reigning on a given date. The second returns the line of succession for a specified date, with a configurable limit on the number of entries returned.</p>
+<p class="isSelectedEnd">The implementation currently caps the list at thirty people. That's enough for most use cases while preventing someone from accidentally asking for all six thousand people currently in the line of succession.</p>
+<p class="isSelectedEnd">One thing I learned quite quickly is that MCP isn't really about exposing huge amounts of data. It's about exposing useful questions that can be answered from your data.</p>
+<h2>MCP Is Mostly JSON-RPC</h2>
+<p class="isSelectedEnd">One thing that surprised me when I first started reading the specification was how little protocol code is actually required.</p>
+<p class="isSelectedEnd">At its core, MCP uses <a href="https://en.wikipedia.org/wiki/JSON-RPC">JSON-RPC</a>.</p>
+<p class="isSelectedEnd">A client sends requests like:</p>
+<pre class="lang:js decode:true ">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list"
+}</pre>
+<p class="isSelectedEnd">and the server responds with:</p>
+<pre class="lang:js decode:true ">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    ...
+  }
+}</pre>
+<p class="isSelectedEnd">Once I'd written helper methods for creating standard JSON-RPC responses, most of the complexity disappeared.</p>
+<p class="isSelectedEnd">The MCP module contains methods like:</p>
+<pre class="lang:perl decode:true ">sub rpc_result ($self, $id, $result)</pre>
+<p class="isSelectedEnd">and:</p>
+<pre class="lang:perl decode:true ">sub rpc_error ($self, $id, $code, $message)</pre>
+<p class="isSelectedEnd">which means the Dancer route handlers remain pleasantly small.</p>
+<p class="isSelectedEnd">The protocol logic lives in one place and the web application simply delegates to it.</p>
+<h2>Separating the MCP Logic</h2>
+<p class="isSelectedEnd">I didn't want protocol-specific code scattered throughout the web application.</p>
+<p class="isSelectedEnd">Instead, I created a dedicated module:</p>
+<pre class="lang:perl decode:true ">package Succession::MCP;</pre>
+<p class="isSelectedEnd">This module is responsible for:</p>
+<ul data-spread="false">
+<li>Initialisation</li>
+<li>Tool discovery</li>
+<li>Tool execution</li>
+<li>JSON-RPC response generation</li>
+<li>Error handling</li>
+</ul>
+<p class="isSelectedEnd">That keeps the Dancer routes thin and makes the MCP implementation easier to test independently.</p>
+<p class="isSelectedEnd">It also means that if I ever decide to expose the same MCP server through a different transport mechanism, most of the work is already done.</p>
+<h2>Tool Calls Are Mostly Adapters</h2>
+<p class="isSelectedEnd">One pleasant surprise was how little new application logic I actually had to write.</p>
+<p class="isSelectedEnd">The MCP server needs to expose tools, but those tools ultimately just answer questions about the succession database. The code to answer those questions already existed.</p>
+<p class="isSelectedEnd">For example, the application's model layer already contained methods such as:</p>
+<ul data-spread="false">
+<li><code dir="ltr">sovereign_on_date()</code></li>
+<li><code dir="ltr">line_of_succession()</code></li>
+</ul>
+<p class="isSelectedEnd">These methods power parts of the website itself, so they already encapsulate all of the business rules and database queries.</p>
+<p class="isSelectedEnd">The MCP implementation simply acts as an adapter.</p>
+<p class="isSelectedEnd">When a tool call arrives, the server extracts the arguments, validates them and passes them to the existing model methods:</p>
+<pre class="lang:perl decode:true">sub _call_tool ($self, $tool_name, $args) {
+  my $tool = $self-&gt;_tool_dispatch-&gt;{$tool_name};
+
+  return $tool-&gt;($args);
+}</pre>
+<p class="isSelectedEnd">The tool implementations themselves are deliberately thin:</p>
+<pre class="lang:perl decode:true">sub sovereign_on_date ($self, $args) {
+  my $date = $args-&gt;{date};
+
+  my $sovereign = $self-&gt;model-&gt;sovereign_on_date($date);
+
+  ...
+
+}</pre>
+<p class="isSelectedEnd">That's exactly how I wanted it to work.</p>
+<p class="isSelectedEnd">The MCP layer doesn't know how to calculate a line of succession or determine who was sovereign on a particular date. It simply knows how to expose those capabilities through the protocol.</p>
+<p class="isSelectedEnd">This is one of the advantages of adding MCP to an existing application. If your business logic is already cleanly separated from your web interface, an MCP server often becomes surprisingly straightforward to implement.</p>
+<p>In many ways, adding MCP feels less like building a new application and more like adding another interface alongside the website and API.</p>
+<h2>The YAML Epiphany</h2>
+<p class="isSelectedEnd">The most interesting design decision came a little later.</p>
+<p class="isSelectedEnd">Initially, the tool definitions lived in Perl data structures.</p>
+<p class="isSelectedEnd">That worked, but it quickly became obvious that I was duplicating information.</p>
+<p class="isSelectedEnd">The MCP server needed tool descriptions.</p>
+<p class="isSelectedEnd">The documentation page needed tool descriptions.</p>
+<p class="isSelectedEnd">The schemas needed to be defined somewhere.</p>
+<p class="isSelectedEnd">And every change required updating multiple places.</p>
+<p class="isSelectedEnd">The obvious answer was to move all of the tool definitions into a YAML file.</p>
+<p class="isSelectedEnd">The MCP module now loads its tool definitions at startup:</p>
+<pre class="lang:perl decode:true ">sub _build__tools ($self) { return LoadFile($self-&gt;tools_file); }</pre>
+<p class="isSelectedEnd">The result is a single source of truth.</p>
+<p class="isSelectedEnd">The same YAML file drives:</p>
+<ul data-spread="false">
+<li>The <code dir="ltr">tools/list</code> response</li>
+<li>Tool metadata</li>
+<li>JSON schemas</li>
+<li>Human-readable documentation</li>
+</ul>
+<p class="isSelectedEnd">Adding a new tool now involves updating one file and writing the code that implements it.</p>
+<p class="isSelectedEnd">Everything else follows automatically.</p>
+<p class="isSelectedEnd">Here's the current YAML file:</p>
+<pre class="lang:js decode:true"># data/mcp-tools.yml
+
+- name: sovereign_on_date
+  description: Return the British sovereign on a given date.
+  documentation: |
+    Looks up the reigning British sovereign for the supplied date.
+
+    Use this when answering questions such as “Who was sovereign on
+    6 February 1952?”
+  inputSchema:
+    type: object
+    properties:
+      date:
+        type: string
+        description: Date in YYYY-MM-DD format.
+    required:
+      - date
+
+- name: line_of_succession
+  description: Return the line of succession on a given date.
+  documentation: |
+    Returns people in the line of succession.
+
+    If no date is supplied, the current line of succession is returned.
+  inputSchema:
+    type: object
+    properties:
+      date:
+        type: string
+        description: Optional date in YYYY-MM-DD format. Omit for the current line of succession.
+      limit:
+        type: integer
+        description: Maximum number of successors to return.
+        minimum: 1
+        maximum: 100
+      required: []</pre>
+<p class="isSelectedEnd">Looking back, this is probably the part of the design I'm happiest with. It feels very Perl-ish: keep configuration as data and avoid duplicating information wherever possible.</p>
+<h2>Human Documentation Matters</h2>
+<p class="isSelectedEnd">One thing I noticed while exploring other MCP servers is that many of them are effectively invisible to humans.</p>
+<p class="isSelectedEnd">You know an endpoint exists.</p>
+<p class="isSelectedEnd">You know it speaks MCP.</p>
+<p class="isSelectedEnd">But unless you inspect the protocol responses manually, you don't really know what it does.</p>
+<p class="isSelectedEnd">I decided to add a conventional web page at <a href="https://lineofsuccession.co.uk/mcp"><code dir="ltr">/mcp</code></a>.</p>
+<p class="isSelectedEnd">The page lists all available tools, their descriptions and their schemas.</p>
+<p class="isSelectedEnd">The nice part is that there is no duplicated documentation.</p>
+<p class="isSelectedEnd">The page is generated from the same YAML definitions used by the MCP server itself.</p>
+<p class="isSelectedEnd">If I add a new tool tomorrow, both the machine-readable and human-readable views update automatically.</p>
+<h2>Structured Data and Text Responses</h2>
+<p class="isSelectedEnd">Another nice feature of MCP is that tool results can include both structured data and human-readable text.</p>
+<p class="isSelectedEnd">For example, a tool response might contain:</p>
+<pre class="lang:js decode:true">{
+  "content": [ {
+    "type": "text",
+    "text": "The sovereign on 14 November 1948 was George VI."
+    } ],
+  "structuredContent": {
+    ...
+  }
+}</pre>
+<p class="isSelectedEnd">The structured content is useful for software.</p>
+<p class="isSelectedEnd">The text is useful for humans and language models.</p>
+<p class="isSelectedEnd">Both are generated from the same underlying data.</p>
+<p class="isSelectedEnd">That gives AI clients flexibility while ensuring consistency.</p>
+<h2>Getting Listed</h2>
+<p class="isSelectedEnd">Once everything was working, I submitted the server to the MCP directory at <a href="https://mcpservers.org">mcpservers.org</a>.</p>
+<p class="isSelectedEnd">That might seem like a small step, but discoverability is important.</p>
+<p class="isSelectedEnd">An MCP server hidden on a random website isn't much use if nobody knows it exists.</p>
+<p class="isSelectedEnd">Directories like that are rapidly becoming the equivalent of API catalogues for the AI era.</p>
+<p class="isSelectedEnd">Being listed means developers and AI enthusiasts can find the service without first discovering the website.</p>
+<h2>Was It Worth It?</h2>
+<p class="isSelectedEnd">Absolutely.</p>
+<p class="isSelectedEnd">The amount of code required was surprisingly small. Most of the work wasn't implementing the protocol; it was deciding how best to expose the data.</p>
+<p class="isSelectedEnd">More importantly, it opens the site up to an entirely new audience: AI agents.</p>
+<p class="isSelectedEnd">Historically, websites were built for humans and APIs were built for developers.</p>
+<p class="isSelectedEnd">MCP introduces a third category: services designed specifically for AI systems.</p>
+<p class="isSelectedEnd">For a structured-data site like Line of Succession, that's a natural fit.</p>
+<p class="isSelectedEnd">Will MCP still be the dominant standard in five years' time? I have no idea. The AI industry changes too quickly to make confident predictions.</p>
+<p class="isSelectedEnd">But right now it has significant momentum, broad industry support and a growing ecosystem of tools.</p>
+<p>And if nothing else, it's rather satisfying to ask an AI who was on the throne on a particular date and know that the answer came directly from my database rather than from whatever the model happened to remember.</p>
+

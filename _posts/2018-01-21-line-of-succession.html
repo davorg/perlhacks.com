@@ -1,0 +1,33 @@
+---
+categories:
+- Programming
+date: 2018-01-21 15:16:34
+layout: single
+permalink: /2018/01/line-of-succession/
+render_with_liquid: false
+tags:
+- dancer2
+- programming
+- royalty
+- web
+title: Line of Succession
+wordpress_id: 1804
+---
+
+<p>I'm a republican. No... wait... come back! That's not what I mean.</p>
+<p>I'm a long way from being a supporter of the Republican Party. I mean "republican" in its older meaning of "someone who thinks their country should be a republic. That is to say, I'm not a big fan of the British royal family.</p>
+<p>But while I believe that the UK should get rid of the royal family, I'm also fascinated by them. In particular, I'm fascinated by the laws that determine the line of succession - that is the list of people in line to take over the throne.</p>
+<p>When I was a child I believed that the line of succession was a big list that had every British person's name on it and that it would only take a single catastrophic event to propel my name to the top of that list. Later on I discovered the <a href="https://en.wikipedia.org/wiki/Act_of_Settlement_1701">Act of Settlement (1701)</a>, which is the law which actually defines the line of succession (modulo a few later tweaks). I was disappointed to find that there were only a few thousand people on the list (and that didn't include me!) and also that a lot of the people on the list weren't British (largely due to Queen Victoria's children marrying royalty from all over Europe).</p>
+<p>A few months ago, I started to think about building a web site that would allow people to explore the line of succession through time. And over the last few weeks, I have build the site. It's at <a href="https://lineofsuccession.co.uk/">lineofsuccession.co.uk</a>. On the main page, you will see the current line of succession. And in the navigation bar is a drop-down menu that allows you to move to a few interesting data (the days that the last four monarchs came to the throne) and a date picker allowing you to choose any random date.</p>
+<p>The code is, of course, <a href="https://github.com/davorg/succession">on Github</a>. The web app is a pretty standard Dancer2 application which really doesn't do anything clever. Most of the complexity in an application like this is in the data gathering.</p>
+<p>Currently I have just over a hundred people in the database. That's most of the descendants of Edward VII (there a few lines that I haven't completely filled out yet), but eventually I want to go back to all include all of the descendants of <a href="https://en.wikipedia.org/wiki/Sophia_of_Hanover">Electress Sophia</a> (the person who the crown was "settled on" in the Act of Settlement). I've heard estimates that she has somewhere between 5-6,000 descendants. So I have a bit of work to do there!</p>
+<p>Other than more people, I have a few other things I'd like to add to the site:</p>
+<ul>
+<li><strong>More names and titles</strong> People on the line of succession tend to have many titles during their lives. The data model already supports the concept of a name that is only valid on a range of dates (see the current queen described as Princess Elizabeth of York on <a href="https://lineofsuccession.co.uk/1936-12-10">the day before</a> her father became king,  Princess Elizabeth <a href="https://lineofsuccession.co.uk/1936-12-11">when he was king</a>, Duchess of Edinburgh <a href="https://lineofsuccession.co.uk/1947-11-20">when she got married</a> and, finally, Queen Elizabeth II <a href="https://lineofsuccession.co.uk/1952-02-06">when she became queen</a>. But tracking down and adding all that data is hard work.</li>
+<li><strong>Excluded people</strong> Catholics are excluded from the line of succession. And people who married Catholics were also excluded until recently. Oh, and obviously children born out of wedlock (that's more common than you might expect in some of the more obscure branches of the modern Windsor family). Of course, people can convert to (and from) Catholicism at any time, so supporting that in the app would mean implementing some kind of "exclusions" data. But it would be good to show these people, perhaps in a dimmer font.</li>
+<li><strong>Tree views</strong> Today I added text to each person showing their relationship to the monarch. That can help a reader to visualise the family tree, but I'd like to make it more explicit. Nested lists could make it easy to see the relationships. And, later, perhaps show the whole tree using SVG.</li>
+<li><strong>Position changes</strong> Sometimes the line of succession feels a bit like the pop charts. Take Prince Harry, for example. He <a href="https://lineofsuccession.co.uk/1984-09-15">entered the chart at position 3</a> and stayed there until <a href="https://lineofsuccession.co.uk/2013-07-22">Prince George bumped him down to number 4</a> and <a href="https://lineofsuccession.co.uk/2015-05-02">Princess Charlotte pushed him down to 5</a>. He's only likely to fall further in the coming years. The same thing happened to Princess Anne, who was <a href="https://lineofsuccession.co.uk/1950-08-15">number 3 when she was born</a>, but <a href="https://lineofsuccession.co.uk/">currently languishes down at number 12</a>. I think it would be interesting to plot those changes over time.</li>
+<li><strong>Make it prettier</strong> Bootstrap does the job. It allows design dunces like me to get a reasonable-looking site up and running in no time. But it's not very regal.</li>
+</ul>
+<p>Anyway, there's my current itch scratched. And, as in so many cases, it's just given me more itches. But please let me know if you find the site at all interesting or useful.</p>
+

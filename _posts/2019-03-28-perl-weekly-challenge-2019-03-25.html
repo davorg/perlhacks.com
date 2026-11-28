@@ -1,0 +1,49 @@
+---
+categories:
+- Programming
+comments: true
+date: 2019-03-28 13:32:31
+layout: single
+permalink: /2019/03/perl-weekly-challenge-2019-03-25/
+render_with_liquid: false
+tags:
+- code
+- perl
+- perlweeklychallenge
+title: Perl Weekly Challenge - 2019-03-25
+wordpress_comments: 8
+wordpress_id: 1926
+---
+
+<p>I'm not sure that I'll have time to do these every week, but here are my answers to this week's <a href="https://perlweeklychallenge.org/blog/a-new-week-a-new-challenge/">two Perl Weekly Challenges</a>.</p>
+<p><strong>Challenge #1</strong></p>
+<p><em>Write a script to replace the character <strong>‘e’</strong> with <strong>‘E’</strong> in the string <strong>‘Perl Weekly Challenge’</strong>. </em>Also<em> print the number of times the character <strong>‘e’</strong> found in the string.</em></p>
+<pre class="lang:perl decode:true ">use strict;
+use warnings;
+use feature 'say';
+
+$_ = 'Perl Weekly Challenge';
+
+my $count = tr/e/E/;
+
+say;
+say "$count changes";</pre>
+<p>Nothing really complicated here. We can discuss why I reached for <tt>tr/.../.../</tt> rather than <tt>s/.../.../</tt>. I just think it's silly to invoke the full power of the regex engine when you're only changing a few letters.</p>
+<p><strong>Challenge #2</strong></p>
+<p><em>Write one-liner to solve <strong>FizzBuzz</strong> problem and print number 1-20. However, any number divisible by <strong>3</strong> should be replaced by the word fizz and any divisible by <strong>5</strong> by the word buzz. Numbers divisible by <strong>both</strong> become fizz buzz.</em></p>
+<pre class="lang:sh decode:true ">perl -E'say +(fizz)[$_ % 3] . (buzz)[$_ % 5] || $_ for 1 .. 20'</pre>
+<p>This is a bit more interesting. And I have to say that I think this is deeply dirty code. Over the twenty plus years I've been writing Perl I've trained myself to write code that is <tt>use strict</tt> and <tt>use warnings</tt> clean. This code is very much not that and with <tt>warnings</tt> turned on, you'd see a lot of warnings!</p>
+<p>So how does it work?</p>
+<p>The core is the <tt>(string)[index]</tt> construct.  We all know that you can access an individual element in an array with code like <tt>$my_array[$index]</tt>. But you can also do this with a list of values. For example:</p>
+<pre class="lang:perl decode:true ">('foo', 'bar', 'baz')[1]</pre>
+<p>returns "bar". I often use this when I only need some of the values returned by <tt>localtime()</tt>.</p>
+<pre class="lang:perl decode:true ">my ($d, $m, $y) = (localtime)[3, 4, 5];</pre>
+<p>Here, I'm using something very similar. <tt>(fizz)[$_ % 3]</tt> is looking up a value in a list that contains only a single value (the string "fizz"). So if the index is zero then we get the first (and only) value in the list. If the index is anything other than zero then we're looking for an element that's off the end of the list and Perl gives us <tt>undef</tt>, which is interpreted as an empty string. And the index expression, <tt>$_ % 3</tt>, gives us zero if <tt>$_</tt> is exactly divisable by 3. There are two things here that would throw warnings under <tt>use strict</tt> and <tt>use warnings</tt>. Firstly, "fizz" is a bareword and secondly, we're using <tt>undef</tt> in a concatenation.</p>
+<p>We then repeat the same logic using "buzz" and 5 and we concatenate together the results of those two expressions. That gives us either "fizz", "buzz", "fizzbuzz" or the empty string. Of those values, only the empty string is seen as false, so we can use <tt>|| $_</tt> to replace that with the original number.</p>
+<p>There's one mystery left. Why have I put that <tt>+</tt> before the first expression? I think I'm going to leave that as an exercise for the reader. If you work it out, please leave a comment.</p>
+<p>And there we have it. A solution that is simultaneously both horribly dirty and yet, I think, rather clever.</p>
+<p>Have you come up with your own solution yet?</p>
+<p><strong>Update:</strong></p>
+<p>It's been pointed out to me that my solution for challenge #2 prints "fizzbuzz" for 15, when the specification clearly asks for "fizz buzz" (with a space). So here's a version which fixes that:</p>
+<pre class="lang:sh decode:true">perl -E'@a=((fizz)[$_ % 3]//(),(buzz)[$_ % 5]//()), say @a?"@a":$_ for 1 .. 20'</pre>
+

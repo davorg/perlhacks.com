@@ -1,0 +1,90 @@
+---
+categories:
+- Community
+date: 2025-01-04 11:19:47
+layout: single
+permalink: /2025/01/london-perl-mongers-on-github-pages/
+render_with_liquid: false
+tags:
+- github pages
+- london perl mongers
+- london.pm
+- perl mongers
+- website
+title: London Perl Mongers on GitHub Pages
+wordpress_id: 2262
+---
+
+<p>The London Perl Mongers have had a website for a very long time. Since some time in 1998, I think. At first, I hosted a static site for us. Later on, we bought our own server and hosted it at a friendly company around Silicon Roundabout. But for most of the lifetime of the organisation, it's been hosted on a server donated to us by <a href="https://exonetric.com/">Exonetric</a> (for which we are extremely grateful).</p>
+<p>But all good things come to an end. And last week, we got an email saying the Exonetric was closing down and we would need to find alternative hosting by the end of February.</p>
+<p>The code for the site is <a href="https://github.com/LondonPM/London-pm-website/">on GitHub</a>, so I had a quick look at it to see if there was anything easy we could do.</p>
+<p>I was slightly surprised to find it was a PSGI application. Albeit a really simple PSGI application that basically served content from a <tt>/root</tt> directory, having passed it through some light <a href="https://tt2.org/">Template Toolkit</a> processing first. Converting this to a simple static site that could be hosted on GitHub Pages was going to be simple.</p>
+<p>Really, all it needed was a <a href="https://metacpan.org/dist/Template-Toolkit/view/bin/ttree"><tt>ttree</tt></a> configuration file that reads all of the files from <tt>/root</tt>, processes them and writes the output to <tt>/docs</tt>. The configuration file I created looked like this:</p>
+<pre class="lang:default decode:true">src = root
+dest = docs
+
+copy = \.(gif|png|jpg|pdf|css|js)$
+copy = ^CNAME$
+
+recurse
+
+verbose</pre>
+<p>To be honest, most of the static web site work I do these days uses a static site builder that's rather more complex than that, so it was really refreshing to remind myself that you can do useful things with tools as simple as <tt>ttree</tt>.</p>
+<p>The next step was to add a <a href="https://github.com/LondonPM/London-pm-website/blob/master/.github/workflows/buildsite.yml">GitHub Actions workflow</a> that publishes the site to the GitHub Pages server each time something changes. That's all pretty standard stuff too:</p>
+<pre class="lang:yaml decode:true">name: Generate web page
+
+on:
+  push:
+    branches: 'master'
+  workflow_dispatch:
+
+jobs:
+  build:
+    if: github.repository_owner == 'LondonPM'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install TT
+        run: |
+          sudo apt-get update
+          sudo apt-get -y install libtemplate-perl
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create pages
+        run: ttree -f ttreerc 2&gt;&amp;1 &gt; ttree.log
+
+      - name: Archive ttree logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ttree.log
+          path: ./ttree.log
+          retention-days: 3
+
+      - name: Update pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+  deploy:
+    needs: build
+      if: github.repository_owner == 'LondonPM'
+      permissions:
+        pages: write
+        id-token: write
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+      runs-on: ubuntu-latest
+      steps:
+        - name: Deploy to GitHub Pages
+          id: deployment
+          uses: actions/deploy-pages@v4</pre>
+<p>The only slightly complex lines here are the two lines that say <tt>if: github.repository_owner == 'LondonPM'</tt>. We're hoping that other people will fork this repo in order to work on the site, but it's only the main fork that should attempt to publish the current version on the GitHub Pages servers.</p>
+<p>There was a bit of fiddling with DNS. Temporarily, we used the domain <a href="https://londonperl.com/">londonperl.com</a> as a test deployment (because I'm the kind of person who just happens to have potentially useful domains lying around, unused!) but enough of us are slightly obsessed about using the correct TLD so we've settled on <a href="https://londonperl.org/">londonperl.org</a>[*]. We've asked the nice people at the <a href="https://noc.perl.org/">Perl NOC</a> to redirect our old domain to the new one.</p>
+<p>And it's all working (well, with the exception of the redirection of the old domain). Thanks to Sue, Lee and Leo for the work they've done in the last few days to get it all working. And a big thanks to Mark and Exonetric for hosting the site for us for the last couple of decades.</p>
+<p>These changes are already having the desired effect. People are submitting pull requests to update the website. Our website is probably more up-to-date than it has been for far too long. It's even responsive now.</p>
+<p>I realise there has been very little Perl in this post. But I thought it might be useful for other Perl Mongers groups who are looking for a simple (and free!) space to host their websites. Please let me know if you have any questions about the process.</p>
+<p>[*] We wanted to use Cloudflare to manage the domain but their free service only supports top-level domains and london.pm.org (our original domain) is a subdomain – and none of us wanted to pay for the enterprise version.</p>
+

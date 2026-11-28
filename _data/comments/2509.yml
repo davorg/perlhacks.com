@@ -1,0 +1,17 @@
+---
+- author: ysth
+  content: I don't get it, submit a pull request?
+  date: 2026-10-11 20:23:38
+  depth: 0
+  id: 57817
+  parent: 0
+  url: https://gravatar.com/ysth
+- author: Dave Cross
+  content: "Oh, I have. See https://github.com/p5-shorten/www-shorten/pull/22\r\n\r\nAnd
+    it turns out, I also have write access on that repo. So I could just merge it
+    too - and just wait for someone else to release it :-)"
+  date: 2026-10-12 07:21:16
+  depth: 1
+  id: 57818
+  parent: 57817
+  url: https:////perlhacks.com/

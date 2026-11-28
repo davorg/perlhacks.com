@@ -1,0 +1,323 @@
+---
+categories:
+- Miscellaneous
+date: 2026-04-12 15:46:52
+layout: single
+permalink: /2026/04/summarising-a-month-of-git-activity-with-perl-and-a-little-help-from-ai/
+render_with_liquid: false
+title: Summarising a Month of Git Activity with Perl (and a Little Help from AI)
+wordpress_id: 2432
+---
+
+<p data-start="236" data-end="456">Every month, I write a newsletter which (among other things) discusses some of the technical projects I’ve been working on. It’s a useful exercise — partly as a record for other people, but mostly as a way for me to remember what I’ve actually done.</p>
+<p data-start="458" data-end="520">Because, as I’m sure you’ve noticed, it’s very easy to forget.</p>
+<p data-start="522" data-end="562">So this month, I decided to automate it.</p>
+<p data-start="564" data-end="698">(And, if you’re interested in the end result, this is also a good excuse to mention that <a href="https://davecross.substack.com/">the newsletter</a> exists. Two birds, one stone.)</p>
+<hr data-start="700" data-end="703" />
+<h2 data-section-id="5120if" data-start="705" data-end="719">The Problem</h2>
+<p data-start="721" data-end="998">All of my Git repositories live somewhere under <code data-start="769" data-end="780">/home/dave/git</code>. Over time, that’s become… less organised than it might be. Some repos are directly under that directory, others are buried a couple of levels down, and I’m fairly sure there are a few I’ve completely forgotten about.</p>
+<p data-start="1000" data-end="1018">What I wanted was:</p>
+<ul data-start="1020" data-end="1179">
+<li data-section-id="15dtblb" data-start="1020" data-end="1046">Given a month and a year</li>
+<li data-section-id="gd00pe" data-start="1047" data-end="1092">Find all Git repositories under that directory</li>
+<li data-section-id="15pkg47" data-start="1093" data-end="1140">Identify which ones had commits in that month</li>
+<li data-section-id="c2v37e" data-start="1141" data-end="1179">Summarise the work done in each repo</li>
+</ul>
+<p data-start="1181" data-end="1270">The first three are straightforward enough. The last one is where things get interesting.</p>
+<hr data-start="1272" data-end="1275" />
+<h2 data-section-id="olegil" data-start="1277" data-end="1304">Finding the Repositories</h2>
+<p data-start="1306" data-end="1459">The first step is walking the directory tree and finding <code data-start="1363" data-end="1369">.git</code> directories. This is a classic Perl task — <code data-start="1413" data-end="1425">File::Find</code> still does exactly what you need.</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="w-full overflow-x-hidden overflow-y-auto">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<div class="cm-content q9tKkq_readonly">
+<pre class="lang:perl decode:true">use v5.40;
+use File::Find;
+
+sub find_repos ($root) {
+  my @repos;
+
+  find(
+    sub {
+      return unless $_ eq '.git';
+      push @repos, $File::Find::dir;
+    },
+    $root
+  );
+
+  return @repos;
+}</pre>
+<p>This gives us a list of repository directories to inspect. It’s simple, robust, and doesn’t require any external dependencies.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="1832" data-end="1995">(There are, of course, other ways to do this — you could shell out to <code data-start="1902" data-end="1906">fd</code> or <code data-start="1910" data-end="1916">find</code>, for example — but keeping it in Perl keeps everything nicely self-contained.)</p>
+<hr data-start="1997" data-end="2000" />
+<h2 data-section-id="1kecnlb" data-start="2002" data-end="2032">Getting Commits for a Month</h2>
+<p data-start="2034" data-end="2100">For each repo, we can run <code data-start="2060" data-end="2069">git log</code> with appropriate date filters.</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="pointer-events-none absolute inset-x-4 top-12 bottom-4">
+<div class="pointer-events-none sticky z-40 shrink-0 z-1!">
+<div class="sticky bg-token-border-light">
+<pre class="lang:perl decode:true ">sub commits_for_month ($repo, $since, $until) {
+  my $cmd = sprintf(
+    q{git -C %s log --since="%s" --until="%s" --pretty=format:"%%s"},
+    $repo, $since, $until
+  );
+
+  my @commits = `$cmd`;
+  chomp @commits;
+
+  return @commits;
+}</pre>
+<p>Where <code data-start="2374" data-end="2382">$since</code> and <code data-start="2387" data-end="2395">$until</code> define the month we’re interested in. I’ve been using something like:</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="w-full overflow-x-hidden overflow-y-auto">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<div class="cm-content q9tKkq_readonly">
+<pre class="lang:perl decode:true">my $since = "$year-$month-01";
+my $until = "$year-$month-31"; # good enough for this purpose</pre>
+<p>Yes, that’s a bit hand-wavy around month lengths. No, it doesn’t matter in practice. Sometimes “good enough” really is good enough.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr data-start="2706" data-end="2709" />
+<h2 data-section-id="he36od" data-start="2711" data-end="2728">A Small Gotcha</h2>
+<p data-start="2730" data-end="2868">It turns out I have a few repositories where I never got around to making a first commit. In that case, <code data-start="2834" data-end="2843">git log</code> helpfully explodes with:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<blockquote>
+<div class="pointer-events-none absolute end-1.5 top-1 z-2 md:end-2 md:top-1">fatal: your current branch 'master' does not have any commits yet</div>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+<div class="">
+<div class="">Which is fair enough — but not helpful in a script that’s supposed to quietly churn through dozens of repositories.</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="3062" data-end="3099">The fix is simply to ignore failures:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="w-full overflow-x-hidden overflow-y-auto">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<div class="cm-content q9tKkq_readonly">
+<pre class="lang:perl decode:true">my @commits = `$cmd 2&gt;/dev/null`;</pre>
+<p>If there are no commits, we just get an empty list and move on. No warnings, no noise.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="3236" data-end="3395">This is one of those little bits of defensive programming that makes the difference between a script you run once and a script you’re happy to run every month.</p>
+<hr data-start="3397" data-end="3400" />
+<h2 data-section-id="awll0y" data-start="3402" data-end="3425">Summarising the Work</h2>
+<p data-start="3427" data-end="3489">Once we have a list of commit messages, we can summarise them.</p>
+<p data-start="3491" data-end="3528">And this is where I cheated slightly.</p>
+<p data-start="3530" data-end="3653">I used <a href="https://metacpan.org/pod/OpenAPI::Client"><span class="hover:entity-accent entity-underline inline cursor-pointer align-baseline"><span class="whitespace-normal">OpenAPI::Client::OpenAI</span></span></a> to feed the commit messages into an LLM and ask it to produce a short summary.</p>
+<p data-start="3655" data-end="3683">Something along these lines:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="w-full overflow-x-hidden overflow-y-auto">
+<div class="relative z-0 flex max-w-full">
+<div id="code-block-viewer" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr" dir="ltr">
+<div class="cm-scroller">
+<div class="cm-content q9tKkq_readonly">
+<pre class="lang:perl decode:true">use OpenAPI::Client::OpenAI;
+
+sub summarise_commits ($commits) {
+  my $client = OpenAPI::Client::OpenAI-&gt;new(
+    api_key =&gt; $ENV{OPENAI_API_KEY},
+  );
+
+  my $text = join "\n", @$commits;
+
+  my $response = $client-&gt;chat-&gt;completions-&gt;create({
+    model =&gt; 'gpt-4.1-mini',
+    messages =&gt; [{
+      role =&gt; 'user',
+      content =&gt; "Summarise the following commit messages:\n\n$text",
+    }],
+  });
+
+<span class="ͼg">  return</span> <span class="ͼm">$response</span><span class="ͼg">-&gt;</span><span class="ͼf">choices</span><span class="ͼg">-&gt;</span>[<span class="ͼj">0</span>]<span class="ͼg">-&gt;</span><span class="ͼf">message</span><span class="ͼg">-&gt;</span><span class="ͼf">content</span>;
+}
+</pre>
+<p>Is this overkill? Almost certainly.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-start="4262" data-end="4348">Could I have written some heuristics to group and summarise commit messages? Possibly.</p>
+<p data-start="4350" data-end="4397">Would it have been as much fun? Definitely not.</p>
+<p data-start="4399" data-end="4554">And in practice, it works remarkably well. Even messy, inconsistent commit messages tend to turn into something that looks like a coherent summary of work.</p>
+<hr data-start="4556" data-end="4559" />
+<h2 data-section-id="7axuzz" data-start="4561" data-end="4583">Putting It Together</h2>
+<p data-start="4585" data-end="4599">For each repo:</p>
+<ol data-start="4601" data-end="4720">
+<li data-section-id="urgav0" data-start="4601" data-end="4631">Get commits for the month</li>
+<li data-section-id="81uyn9" data-start="4632" data-end="4659">Skip if there are none</li>
+<li data-section-id="1j7isda" data-start="4660" data-end="4683">Generate a summary</li>
+<li data-section-id="1mhaa5b" data-start="4684" data-end="4720">Print the repo name and summary</li>
+</ol>
+<p data-start="4722" data-end="4754">The output looks something like:</p>
+<div class="relative w-full mt-4 mb-1">
+<div class="">
+<div class="relative">
+<div class="h-full min-h-0 min-w-0">
+<div class="h-full min-h-0 min-w-0">
+<div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl">
+<div class="h-full w-full border-radius-3xl bg-token-bg-elevated-secondary corner-superellipse/1.1 overflow-clip rounded-3xl lxnfua_clipPathFallback">
+<div class="pointer-events-none absolute end-1.5 top-1 z-2 md:end-2 md:top-1">
+<pre class="lang:default decode:true ">my-project
+-----------
+Refactored database layer, added caching, and fixed several edge-case bugs.
+
+another-project
+---------------
+Initial scaffolding, basic API endpoints, and deployment configuration.</pre>
+<p>Which is already a pretty good starting point for a newsletter.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr data-start="5129" data-end="5132" />
+<h2 data-section-id="17mll61" data-start="5134" data-end="5155">A Nice Side Effect</h2>
+<p data-start="5157" data-end="5246">One unexpected benefit of this approach is that it surfaces projects I’d forgotten about.</p>
+<p data-start="5248" data-end="5428">Because the script walks the entire directory tree, it finds everything — including half-finished experiments, abandoned ideas, and repos I created at 11pm and never touched again.</p>
+<p data-start="5430" data-end="5490">Sometimes that’s useful. Sometimes it’s mildly embarrassing.</p>
+<p data-start="5492" data-end="5520">But it’s always interesting.</p>
+<hr data-start="5522" data-end="5525" />
+<h2 data-section-id="iju0gn" data-start="5527" data-end="5540">What Next?</h2>
+<p data-start="5542" data-end="5578">This is very much a <strong data-start="5562" data-end="5577">first draft</strong>.</p>
+<p data-start="5580" data-end="5727">It works, but it’s currently a script glued together with shell commands and assumptions about my directory structure. The obvious next step is to:</p>
+<ul data-start="5729" data-end="5819">
+<li data-section-id="1h509s5" data-start="5729" data-end="5761">Turn it into a proper module</li>
+<li data-section-id="vtewgc" data-start="5762" data-end="5775">Add tests</li>
+<li data-section-id="1pga30p" data-start="5776" data-end="5796">Clean up the API</li>
+<li data-section-id="17ilcwr" data-start="5797" data-end="5819">Release it to CPAN</li>
+</ul>
+<p data-start="5821" data-end="5977">At that point, it becomes something other people might actually want to use — not just a personal tool with hard-coded paths and questionable date handling.</p>
+<hr data-start="5979" data-end="5982" />
+<h2 data-section-id="1ev3xsp" data-start="5984" data-end="6007">A Future Enhancement</h2>
+<p data-start="6009" data-end="6088">One idea I particularly like is to run this automatically using GitHub Actions.</p>
+<p data-start="6090" data-end="6102">For example:</p>
+<ul data-start="6104" data-end="6230">
+<li data-section-id="18b9lwk" data-start="6104" data-end="6119">Run monthly</li>
+<li data-section-id="7q7o23" data-start="6120" data-end="6157">Generate summaries for that month</li>
+<li data-section-id="j8aq" data-start="6158" data-end="6196">Commit the results to a repository</li>
+<li data-section-id="bc5kpq" data-start="6197" data-end="6230">Publish them via GitHub Pages</li>
+</ul>
+<p data-start="6232" data-end="6326">Over time, that would build up a <strong data-start="6265" data-end="6296">permanent, browsable record</strong> of what I’ve been working on.</p>
+<p data-start="6328" data-end="6355">It’s a nice combination of:</p>
+<ul data-start="6357" data-end="6435">
+<li data-section-id="tcan2v" data-start="6357" data-end="6371">automation</li>
+<li data-section-id="1o0e7fe" data-start="6372" data-end="6389">documentation</li>
+<li data-section-id="12ly6o5" data-start="6390" data-end="6435">and a gentle nudge towards accountability</li>
+</ul>
+<p data-start="6437" data-end="6486">Which is either a fascinating historical archive…</p>
+<p data-start="6488" data-end="6563">…or a slightly alarming reminder of how many half-finished projects I have.</p>
+<hr data-start="6565" data-end="6568" />
+<h2 data-section-id="b03dx4" data-start="6570" data-end="6589">Closing Thoughts</h2>
+<p data-start="6591" data-end="6737">This started as a small piece of automation to help me write a newsletter. But it’s turned into a nice example of what Perl is still very good at:</p>
+<ul data-start="6739" data-end="6895">
+<li data-section-id="s5ilte" data-start="6739" data-end="6766">Gluing systems together</li>
+<li data-section-id="1wyovvn" data-start="6767" data-end="6798">Wrapping command-line tools</li>
+<li data-section-id="zq59cj" data-start="6799" data-end="6833">Handling messy real-world data</li>
+<li data-section-id="1tqzrvd" data-start="6834" data-end="6895">Adding just enough intelligence to make the output useful</li>
+</ul>
+<p data-start="6897" data-end="6959">And, occasionally, outsourcing the hard thinking to a machine.</p>
+<p data-start="6897" data-end="6959">The code (such as it is currently is) is on GitHub at <a href="https://github.com/davorg/git-month-summary">https://github.com/davorg/git-month-summary</a>.</p>
+<p data-start="6961" data-end="7080">If you’re interested in the kind of projects this helps summarise, you can find <a href="https://davecross.substack.com/">my monthly newsletter over on Substack</a>.</p>
+<p data-start="7082" data-end="7155">And if I get round to turning this into a CPAN module, I’ll let you know - well, if you're subscribed to the newsletter!</p>
+<p data-start="7082" data-end="7155">
+

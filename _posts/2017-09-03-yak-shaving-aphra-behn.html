@@ -1,0 +1,40 @@
+---
+categories:
+- CPAN
+date: 2017-09-03 10:14:44
+layout: single
+permalink: /2017/09/yak-shaving-aphra-behn/
+render_with_liquid: false
+tags:
+- aphra
+- aphra behn
+- cpan
+- github pages
+- jekyll
+- sitebuilder
+title: Yak Shaving with Aphra Behn
+wordpress_id: 1708
+---
+
+<p>I have a few ideas for static web sites that I want to build. And, currently, the best place to host static web sites is, in my opinion, <a href="https://pages.github.com/">Github Pages</a>.</p>
+<p>And if you're hosting a site on Github Pages, everyone knows that the best tool to use is <a href="https://jekyllrb.com/">Jekyll</a>. Or is it?</p>
+<p>I've tried to use Jekyll a couple of times and it just confused me. Something about the way it works just doesn't fit into my head in some way. I'm not sure what it is, but every time I change something, it all breaks completely. I'm sure the problem is with me rather than the software. Everyone else seems to get on with it just fine.</p>
+<p>So, anyway, when faced with a problem like that I did what any self-respecting geek would do. I wrote my own tool to solve the problem.</p>
+<p>And, of course, I wrote it in Perl (because that's what I know best) and I used the <a href="https://metacpan.org/pod/Template::Toolkit">Template Toolkit</a> (because, well, why wouldn't I). And because I wrote it to reflect the way that I think about building static web sites, I understand how it works.</p>
+<p>To be honest, how it works is pretty simple so far. It takes a bunch of files in an input directory, processes them using the Template Toolkit and writes them into a mirror directory structure under an output directory. So far, not so different to <a href="https://metacpan.org/pod/distribution/Template-Toolkit/bin/ttree">tttree</a> (the tool that comes with the Template Toolkit), but there's one little improvement that I'm finding very useful.</p>
+<p>I like writing text using <a href="https://daringfireball.net/projects/markdown/">Markdown</a>. And I thought that it would be great to write text in Markdown, but have it pre-processed to HTML before passing it through the Template Toolkit. A couple of months ago I released <a href="https://metacpan.org/pod/Template::Provider::Pandoc">Template::Provider::Pandoc</a> which does just that (actually, it does a lot more than that - it will convert between any two text formats that are supported by <a href="http://pandoc.org/">Pandoc</a>).</p>
+<p>And my new site builder software used Template::Provider::Pandoc to process all of the templates in the site. You don't really want to be using Markdown for the main layout of your site - Markdown is rubbish for building navbars, footers or image carousels - but when I have a large amount of text, I can <tt>[% INCLUDE %] </tt>a template which includes that text in Markdown, knowing that it will be converted to HTML before being included in the page.</p>
+<p>I've called the software <tt>aphra</tt> (for reasons that I'll get to in a minute). There's an early version on <a href="https://metacpan.org/pod/App::Aphra">CPAN</a> and the code is, of course, on <a href="https://github.com/davorg/app-aphra">Github</a> too.</p>
+<p>If you want to try it out, <a href="https://metacpan.org/pod/distribution/App-Aphra/bin/aphra">the best documentation</a>, currently, is in the command line tool, <tt>aphra</tt>, that comes with the distribution.</p>
+<h2>What about that name?</h2>
+<p>Yes, it's a strange name.</p>
+<p>When I first realised I'd be writing something like Jekyll, I wanted to call it Hyde. I wanted to be able to say that it was uglier and more powerful than Jekyll. But there's already <a href="http://hyde.github.io/">a Python sitebuilder</a> called that. Then I considered Utterson (he's Henry Jekyll's friend in <a href="http://www.gutenberg.org/ebooks/42">the novel</a>) but <a href="https://github.com/stef/utterson">that had been taken too</a>.</p>
+<p>So I abandoned the idea of using the name of a character from <em>The Strange Case of Dr Jekyll and Mr Hyde</em> and started looking elsewhere.</p>
+<p>I first came across <a href="https://en.wikipedia.org/wiki/Aphra_Behn">Aphra Behn</a> when I read <a title="Philip José Farmer" href="https://en.wikipedia.org/wiki/Philip_Jos%C3%A9_Farmer">Philip José Farmer</a>'s <a title="Riverworld" href="https://en.wikipedia.org/wiki/Riverworld">Riverworld</a> books about thirty years ago and she has stuck with me ever since. [I should point out for people who haven't read Farmer's books that he takes real historical characters, like Behn, and drops them into a science fiction environment.]</p>
+<p>Behn was a British writer who wrote novels, plays and poetry in the second half of the seventeenth century. At a time when women simply didn't do those things, it just didn't seem to occur to her that she shouldn't. She was a great role model to many of the great women writers of the following centuries.</p>
+<p>Oh, and she was a spy too, during the Second Anglo-Dutch War.</p>
+<p>All in all, she was an inspirational woman who deserves wider recognition. And I hope that, in some small way, that my software will raise her profile.</p>
+<h2>What's next?</h2>
+<p>So now I have my tool, it's time to start creating the web sites that I wanted. I hope to have some news on those for you in a few weeks.</p>
+<p>Or, perhaps, I'll get bogged down creating a web site for Aphra. I've just registered a domain name...</p>
+

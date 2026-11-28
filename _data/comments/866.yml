@@ -1,0 +1,222 @@
+---
+- author: Caleb Cushing
+  content: 'RE: SOAP being worse than XML-RPC, having worked with a properly written
+    WSDL/XSD SOAP API  (Cybersource SO API, and PaperlessTransaction Backend ), and
+    a not so well written one Magento, which I ended up using XML-RPC for, and a XML
+    API which used a bastardized SOAP with embedded XML docs ( ASP.net StoreFront
+    ) a properly written SOAP API is way nicer to use in Perl than XML-RPC, because
+    XML::Compile::SOAP is awesome. Unfortunately most "SOAP" API''s aren''t validly
+    SOAP. XML::RPC has unicode problems, and XML::Compile::RPC returns nasty data
+    structures.'
+  date: 2014-01-02 17:15:02
+  depth: 0
+  id: 23802
+  parent: 0
+  url: https://plus.google.com/+CalebCushing
+- author: Drew Taylor
+  content: I used XML::Compile and friends to interface with a massive SOAP backend
+    a few years ago. Without it, using perl simply wouldn't have been an option. At
+    the time I left that job I *still* didn't have my head fully around everything
+    XML::Compile could do, but the code did work quite nicely if I do say so myself.
+  date: 2014-01-07 03:18:57
+  depth: 1
+  id: 23819
+  parent: 23802
+  url: http://gravatar.com/dtaylor
+- author: Caleb Cushing
+  content: Also MooseX::RemoteHelper was written to make it easy to write a Perl Wrapper
+    around a remote API, I welcome contributions.
+  date: 2014-01-02 17:18:45
+  depth: 0
+  id: 23803
+  parent: 0
+  url: https://plus.google.com/+CalebCushing
+- author: neilbowers
+  content: Yes, I think this is very much a worthwhile project!
+  date: 2014-01-04 09:31:38
+  depth: 0
+  id: 23807
+  parent: 0
+  url: http://
+- author: joe
+  content: Also look at projects like https://github.com/wordnik/swagger-codegen (no
+    perl support) or https://github.com/pksunkara/alpaca (perl is 'TODO')
+  date: 2014-01-04 19:51:43
+  depth: 0
+  id: 23808
+  parent: 0
+  url: ''
+- author: wing328
+  content: "Perl support (beta) has been added to swagger-codegen (https://github.com/wordnik/swagger-codegen).
+    Please give it a try as follows:\r\n\r\ngit clone https://github.com/swagger-api/swagger-codegen.git\r\ngit
+    checkout develop_2.0\r\nmvn clean &amp;&amp; ./bin/perl-petstore.sh"
+  date: 2015-05-13 02:13:58
+  depth: 1
+  id: 45356
+  parent: 23808
+  url: ''
+- author: Gerald
+  content: I applaud your efforts but it doesn't address the root problem which is
+    why these API authors don't provide Perl APIs in the first place and that, I'm
+    afraid, is down to dwindling Perl mindshare. How many Perl books are published
+    each year these days? When a Perl book eventually appears it tends to be yet another
+    general Perl guide rather than anything applied. Perl needs some Pragmatic Programmer
+    titles to start looking relevant again. I was more or less forced to switch to
+    Ruby this year to keep my skills relevant.
+  date: 2014-01-06 17:12:19
+  depth: 0
+  id: 23810
+  parent: 0
+  url: ''
+- author: Gerald
+  content: Perl also lacks a sense of urgency. It fails to compete in the web development
+    domain with Ruby and PHP yet the community is still vacillating about adding p5
+    MOP to the core and getting Perl 6 out the door. Perl will continue to hemorrhage
+    mindshare so long as its OO support flounders like this. A modern language should
+    not require a separate module like Moose (and variants) to inject decent OO. The
+    lack of baked-in OO could easily be the reason why some API authors have left
+    Perl out in the cold.
+  date: 2014-01-06 17:24:28
+  depth: 0
+  id: 23811
+  parent: 0
+  url: ''
+- author: Paul S
+  content: New APIs that use the full Moose rather than a more trim Moo currently
+    aren't an option on our systems.  The politics of such a decision aren't as relevant,
+    but I know that this same policy exists at many perl based shops.  If you must
+    mop, please use Moo.
+  date: 2014-01-06 17:36:51
+  depth: 0
+  id: 23812
+  parent: 0
+  url: http://gravatar.com/rhandom
+- author: David Precious
+  content: |-
+    Certainly a worthwhile way to promote Perl.
+
+    You've inspired me to remind the author of the API I use to snap thumbnail images of web pages, http://webthumb.bluga.net/ of the existence of the wrapper I wrote to use it, https://metacpan.org/pod/WebService::Bluga::Webthumb
+
+    Incidentally I think you meant s/Approve/Approach/ in #3, no?
+  date: 2014-01-06 17:38:32
+  depth: 0
+  id: 23813
+  parent: 0
+  url: http://www.preshweb.co.uk/
+- author: Caleb Cushing
+  content: '@Paul S the whole point of Moo is that it''s lighter because it doesn''t
+    have a MOP. (Note: MooseX::RemoteHelper uses Moose because it makes heavy MOP
+    usage)'
+  date: 2014-01-06 18:40:06
+  depth: 0
+  id: 23814
+  parent: 0
+  url: https://plus.google.com/+CalebCushing
+- author: Theo van Hoesel
+  content: "Currently I am working on Magento::Backend. the API of Magento is horrible,
+    they have XML-RPC (the most solid), SOAP (with invalid WSDL) and REST (which is
+    sooo incomplete). Magento::Backend is a full Moose wrapper around their calls.
+    I saw no other solution for the project I am working on, the code would become
+    unmaintainable.\r\n\r\nNow instead of dozens of lines of silly code, I manage
+    the Magento Webshop remotely with just a few lines of code.\r\n\r\nBut it would
+    be great indeed that there would be proper Perl examples with all those APIs"
+  date: 2014-01-06 20:03:57
+  depth: 0
+  id: 23815
+  parent: 0
+  url: ''
+- author: Mark Gardner
+  content: I'm working on an internal project that uses the NetSuite API via XML::Compile::WSDL11
+    and have kept the proprietary bits separate with an eye towards releasing the
+    generic NetSuite bits as a CPAN distribution. Definitely interested in participating
+    in this larger project, so I'm subscribing to the mailing list.
+  date: 2014-01-06 20:36:29
+  depth: 0
+  id: 23816
+  parent: 0
+  url: ''
+- author: Paul S
+  content: '@Caleb - I hadn''t seen that Moo pod claimed to be "no metaprotocol,"
+    but checking CPAN it lays that claim.  I personally have always thought that external
+    helpers for class/role/attribute composition are very meta, even if there are
+    not also introspection and runtime method creation features, and function wrappers,
+    and all of the other Moose goodness.'
+  date: 2014-01-07 00:47:18
+  depth: 0
+  id: 23817
+  parent: 0
+  url: http://gravatar.com/rhandom
+- author: ambrose chapel
+  content: By "Approve API owners" you mean "Approach API owners", I believe?
+  date: 2014-01-07 02:49:45
+  depth: 0
+  id: 23818
+  parent: 0
+  url: http://gravatar.com/chapelambrose
+- author: Gerald
+  content: 'If Perl had decent OO baked in it might have been included in an API such
+    as this one: http://vertx.io/docs.html which offers a concurrent web layer to
+    single-threaded OO languages. How can Vert.x offer a Perl API with our TIMTOWTDI
+    "use /Mo\w+/;" approach to OO?'
+  date: 2014-01-07 04:34:26
+  depth: 0
+  id: 23820
+  parent: 0
+  url: ''
+- author: Paul S
+  content: "@Gerald - This really seems like the wrong forum, or maybe it isn't, but
+    Perl's TIMTOWTDI-ness and particularly its lack of a standardized object system
+    does not feel like the reason that others aren't implementing APIs in perl.  Normally
+    I see bindings for C++/Java.  If your lucky there will be Python.  If they are
+    progressive there will be JavaScript/Node.  If you are really really lucky there
+    will be Ruby.  Perl isn't currently a \"cool-kid-on-the-block\" so nobody automatically
+    writes bindings.\r\n\r\nRealistically - most of the world is now just writing
+    rest and leaving the foreign languages deal with it themselves.\r\n\r\nDave's
+    proposal is a good one in that we can turn around and offer the bindings back
+    to the locations - at which point Perl is listed as a binding, and possibly creating
+    the illusion that Perl is once again a must-have or a cool-kid-on-the-block for
+    other people creating new bindings.\r\n\r\nSo I don't really see the Moo/Moose/Hash-based-oo
+    as being the issue of missing perl API bindings.  The Moose issue determines if
+    I can use the API on my perl platform.  I can't use the Moose based modules Caleb
+    and others are writing - but others could and they would qualify as perl bindings
+    none-the-less and could be listed next to the other languages."
+  date: 2014-01-07 19:34:54
+  depth: 0
+  id: 23822
+  parent: 0
+  url: http://gravatar.com/rhandom
+- author: nigehamilton
+  content: "Great idea. I too have lamented the lack of Perl mentions in REST API
+    descriptions.\r\n\r\nCheckout http://enunciate.codehaus.org/ it apparently automatically
+    generates client code in various languages - perl is not one of the generated
+    clients :-(\r\n\r\nCould this be one for the perl-api-squad?"
+  date: 2014-01-07 20:21:37
+  depth: 1
+  id: 23823
+  parent: 23822
+  url: http://gravatar.com/nigehamilton
+- author: Lao Dee
+  content: I have an almost complete Magento interface, based on Moo, and XML::RPC::Fast,
+    and Log4Perl. works brilliant for quite intense project.
+  date: 2014-01-10 12:57:49
+  depth: 0
+  id: 23837
+  parent: 0
+  url: http://gravatar.com/larodi
+- author: ggl
+  content: If your API binding depends on Moose, I refuse to use it. Why? Because
+    it forces an unnecessary long dependency chain upon my code. I would (rather reluctantly)
+    use it if it depends on Moo, though.
+  date: 2014-01-25 11:08:17
+  depth: 0
+  id: 23998
+  parent: 0
+  url: ''
+- author: Mohammad S Anwar
+  content: "Cool idea, I have published on CPAN some for Google API.\r\n\r\nhttp://search.cpan.org/~manwar/\r\n\r\nI
+    would love to be a part of this project."
+  date: 2014-02-04 13:12:38
+  depth: 0
+  id: 24014
+  parent: 0
+  url: http://search.cpan.org/~manwar/

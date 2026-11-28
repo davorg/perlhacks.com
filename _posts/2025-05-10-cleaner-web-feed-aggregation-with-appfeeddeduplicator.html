@@ -1,0 +1,106 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2025-05-10 16:27:27
+layout: single
+permalink: /2025/05/cleaner-web-feed-aggregation-with-appfeeddeduplicator/
+render_with_liquid: false
+tags:
+- aggregator
+- deduplication
+- syndication
+- webfeed
+title: Cleaner web feed aggregation with App::FeedDeduplicator
+wordpress_comments: 1
+wordpress_id: 2300
+---
+
+<p>I write blog posts in a number of different places:</p>
+<ul>
+<li><a href="https://blog.dave.org.uk/">Davblog</a> has been my general blog for about twenty years</li>
+<li><a href="https://perlhacks.com/">Perl Hacks</a> is where I write about Perl</li>
+<li><a href="https://davecross.substack.com/">My Substack newsletter</a> is mostly tech stuff but can also wander into entrepreneurship and other topics</li>
+</ul>
+<p>And most of those posts get syndicated to other places:</p>
+<ul>
+<li>Tech stuff will usually end up on <a href="https://dev.to/davorg">dev.to</a></li>
+<li>Non-tech stuff will go to <a href="https://davorg.medium.com/">Medium</a></li>
+<li>Occasionally, stuff about Perl will be republished on <a href="https://www.perl.com/authors/dave-cross/">perl.com</a></li>
+</ul>
+<p>It's also possible that I'll write original posts on one of these syndication sites without posting to one of my sites first.</p>
+<p>Recently, when revamping my <a href="https://davecross.co.uk/">professional website</a> I decided that I wanted to display a list recent posts from all of those sources. But because of the syndication, it was all a bit noisy: multiple copies of the same post, repeated titles, and a poor reading experience.</p>
+<p>What I wanted was a single, clean feed — a unified view of everything I’ve written, without repetition.</p>
+<p>So I wrote a tool.</p>
+<h2>The Problem</h2>
+<p>I wanted to:</p>
+<ul>
+<li>Aggregate several feeds into one</li>
+<li>Remove syndicated duplicates automatically</li>
+<li>Prefer the canonical/original version of each post</li>
+<li>Output the result in Atom (or optionally RSS or JSON)</li>
+</ul>
+<h2>The Solution: App::FeedDeduplicator</h2>
+<p><a href="https://metacpan.org/pod/App::FeedDeduplicator">App::FeedDeduplicator</a> is a new CPAN module and CLI tool for aggregating and deduplicating web feeds.</p>
+<p>It reads a list of feed URLs from a JSON config file, downloads and parses them, filters out duplicates (based on canonical URLs or titles), sorts the results by date, and emits a clean, modern feed.</p>
+<h2>How It Works</h2>
+<ol>
+<li>A JSON config file provides the list of feeds and the desired output format:
+<pre class="lang:js decode:true ">{
+  "output_format": "json",
+  "max_entries": 10,
+  "feeds": [{
+    "feed": "https://perlhacks.com/feed/",
+    "web":  "https://perlhacks.com/",
+    "name": "Perl Hacks"
+  }, {
+    "feed": "https://davecross.substack.com/feed",
+    "web":  "https://davecross.substack.com/",
+    "name": "Substack"
+  }, {
+    "feed": "https://blog.dave.org.uk/feed/",
+    "web":  "https://blog.dave.org.uk/",
+    "name": "Davblog"
+  }, {
+    "feed": "https://dev.to/feed/davorg",
+    "web":  "https://dev.to/davorg",
+    "name": "Dev.to"
+  }, {
+    "feed": "https://davorg.medium.com/feed",
+    "web":  "https://davorg.medium.com/",
+    "name": "Medium"
+  }]
+}</pre>
+</li>
+<li>Each feed is fetched and parsed using <a href="https://metacpan.org/pod/XML::Feed">XML::Feed</a></li>
+<li>For each entry, the linked page is scanned for a <code>&lt;link rel="canonical"&gt;</code> tag</li>
+<li>If found, that canonical URL is used to detect duplicates; if not, the entry’s title is used as a fallback</li>
+<li>Duplicates are discarded, keeping only one version (preferably canonical)</li>
+<li>The resulting list is sorted by date and emitted in Atom, RSS, or JSON</li>
+</ol>
+<h2>Installation and Usage</h2>
+<p>Install via CPAN:</p>
+<pre><code>cpanm App::FeedDeduplicator</code></pre>
+<p>Then run it with:</p>
+<pre><code>feed-deduplicator config.json</code></pre>
+<p>If no config file is specified, it will try the <code>FEED_DEDUP_CONFIG</code> environment variable or fallback to <code>~/.feed-deduplicator/config.json</code>.</p>
+<p>There's also a <a href="https://hub.docker.com/repository/docker/davorg/perl-app-feeddeduplicator/">Docker image</a> with the latest version installed.</p>
+<h2>Under the Hood</h2>
+<p>The tool is written in Perl 5.38+ and uses the new <code>class</code> feature (<a href="https://perldoc.perl.org/perlclass"><code>perlclass</code></a>) for a cleaner OO structure:</p>
+<ul data-spread="false">
+<li><code>App::FeedDeduplicator::Aggregator</code> handles feed downloading and parsing</li>
+<li><code>App::FeedDeduplicator::Deduplicator</code> detects and removes duplicates</li>
+<li><code>App::FeedDeduplicator::Publisher</code> generates the final output</li>
+</ul>
+<h2>What’s Next?</h2>
+<p>It's all very much a work in progress at the moment. It works for me, but there are bound to be some improvements needed, so it works for more people. A few things I already know I want to improve:</p>
+<ul>
+<li>Add a configuration option for the LWP::Useragent agent identifier string</li>
+<li>Add configuration options for the fixed elements of the generated web feed (name, link and things like that)</li>
+<li>Add a per-feed limit for the number of entries published (I can see a use case where someone wants to publish a single entry from each feed)</li>
+<li>Some kind of configuration template for the JSON version of the output</li>
+</ul>
+<h2>Try It Out</h2>
+<p>If you want a clean, single-source feed that represents your writing without duplication, <code><a>App::FeedDeduplicator</a></code> might be just what you need.</p>
+<p>I’m using it now to power the aggregated feed on my site. Let me know what you think!</p>
+

@@ -1,0 +1,261 @@
+---
+- author: brian d foy
+  content: I'd be happy to write Perl articles for any magazine that wants them, and
+    if they really wanted a tutorial series, they'd get the king of Perl magazine
+    columns, Randal Schwartz, to do it. I don't think either of us has ever turned
+    down a magazine that wanted Perl content.
+  date: 2011-04-24 19:46:23
+  depth: 0
+  id: 2674
+  parent: 0
+  url: ''
+- author: Robert
+  content: Here is what I don't understand and I will use myself as an example. If
+    a magazine came to me and said "Bob, we want you to do a series about Perl." and
+    I say "Great.". They next thing I would do is look around and see what is happening
+    in Perl to make sure what I am going to write and a lot of people are going to
+    read is "Good Perl". I don't understand the mindset of anyone doing anything less
+    than that.
+  date: 2011-04-25 01:59:28
+  depth: 0
+  id: 2675
+  parent: 0
+  url: ''
+- author: Andrew Chilton
+  content: "Oh wow, that code is rotting to the core. I'm really not sure where all
+    these 'Perl' people come out of the woodwork when an article is required, it seems
+    the find someone who was using Perl in 2002 and who has been doing PHP, Ruby,
+    DotNET or maybe even BASIC since then.\r\n\r\nSad that Perl actually can't get
+    a fair view or a fair trial in the media.\r\n\r\nI'm also willing to do any articles
+    for magazines. Other people who know Perl, love Perl and enjoy Perl should also
+    volunteer."
+  date: 2011-04-25 02:40:43
+  depth: 0
+  id: 2676
+  parent: 0
+  url: http://chilts.org/blog/
+- author: M. Fioretti
+  content: "Dave,\r\nthanks for your comments. PLease let me answer point by point.\r\n\r\nEnglish
+    language: yes, English isn't my first language. Thanks (I mean it!) for helping
+    me to improve my written English, I always greatly appreciate help. The editors
+    of all the magazines I work with know that English isn't my first language and
+    it's not a problem. Not because I'm special in any way, but because all editors
+    of every magazine around proofread and tidy up every article anyway, no matter
+    what the native language of the author is. Apparently, this time it didn't happen
+    with this specific article. Why? I don't know, but maybe a possible explanation
+    is below.\r\n\r\nMisunderstanding Perl/outdated Perl: the request to write a project-based
+    Perl tutorial came out of the blue with a **very** tight deadline, while I and
+    the editors were brainstorming about other topics. Please let me point out that
+    statements like \"if they really wanted a tutorial series, they’d get the king
+    of Perl magazine columns, Randal Schwartz, to do it\" are a bit naive.  Of course
+    Randal Schwartz, you and many other people could write a Perl tutorial better
+    than me. But in real life you can plan as much in advance as you like, then something
+    happens and you must change and react quickly, even if what is doable quickly
+    isn't the best of all conceivable solutions.\r\n\r\nSecondly, goal and target
+    of that article. The tutorial *had* \"to be accessible to people without any Perl
+    experience and finish with something tangible\". Given the deadline, my solution
+    was to explain in detail, among the many scripts I've written for myself in the
+    last years, one that produced interesting figures and contained examples of as
+    many different Perl features as possible. So YES: the script as is is NOT the
+    best or most modern Perl you could and should produce. But please note that I
+    have EXPLICITLY said so myself in the conclusion: \"This script is *not* the best
+    solution for the problem it wanted to solve...\", even if for space constraints
+    I didn't explain there all the single reasons for that statement, and the other
+    things I'm explaining now in this comment.\r\n\r\nEven with those limitations,
+    the script works without problems and is not a Web Server or any other mission-critical
+    code, so I feel it did satisfy the requirements.\r\n\r\nOne reason why I feel
+    so is that the goal here was introducing to Perl and, more in general, to the
+    power and beauty of scripting languages, absolute novices. Linux end users, who
+    don't need to program for a living. Those are the people I normally have in mind
+    when I write.\r\n\r\nWhat I love about Perl, and what I try to communicate when
+    I write about it, is how efficient it makes you in a very short time, even if
+    you know very little about programming and even if it's not \"Good Perl\". In
+    scenarios like those of this and other scripts I present there is no need for
+    heavy optimization, 100% robustness to attacks and so on.\r\n\r\nIn scenarios
+    like those, \"Good Perl\" is not the most modern and most efficient code. In those
+    cases, which often are one-time needs, \"Good Perl\" is what gets the job done
+    consuming as little as possible user time from beginning to end.\r\n\r\nWhat I
+    like and find \"Good\" about Perl is, first of all, that you can find online (or
+    in your own backups from the '90s!) loads of 10+ years old scripts that will work
+    without a glitch today and solve a small problem in a FRACTION of the time (from
+    finding to downloading, adapting and running them) that it would take to write
+    from scratch the best possible Perl code that does the same thing. Answering to
+    Andrew's comment, \"Perl is so good that even ten years old code is useful today\":
+    this is what I tried to communicate.\r\n\r\nHad I been asked to write a Perl tutorial
+    for (wannabe) software professionals, I would have written a TOTALLY different
+    piece or, depending on the target audience, said immediately \"please ask somebody
+    else\". But this was not the case here. And maybe that piece will encourage more
+    novices to continue and come to websites like this to learn more."
+  date: 2011-04-25 10:51:19
+  depth: 0
+  id: 2677
+  parent: 0
+  url: http://stop.zona-m.net
+- author: Dave Cross
+  content: "Hi Macro,\r\n\r\nThanks for taking the time to reply.\r\n\r\nIt helps
+    to know that the article was written under strict time constraints and I agree
+    that this  probably explains why the the article wasn't proof-read at all. However,
+    I'm not that I agree with the rest of the conclusions that you draw.\r\n\r\nYou
+    seem to think that writing modern Perl would have a) made this article harder
+    to write and b) made it harder for the readers to follow. I can't agree with that
+    at all.\r\n\r\nBy \"modern Perl\" I'm not talking about big new Perl modules like
+    Moose or Plack. Those are certainly an important part of any modern Perl installation,
+    but it's just as useful to make use of the many small but important syntax improvements
+    that have been made in the last few versions of Perl.\r\n\r\nFor example, you
+    have used the older, two-argument version of \"open\" and you use it with global
+    filehandles. So your code looks like this:\r\n\r\n<code>open FILE, '&lt;some_file.txt'
+    or die;</code>\r\n\r\nModern Perl would write it like this:\r\n\r\n<code>open
+    my $file, '&lt;', 'some_file.txt' or die;</code>\r\n\r\nThat's no harder to write
+    and I'd argue that it's more readble. Treating a filehandle as a regular scalar
+    is one less concept for the programmer to worry about. And the fact that the filehandle
+    is automatically closed when the filehandle goes out of scope is another bonus.
+    Also, the three-argument version of \"open\" is safer.\r\n\r\nYou say that space
+    constraints prevented you from writing the best program to solve the problem in
+    hand. I maintain that a solution written using modern Perl techniques would have
+    been shorter and easier for the beginner to understand.\r\n\r\nAt some point over
+    the next couple of days I plan to rewrite your program using the techniques I'm
+    talking about to demonstrate exactly what I'm talking about."
+  date: 2011-04-25 13:05:46
+  depth: 1
+  id: 2680
+  parent: 2677
+  url: http://dave.org.uk/
+- author: M. Fioretti
+  content: "Dave,\r\nyou wrote:\r\n\r\n\"you seem to think that writing modern Perl
+    would have a) made this article harder to write and b) made it harder for the
+    readers to follow.\"\r\n\r\nbut I have explicitly said in my first comment:\r\n\r\n\"Given
+    the deadline, my solution was to explain in detail, among the many scripts I’ve
+    written for myself in the last years, one that produced interesting figures and
+    contained examples of as many different Perl features as possible.\"\r\n\r\nI
+    thought the statement above was clear enough, but if it isn't I'll now try to
+    say the same thing in another way. What I thought and still think is this: there
+    is no doubt that, at the end of the day, \"modern Perl\" code would have been
+    at least equally easy, for the reader to understand. However, there is also no
+    doubt that writing the article in that way WOULD have been harder (as in \"requiring
+    more time than doing as I did\", not as in \"more intrinsically difficult\") for
+    me under the existing constraints, which made me very unwilling to modify any
+    code. I only had time to reuse as is existing working code as a basis for an explanation.
+    And when writing for a paper magazine, space and time constraints are badly linked.
+    You can't do as M. Twain wrote: \"I didn't have time to write a short letter,
+    so I wrote a long one instead.\" I had almost no time, and I realized from my
+    experience that I could only meet the deadline by leaving the code as is and trimming
+    the explanation until it fit in the available, fixed space. That's it, really.\r\n\r\nSince
+    I did NOT \"sold\" the result as the best Perl possible solution and explicitly
+    warned as much as I could about its limits (1), I remain pretty happy with the
+    result, and hope you and your readers will keep all this in mind.\r\n\r\nThe last
+    statement refers to this other thing you wrote:\r\n\r\n\"I maintain that a solution
+    written using modern Perl techniques would have been shorter and easier for the
+    beginner to understand. At some point over the next couple of days I plan to rewrite
+    your program using the techniques I’m talking about to demonstrate exactly what
+    I’m talking about.\"\r\n\r\nThat's great. I mean it. I wish that this happened
+    every time I write a tutorial. I AM happy if what I write stimulates both novices
+    to look for more in depth resources to learn more, AND experts to provide better,
+    more complete resources specifically aimed at those novices. A lot of the problems
+    with all FOSS (not just Perl) today come from the fact that the experts community
+    doesn't interact enough with everybody else.\r\n\r\n(1) This and my previous comment
+    in this thread do little more than explain all I actually meant and had in mind
+    when I wrote in the article \"This script is *not* the best solution for the problem
+    it wanted to solve...\"\r\n\r\nIt took me less than one hour to write these two
+    comments in this form, yet they amount to 1305 words. That's almost 2 FULL pages
+    of Linux Format, as you can read in the specs at http://www.linuxformat.co.uk/writers/index.php/Four-page_tutorial.\r\n\r\nIf
+    I had had to tweak these same concepts to make all of them appear explicitly in
+    the same space, together with the code and its explanation, it would have taken
+    quite a few days. (to me, at least). Modernizing the code would have taken much
+    less time, of course, but still more than I considered safe to spend, given the
+    deadline."
+  date: 2011-04-25 15:12:03
+  depth: 2
+  id: 2683
+  parent: 2680
+  url: http://stop.zona-m.net
+- author: Christian Walde
+  content: "&gt; That’s great. I mean it. I wish that this happened every time I write
+    a tutorial. I AM happy if what I write stimulates both novices to look for more
+    in depth resources to learn more, AND experts to provide better, more complete
+    resources specifically aimed at those novices.\r\n\r\nYou should like the perl
+    community then. Post any piece of code or article you might want to publicize
+    on reddit and/or perlmonks first and you *will* get a plethora of improvement
+    inputs, as well as one or two rewrites if you ask for it. :) (The only reason
+    it doesn't happen more often is because often writers think their example code
+    is perfect as is and react offended even to the most well-meaning advice.)"
+  date: 2011-04-25 18:35:27
+  depth: 3
+  id: 2684
+  parent: 2683
+  url: ''
+- author: Jacinta Richardson
+  content: Wow.  I'm a bit surprised that Paul Fenwick was going to write a "Perl
+    tutorial series" for Linux Format.  Not that he couldn't, just that - as his business
+    partner - I haven't heard the idea mentioned.  Sounds awesome.  If anyone needs
+    it written, please contact me; direct messages to Paul can sometimes result in
+    a slower responses as he's often on the road.
+  date: 2011-04-25 11:56:39
+  depth: 0
+  id: 2678
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I did wonder about that. I meant to ask him about it back when I first
+    heard.
+  date: 2011-04-25 12:04:50
+  depth: 1
+  id: 2679
+  parent: 2678
+  url: http://dave.org.uk/
+- author: Arun Prasaad
+  content: The Perl Cookbook was updated in 2003 (http://oreilly.com/catalog/9780596003135/)
+    though that is still ~7 years old.
+  date: 2011-04-25 14:21:15
+  depth: 0
+  id: 2681
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: You're absolutely right. Thanks, I've corrected the post.
+  date: 2011-04-25 14:32:10
+  depth: 1
+  id: 2682
+  parent: 2681
+  url: http://dave.org.uk/
+- author: Brock Wilcox
+  content: "So are we going to do this, or what?\r\n\r\nHere is my first pass: https://gist.github.com/941066\r\n\r\nFeel
+    free to fork and improve!"
+  date: 2011-04-25 19:47:42
+  depth: 0
+  id: 2685
+  parent: 0
+  url: http://thelackthereof.org/
+- author: Dave Cross
+  content: "A good start. But you missed the obvious improvement of replacing the
+    C-style for loop with a foreach.\r\n\r\nI'll take a stab at it later today."
+  date: 2011-04-26 08:35:34
+  depth: 1
+  id: 2687
+  parent: 2685
+  url: http://dave.org.uk/
+- author: Brock Wilcox
+  content: "I agree. The trick there is that it is actually wanting a slightly larger
+    refactor -- the loop index is being used in ways that I didn't bother exploring.
+    I was also thinking a better parametrized 'main' sub would clear up the rest of
+    those globals. The original had some global-usage bugs -- for example DRAW_BORDER_ADD_CAPTIONS
+    sub took in $BC and $BP (caption and price) parameters, but actually used the
+    globals.\r\n\r\n... I also didn't actually _test_ my changes :) . Bad Brock."
+  date: 2011-04-26 14:31:20
+  depth: 2
+  id: 2688
+  parent: 2687
+  url: http://thelackthereof.org/
+- author: Nate Glenn
+  content: "Honestly, I can't tell that the English phrases you list are bad (must
+    not be enough context). The Perl, though, is definitely gross. I reminds me of
+    reading scripts that my professors write; always a blast from the past! I sometimes
+    learn new things reading old scripts, but the reason they are new to me is because
+    the community buried them long ago. \r\nOne specific thing I notice is the line
+    my \"$PIC_NAME;my $CAPTION; my $PRICE;\".\r\nWas there ever a time when you couldn't
+    pass \"my\" a list? \"my ($pic_name, $caption, $price)\" is much cleaner in my
+    opinion."
+  date: 2012-12-02 07:30:04
+  depth: 0
+  id: 6921
+  parent: 0
+  url: ''

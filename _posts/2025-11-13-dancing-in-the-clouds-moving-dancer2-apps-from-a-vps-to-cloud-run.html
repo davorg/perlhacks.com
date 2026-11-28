@@ -1,0 +1,357 @@
+---
+categories:
+- Web
+comments: true
+date: 2025-11-13 16:48:00
+layout: single
+permalink: /2025/11/dancing-in-the-clouds-moving-dancer2-apps-from-a-vps-to-cloud-run/
+render_with_liquid: false
+tags:
+- cloud
+- deployment
+- docker
+- web
+title: 'Dancing in the Clouds: Moving Dancer2 Apps from a VPS to Cloud Run'
+wordpress_comments: 1
+wordpress_id: 2358
+---
+
+<p data-start="283" data-end="451">For years, most of my Perl web apps lived happily enough on a VPS. I had full control of the box, I could install whatever I liked, and I knew where everything lived.</p>
+<p data-start="283" data-end="451">In fact, over the last eighteen months or so, I wrote a series of blog posts explaining how I developed <a href="https://perlhacks.com/2024/05/deploying-dancer-apps/">a system for deploying</a> <a href="https://perlhacks.com/2024/08/deploying-dancer-apps-addendum/">Dancer2 apps</a> and, eventually, <a href="https://perlhacks.com/2025/05/deploying-dancer-apps-the-next-generation/">controlling them using systemd</a>. I'm slightly embarrassed by those posts now.</p>
+<p data-start="453" data-end="652">Because the control that my VPS gave me also came with a price: I also had to worry about OS upgrades, SSL renewals, kernel updates, and the occasional morning waking up to automatic notifications that one of my apps had been offline since midnight.</p>
+<p data-start="453" data-end="652">Back in 2019, I started <span style="box-sizing: border-box; margin: 0px; padding: 0px;">writing a series of blog posts called <a href="https://dev.to/davorg/moving-into-the-cloud-4p4" target="_blank" rel="noopener">Into the Cloud</a> that would follow my progress as I moved all </span>my apps into Docker containers. But real life intruded and I never made much progress on the project.</p>
+<p data-start="654" data-end="904">Recently, I returned to this idea (yes, I'm at least five years late here!) I’ve been working on migrating those old Dancer2 applications from my IONOS VPS to Google Cloud Run. The difference has been amazing. My apps now run in their own containers, scale automatically, and the server infrastructure requires almost no maintenance.</p>
+<p data-start="906" data-end="1044">This post walks through how I made the jump - and how you can too - using <strong data-start="980" data-end="1043">Perl, Dancer2, Docker, GitHub Actions, and Google Cloud Run</strong>.</p>
+<hr data-start="1046" data-end="1049" />
+<h2 data-start="1051" data-end="1083"><strong data-start="1054" data-end="1083">Why move away from a VPS?</strong></h2>
+<p data-start="1085" data-end="1247">Running everything on a single VPS used to make sense. You could <code data-start="1150" data-end="1155">ssh</code> in, restart services, and feel like you were in control. But over time, the drawbacks grow:</p>
+<ul data-start="1249" data-end="1521">
+<li data-start="1249" data-end="1303">
+<p data-start="1251" data-end="1303">You have to maintain the OS and packages yourself.</p>
+</li>
+<li data-start="1304" data-end="1362">
+<p data-start="1306" data-end="1362">One bad app or memory leak can affect everything else.</p>
+</li>
+<li data-start="1363" data-end="1437">
+<p data-start="1365" data-end="1437">You’re paying for full-time CPU and RAM even when nothing’s happening.</p>
+</li>
+<li data-start="1438" data-end="1521">
+<p data-start="1440" data-end="1521">Scaling means provisioning a new server — not something you do in a coffee break.</p>
+</li>
+</ul>
+<p data-start="1523" data-end="1708">Cloud Run, on the other hand, runs each app as a container and <strong data-start="1586" data-end="1638">only charges you while requests are being served</strong>. When no-one’s using your app, it scales to zero and costs nothing.</p>
+<p data-start="1710" data-end="1825">Even better: no servers to patch, no ports to open, no SSL certificates to renew — Google does all of that for you.</p>
+<hr data-start="1827" data-end="1830" />
+<h2 data-start="1832" data-end="1855"><strong data-start="1835" data-end="1855">What we’ll build</strong></h2>
+<p data-start="1857" data-end="1914">Here’s the plan. We’ll take a simple <strong data-start="1894" data-end="1905">Dancer2</strong> app and:</p>
+<ol data-start="1916" data-end="2178">
+<li data-start="1916" data-end="1958">
+<p data-start="1919" data-end="1958">Package it as a <strong data-start="1935" data-end="1955">Docker container</strong>.</p>
+</li>
+<li data-start="1959" data-end="2021">
+<p data-start="1962" data-end="2021">Build that container automatically in <strong data-start="2000" data-end="2018">GitHub Actions</strong>.</p>
+</li>
+<li data-start="2022" data-end="2110">
+<p data-start="2025" data-end="2110">Deploy it to <strong data-start="2038" data-end="2058">Google Cloud Run</strong>, where it runs securely and scales automatically.</p>
+</li>
+<li data-start="2111" data-end="2178">
+<p data-start="2114" data-end="2178">Map a custom domain to it and forget about server admin forever.</p>
+</li>
+</ol>
+<p data-start="2180" data-end="2284">If you’ve never touched Docker or Cloud Run before, don’t worry - I’ll explain what’s going on as we go.</p>
+<hr data-start="2286" data-end="2289" />
+<h2 data-start="2291" data-end="2339"><strong data-start="2294" data-end="2339">Why Cloud Run fits Perl surprisingly well</strong></h2>
+<p data-start="2341" data-end="2566">Perl’s ecosystem has always valued stability and control. Containers give you both: you can lock in a Perl version, CPAN modules, and any shared libraries your app needs. The image you build today will still work next year.</p>
+<p data-start="2568" data-end="2719">Cloud Run runs those containers on demand. It’s effectively a managed <code data-start="2638" data-end="2647">starman</code> farm where Google handles the hard parts - scaling, routing, and HTTPS.</p>
+<p data-start="2721" data-end="2853">You pay for CPU and memory per request, not per server. For small or moderate-traffic Perl apps, it’s often <strong data-start="2829" data-end="2852">well under £1/month</strong>.</p>
+<hr data-start="2855" data-end="2858" />
+<h2 data-start="2860" data-end="2900"><strong data-start="2863" data-end="2900">Step 1: Dockerising a Dancer2 app</strong></h2>
+<p data-start="2902" data-end="3126">If you’re new to Docker, think of it as a way of bundling <em data-start="2960" data-end="2984">your whole environment</em> — Perl, modules, and configuration — into a portable image. It’s like freezing a working copy of your app so it can run identically anywhere.</p>
+<p data-start="3128" data-end="3176">Here’s a minimal <code data-start="3145" data-end="3157">Dockerfile</code> for a Dancer2 app:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:default decode:true">FROM perl:5.42
+LABEL maintainer="dave@perlhacks.com"
+
+# Install Carton and Starman
+RUN cpanm Carton Starman
+
+# Copy the app into the container
+COPY . /app
+WORKDIR /app
+
+# Install dependencies
+RUN carton install --deployment
+
+EXPOSE 8080
+CMD ["carton", "exec", "starman", "--port", "8080", "bin/app.psgi"]</pre>
+<p>Let’s break that down:</p>
+</div>
+</div>
+<ul data-start="3526" data-end="3896">
+<li data-start="3526" data-end="3598">
+<p data-start="3528" data-end="3598"><code data-start="3528" data-end="3544">FROM perl:5.42</code> — starts from an official Perl image on Docker Hub.</p>
+</li>
+<li data-start="3599" data-end="3663">
+<p data-start="3601" data-end="3663"><code data-start="3601" data-end="3609">Carton</code> keeps dependencies consistent between environments.</p>
+</li>
+<li data-start="3664" data-end="3785">
+<p data-start="3666" data-end="3785">The app is copied into <code data-start="3689" data-end="3695">/app</code>, and <code data-start="3701" data-end="3730">carton install --deployment</code> installs exactly what’s in your <code data-start="3763" data-end="3782">cpanfile.snapshot</code>.</p>
+</li>
+<li data-start="3786" data-end="3844">
+<p data-start="3788" data-end="3844">The container exposes port 8080 (Cloud Run’s default).</p>
+</li>
+<li data-start="3845" data-end="3896">
+<p data-start="3847" data-end="3896">The <code data-start="3851" data-end="3856">CMD</code> runs Starman, serving your Dancer2 app.</p>
+</li>
+</ul>
+<p data-start="3898" data-end="3917">To test it locally:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash">docker build -t myapp .<br />
+docker run -p 8080:8080 myapp<br />
+</code></div>
+</div>
+<p data-start="3986" data-end="4122">Then visit <a class="decorated-link cursor-pointer" target="_new" rel="noopener" data-start="3997" data-end="4043">http://localhost:8080</a>. If you see your Dancer2 homepage, you’ve successfully containerised your app.</p>
+<hr data-start="4124" data-end="4127" />
+<h2 data-start="4129" data-end="4180"><strong data-start="4132" data-end="4180">Step 2: Building the image in GitHub Actions</strong></h2>
+<p data-start="4182" data-end="4346">Once it works locally, we can automate it. GitHub Actions will build and push our image to <strong data-start="4273" data-end="4301">Google Artifact Registry</strong> whenever we push to <code data-start="4322" data-end="4328">main</code> or tag a release.</p>
+<p data-start="4348" data-end="4414">Here’s a simplified workflow file (<code data-start="4383" data-end="4412">.github/workflows/build.yml</code>):</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:yaml decode:true">name: Build container
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT }}
+          service_account_email: ${{ secrets.GCP_SA_EMAIL }}
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+
+      - name: Build and push image
+        run: |
+          IMAGE="europe-west1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/containers/myapp:$GITHUB_SHA"
+          docker build -t $IMAGE .
+          docker push $IMAGE</pre>
+<p data-start="197" data-end="532">You’ll notice a few secrets referenced in the workflow — things like your Google Cloud project ID and credentials. These are stored <strong data-start="329" data-end="359">securely in GitHub Actions</strong>. When the workflow runs, GitHub uses those secrets to authenticate as you and access your Google Cloud account, so it can push the new container image or deploy your app.</p>
+<p data-start="534" data-end="658">You only set those secrets up once, and they’re encrypted and hidden from everyone else — even if your repository is public.</p>
+</div>
+</div>
+<p data-start="5284" data-end="5357">Once that’s set up, every push builds a fresh, versioned container image.</p>
+<hr data-start="5359" data-end="5362" />
+<h2 data-start="5364" data-end="5401"><strong data-start="5367" data-end="5401">Step 3: Deploying to Cloud Run</strong></h2>
+<p data-start="5403" data-end="5495">Now we’re ready to run it in the cloud. We'll do that using Google's command line program, <code class="whitespace-pre! language-bash">gcloud</code>. It’s available from <a class="decorated-link" href="https://cloud.google.com/sdk/docs/install" target="_new" rel="noopener" data-start="389" data-end="461">Google’s official downloads</a> or through most Linux package managers — for example:</p>
+<pre class="lang:sh decode:true"># Fedora, RedHat or similar
+sudo dnf install google-cloud-cli
+# or on Debian/Ubuntu:
+sudo apt install google-cloud-cli</pre>
+<p data-start="621" data-end="678">Once installed, authenticate it with your Google account:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true">gcloud auth login
+gcloud config set project your-project-id</pre>
+<p>That links the CLI to your Google Cloud project and lets it perform actions like deploying to Cloud Run.</p>
+</div>
+</div>
+<p data-start="5403" data-end="5495">Once that's done, you can deploy manually from the command line:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash">gcloud run deploy myapp \<br />
+--image=europe-west1-docker.pkg.dev/MY_PROJECT/containers/myapp:<span class="hljs-variable">$GITHUB_SHA</span> \<br />
+--region=europe-west1 \<br />
+--allow-unauthenticated \<br />
+--port=8080<br />
+</code></div>
+</div>
+<p data-start="5684" data-end="5776">This tells Cloud Run to start a new service called <code data-start="5735" data-end="5742">myapp</code>, using the image we just built.</p>
+<p data-start="5778" data-end="5845">After a minute or two, Google will give you a live HTTPS URL, like:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li class="overflow-y-auto p-4" dir="ltr">https://myapp-abcdef12345-ew.a.run.app</li>
+</ul>
+</li>
+</ul>
+</div>
+<p data-start="5895" data-end="5995">Visit it — and if all went well, you’ll see your familiar Dancer2 app, running happily on Cloud Run.</p>
+<p data-start="5997" data-end="6029">To connect your own domain, run:</p>
+<pre class="lang:sh decode:true">gcloud run domain-mappings create \
+--service=myapp \
+--domain=myapp.example.com</pre>
+<p>Then update your DNS records as instructed. Within an hour or so, Cloud Run will issue a free SSL certificate for you.</p>
+<hr data-start="6249" data-end="6252" />
+<h2 data-start="6254" data-end="6294"><strong data-start="6257" data-end="6294">Step 4: Automating the deployment</strong></h2>
+<p data-start="6296" data-end="6349">Once the manual deployment works, we can automate it too.</p>
+<p data-start="6351" data-end="6445">Here’s a second GitHub Actions workflow (<code data-start="6392" data-end="6404">deploy.yml</code>) that triggers after a successful build:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:yaml decode:true">name: Deploy container
+
+on:
+  workflow_run:
+    workflows: [ "Build container" ]
+    types: [ completed ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT }}
+          service_account_email: ${{ secrets.GCP_SA_EMAIL }}
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy myapp \
+            --image=europe-west1-docker.pkg.dev/${{ secrets.GCP_PROJECT }}/containers/myapp:$GITHUB_SHA \
+            --region=europe-west1 \
+            --allow-unauthenticated \
+            --port=8080</pre>
+<p>Now every successful push to <code data-start="7252" data-end="7258">main</code> results in an automatic deployment to production.</p>
+</div>
+</div>
+<p data-start="7312" data-end="7503">You can take it further by splitting environments — e.g. <code data-start="7369" data-end="7375">main</code> deploys to staging, tagged releases to production — but even this simple setup is a big step forward from <code data-start="7482" data-end="7487">ssh</code> and <code data-start="7492" data-end="7502">git pull</code>.</p>
+<hr data-start="7505" data-end="7508" />
+<h2 data-start="7510" data-end="7564"><strong data-start="7513" data-end="7564">Step 5: Environment variables and configuration</strong></h2>
+<p data-start="7566" data-end="7675">Each Cloud Run service can have its own configuration and secrets. You can set these from the console or CLI:</p>
+<pre class="lang:sh decode:true">gcloud run services update myapp \
+  --set-env-vars="DANCER_ENV=production,DATABASE_URL=postgres://..."</pre>
+<p data-start="7794" data-end="7845">In your Dancer2 app, you can then access them with:</p>
+<pre class="lang:sh decode:true ">$ENV{DATABASE_URL}
+</pre>
+<p data-start="7879" data-end="7996">It’s a good idea to keep database credentials and API keys out of your code and inject them at deploy time like this.</p>
+<hr data-start="7998" data-end="8001" />
+<h2 data-start="8003" data-end="8037"><strong data-start="8006" data-end="8037">Step 6: Monitoring and logs</strong></h2>
+<p data-start="8039" data-end="8103">Cloud Run integrates neatly with Google Cloud’s logging tools.</p>
+<p data-start="8105" data-end="8138">To see recent logs from your app:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true">gcloud logs read --project=$PROJECT_NAME --service=myapp</pre>
+<p>You’ll see your Dancer2 <code data-start="8234" data-end="8240">warn</code> and <code data-start="8245" data-end="8250">die</code> messages there too, because STDOUT and STDERR are automatically captured.</p>
+</div>
+</div>
+<p data-start="8326" data-end="8424">If you prefer a UI, you can use the Cloud Console’s Log Explorer to filter by service or severity.</p>
+<hr data-start="8426" data-end="8429" />
+<h2 data-start="8431" data-end="8456"><strong data-start="8434" data-end="8456">Step 7: The payoff</strong></h2>
+<p data-start="8458" data-end="8545">Once you’ve done one migration, the next becomes almost trivial. Each Dancer2 app gets:</p>
+<ul data-start="8547" data-end="8664">
+<li data-start="8547" data-end="8591">
+<p data-start="8549" data-end="8591">Its own Dockerfile and GitHub workflows.</p>
+</li>
+<li data-start="8592" data-end="8633">
+<p data-start="8594" data-end="8633">Its own Cloud Run service and domain.</p>
+</li>
+<li data-start="8634" data-end="8664">
+<p data-start="8636" data-end="8664">Its own scaling and logging.</p>
+</li>
+</ul>
+<p data-start="8666" data-end="8726">And none of them share a single byte of RAM with each other.</p>
+<p data-start="8728" data-end="8763">Here’s how the experience compares:</p>
+<div class="_tableContainer_1rjym_1">
+<div class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse" tabindex="-1">
+<table class="w-fit min-w-(--thread-content-width)" data-start="8765" data-end="9110">
+<thead data-start="8765" data-end="8797">
+<tr data-start="8765" data-end="8797">
+<th data-start="8765" data-end="8774" data-col-size="sm">Aspect</th>
+<th data-start="8774" data-end="8784" data-col-size="sm">Old VPS</th>
+<th data-start="8784" data-end="8797" data-col-size="sm">Cloud Run</th>
+</tr>
+</thead>
+<tbody data-start="8832" data-end="9110">
+<tr data-start="8832" data-end="8878">
+<td data-start="8832" data-end="8849" data-col-size="sm">OS maintenance</td>
+<td data-col-size="sm" data-start="8849" data-end="8867">Manual upgrades</td>
+<td data-col-size="sm" data-start="8867" data-end="8878">Managed</td>
+</tr>
+<tr data-start="8879" data-end="8915">
+<td data-start="8879" data-end="8889" data-col-size="sm">Scaling</td>
+<td data-col-size="sm" data-start="8889" data-end="8902">Fixed size</td>
+<td data-col-size="sm" data-start="8902" data-end="8915">Automatic</td>
+</tr>
+<tr data-start="8916" data-end="8960">
+<td data-start="8916" data-end="8922" data-col-size="sm">SSL</td>
+<td data-col-size="sm" data-start="8922" data-end="8947">Let’s Encrypt renewals</td>
+<td data-col-size="sm" data-start="8947" data-end="8960">Automatic</td>
+</tr>
+<tr data-start="8961" data-end="9009">
+<td data-start="8961" data-end="8974" data-col-size="sm">Deployment</td>
+<td data-col-size="sm" data-start="8974" data-end="8991">SSH + git pull</td>
+<td data-col-size="sm" data-start="8991" data-end="9009">Push to GitHub</td>
+</tr>
+<tr data-start="9010" data-end="9052">
+<td data-start="9010" data-end="9017" data-col-size="sm">Cost</td>
+<td data-start="9017" data-end="9033" data-col-size="sm">Fixed monthly</td>
+<td data-col-size="sm" data-start="9033" data-end="9052">Pay-per-request</td>
+</tr>
+<tr data-start="9053" data-end="9110">
+<td data-start="9053" data-end="9069" data-col-size="sm">Downtime risk</td>
+<td data-col-size="sm" data-start="9069" data-end="9093">One app can crash all</td>
+<td data-col-size="sm" data-start="9093" data-end="9110">Each isolated</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p data-start="9112" data-end="9243">For small apps with light traffic, Cloud Run often costs <strong data-start="9169" data-end="9190">pennies per month</strong> - less than the price of a coffee for peace of mind.</p>
+<hr data-start="9245" data-end="9248" />
+<h2 data-start="9250" data-end="9272"><strong data-start="9253" data-end="9272">Lessons learned</strong></h2>
+<p data-start="9274" data-end="9321">After a few migrations, a few patterns emerged:</p>
+<ul data-start="9323" data-end="9868">
+<li data-start="9323" data-end="9426">
+<p data-start="9325" data-end="9426"><strong data-start="9325" data-end="9354">Keep apps self-contained.</strong> Don’t share config or code across services; treat each app as a unit.</p>
+</li>
+<li data-start="9427" data-end="9538">
+<p data-start="9429" data-end="9538"><strong data-start="9429" data-end="9458">Use digest-based deploys.</strong> Deploy by image digest (<code data-start="9483" data-end="9496">@sha256:...</code>) rather than tag for true immutability.</p>
+</li>
+<li data-start="9539" data-end="9636">
+<p data-start="9541" data-end="9636"><strong data-start="9541" data-end="9566">Logs are your friend.</strong> Cloud Run’s logs are rich; you rarely need to <code data-start="9613" data-end="9618">ssh</code> anywhere again.</p>
+</li>
+<li data-start="9637" data-end="9779">
+<p data-start="9639" data-end="9779"><strong data-start="9639" data-end="9679">Cold starts exist, but aren’t scary.</strong> If your app is infrequently used, expect the first request after a while to take a second longer.</p>
+</li>
+<li data-start="9780" data-end="9868">
+<p data-start="9782" data-end="9868"><strong data-start="9782" data-end="9806">CI/CD is liberating.</strong> Once the pipeline’s in place, deployment becomes a non-event.</p>
+</li>
+</ul>
+<hr data-start="9870" data-end="9873" />
+<h2 data-start="9875" data-end="9906"><strong data-start="9878" data-end="9906">Costs and practicalities</strong></h2>
+<p data-start="9908" data-end="10113">One of the most pleasant surprises was the cost. My smallest Dancer2 app, which only gets a handful of requests each day, usually costs <strong data-start="10040" data-end="10061">under £0.50/month</strong> on Cloud Run. Heavier ones rarely top a few pounds.</p>
+<p data-start="10115" data-end="10284">Compare that to the £10–£15/month I was paying for the old VPS — and the VPS didn’t scale, didn’t auto-restart cleanly, and didn’t come with HTTPS certificates for free.</p>
+<hr data-start="10286" data-end="10289" />
+<h2 data-start="10291" data-end="10309"><strong data-start="10294" data-end="10309">What’s next</strong></h2>
+<p data-start="10311" data-end="10424">This post covers the essentials: containerising a Dancer2 app and deploying it to Cloud Run via GitHub Actions.</p>
+<p data-start="10426" data-end="10459">In future articles, I’ll look at:</p>
+<ul data-start="10461" data-end="10685">
+<li data-start="10461" data-end="10518">
+<p data-start="10463" data-end="10518">Connecting to persistent databases.</p>
+</li>
+<li data-start="10519" data-end="10564">
+<p data-start="10521" data-end="10564">Using caching.</p>
+</li>
+<li data-start="10565" data-end="10634">
+<p data-start="10567" data-end="10634">Adding monitoring and dashboards.</p>
+</li>
+<li data-start="10635" data-end="10685">
+<p data-start="10637" data-end="10685">Managing secrets with <strong data-start="10659" data-end="10684">Google Secret Manager</strong>.</p>
+</li>
+</ul>
+<hr data-start="10687" data-end="10690" />
+<h2 data-start="10692" data-end="10709"><strong data-start="10695" data-end="10709">Conclusion</strong></h2>
+<p data-start="10711" data-end="10838">After two decades of running Perl web apps on traditional servers, Cloud Run feels like the future has finally caught up with me.</p>
+<p data-start="10840" data-end="11034">You still get to write your code in Dancer2 - the framework that’s made Perl web development fun for years - but you deploy it in a way that’s modern, repeatable, and blissfully low-maintenance.</p>
+<p data-start="11036" data-end="11130">No more patching kernels. No more 3 a.m. alerts. Just code, commit, and dance in the clouds.</p>
+

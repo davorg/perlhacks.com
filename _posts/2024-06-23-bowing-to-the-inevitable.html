@@ -1,0 +1,35 @@
+---
+categories:
+- Books
+comments: true
+date: 2024-06-23 11:37:07
+layout: single
+permalink: /2024/06/bowing-to-the-inevitable/
+render_with_liquid: false
+tags:
+- data munging with perl
+- updates
+- writing
+title: Bowing to the inevitable
+wordpress_comments: 2
+wordpress_id: 2204
+---
+
+<p><a href="https://datamungingwithperl.com/"><em>Data Munging with Perl</em></a> was published in February 2001. That was over 23 years ago. It's even 10 years since <a href="https://perlhacks.com/2014/04/data-munging-perl/">Manning took the book out of print and the rights to the content reverted to me</a>. Over that time, I've been to a lot of Perl conferences and met a lot of people who have bought and read the book. Many of them have been kind enough to say nice things about how useful they have found it. And many of those readers have followed up by asking if there would ever be a second edition.</p>
+<p>My answer has always been the same. It's a lot of effort to publish a book. The Perl book market (over the last ten years, at least) is pretty much dead. So I really didn't think the amount of time I would need to invest in updating the book would be worth it for the number of sales I would get.</p>
+<p>But times change.</p>
+<p>You may have heard of <a href="https://perlschool.com/">Perl School</a>. It's a small publishing brand that I've been using to publish Perl ebooks for a few years. You may have even read the interview that brian d foy did with me for perl.com a few years ago about <a href="https://www.perl.com/article/perl-hacks-perl-school-and-the-future-of-perl-publishing/">Perl School and the future of Perl publishing</a>. In it, I talk a lot about how much easier (and, therefore, cheaper) it is to publish books when you're just publishing ebook versions. I end the interview by inviting anyone to come to me with proposals for Perl School books, but brian is one of <a href="https://perlschool.com/authors/">only two people</a> who have ever taken me up on that invitation.</p>
+<p>In fact, I haven't really written enough Perl School books myself. There are only two - <a href="https://perlschool.com/books/perl-taster/"><em>Perl Taster</em></a> and <a href="https://perlschool.com/books/the-best-of-perl-hacks/"><em>The Best of Perl Hacks</em></a>.</p>
+<p>A month or so ago, brian was passing through London and we caught up over dinner. Of course, Perl books was one of the things we discussed and brian asked if I was ever going to write a second edition of <em>Data Munging with Perl</em>. I was about to launch into my standard denial when he reminded me that I had already extracted the text from the book into a series of Markdown files which would be an excellent place to start from. He also pointed out that most of the text was still relevant - it was just the Perl that would need to be updated.</p>
+<p>I thought about that conversation over the next week or so and I've come to the conclusion that he was right. It's actually not going to be that difficult to get a new edition out.</p>
+<p>I think he was a little wrong though. I think there are a few more areas that need some work to bring the book up to date.</p>
+<ul>
+<li>Perl itself has changed a lot since 2001. Version 5.6.0 was released while I was using the book - so I was mostly targeting 5.005 (that was the point at which the Perl version scheme was changed). I was using "-w" and bareword filehandles. It would be great to have a version that contains "use warnings" and uses lexical filehandles. There are dozens of other new Perl features that have been introduced in the last twenty years.</li>
+<li>There are many new and better CPAN modules. I feel slightly embarrassed that the current edition contains examples that use Date::Manip and Date::Calc. I'd love to replace those with DateTime and Time::Piece. Similarly, I'd like to expand the section on DBI, so it also covers DBIx::Class. There's a lot of room for improvement in this area.</li>
+<li>And then there's the way that the world of computing has changed. The current edition talks about HTTP "becoming ubiquitous" - which was an accurate prediction, but rather dates the book. There are discussions on things like FTP and NFS - stuff I haven't used for years. And there are new things that the book doesn't cover at all - file formats like YAML and JSON, for example.</li>
+</ul>
+<p>The more I thought about it, the more I realised that I'd really like to see this book. I think the current version is still useful and contains good advice. But I don't want to share it with many people because I worry that they would pick up an out-of-date idea of what constitutes best practices in Perl programming.</p>
+<p>So that has now become my plan. Over the next couple of months, I'll be digging through the existing book and changing it into something that I'm still proud to see people reading. I don't want to predict when it will be ready, but I'd hope to have it released in the autumn.</p>
+<p>I'd be interested to hear what you think about this plan. Have you read the book? Are there parts of it that you would like to see updated? What new syntax should I use? What new CPAN modules are essential?</p>
+<p>Let me know what you think.</p>
+

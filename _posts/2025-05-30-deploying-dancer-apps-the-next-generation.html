@@ -1,0 +1,100 @@
+---
+categories:
+- Web
+comments: true
+date: 2025-05-30 15:45:04
+layout: single
+permalink: /2025/05/deploying-dancer-apps-the-next-generation/
+render_with_liquid: false
+tags:
+- dancer
+- systemd
+- web
+- wev dev
+title: Deploying Dancer Apps - The Next Generation
+wordpress_comments: 1
+wordpress_id: 2314
+---
+
+<p>Last summer, I wrote a couple of posts about my lightweight, roll-your-own approach to deploying PSGI (Dancer) web apps:</p>
+<ul>
+<li><a href="https://perlhacks.com/2024/05/deploying-dancer-apps/" target="_new" rel="noopener">Deploying Dancer Apps</a></li>
+<li><a href="https://perlhacks.com/2024/08/deploying-dancer-apps-addendum/" target="_new" rel="noopener">Deploying Dancer Apps: Addendum</a></li>
+</ul>
+<p>In those posts, I described how I avoided heavyweight deployment tools by writing a small, custom Perl script (<code data-start="750" data-end="763">app_service</code>) to start and manage them. It was minimal, transparent, and easy to replicate.</p>
+<p>It also wasn’t great.</p>
+<h3>What Changed?</h3>
+<p>The system mostly worked, but it had a number of growing pains:</p>
+<ul>
+<li>It didn’t integrate with the host operating system in a meaningful way.</li>
+<li>Services weren’t resilient — no automatic restarts on failure.</li>
+<li>There was no logging consolidation, no dependency management (e.g., waiting for the network), and no visibility in tools like <code data-start="1261" data-end="1272">systemctl</code>.</li>
+<li data-start="1274" data-end="1348">If a service crashed, I'd usually find out via <code>curl</code>, not <code>journalctl</code>.</li>
+</ul>
+<p>As I started running more apps, this ad-hoc approach became harder to justify. It was time to grow up.</p>
+<h3>Enter <code>psgi-systemd-deploy</code></h3>
+<p>So today (with some help from ChatGPT) I wrote <a class="" href="https://github.com/davorg/psgi-systemd-deploy" target="_new" rel="noopener">psgi-systemd-deploy</a> — a simple, declarative deployment tool for PSGI apps that integrates directly with <code data-start="1651" data-end="1660">systemd</code>. It generates <code>.service</code> files for your apps from environment-specific config and handles all the fiddly bits (paths, ports, logging, restart policies, etc.) with minimal fuss.</p>
+<p>Key benefits:</p>
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li><strong>Declarative config</strong> via <code>.deploy.env</code></li>
+<li><strong>Optional <code>.env</code> file</strong> support for application-specific settings</li>
+<li><strong>Environment-aware templating</strong> using <code>envsubst</code></li>
+<li><strong>No lock-in</strong> — it just writes <code>systemd</code> units you can inspect and manage yourself</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li><strong>Safe</strong> — supports a <code>--dry-run</code> mode so you can preview changes before deploying</li>
+<li><strong>Convenient</strong> — includes a <code>run_all</code> helper script for managing all your deployed apps with one command</li>
+</ul>
+<h3>A Real-World Example</h3>
+<p>You may know about my <a href="https://lineofsuccession.co.uk/">Line of Succession web site</a> (<a href="https://talks.davecross.co.uk/talk/im-a-republican-honest/">introductory talk</a>). This is one of the Dancer apps I've been talking about. To deploy it, I wrote a <code>.deploy.env</code> file that looks like this:</p>
+<pre class="lang:sh decode:true ">WEBAPP_SERVICE_NAME=succession
+WEBAPP_DESC="British Line of Succession"
+WEBAPP_WORKDIR=/opt/succession
+WEBAPP_USER=succession
+WEBAPP_GROUP=psacln
+WEBAPP_PORT=2222
+WEBAPP_WORKER_COUNT=5
+WEBAPP_APP_PRELOAD=1</pre>
+<p>And optionally a <code>.env</code> file for app-specific settings (e.g., database credentials). Then I run:</p>
+<pre class="lang:sh decode:true ">$ /path/to/psgi-systemd-deploy/deploy.sh</pre>
+<p>And that’s it. The app is now a first-class <code>systemd</code> service, automatically started on boot and restartable with <code>systemctl</code>.</p>
+<h3>Managing All Your Apps with <code>run_all</code></h3>
+<p>Once you’ve deployed several PSGI apps using <code>psgi-systemd-deploy</code>, you’ll probably want an easy way to manage them all at once. That’s where the <code>run_all</code> script comes in.</p>
+<p>It’s a simple but powerful wrapper around <code>systemctl</code> that automatically discovers all deployed services by scanning for <code>.deploy.env</code> files. That means no need to hard-code service names or paths — it just works, based on the configuration you've already provided.</p>
+<p>Here’s how you might use it:</p>
+<pre class="lang:sh decode:true"># Restart all PSGI apps
+$ run_all restart
+
+# Show current status
+$ run_all status
+
+# Stop them all (e.g., for maintenance)
+$ run_all stop</pre>
+<p>And if you want machine-readable output for scripting or monitoring, there’s a <code>--json</code> flag:</p>
+<pre class="lang:sh decode:true ">$ run_all --json is-active | jq .
+[
+  {
+    "service": "succession.service",
+    "action": "is-active",
+    "status": 0,
+    "output": "active"
+  },
+  {
+    "service": "klortho.service",
+    "action": "is-active",
+    "status": 0,
+    "output": "active"
+  }
+]
+</pre>
+<p>Under the hood, <code>run_all</code> uses the same environment-driven model as the rest of the system — no surprises, no additional config files. It’s just a lightweight helper that understands your layout and automates the boring bits.</p>
+<p>It's not a replacement for <code data-start="1406" data-end="1417">systemctl</code>, but it makes common tasks across many services far more convenient — especially during development, deployment, or server reboots.</p>
+<h3>A Clean Break</h3>
+<p>The goal of <code>psgi-systemd-deploy</code> isn’t to replace Docker, K8s, or full-featured PaaS systems. It’s for the rest of us — folks running VPSes or bare-metal boxes where PSGI apps just need to run reliably and predictably under the OS’s own tools.</p>
+<p>If you’ve been rolling your own init scripts, cron jobs, or <code>nohup</code>-based hacks, give it a look. It’s clean, simple, and reliable — and a solid step up from duct tape.</p>
+<p>➡️ <a class="" href="https://github.com/davorg/psgi-systemd-deploy" target="_new" rel="noopener">View the code on GitHub</a></p>
+

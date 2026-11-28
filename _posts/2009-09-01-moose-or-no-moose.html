@@ -1,0 +1,38 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2009-09-01 12:47:48
+layout: single
+permalink: /2009/09/moose-or-no-moose/
+render_with_liquid: false
+tags:
+- cpan
+- moose
+- oop
+- programming
+title: Moose or No Moose
+wordpress_comments: 20
+wordpress_id: 21
+---
+
+<p>I've known about <a href="http://search.cpan.org/dist/Moose/">Moose</a> for some time.The first time I talked about it in a training course was at the <a href="http://mag-sol.com/train/teachin/">Teach-In</a> back in the summer of 2007. It's been part of my training courses ever since.</p>
+<p>But even though I was telling people about Moose in my training courses, I wasn't really making use of it in my own code. Obviously as a freelancer, in my day-job I'm constrained to using whatever technologies my clients are using and I have yet to be paid to work on a project that is already using Moose (although I've suggested that a few clients switch to it).</p>
+<p>That leaves my own code. Which is largely my <a href="http://search.cpan.org/%7Edavecross/">CPAN modules</a>. Until recently I hadn't used Moose for any of them. The first one I released that used Moose was <a href="http://search.cpan.org/dist/Guardian-OpenPlatform-API/">Guardian::OpenPlatform::API</a>. That was a new module which used Moose right from the start. But I knew that eventually I'd want to go back and refactor my existing modules to use Moose wherever it was appropriate.</p>
+<p>Having gone to YAPC::Europe this year, I was subjected to another week of people telling me face to face just how cool Moose was. So I decided that it was time to bite the bullet and start refactoring.</p>
+<p>The next module I tried was <a href="http://search.cpan.org/dist/Parse-RPM-Spec/">Parse::RPM::Spec</a>. I chose this for two reasons. Firstly, it's very much an attribute-driven module. Apart from the initial parsing of the spec file, objects of this class exist simply to return the values of their attributes. This makes it a great match for Moose. In fact converting it to use Moose was largely a case of removing code. The second reason for choosing it was more pragmatic - as far as I know no-one is using the module so if I broke anything I wouldn't have hordes of angry users on my back.</p>
+<p>Impressed by how easily that conversion was I moved on to <a href="http://search.cpan.org/dist/Array-Compare/">Array::Compare</a>. This module holds a special place in my heart as it was my very first CPAN module. I don't think it's a particularly useful module. It's algorithm is pretty basic and other than the project that I originally wrote it for I've never used it in any production code. I often use it to try out new techniques. I released version 2.00 on August 9th (the change of implementation seemed to justify bumping the major version number).</p>
+<p>Yesterday I got an RT ticket asking me <a href="http://rt.cpan.org/Public/Bug/Display.html?id=49270">to stop using Moose</a>. The ticket is pretty clear that for several uses (it specifically mentions command line usage) the extra overhead added by Moose leads to an unacceptable performance hit.</p>
+<p>I'm not sure which way to go on this. As a developer I like using Moose. Moose makes it much easier to write object oriented code in Perl. And I think that over the next year or so more and more CPAN developers will be using Moose in their code. Already if you're writing something reasonably complex in Perl there's a good chance that you'll be using a module that uses Moose. As time goes on the percentage of Perl code that relies on Moose will increase. But if it really imposes an unacceptable performance hit for smaller applications, do I really want to force developers into using Moose sooner than they want to?</p>
+<p>I think I'm going to put on hold my plans to move stuff to Moose until I've thought this through a bit more. But I'd be interested in hearing other people's opinions. If you're a CPAN author, are you planning to move your modules to Moose. And if you're an application developer, have you started to avoid CPAN modules which force you to use Moose?</p>
+<p>Let me know what you think.</p>
+<p><strong>Update:</strong> Well, didn't this entry start a lot of discussion? As well as the comments here, there have been a number of other posts that reference my post. Here are the ones I've seen (in no particular order):</p>
+<ul>
+<li><a class="entry-link" href="http://chris.prather.org/perl/take-arms-against-a-sea-of-troubles/">Take arms against a sea of troubles</a></li>
+<li><a class="entry-link" href="http://blog.afoolishmanifesto.com/archives/1124">On Moose and Speed</a></li>
+<li><a class="entry-link" href="http://stevan-little.blogspot.com/2009/09/re-moose-or-no-moose.html">Re: Moose Or No Moose</a></li>
+<li><a class="entry-link" href="http://jquelin.blogspot.com/2009/09/migrating-to-moose-hell-yeah.html">migrating to moose? hell yeah!</a></li>
+</ul>
+<p>I'll add more as I come across them. Of course, the more discussion I see, the more unclear my decision becomes.</p>
+<p>But thanks for the interest. The discussion has been fascinating.</p>
+

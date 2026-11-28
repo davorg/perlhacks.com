@@ -1,0 +1,12 @@
+---
+- author: Paul
+  content: 'I haven''t used Copilot or other similar tools for one very strong reason:
+    I don''t know what they''ve been trained on and the legal situation is unclear.
+    Namely, who owns the output? Is it me, or Copilot, or the author of the code it''s
+    been trained on? What if it''s produced code that is very similar to (or a verbatim
+    copy of) something released under the (A)GPL - can I use it in a proprietary product?'
+  date: 2024-10-15 12:10:22
+  depth: 0
+  id: 56314
+  parent: 0
+  url: https://www.phpdeveloper.org.uk

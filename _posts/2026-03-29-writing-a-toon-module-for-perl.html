@@ -1,0 +1,183 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2026-03-29 17:46:14
+layout: single
+permalink: /2026/03/writing-a-toon-module-for-perl/
+render_with_liquid: false
+tags:
+- cpan
+- serialisation
+- toon
+title: Writing a TOON Module for Perl
+wordpress_comments: 2
+wordpress_id: 2417
+---
+
+<p>Every so often, a new data serialisation format appears and people get excited about it. Recently, one of those formats is **TOON** — Token-Oriented Object Notation. As the name suggests, it’s another way of representing the same kinds of data structures that you’d normally store in JSON or YAML: hashes, arrays, strings, numbers, booleans and nulls.</p>
+<p>So the obvious Perl question is: *“Ok, where’s the CPAN module?”*</p>
+<p>This post explains what TOON is, why some people think it’s useful, and why I decided to write a Perl module for it — with an interface that should feel very familiar to anyone who has used JSON.pm.</p>
+<p>I should point out  that I knew about [Data::Toon](https://metacpan.org/pod/Data::TOON) but I wanted something with an interface that was more like JSON.pm.</p>
+<p>---</p>
+<p>## What TOON Is</p>
+<p>TOON stands for **Token-Oriented Object Notation**. It’s a textual format for representing structured data — the same data model as JSON:</p>
+<p>* Objects (hashes)<br />
+* Arrays<br />
+* Strings<br />
+* Numbers<br />
+* Booleans<br />
+* Null</p>
+<p>The idea behind TOON is that it is designed to be **easy for both humans and language models to read and write**. It tries to reduce punctuation noise and make the structure of data clearer.</p>
+<p>If you think of the landscape like this:</p>
+<p>| Format | Human-friendly | Machine-friendly | Very common |<br />
+| ------ | -------------- | ---------------- | ----------- |<br />
+| JSON   | Medium         | Very             | Yes         |<br />
+| YAML   | High           | Medium           | Yes         |<br />
+| TOON   | High           | High             | Not yet     |</p>
+<p>TOON is trying to sit in the middle: simpler than YAML, more readable than JSON.</p>
+<p>Whether it succeeds at that is a matter of taste — but it’s an interesting idea.</p>
+<p>---</p>
+<p>## TOON vs JSON vs YAML</p>
+<p>It’s probably easiest to understand TOON by comparing it to JSON and YAML. Here’s the same “person” record written in all three formats.</p>
+<p>### JSON</p>
+<p>    {<br />
+      "name": "Arthur Dent",<br />
+      "age": 42,<br />
+      "email": "arthur@example.com",<br />
+      "alive": true,<br />
+      "address": {<br />
+        "street": "High Street",<br />
+        "city": "Guildford"<br />
+      },<br />
+      "phones": [<br />
+        "01234 567890",<br />
+        "07700 900123"<br />
+      ]<br />
+    }</p>
+<p>### YAML</p>
+<p>    name: Arthur Dent<br />
+    age: 42<br />
+    email: arthur@example.com<br />
+    alive: true<br />
+    address:<br />
+      street: High Street<br />
+      city: Guildford<br />
+    phones:<br />
+      - 01234 567890<br />
+      - 07700 900123</p>
+<p>### TOON</p>
+<p>    name: Arthur Dent<br />
+    age: 42<br />
+    email: arthur@example.com<br />
+    alive: true<br />
+    address:<br />
+      street: High Street<br />
+      city: Guildford<br />
+    phones[2]: 01234 567890,07700 900123</p>
+<p>You can see that TOON sits somewhere between JSON and YAML:</p>
+<p>* Less punctuation and quoting than JSON<br />
+* More explicit structure than YAML<br />
+* Still very easy to parse<br />
+* Still clearly structured for machines</p>
+<p>That’s the idea, anyway.</p>
+<p>---</p>
+<p>## Why People Think TOON Is Useful</p>
+<p>The current interest in TOON is largely driven by AI/LLM workflows.</p>
+<p>People are using it because:</p>
+<p>1. It is easier for humans to read than JSON.<br />
+2. It is less ambiguous and complex than YAML.<br />
+3. It maps cleanly to the JSON data model.<br />
+4. It is relatively easy to parse.<br />
+5. It works well in prompts and generated output.</p>
+<p>In other words, it’s not trying to replace JSON for APIs, and it’s not trying to replace YAML for configuration files. It’s aiming at the space where humans and machines are collaborating on structured data.</p>
+<p>You may or may not buy that argument — but it’s an interesting niche.</p>
+<p>---</p>
+<p>## Why I Wrote a Perl Module</p>
+<p>I don’t have particularly strong opinions about TOON as a format. It might take off, it might not. We’ve seen plenty of “next big data format” ideas over the years.</p>
+<p>But what I *do* have a strong opinion about is this:</p>
+<p>> If a data format exists, then Perl should have a CPAN module for it that works the way Perl programmers expect.</p>
+<p>Perl already has very good, very consistent interfaces for data serialisation:</p>
+<p>* JSON<br />
+* YAML<br />
+* Storable<br />
+* Sereal</p>
+<p>They all tend to follow the same pattern, particularly the object-oriented interface:</p>
+<p>    use JSON;<br />
+    my $json = JSON->new->pretty->canonical;<br />
+    my $text = $json->encode($data);<br />
+    my $data = $json->decode($text);</p>
+<p>So I wanted a TOON module that worked the same way.</p>
+<p>---</p>
+<p>## Design Goals</p>
+<p>When designing the module, I had a few simple goals.</p>
+<p>### 1. Familiar OO Interface</p>
+<p>The primary interface should be object-oriented and feel like `JSON.pm`:</p>
+<p>    use TOON;<br />
+    my $toon = TOON->new<br />
+                   ->pretty<br />
+                   ->canonical<br />
+                   ->indent(2);<br />
+    my $text = $toon->encode($data);<br />
+    my $data = $toon->decode($text);</p>
+<p>If you already know JSON, you already know how to use TOON.</p>
+<p>There are also convenience functions, but the OO interface is the main one.</p>
+<p>### 2. Pure Perl Implementation</p>
+<p>Version 0.001 is pure Perl. That means:</p>
+<p>* Easy to install<br />
+* No compiler required<br />
+* Works everywhere Perl works</p>
+<p>If TOON becomes popular and performance matters, someone can always write an XS backend later.</p>
+<p>### 3. Clean Separation of Components</p>
+<p>Internally, the module is split into:</p>
+<p>* **Tokenizer** – turns text into tokens<br />
+* **Parser** – turns tokens into Perl data structures<br />
+* **Emitter** – turns Perl data structures into TOON text<br />
+* **Error handling** – reports line/column errors cleanly</p>
+<p>This makes it easier to test and maintain.</p>
+<p>### 4. Do the Simple Things Well First</p>
+<p>Version 0.001 supports:</p>
+<p>* Scalars<br />
+* Arrayrefs<br />
+* Hashrefs<br />
+* `undef` → null<br />
+* Pretty printing<br />
+* Canonical key ordering</p>
+<p>It does **not** (yet) try to serialise blessed objects or do anything clever. That can come later if people actually want it.</p>
+<p>---</p>
+<p>## Example Usage (OO Style)</p>
+<p>Here’s a simple Perl data structure:</p>
+<p>    my $data = {<br />
+      name   => "Arthur Dent",<br />
+      age    => 42,<br />
+      drinks => [ "tea", "coffee" ],<br />
+      alive  => 1,<br />
+    };</p>
+<p>### Encoding</p>
+<p>    use TOON;<br />
+    my $toon = TOON->new->pretty->canonical;<br />
+    my $text = $toon->encode($data);<br />
+    print $text;</p>
+<p>### Decoding</p>
+<p>    use TOON;<br />
+    my $toon = TOON->new;<br />
+    my $data = $toon->decode($text);<br />
+    print $data->{name};</p>
+<p>### Convenience Functions</p>
+<p>    use TOON qw(encode_toon decode_toon);<br />
+    my $text = encode_toon($data);<br />
+    my $data = decode_toon($text);</p>
+<p>But the OO interface is where most of the flexibility lives.</p>
+<p>---</p>
+<p>## Command Line Tool</p>
+<p>There’s also a command-line tool, `toon_pp`, similar to `json_pp`:</p>
+<p>    cat data.toon | toon_pp</p>
+<p>Which will pretty-print TOON data.</p>
+<p>---</p>
+<p>## Final Thoughts</p>
+<p>I don’t know whether TOON will become widely used. Predicting the success of data formats is a fool’s game. But the cost of supporting it in Perl is low, and the potential usefulness is high enough to make it worth doing.</p>
+<p>And fundamentally, this is how CPAN has always worked:</p>
+<p>> See a problem. Write a module. Upload it. See if anyone else finds it useful.</p>
+<p>So now Perl has a TOON module. And if you already know how to use `JSON.pm`, you already know how to use it.</p>
+<p>That was the goal.</p>
+

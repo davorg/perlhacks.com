@@ -1,0 +1,486 @@
+---
+categories:
+- Web
+date: 2025-11-23 16:12:23
+layout: single
+permalink: /2025/11/elderly-camels-in-the-cloud/
+render_with_liquid: false
+tags:
+- cloud
+- deployment
+- docker
+- web
+title: Elderly Camels in the Cloud
+wordpress_id: 2364
+---
+
+<p data-start="513" data-end="707">In <a class="decorated-link" href="https://perlhacks.com/2025/11/dancing-in-the-clouds-moving-dancer2-apps-from-a-vps-to-cloud-run/" rel="noopener" data-start="516" data-end="537">last week's post</a> I showed how to run a <strong data-start="560" data-end="582">modern Dancer2 app</strong> on Google Cloud Run. That’s lovely if your codebase already speaks PSGI and lives in a nice, testable, framework-shaped box.</p>
+<p data-start="709" data-end="750">But that’s not where a lot of Perl lives.</p>
+<p data-start="752" data-end="939">Plenty of useful Perl on the internet is still stuck in <strong data-start="808" data-end="826">old-school CGI</strong> – the kind of thing you’d drop into <code data-start="863" data-end="872">cgi-bin</code> on a shared host in 2003 and then try not to think about too much.</p>
+<p data-start="941" data-end="977">So in this post, I want to show that:</p>
+<blockquote data-start="979" data-end="1093">
+<p data-start="981" data-end="1093">If you can run a Dancer2 app on Cloud Run, you can also run <strong data-start="1041" data-end="1056">ancient CGI</strong> on Cloud Run – without rewriting it.</p>
+</blockquote>
+<p data-start="1095" data-end="1248">To keep things on the right side of history, we’ll use <strong data-start="1150" data-end="1166">nms FormMail</strong> rather than Matt Wright’s original script, but the principle is exactly the same.</p>
+<hr />
+<h2 data-start="1255" data-end="1299">Prerequisites: Google Cloud and Cloud Run</h2>
+<p data-start="1301" data-end="1447">If you already followed the Dancer2 post and have Cloud Run working, you can skip this section and go straight to “Wrapping nms FormMail in PSGI”.</p>
+<p data-start="1449" data-end="1485">If not, here’s the minimum you need.</p>
+<ol data-start="1487" data-end="2467">
+<li data-start="1487" data-end="1618">
+<p data-start="1490" data-end="1520"><strong data-start="1490" data-end="1520">Google account and project</strong></p>
+<ul data-start="1525" data-end="1618">
+<li data-start="1525" data-end="1558">
+<p data-start="1527" data-end="1558">Go to the Google Cloud Console.</p>
+</li>
+<li data-start="1562" data-end="1618">
+<p data-start="1564" data-end="1618">Create a new project (e.g. "perl-cgi-cloud-run-demo").</p>
+</li>
+</ul>
+</li>
+<li data-start="1620" data-end="1760">
+<p data-start="1623" data-end="1641"><strong data-start="1623" data-end="1641">Enable billing</strong></p>
+<ul data-start="1646" data-end="1760">
+<li data-start="1646" data-end="1760">
+<p data-start="1648" data-end="1760">Cloud Run is pay-as-you-go with a generous free tier, but you <strong data-start="1710" data-end="1718">must</strong> attach a billing account to your project.</p>
+</li>
+</ul>
+</li>
+<li data-start="1762" data-end="2035">
+<p data-start="1765" data-end="1793"><strong data-start="1765" data-end="1793">Install the <code data-start="1779" data-end="1787">gcloud</code> CLI</strong></p>
+<ul data-start="1798" data-end="2035">
+<li data-start="1798" data-end="1847">
+<p data-start="1800" data-end="1847">Install the Google Cloud SDK for your platform.</p>
+</li>
+<li data-start="1851" data-end="2035">
+<p data-start="1853" data-end="1857">Run:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh">gcloud init<br />
+</code></div>
+</div>
+<p data-start="1902" data-end="1928">and follow the prompts to:</p>
+<ul data-start="1935" data-end="2035">
+<li data-start="1935" data-end="1943">
+<p data-start="1937" data-end="1943">log in</p>
+</li>
+<li data-start="1949" data-end="1970">
+<p data-start="1951" data-end="1970">select your project</p>
+</li>
+<li data-start="1976" data-end="2035">
+<p data-start="1978" data-end="2035">pick a default region (I’ll assume "europe-west1" below).</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-start="2037" data-end="2226">
+<p data-start="2040" data-end="2064"><strong data-start="2040" data-end="2064">Enable required APIs</strong></p>
+<p data-start="2069" data-end="2085">In your project:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh">gcloud services <span class="hljs-built_in">enable</span> \<br />
+run.googleapis.com \<br />
+artifactregistry.googleapis.com \<br />
+c  loudbuild.googleapis.com<br />
+</code></div>
+</div>
+</li>
+<li data-start="2228" data-end="2467">
+<p data-start="2231" data-end="2282"><strong data-start="2231" data-end="2282">Create a Docker repository in Artifact Registry</strong></p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="sticky top-9"></div>
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh">gcloud artifacts repositories create formmail-repo \<br />
+--repository-format=docker \<br />
+--location=europe-west1 \<br />
+--description=<span class="hljs-string">"Docker repo for CGI demos"</span><br />
+</code></div>
+</div>
+</li>
+</ol>
+<p data-start="2469" data-end="2528">That’s all the GCP groundwork. Now we can worry about Perl.</p>
+<hr />
+<h2 data-start="2535" data-end="2577">The starting point: an old CGI FormMail</h2>
+<p data-start="2579" data-end="2603">Our starting assumption:</p>
+<ul data-start="2605" data-end="2795">
+<li data-start="2605" data-end="2660">
+<p data-start="2607" data-end="2660">You already have a CGI script like <strong data-start="2642" data-end="2658">nms FormMail</strong></p>
+</li>
+<li data-start="2661" data-end="2726">
+<p data-start="2663" data-end="2726">It’s a single ".pl" file, intended to be dropped into "cgi-bin"</p>
+</li>
+<li data-start="2727" data-end="2795">
+<p data-start="2729" data-end="2795">It expects to be called via the CGI interface and send mail using:</p>
+</li>
+</ul>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-perl"><span class="hljs-keyword">open</span> <span class="hljs-keyword">my</span> $mail, <span class="hljs-string">'|-'</span>, <span class="hljs-string">'/usr/sbin/sendmail -t'</span><br />
+<span class="hljs-keyword">or</span> <span class="hljs-keyword">die</span> <span class="hljs-string">"Can't open sendmail: $!"</span>;<br />
+</code></div>
+</div>
+<p data-start="2893" data-end="2942">On a traditional host, Apache (or similar) would:</p>
+<ul data-start="2944" data-end="3109">
+<li data-start="2944" data-end="2968">
+<p data-start="2946" data-end="2968">parse the HTTP request</p>
+</li>
+<li data-start="2969" data-end="3041">
+<p data-start="2971" data-end="3041">set CGI environment variables (<code data-start="3002" data-end="3018">REQUEST_METHOD</code>, <code data-start="3020" data-end="3034">QUERY_STRING</code>, etc.)</p>
+</li>
+<li data-start="3042" data-end="3074">
+<p data-start="3044" data-end="3074">run <code data-start="3048" data-end="3061">formmail.pl</code> as a process</p>
+</li>
+<li data-start="3075" data-end="3109">
+<p data-start="3077" data-end="3109">let it call <code data-start="3089" data-end="3109">/usr/sbin/sendmail</code></p>
+</li>
+</ul>
+<p data-start="3111" data-end="3156">Cloud Run gives us none of that. It gives us:</p>
+<ul data-start="3158" data-end="3231">
+<li data-start="3158" data-end="3175">
+<p data-start="3160" data-end="3175">a HTTP endpoint</p>
+</li>
+<li data-start="3176" data-end="3199">
+<p data-start="3178" data-end="3199">backed by a container</p>
+</li>
+<li data-start="3200" data-end="3231">
+<p data-start="3202" data-end="3231">listening on a port (<code data-start="3223" data-end="3230">$PORT</code>)</p>
+</li>
+</ul>
+<p data-start="3233" data-end="3313">Our job is to recreate <em data-start="3256" data-end="3269">just enough</em> of that old environment inside a container.</p>
+<p data-start="3315" data-end="3349">We’ll do that in two small pieces:</p>
+<ol data-start="3351" data-end="3455">
+<li data-start="3351" data-end="3391">
+<p data-start="3354" data-end="3391">A <strong data-start="3356" data-end="3372">PSGI wrapper</strong> that emulates CGI.</p>
+</li>
+<li data-start="3392" data-end="3455">
+<p data-start="3395" data-end="3455">A <strong data-start="3397" data-end="3414">sendmail shim</strong> so the script can still “talk” sendmail.</p>
+</li>
+</ol>
+<hr />
+<h2 data-start="3462" data-end="3494">Architecture in one paragraph</h2>
+<p data-start="3496" data-end="3528">Inside the container we’ll have:</p>
+<ul data-start="3530" data-end="3836">
+<li data-start="3530" data-end="3593">
+<p data-start="3532" data-end="3593"><strong data-start="3532" data-end="3548">nms FormMail</strong> – unchanged CGI script at <code data-start="3575" data-end="3593">/app/formmail.pl</code></p>
+</li>
+<li data-start="3594" data-end="3673">
+<p data-start="3596" data-end="3673"><strong data-start="3596" data-end="3612">PSGI wrapper</strong> (<code data-start="3614" data-end="3624">app.psgi</code>) – using <code data-start="3634" data-end="3648">CGI::Compile</code> and <code data-start="3653" data-end="3673">CGI::Emulate::PSGI</code></p>
+</li>
+<li data-start="3674" data-end="3747">
+<p data-start="3676" data-end="3747"><strong data-start="3676" data-end="3693">Plack/Starlet</strong> – a simple HTTP server exposing <code data-start="3726" data-end="3736">app.psgi</code> on <code data-start="3740" data-end="3747">$PORT</code></p>
+</li>
+<li data-start="3748" data-end="3836">
+<p data-start="3750" data-end="3836"><strong data-start="3750" data-end="3763">msmtp-mta</strong> – providing <code data-start="3776" data-end="3796">/usr/sbin/sendmail</code> and relaying mail to a real SMTP server</p>
+</li>
+</ul>
+<p data-start="3838" data-end="3959">Cloud Run just sees “HTTP service running in a container”. Our CGI script still thinks it’s on a early-2000s shared host.</p>
+<hr />
+<h2 data-start="3966" data-end="4007">Step 1 – Wrapping nms FormMail in PSGI</h2>
+<p data-start="4009" data-end="4079">First we write a tiny PSGI wrapper. This is the only new Perl we need:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:perl decode:true"># app.psgi
+
+use strict;
+use warnings;
+
+use CGI::Compile;
+use CGI::Emulate::PSGI;
+
+# Path inside the container
+my $cgi_script = "/app/formmail.pl";
+
+# Compile the CGI script into a coderef
+my $cgi_app = CGI::Compile-&gt;compile($cgi_script);
+
+# Wrap it in a PSGI-compatible app
+my $app = CGI::Emulate::PSGI-&gt;handler($cgi_app);
+
+# Return PSGI app
+$app;</pre>
+<p>That’s it.</p>
+</div>
+</div>
+<ul data-start="4453" data-end="4681">
+<li data-start="4453" data-end="4535">
+<p data-start="4455" data-end="4535"><code data-start="4455" data-end="4469">CGI::Compile</code> loads the CGI script and turns its <code data-start="4505" data-end="4511">main</code> package into a coderef.</p>
+</li>
+<li data-start="4536" data-end="4602">
+<p data-start="4538" data-end="4602"><code data-start="4538" data-end="4558">CGI::Emulate::PSGI</code> fakes the CGI environment for each request.</p>
+</li>
+<li data-start="4603" data-end="4681">
+<p data-start="4605" data-end="4681">The CGI script doesn’t know or care that it’s no longer being run by Apache.</p>
+</li>
+</ul>
+<p data-start="4683" data-end="4710">Later, we’ll run this with:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh">plackup -s Starlet -p <span class="hljs-variable">${PORT:-8080}</span> app.psgi</code></div>
+<div dir="ltr">
+<hr />
+</div>
+</div>
+<div dir="ltr">
+<h2 data-start="4773" data-end="4807">Step 2 – Adding a sendmail shim</h2>
+<p data-start="4809" data-end="4882">Next problem: <strong data-start="4823" data-end="4881">Cloud Run doesn’t give you a local mail transfer agent</strong>.</p>
+<p data-start="4884" data-end="4995">There is no real <code data-start="4901" data-end="4921">/usr/sbin/sendmail</code>, and you wouldn’t want to run a full MTA in a stateless container anyway.</p>
+<p data-start="4997" data-end="5238">Instead, we’ll install <strong data-start="5020" data-end="5033">msmtp-mta</strong>, a light-weight SMTP client that includes a <strong data-start="5078" data-end="5109">sendmail-compatible wrapper</strong>. It gives you a <code data-start="5126" data-end="5146">/usr/sbin/sendmail</code> binary that forwards mail to a remote SMTP server (Mailgun, SES, your mail provider, etc.).</p>
+<p data-start="5240" data-end="5293">From the CGI script’s point of view, nothing changes:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:perl decode:true">open my $mail, '|-', '/usr/sbin/sendmail -t'
+  or die "Can't open sendmail: $!";
+# ... write headers and body ...
+close $mail;</pre>
+<p>Under the hood, msmtp ships it off to your configured SMTP server.</p>
+</div>
+</div>
+<p data-start="5505" data-end="5638">We’ll configure msmtp from environment variables at <strong data-start="5557" data-end="5579">container start-up</strong>, so Cloud Run’s <code data-start="5596" data-end="5612">--set-env-vars</code> values are actually used.</p>
+<h2 data-start="5645" data-end="5715">Step 3 – Dockerfile (+ entrypoint) for Perl, PSGI and sendmail shim</h2>
+<p data-start="5717" data-end="5771">Here’s a complete Dockerfile that pulls this together.</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:default decode:true">FROM perl:5.40
+
+# Install msmtp-mta as a sendmail-compatible shim
+RUN apt-get update &amp;&amp; \
+    apt-get install -y --no-install-recommends msmtp-mta ca-certificates &amp;&amp; \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Perl dependencies
+RUN cpanm --notest \
+    CGI::Compile \
+    CGI::Emulate::PSGI \
+    Plack \
+    Starlet
+
+WORKDIR /app
+
+# Copy nms FormMail (unchanged) and the PSGI wrapper
+COPY formmail.pl app.psgi /app/
+RUN chmod 755 /app/formmail.pl
+
+# Entrypoint script that:
+# 1. writes /etc/msmtprc from environment variables
+# 2. starts the PSGI server
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENV PORT=8080
+
+EXPOSE 8080
+
+CMD ["docker-entrypoint.sh"]</pre>
+<p>And here’s the <code data-start="6534" data-end="6556">docker-entrypoint.sh</code> script:</p>
+</div>
+</div>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true">#!/bin/sh
+
+set -e
+
+# Reasonable defaults
+
+: "${MSMTP_ACCOUNT:=default}"
+: "${MSMTP_PORT:=587}"
+
+if [ -z "$MSMTP_HOST" ] || [ -z "$MSMTP_USER" ] || [ -z "$MSMTP_PASSWORD" ] || [ -z "$MSMTP_FROM" ]; then
+  echo "Warning: MSMTP_* environment variables not fully set; mail probably won't work." &gt;&amp;2
+fi
+
+cat &gt; /etc/msmtprc &lt;&lt;EOF
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile        /var/log/msmtp.log
+
+account  ${MSMTP_ACCOUNT}
+host     ${MSMTP_HOST}
+port     ${MSMTP_PORT}
+user     ${MSMTP_USER}
+password ${MSMTP_PASSWORD}
+from     ${MSMTP_FROM}
+
+account default : ${MSMTP_ACCOUNT}
+EOF
+
+chmod 600 /etc/msmtprc
+
+# Start the PSGI app
+exec plackup -s Starlet -p "${PORT:-8080}" app.psgi</pre>
+<p>Key points you might want to note:</p>
+</div>
+</div>
+<ul data-start="7389" data-end="7656">
+<li data-start="7389" data-end="7459">
+<p data-start="7391" data-end="7459">We <strong data-start="7394" data-end="7423">never touch <code data-start="7408" data-end="7421">formmail.pl</code></strong>. It goes into <code data-start="7438" data-end="7444">/app</code> and that’s it.</p>
+</li>
+<li data-start="7460" data-end="7549">
+<p data-start="7462" data-end="7549">msmtp gives us <code data-start="7477" data-end="7497">/usr/sbin/sendmail</code>, so the CGI script stays in its 1990s comfort zone.</p>
+</li>
+<li data-start="7550" data-end="7656">
+<p data-start="7552" data-end="7656">The entrypoint writes <code data-start="7574" data-end="7588">/etc/msmtprc</code> at runtime, so Cloud Run’s environment variables are actually used.</p>
+</li>
+</ul>
+<hr />
+<h2 data-start="7663" data-end="7705">Step 4 – Building and pushing the image</h2>
+<p data-start="7707" data-end="7817">With the Dockerfile and <code data-start="7731" data-end="7753">docker-entrypoint.sh</code> in place, we can build and push the image to Artifact Registry.</p>
+<p data-start="7819" data-end="7831">I’ll assume:</p>
+<ul data-start="7833" data-end="7943">
+<li data-start="7833" data-end="7859">
+<p data-start="7835" data-end="7859">Project ID: <code data-start="7847" data-end="7859">PROJECT_ID</code></p>
+</li>
+<li data-start="7860" data-end="7884">
+<p data-start="7862" data-end="7884">Region: <code data-start="7870" data-end="7884">europe-west1</code></p>
+</li>
+<li data-start="7885" data-end="7914">
+<p data-start="7887" data-end="7914">Repository: <code data-start="7899" data-end="7914">formmail-repo</code></p>
+</li>
+<li data-start="7915" data-end="7943">
+<p data-start="7917" data-end="7943">Image name: <code data-start="7929" data-end="7943">nms-formmail</code></p>
+</li>
+</ul>
+<p data-start="7945" data-end="7980">First, build the image <strong data-start="7968" data-end="7979">locally</strong>:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true ">docker build -t europe-west1-docker.pkg.dev/PROJECT_ID/formmail-repo/nms-formmail:latest .</pre>
+<p>Then configure Docker to authenticate against Artifact Registry:</p>
+</div>
+</div>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true ">gcloud auth configure-docker europe-west1-docker.pkg.dev</pre>
+<p>Now push the image:</p>
+</div>
+</div>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true ">docker push europe-west1-docker.pkg.dev/PROJECT_ID/formmail-repo/nms-formmail:latest</pre>
+<p>If you’d rather not install Docker locally, you can let Google Cloud Build do this for you:</p>
+</div>
+</div>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true">gcloud builds submit \
+  --tag europe-west1-docker.pkg.dev/PROJECT_ID/formmail-repo/nms-formmail:latest</pre>
+<p>Use whichever workflow your team is happier with; Cloud Run doesn’t care how the image got there.</p>
+<hr />
+<h2 data-start="8647" data-end="8681">Step 5 – Deploying to Cloud Run</h2>
+<p data-start="8683" data-end="8737">Now we can create a Cloud Run service from that image.</p>
+<p data-start="8739" data-end="8873">You’ll need SMTP settings from somewhere (Mailgun, SES, your mail provider). I’ll use “Mailgun-ish” examples here; adjust as required.</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:sh decode:true">gcloud run deploy nms-formmail \
+  --image=europe-west1-docker.pkg.dev/PROJECT_ID/formmail-repo/nms-formmail:latest \
+  --platform=managed \
+  --region=europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars MSMTP_HOST=smtp.mailgun.org \
+  --set-env-vars MSMTP_PORT=587 \
+  --set-env-vars MSMTP_USER=postmaster@mg.example.com \
+  --set-env-vars MSMTP_PASSWORD=YOUR_SMTP_PASSWORD \
+  --set-env-vars MSMTP_FROM=webforms@example.com</pre>
+<p>Cloud Run will give you a HTTPS URL, something like:</p>
+</div>
+</div>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-text">https://nms-formmail-abcdefgh-uk.a.run.app<br />
+</code></div>
+</div>
+<p data-start="9430" data-end="9501">Your HTML form (on whatever website you like) can now post to that URL.</p>
+<p data-start="9503" data-end="9515">For example:</p>
+<div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary">
+<div class="overflow-y-auto p-4" dir="ltr">
+<pre class="lang:xhtml decode:true">&lt;form action="https://nms-formmail-abcdefgh-uk.a.run.app/formmail.pl" method="post"&gt;
+  &lt;input type="hidden" name="recipient" value="contact@example.com"&gt;
+  &lt;input type="email" name="email" required&gt;
+  &lt;textarea name="comments" required&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</pre>
+<p>Depending on how you wire the routes, you may also just post to <code data-start="9888" data-end="9891">/</code> – the important point is that the request hits the PSGI app, which faithfully re-creates the CGI environment and hands control to <code data-start="10022" data-end="10035">formmail.pl</code>.</p>
+<hr />
+<h2 data-start="10043" data-end="10079">How much work did we actually do?</h2>
+<p data-start="10081" data-end="10164">Compared to <a href="https://perlhacks.com/2025/11/dancing-in-the-clouds-moving-dancer2-apps-from-a-vps-to-cloud-run/">the Dancer2 example</a>, the interesting bit here is what we <strong data-start="10150" data-end="10160">didn’t</strong> do:</p>
+<ul data-start="10166" data-end="10279">
+<li data-start="10166" data-end="10209">
+<p data-start="10168" data-end="10209">We didn’t convert the CGI script to PSGI.</p>
+</li>
+<li data-start="10210" data-end="10238">
+<p data-start="10212" data-end="10238">We didn’t add a framework.</p>
+</li>
+<li data-start="10239" data-end="10279">
+<p data-start="10241" data-end="10279">We didn’t touch its mail-sending code.</p>
+</li>
+</ul>
+<p data-start="10281" data-end="10289">We just:</p>
+<ol data-start="10291" data-end="10464">
+<li data-start="10291" data-end="10331">
+<p data-start="10294" data-end="10331">Wrapped it with <code data-start="10310" data-end="10330">CGI::Emulate::PSGI</code>.</p>
+</li>
+<li data-start="10332" data-end="10391">
+<p data-start="10335" data-end="10391">Dropped a sendmail shim in front of a real SMTP service.</p>
+</li>
+<li data-start="10392" data-end="10464">
+<p data-start="10395" data-end="10464">Put it in a container and let Cloud Run handle the scaling and HTTPS.</p>
+</li>
+</ol>
+<p data-start="10466" data-end="10562">If you’ve still got a cupboard full of old CGI scripts doing useful work, this is a nice way to:</p>
+<ul data-start="10564" data-end="10742">
+<li data-start="10564" data-end="10601">
+<p data-start="10566" data-end="10601">get them off fragile shared hosting</p>
+</li>
+<li data-start="10602" data-end="10625">
+<p data-start="10604" data-end="10625">put them behind HTTPS</p>
+</li>
+<li data-start="10626" data-end="10690">
+<p data-start="10628" data-end="10690">run them in an environment you understand (Docker + Cloud Run)</p>
+</li>
+<li data-start="10691" data-end="10742">
+<p data-start="10693" data-end="10742">without having to justify a full rewrite up front</p>
+</li>
+</ul>
+<hr />
+<h2 data-start="10749" data-end="10784">When should you rewrite instead?</h2>
+<p data-start="10786" data-end="10835">This trick is handy, but it’s not a time machine.</p>
+<p data-start="10837" data-end="10869">If you find yourself wanting to:</p>
+<ul data-start="10871" data-end="11028">
+<li data-start="10871" data-end="10884">
+<p data-start="10873" data-end="10884">add tests</p>
+</li>
+<li data-start="10885" data-end="10925">
+<p data-start="10887" data-end="10925">share logic between multiple scripts</p>
+</li>
+<li data-start="10926" data-end="10964">
+<p data-start="10928" data-end="10964">integrate with a modern app or API</p>
+</li>
+<li data-start="10965" data-end="11028">
+<p data-start="10967" data-end="11028">do anything more complex than “receive a form, send an email”</p>
+</li>
+</ul>
+<p data-start="11030" data-end="11124">…then you probably <em data-start="11049" data-end="11053">do</em> want to migrate the logic into a Dancer2 (or other PSGI) app properly.</p>
+<p data-start="11126" data-end="11260">But as a <strong data-start="11135" data-end="11149">first step</strong> – or as a way to de-risk moving away from legacy hosting – wrapping CGI for Cloud Run works surprisingly well.</p>
+<hr />
+<h2 data-start="68" data-end="108">FormMail is still probably a bad idea</h2>
+<p data-start="110" data-end="269">All of this proves that you <em data-start="138" data-end="143">can</em> take a very old CGI script and run it happily on Cloud Run. It does <strong data-start="212" data-end="219">not</strong> magically turn FormMail into a good idea in 2025.</p>
+<p data-start="271" data-end="301">The usual caveats still apply:</p>
+<ul data-start="303" data-end="1066">
+<li data-start="303" data-end="510">
+<p data-start="305" data-end="510"><strong data-start="305" data-end="323">Spam and abuse</strong> – anything that will send arbitrary email based on untrusted input is a magnet for bots. You’ll want rate limiting, CAPTCHA, some basic content checks, and probably logging and alerting.</p>
+</li>
+<li data-start="511" data-end="791">
+<p data-start="513" data-end="791"><strong data-start="513" data-end="544">Validation and sanitisation</strong> – a lot of classic FormMail deployments were “drop it in and hope”. If you’re going to the trouble of containerising it, you should at least ensure it’s a recent nms version, configured properly, and locked down to only the recipients you expect.</p>
+</li>
+<li data-start="792" data-end="1066">
+<p data-start="794" data-end="1066"><strong data-start="794" data-end="817">Better alternatives</strong> – for any new project, you’d almost certainly build a tiny API endpoint or Dancer2 route that validates input, talks to a proper mail-sending service, and returns JSON. The CGI route is really a migration trick, not a recommendation for fresh code.</p>
+</li>
+</ul>
+<p data-start="1068" data-end="1163">So think of this pattern as a <strong data-start="1098" data-end="1108">bridge</strong> for legacy, not a template for greenfield development.</p>
+<hr data-start="1165" data-end="1168" />
+<h2 data-start="1170" data-end="1183">Conclusion</h2>
+<p data-start="1185" data-end="1491">In the <a href="https://perlhacks.com/2025/11/dancing-in-the-clouds-moving-dancer2-apps-from-a-vps-to-cloud-run/">previous post</a> we saw how nicely a modern Dancer2 app fits on Cloud Run: PSGI all the way down, clean deployment, no drama. This time we’ve taken almost the opposite starting point – a creaky old CGI FormMail – and shown that you can still bring it along for the ride with surprisingly little effort.</p>
+<p data-start="1493" data-end="1743">We didn’t rewrite the script, we didn’t introduce a framework, and we didn’t have to fake an entire 90s LAMP stack. We just wrapped the CGI in PSGI, dropped in a sendmail shim, and let Cloud Run do what it does best: run a container that speaks HTTP.</p>
+<p data-start="1745" data-end="2141">If you’ve got a few ancient Perl scripts quietly doing useful work on shared hosting, this might be enough to get them onto modern infrastructure without a big-bang rewrite. And once they’re sitting in containers, behind HTTPS, with proper logging and observability, you’ll be in a much better place to decide which ones deserve a full Dancer2 makeover – and which ones should finally be retired.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+

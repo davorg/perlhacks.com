@@ -1,0 +1,34 @@
+---
+categories:
+- Programming
+comments: true
+date: 2013-01-28 13:31:47
+layout: single
+permalink: /2013/01/give-me-metacpan/
+render_with_liquid: false
+tags:
+- cpan
+- greasemonkey
+- javascript
+- metacpan
+- programming
+title: Give Me MetaCPAN
+wordpress_comments: 9
+wordpress_id: 541
+---
+
+<p>Ever since <a href="http://metacpan.org/">MetaCPAN</a> launched I've been getting increasingly irritated with people who still use links to <a href="http://search.cpan.org/">search.cpan.org</a>. Isn't it obvious that MetaCPAN is better? Why do people still insist on sharing links to the older site?</p>
+<p>Of course they do it for various reasons. Perhaps they aren't as in touch with the modern Perl world as I am. Perhaps they are wary about changing to use the new shiny toys because they know that a newer shinier one will be along soon. Perhaps I'm reading a web page from five years ago and they can be forgiven for not linking to a site that didn't exist at the time.</p>
+<p>Eventually I realised that there was no point in getting annoyed. I had a computer. Surely I could do something that would fix this problem.</p>
+<p>My first idea was to write a <a href="https://addons.mozilla.org/en-US/firefox/addon/greasemonkey/">GreaseMonkey</a> script. Then I realised that would be hard. MetaCPAN and CPAN have slightly different URL schemes. I'd need to recognise a CPAN URL and convert it to the equivalent MetaCPAN URL. Not an impossible task at all, but not something I could knock up in an hour or so. Especially not in Javascript.</p>
+<p>So I asked on the #metacpan IRC channel. Surely I couldn't be the first person to have this problem. And someone there introduced me to <a href="http://mcpan.org/">mcpan.org</a>. There's no point in clicking on that link. You'll just end up on MetaCPAN. Because that's what mcpan does. It's a URL rewriting service. You give it a CPAN URL (with the cpan.org changed to mcpan.org) and it redirects you to the equivalent page on MetaCPAN.</p>
+<p>That's the hard bit of the problem. The bit I didn't want to write. And someone else has already written it. But they seem to have kept it very quiet. This deserves more publicity. I wish I could remember who wrote it. If you know, please leave a comment.</p>
+<p>So we're now most of the way there. Now if I click on a CPAN link, I can just edit the location bar to add an 'm' and I'll be redirected to the right place. But we can do better than that. I'd like to be automatically redirected. That's when I discovered the <a href="https://addons.mozilla.org/en-US/firefox/addon/redirector/">Redirector extension for Firefox</a>. Once it's installed you can configure it to redirect certain URLs to other ones. I have it configured so that http://search.cpan.org* redirects to http://mcpan.org$1. See how you can use wildcards to match URLs and then use whatever they matched in the replacement URL. It's a lot like regexes in Perl.</p>
+<p>And we're done. Now whenever I click on an old-style CPAN link, I'm automatically redirected to mcpan, And that, in turn, redirects me to MetaCPAN. And, best of all, I didn't have to write any code. It was just a case of putting together tools that already existed.</p>
+<p>I did all this a few months ago. I meant to write this blog post at the time, but I forgot. I was reminded this morning when <a href="http://blogs.perl.org/users/chisel/">Chisel</a> mentioned a <a href="http://userscripts.org/scripts/show/157649">GreaseMonkey</a> script he had written to do all of this. See, Chisel isn't afraid of parsing URLs in Javascript like I was. He just went ahead and did it.</p>
+<p>But having alternative solutions to the problem is good, right?</p>
+<p><strong>Update:</strong> I've just been talking about this on the #metacpan IRC channel and it seems that I was rather misunderstanding what was going on here. Here are the details.</p>
+<p>Firstly, it was <a href="http://blogs.perl.org/users/dpetrov/">dpetrov</a> who told me about mcpan.org. It's his domain. I asked him for the code, and he pointed out that there is no code. mcpan.org just redirects everything to a domain called sco.metacpan.org which is where the magic happens. He just got tired of editing search.cpan.org to sco.metacpan.org so he registered another, simpler, domain.</p>
+<p>So the actual cleverness happens over on sco.metacpan.org. And that's really just a list of rewrite rules (the code is <a href="https://raw.github.com/CPAN-API/metacpan-web/master/etc/nginx/sco.metacpan.org">on github</a>). I say "just", but I still wouldn't want to write them myself.</p>
+<p>All this means that mcpan,org is only a convenient tool for when you're manually editing your location bar. When you're using the Redirector extension for Firefox you can miss out the middle man and redirect straight to sco.metacpan.org. So I've updated my Redirector rule appropriately.</p>
+

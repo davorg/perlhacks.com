@@ -1,0 +1,64 @@
+---
+- author: ll
+  content: Can you let us know the difference , three of them produce the same output
+  date: 2011-01-23 16:52:16
+  depth: 0
+  id: 2398
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Well, sure. I'll be happy to post a full explanation at some point - perhaps
+    if I leave it until next weekend that will give you all enough time to think about
+    it.\r\n\r\nBut in the meantime, if you want to work it out for yourself you could
+    try reading the documentation for 'reverse' (and, of course, 'scalar' and 'print')."
+  date: 2011-01-23 17:04:41
+  depth: 0
+  id: 2399
+  parent: 0
+  url: http://dave.org.uk/
+- author: hanekomu
+  content: "Using single-digit numbers is a nice obfuscation. :)\r\n\r\n@ll - Here's
+    a hint:\r\n\r\nprint scalar reverse qw(foo bar baz);\r\n\r\nprints \"zabraboof\"."
+  date: 2011-01-23 18:27:15
+  depth: 0
+  id: 2400
+  parent: 0
+  url: ''
+- author: James Carman
+  content: "perldoc -f reverse\r\n\r\nI didn't know reverse changed it's return based
+    on context.  Learn something new every day."
+  date: 2011-01-23 22:55:12
+  depth: 0
+  id: 2401
+  parent: 0
+  url: ''
+- author: Ask Bjørn Hansen
+  content: Yeah, I agree -- it makes this question/quiz not so much "how does context
+    work" but "what does 'reverse' do in scalar context?"
+  date: 2011-01-24 00:11:14
+  depth: 0
+  id: 2402
+  parent: 0
+  url: http://askask.com/
+- author: Dave Cross
+  content: "Seems to me that there are two aspects to understanding context:\r\n\r\n1/
+    What context is this expression being evaluated in?\r\n2/ How do these operations
+    and functions behave in this context?\r\n\r\nAnd this example nicely demonstrates
+    that even if the first part is (sometimes) obvious, the only sure way to get an
+    answer to the second question is to look in the documentation."
+  date: 2011-01-24 09:42:01
+  depth: 1
+  id: 2405
+  parent: 2402
+  url: http://dave.org.uk/
+- author: Ian
+  content: "The third statement prints a one-element list, which of course is the
+    same backwards as it is forwards.\r\n\r\nN.B. Although I understood these examples,
+    I still feel that I have yet to internalize Perl context to the extent that it
+    has become second nature. This shows up especially in more-complex examples than
+    the ones you use here."
+  date: 2011-02-15 19:54:32
+  depth: 0
+  id: 2457
+  parent: 0
+  url: ''

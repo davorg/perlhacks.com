@@ -1,0 +1,31 @@
+---
+- author: Mark Fowler
+  content: “ This title is not currently available for purchase”
+  date: 2020-04-07 16:45:42
+  depth: 0
+  id: 52485
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I think it's available now. Not sure what happened there. I may have been
+    a little too quick at posting this article.
+  date: 2020-04-28 15:30:08
+  depth: 1
+  id: 52486
+  parent: 52485
+  url: http:////perlhacks.com/
+- author: Albrecht Brandstatter
+  content: Any chance of it being available to purchase as ebool from the Google playstore?
+  date: 2021-08-05 14:55:15
+  depth: 0
+  id: 52522
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: I've not looked at selling ebooks through the Google Play Store. I'll add
+    it to my list of things to investigate.
+  date: 2021-11-14 11:46:52
+  depth: 1
+  id: 52524
+  parent: 52522
+  url: http:////perlhacks.com/

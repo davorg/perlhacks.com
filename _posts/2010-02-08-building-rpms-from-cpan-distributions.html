@@ -1,0 +1,33 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2010-02-08 13:01:02
+layout: single
+permalink: /2010/02/building-rpms-from-cpan-distributions/
+render_with_liquid: false
+tags:
+- cpan
+- fosdem
+- rpm
+title: Building RPMs from CPAN Distributions
+wordpress_comments: 5
+wordpress_id: 45
+---
+
+<p>Regular readers will know that in the past I've shown some interest in <a href="http://www.slideshare.net/davorg/perl-in-rpmland-presentation">building RPMs from CPAN distributions</a>. It's been a while since I did much work in this area (although I do still release the occasional module to <a href="http://rpm.mag-sol.com/">my RPM repository</a>.</p>
+<p>Over the weekend I was at FOSDEM and I attended Gabor's talk on <a href="http://fosdem.org/2010/schedule/events/dist_perl_cpan">packaging CPAN modules for Linux distributions</a>. This has rekindled my interest in this area and I spent most of the train journey back from Brussels hacking around the area.</p>
+<p>There's one thing that has been bothering me in particular recently. The standard RPM building mechanism (or, at least, the way it's configured in Fedora and Centos) does something incredible brain dead when trying to work out what other modules the current module depends on. It does it by parsing the source code and looking for "use" statements. This means that a module that might only be used in really obscure cases is going to be listed as a mandatory requirement for your module.</p>
+<p>Gabor and I actually saw an example of this over the weekend when the Fedora packaging team raised a bug against <a href="http://search.cpan.org/dist/Padre/">Padre</a> because it requires Win32::API. Padre, of course, only uses Win32::API when being used on Windows. And for that reason Win32::API is not listed as a dependency in its <a href="http://cpansearch.perl.org/src/PLAVEN/Padre-0.56/META.yml">META.yml</a>.</p>
+<p>And that's, of course, where the RPM builders should be going to get a list of dependencies. META.yml contains the list of other modules that the author wants the module to depend on. This should be seen as the definitive list. Of course, there might be errors in that list - but that should be addressed by raising a bug against the module.</p>
+<p>I've poked at this problem a few times, trying to work out how the RPM system parses the code and trying to replace that with code that looks at META.yml instead. But the RPM system uses a baroque system of interdependent macros and eventually they all lead to a piece of rather clunky Perl code. So each time I've approached this problem, I've backed off again.</p>
+<p>The problem became more urgent when I wanted to package <a href="http://search.cpan.org/dist/Plack/">Plack</a> for Fedora. Plack supports all sorts of hosting environments and therefore includes "use" statements loading a number of modules that most people will never use. Fedora includes Apache2, so Apache::Request (which is for Apache1) will never be available. It's not listed in <a href="http://search.cpan.org/src/MIYAGAWA/Plack-0.9031/META.yml">META.YML</a>, but it is used by one of the modules. The RPM build system was therefore insisting that it should be present. An impasse was reached.</p>
+<p>Then I decided to turn the problem on its head. RPM building has two steps. You create a spec file for the RPM and then you build the RPM using the spec file and your original tarball. I started wondering if I could ensure that the spec had all of the requirements (from the META.yml). Once I'd done that I would only need to find some way to turn off the RPM build system's default behaviour.</p>
+<p>People packaging CPAN modules for Fedora (and Centos) use a program called 'cpanspec' to generate spec files. I started digging into the code there in order to find out how to insert the list of correct dependencies.</p>
+<p>Only to find that it has already been done. cpanspec is already doing the right thing and generating a list of 'Requires' statements from the data in META.yml.</p>
+<p>Then all I needed to do was to see if I could turn off the (broken) default RPM build behaviour which was adding spurious extra dependencies. That proved to be easy too. It's just a case of adding <tt>%__perl_requires %{nil}</tt> to your .rpmmacros files.</p>
+<p>So now all of my RPMs will have only the correct dependencies listed. This makes me very happy.</p>
+<p>I suppose I should go back and rebuild all of the older ones too.</p>
+<p>Oh, and because I've worked out a really easy way to generate this - here's <a href="http://spreadsheets.google.com/pub?key=tVoSlaYU1SGovwwjV0fqt9Q&amp;output=html">a spreadsheet listing which CPAN modules are available as RPMs for Fedora</a>. I plan to keep this list up to date (and make it much longer). [Link now fixed]</p>
+<p>p.s. More about my trip to FOSDEM and the Perl marketing push there over the next couple of days.</p>
+

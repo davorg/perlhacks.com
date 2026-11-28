@@ -1,0 +1,40 @@
+---
+- author: Jeff S.
+  content: I'd seen the same post and spent some time playing in documentation to
+    get a better feel for hash slices - I'd never structured my code in a way that
+    would use them and found several idioms (from simple to complex) that will be
+    useful. Thank you for covering this too - very glad to explore more Perl!
+  date: 2025-06-15 22:19:05
+  depth: 0
+  id: 56658
+  parent: 0
+  url: ''
+- author: Alberto Mijares
+  content: Learned something new today. Thanks...
+  date: 2025-06-16 12:03:11
+  depth: 0
+  id: 56659
+  parent: 0
+  url: https://gravatar.com/amijaresp385d10a697
+- author: mdperry
+  content: The last example, Key/Value %hash slices looks extremely useful.  The vanilla
+    Perl code to make a specific subset of a hash using a look and a list of desired
+    hash keys would take me much, much longer to type, and possibly be more error
+    prone.
+  date: 2025-06-17 17:47:55
+  depth: 0
+  id: 56664
+  parent: 0
+  url: ''
+- author: Joshua Kronengold
+  content: "Huh!  I've been coding perl for, um, 29 years, and while I use hash slices
+    religiously I hadn't gotten the update (or been exposed to them in someone else's
+    code) on index slices; those are profoundly useful and nicely simplify common
+    operations -- no more:\r\n\r\nmy %subhash;\r\n@subhash{@subkeys} = @hash{@subkeys};\r\n\r\nInstead,
+    you can do this!\r\n\r\nmy %subhash = %hash{@subkeys};\r\n\r\nFor far more clarity
+    and resulting reduction in errors!"
+  date: 2025-12-08 19:14:23
+  depth: 0
+  id: 57049
+  parent: 0
+  url: https://gravatar.com/mnemex281217

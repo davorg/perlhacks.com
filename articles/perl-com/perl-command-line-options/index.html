@@ -1,0 +1,157 @@
+---
+comments: true
+excerpt: In this beginner level article, Dave Cross looks at some of Perl's command
+  line options.
+layout: single
+permalink: /articles/perl-com/perl-command-line-options/
+render_with_liquid: false
+title: Perl Command Line Options
+wordpress_comments: 2
+wordpress_id: 598
+---
+
+<div>
+<div>
+<div id="abstract">In this beginner level article, Dave Cross looks at some of Perl's command line options.This article was originally the <a href="http://www.perl.com/pub/a/2004/08/09/commandline.html">lead article</a> on <a href="http://www.perl.com/">perl.com</a> in August 2004.</p>
+</div>
+<p>Perl has a large number of command-line options that can help to make your programs more concise and open up many new possibilities for one-off command-line scripts using Perl. In this article we'll look at some of the most useful of these.</p>
+<h3>Safety Net Options</h3>
+<p>There are three options I like to think of as a "safety net," as they can stop you from making a fool of yourself when you're doing something particularly clever (or stupid!). And while they aren't ever necessary, it's rare that you'll find an experienced Perl programmer working without them.</p>
+<p>The first of these is <code>-c</code>. This option compiles your program without running it. This is a great way to ensure that you haven't introduced any syntax errors while you've been editing a program. When I'm working on a program I never go more than a few minutes without saving the file and running:</p>
+<p>[text]<br />
+$ perl -c &lt;program&gt;<br />
+[/text]</p>
+<p>This makes sure that the program still compiles. It's far easier to fix problems when you've only made a few changes than it is to type in a couple of hundred of lines of code and then try to debug that.</p>
+<p>The next safety net is the <code>-w</code> option. This turns on warnings that Perl will then give you if it finds any of a number of problems in your code. Each of these warnings is a potential bug in your program and should be investigated. In modern versions of Perl (since 5.6.0) the <code>-w</code> option has been replaced by the <code>use warnings</code> pragma, which is more flexible than the command-line option so you shouldn't use <code>-w</code> in new code.</p>
+<p>The final safety net is the <code>-T</code> option. This option puts Perl into "taint mode." In this mode, Perl inherently distrusts any data that it receives from outside the program's source - for example, data passed in on the command line, read from a file, or taken from CGI parameters.</p>
+<p>Tainted data cannot be used in an expression that interacts with the outside world -- for example, you can't use it in a call to <code>system</code> or as the name of a file to open. The full list of restrictions is given in the <code>perlsec</code> manual page.</p>
+<p>In order to use this data in any of these potentially dangerous operations you need to untaint it. You do this by checking it against a regular expression. A detailed discussion of taint mode would fill an article all by itself so I won't go into any more details here, but using taint mode is a very good habit to get into - particularly if you are writing programs (like CGI programs) that take unknown input from users.</p>
+<p>Actually there's one other option that belongs in this set and that's <code>-d</code>. This option puts you into the Perl debugger. This is also a subject that's too big for this article, but I recommend you look at "perldoc perldebug" or Richard Foley's <i>Perl Debugger Pocket Reference</i>.</p>
+<h3>Command-Line Programs</h3>
+<p>The next few options I want to look at make it easy to run short Perl programs on the command line. The first one, <code>-e</code>, allows you to define Perl code to be executed by the compiler. For example, it's not necessary to write a "Hello World" program in Perl when you can just type this at the command line.</p>
+<p>[text]<br />
+$ perl -e 'print "Hello World\n"'<br />
+[/text]</p>
+<p>You can have as many <code>-e</code> options as you like and they will be run in the order that they appear on the command line.</p>
+<p>[text]<br />
+$ perl -e 'print "Hello ";' -e 'print "World\n"'<br />
+[/text]</p>
+<p>Notice that like a normal Perl program, all but the last line of code needs to end with a <code>;</code> character.</p>
+<p>Although it is possible to use a <code>-e</code> option to load a module, Perl gives you the <code>-M</code> option to make that easier.</p>
+<p>[text]<br />
+$ perl -MLWP::Simple -e'print head "http://www.example.com"'<br />
+[/text]</p>
+<p>So <code>-Mmodule</code> is the same as <code>use module</code>. If the module has default imports you don't want imported then you can use <code>-m</code> instead. Using <code>-mmodule</code> is the equivalent of <code>use module()</code>, which turns off any default imports. For example, the following command displays nothing as the <code>head</code> function won't have been imported into your <code>main</code> package:</p>
+<p>[text]<br />
+$ perl -mLWP::Simple -e'print head "http://www.example.com"'<br />
+[/text]</p>
+<p>The <code>-M</code> and <code>-m</code> options implement various nice pieces of syntactic sugar to make using them as easy as possible. Any arguments you would normally pass to the <code>use</code> statement can be listed following an <code>=</code> sign.</p>
+<p>[text]<br />
+$ perl -MCGI=:standard -e'print header'<br />
+[/text]</p>
+<p>This command imports the ":standard" export set from CGI.pm and therefore the <code>header</code> function becomes available to your program. Multiple arguments can be listed using quotes and commas as separators.</p>
+<p>[text]<br />
+$ perl -MCGI='header,start_html' -e'print header, start_html'<br />
+[/text]</p>
+<p>In this example we've just imported the two methods <code>header</code> and <code>start_html</code> as those are the only ones we are using.</p>
+<h3>Implicit Loops</h3>
+<p>Two other command-line options, <code>-n</code> and <code>-p</code>, add loops around your <code>-e</code> code. They are both very useful for processing files a line at a time. If you type something like:</p>
+<p>[text]<br />
+$ perl -n -e 'some code' file1<br />
+[/text]</p>
+<p>Then Perl will interpret that as:</p>
+<pre class="lang:perl decode:1 " >
+LINE:
+while (&lt;&gt;) {
+# your code goes here
+}
+</pre>
+<p>Notice the use of the empty file input operator, which will read all of the files given on the command line a line at a time. Each line of the input files will be put, in turn, into <code>$_</code> so that you can process it. As a example, try:</p>
+<p>[text]<br />
+$ perl -n -e 'print "$. - $_"' file<br />
+[/text]</p>
+<p>This gets converted to:</p>
+<pre class="lang:perl decode:1 " >
+LINE:
+while (&lt;&gt;) {
+print "$. - $_"
+}
+</pre>
+<p>This code prints each line of the file together with the current line number.</p>
+<p>The <code>-p</code> option makes that even easier. This option always prints the contents of <code>$_</code> each time around the loop. It creates code like this:</p>
+<pre class="lang:perl decode:1 " >
+LINE:
+while (&lt;&gt;) {
+# your code goes here
+} continue {
+print or die "-p destination: $!\n";
+}
+</pre>
+<p>This uses the little-used <code>continue</code> block on a <code>while</code> loop to ensure that the <code>print</code> statement is always called.</p>
+<p>Using this option, our line number generator becomes:</p>
+<p>[text]<br />
+$ perl -p -e '$_ = "$. - $_"'<br />
+[/text]</p>
+<p>In this case there is no need for the explicit call to print as <code>-p</code> calls <code>print</code> for us.</p>
+<p>Notice that the <code>LINE:</code> label is there so that you can easily move to the next input record no matter how deep in embedded loops you are. You do this using <code>next LINE</code>.</p>
+<p>[text]<br />
+$ perl -n -e 'next LINE unless /pattern/; print $_'<br />
+[/text]</p>
+<p>Of course, that example would probably be written as:</p>
+<p>[text]<br />
+$ perl -n -e 'print unless /pattern/'<br />
+[/text]</p>
+<p>But in a more complex example, the <code>next LINE</code> construct could potentially make your code easier to understand.</p>
+<p>If you need to have processing carried out either before or after the main code loop, you can use a <code>BEGIN</code> or <code>END</code> block. Here's a pretty basic way to count the words in a text file:</p>
+<p>[text]<br />
+$ perl -ne 'END { print $t } @w = /(\w+)/g; $t += @w' file.txt<br />
+[/text]</p>
+<p>Each time round the loop we extract all of the words (defined as contiguous runs of <code>\w</code> characters into <code>@w</code> and add the number of elements in <code>@w</code> to our total variable <code>$t</code>. The <code>END</code> block runs after the loop has completed and prints out the final value in <code>$t</code>.</p>
+<p>Of course, people's definition of what constitutes a valid word can vary. The definition used by the Unix <code>wc</code> (word count) program is a string of characters delimited by white space. We can simulate that by changing our program slightly, like this:</p>
+<p>[text]<br />
+$ perl -ne 'END { print $x } @w = split; $x += @w' file.txt<br />
+[/text]</p>
+<p>But there are a couple of command-line options that will make that even simpler. Firstly the <code>-a</code> option turns on <i>autosplit</i> mode. In this mode, each input record is split and the resulting list of elements is stored in an array called <code>@F</code>. This means that we can write our word-count program like this:</p>
+<p>[text]<br />
+$ perl -ane 'END {print $x} $x += @F' file.txt<br />
+[/text]</p>
+<p>The default value used to split the record is one or more white space characters. It is, of course, possible that you might want to split the input record on another character and you can control this with the <code>-F</code> option. So if we wanted to change our program to split on all non-word characters we could do something like this:</p>
+<p>[text]<br />
+$ perl -F'\W' -ane 'END {print $x} $x += @F' file.txt<br />
+[/text]</p>
+<p>For a more powerful example of what we can do with these options, let's look at the Unix password file. This is a simple, colon-delimited text file with one record per user. The seventh column in this file is the path of the login shell for that user. We can therefore produce a report of the most-used shells on a given system with a command-line script like this:</p>
+<pre class="lang:perl decode:1 " >
+$ perl -F':' -ane '$s{$F[6]}++;' \
+-e 'END { print "$_ : $s{$_}" for keys %s }' /etc/passwd
+</pre>
+<p>OK, so it's longer than one line and the output isn't sorted (although it's quite easy to add sorting), but perhaps you can get a sense of the kinds of things that you can do from the command line.</p>
+<h3>Record Separators</h3>
+<p>In <a href="http://perlhacks.com/articles/perl-com/perls-special-variables/">my previous article</a> I talked a lot about <code>$/</code> and <code>$\</code> -- the input and output record separators. <code>$/</code> defines how much data Perl will read every time you ask it for the next record from a filehandle, and <code>$\</code> contains a value that is appended to the end of any data that your program prints. The default value of <code>$/</code> is a new line and the default value of <code>$\</code> is an empty string (which is why you usually explicitly add a new line to your calls to <code>print</code>).</p>
+<p>Now in the implicit loops set up by <code>-n</code> and <code>-p</code> it can be useful to define the values of <code>$/</code> and <code>$\</code>. You could, of course, do this in a <code>BEGIN</code> block, but Perl gives you an easier option with the <code>-0</code> (that's a zero) and <code>-l</code> (that's an L) command-line options. This can get a little confusing (well, it confuses me) so I'll go slowly.</p>
+<p>Using <code>-0</code> and giving it a hexadecimal or octal number sets <code>$/</code> to that value. The special value <code>00</code> puts Perl in paragraph mode and the special value <code>0777</code> puts Perl into file slurp mode. These are the same as setting <code>$/</code> to an empty string and <code>undef</code> respectively.</p>
+<p>Using <code>-l</code> and giving it no value has two effects. Firstly, it automatically <code>chomp</code>s the input record, and secondly, it sets <code>$\</code> equal to <code>$/</code>. If you give <code>-l</code> an octal number (and unlike <code>-0</code> it doesn't accept hex numbers) it sets <code>$\</code> to the character represented by that number and also turns on auto-<code>chomp</code>ing.</p>
+<p>To be honest, I rarely use the <code>-0</code> option and I usually use the <code>-l</code> option without an argument just to add a new line to the end of each line of output. For example, I'd usually write my original "Hello World" example as:</p>
+<p>[text]<br />
+$ perl -le 'print "Hello World"'<br />
+[/text]</p>
+<p>If I'm doing something that requires changing the values of the input and output record separators then I'm probably out of the realm of command-line scripts.</p>
+<h3>In-Place Editing</h3>
+<p>With the options that we have already seen, it's very easy to build up some powerful command-line programs. It's very common to see command line programs that use Unix I/O redirection like this:</p>
+<p>[text]<br />
+$ perl -pe 'some code' &lt; input.txt &gt; output.txt<br />
+[/text]</p>
+<p>This takes records from <code>input.txt</code>, carries out some kind of transformation, and writes the transformed record to <code>output.txt</code>. In some cases you don't want to write the changed data to a different file, it's often more convenient if the altered data is written back to the same file.</p>
+<p>You can get the appearance of this using the <code>-i</code> option. Actually, Perl renames the input file and reads from this renamed version while writing to a new file with the original name. If <code>-i</code> is given a string argument, then that string is appended to the name of the original version of the file. For example, to change all occurrences of "PHP" to "Perl" in a data file you could write something like this:</p>
+<p>[text]<br />
+$ perl -i -pe 's/\bPHP\b/Perl/g' file.txt<br />
+[/text]</p>
+<p>Perl reads the input file a line at a time, making the substitution, and then writing the results back to a new file that has the same name as the original file - effectively overwriting it. If you're not so confident of your Perl abilities you might take a backup of the original file, like this:</p>
+<p>[text]<br />
+$perl -i.bak -pe 's/\bPHP\b/Perl/g' file.txt<br />
+[/text]</p>
+<p>You'll end up with the transformed data in <code>file.txt</code> and the original file backed up in <code>file.txt.bak</code>. If you're a fan of vi then you might like to use <code>-i~</code> instead.</p>
+<h3>Further Information</h3>
+<p>Perl has a large number of command-line options. This article has simply listed a few of the most useful. For the full list (and for more information on the ones covered here) see the "perlrun" manual page.</p>
+</div>
+</div>
+

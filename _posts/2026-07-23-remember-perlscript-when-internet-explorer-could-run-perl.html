@@ -1,0 +1,98 @@
+---
+categories:
+- Web
+comments: true
+date: 2026-07-23 15:12:37
+layout: single
+permalink: /2026/07/remember-perlscript-when-internet-explorer-could-run-perl/
+render_with_liquid: false
+tags:
+- activescript
+- browserwars
+- history
+- internetexplorer
+- webdev
+title: Remember PerlScript? When Internet Explorer Could Run Perl
+wordpress_comments: 1
+wordpress_id: 2487
+---
+
+<p>Every now and then I'm reminded of a technology from the early days of the web and wonder if I imagined it.</p>
+<p>This week, it was <a href="https://github.com/manwar/perl-wasm/">Mohammad using WebAssembly to run Perl in his browser</a>. Which led to me thinking about PerlScript.</p>
+<p>If you're a certain age, and you spent any time developing web applications on Windows in the late 1990s, you'll probably remember it. If you're younger than that, you're quite likely to think I'm making it up.</p>
+<p>Because, for a brief period, Internet Explorer could run Perl inside <code inline="">&lt;script&gt;</code> tags.</p>
+<p>Not JavaScript.</p>
+<p>Perl.</p>
+<p>It sounds absurd now.</p>
+<p>It wasn't absurd then.</p>
+<h2>The browser wars were weird</h2>
+<p>It's difficult to explain to younger developers just how chaotic the web was in the late 1990s.</p>
+<p>Today, if you're building a web application, you write HTML, CSS and JavaScript. Every browser understands them. If you invent your own alternatives, you're going to have a very lonely website.</p>
+<p>None of that had been settled in 1998.</p>
+<p>Microsoft and Netscape were engaged in what became known as the Browser Wars. Every release was packed with new features that only worked in one browser. Sometimes the other side copied them. Sometimes they ignored them. Either way, developers were left trying to support both.</p>
+<p>We got Java applets. ActiveX controls. VBScript. Browser-specific CSS. Browser-specific DOM APIs. <code inline="">&lt;marquee&gt;</code>. <code inline="">&lt;blink&gt;</code>. Layers. Filters. Behaviours.</p>
+<p>And, almost forgotten today, the ability to write client-side Perl.</p>
+<p>Seen in that context, PerlScript wasn't especially strange.</p>
+<p>It was just another way for Microsoft to say, "Look how much more capable Internet Explorer is."</p>
+<h2>Active Scripting</h2>
+<p>The clever part was that Internet Explorer wasn't actually designed to execute JavaScript.</p>
+<p>It was designed to host <em>scripting engines</em>.</p>
+<p>JavaScript (or, more accurately, Microsoft's implementation called JScript) was simply one of the engines that happened to ship with the browser. VBScript was another.</p>
+<p>If you installed additional scripting engines, Internet Explorer would happily use those too.</p>
+<p>One of those engines came from ActiveState.</p>
+<p>It was called PerlScript.</p>
+<p>That meant you could write something like this:</p>
+<pre class="lang:perl decode:true ">&lt;script language="PerlScript"&gt;
+  $window-&gt;document-&gt;write("&lt;h1&gt;Hello, world!&lt;/h1&gt;");
+&lt;/script&gt;</pre>
+<p>Load the page in Internet Explorer on a machine with ActivePerl installed and it would execute exactly as you'd expect.</p>
+<p>The browser itself didn't understand Perl.</p>
+<p>It simply handed the script to the installed PerlScript engine.</p>
+<p>Looking back, it's actually a pretty elegant architecture.</p>
+<h2>ActiveState's role</h2>
+<p>Around this time, ActiveState was doing fantastic work making Perl a first-class citizen on Windows.</p>
+<p>For years, Windows had been an awkward platform for Perl developers. ActivePerl largely solved that, becoming the standard distribution for Windows users.</p>
+<p>PerlScript was one part of a much bigger picture.</p>
+<p>The same scripting engine worked not only inside Internet Explorer, but also with Microsoft's Active Server Pages (ASP) and Windows Script Host.</p>
+<p>Write the engine once and Windows would happily host it wherever scripting was supported.</p>
+<p>It was a neat example of software reuse.</p>
+<h2>Why it never caught on</h2>
+<p>Of course, there was one rather obvious problem.</p>
+<p>For your web page to work, your visitors had to:</p>
+<ul>
+<li>be using Internet Explorer;</li>
+<li>be running Windows; and</li>
+<li>have PerlScript installed.</li>
+</ul>
+<p>That isn't exactly the recipe for a successful public web application.</p>
+<p>For internal corporate systems it made a certain amount of sense. On the open web, JavaScript was always going to win.</p>
+<h2>An alternative web</h2>
+<p>What I find fascinating is that Microsoft's approach wasn't obviously wrong.</p>
+<p>Imagine an alternative history where browsers had standardised on the idea of pluggable scripting engines.</p>
+<p>Instead of asking whether a browser supported JavaScript, we'd ask whether it had PythonScript, PerlScript or RubyScript installed.</p>
+<p>The browser itself would simply dispatch each <code inline="">&lt;script&gt;</code> block to the appropriate interpreter.</p>
+<p>In another timeline, perhaps that's exactly what happened.</p>
+<p>Instead, the web converged on a much simpler idea.</p>
+<p>Every browser should speak the same language.</p>
+<p>That language happened to be JavaScript.</p>
+<h2>Sanity eventually prevailed</h2>
+<p>Ironically, the browser wars eventually destroyed themselves.</p>
+<p>By 2001 Internet Explorer had effectively won. IE6 reached an extraordinary market share, Netscape faded away and Microsoft slowed browser development to a crawl.</p>
+<p>That turned out to be good for nobody.</p>
+<p>Firefox arrived in 2004 and reminded Microsoft that browsers were still worth competing over. Chrome followed in 2008 and accelerated the change.</p>
+<p>But something important had shifted.</p>
+<p>The competition was no longer about inventing proprietary technologies that locked developers into one browser.</p>
+<p>Instead, browsers competed on standards compliance, JavaScript performance and developer tools.</p>
+<p>There were still plenty of innovations, but they increasingly became standards rather than vendor-specific features.</p>
+<p>Frankly, that was a much healthier place for the web to end up.</p>
+<h2>Forgotten technology</h2>
+<p>One thing that surprised me while looking into PerlScript again was how little remains on the web.</p>
+<p>There are countless articles about Flash, Java applets and Silverlight.</p>
+<p>PerlScript barely gets a mention.</p>
+<p>Perhaps that's because hardly anyone used it. Or perhaps it was simply overshadowed by ActiveState's much more successful server-side work.</p>
+<p>Either way, it feels like an important little footnote in the history of the web.</p>
+<p>A reminder that the future wasn't always as inevitable as it now appears.</p>
+<p>So no, I hadn't imagined it.</p>
+<p>There really was a time when you could install Perl on a Windows PC, open Internet Explorer and use it to execute Perl in a web page.</p>
+<p>Looking back nearly thirty years later, it feels less like a forgotten product and more like a glimpse into an alternative history of the web.</p>
+

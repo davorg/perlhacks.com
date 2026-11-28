@@ -1,0 +1,59 @@
+---
+- author: draxil
+  content: Sounds very sensible to me!
+  date: 2020-12-16 18:12:22
+  depth: 0
+  id: 52509
+  parent: 0
+  url: ''
+- author: Matthew Persico
+  content: 'I just went to a random distro I am interested in: Devel-ptkdb. Where
+    is the "Issues" button on the interface?'
+  date: 2020-12-16 23:14:10
+  depth: 0
+  id: 52511
+  parent: 0
+  url: http://gravatar.com/mpersicog
+- author: Matthew Persico
+  content: OH. I just read "None of the repos has the issue tracker turned on." Never
+    mind.
+  date: 2020-12-16 23:20:11
+  depth: 1
+  id: 52512
+  parent: 52511
+  url: http://gravatar.com/mpersicog
+- author: tobyink
+  content: I can verify that it is very easy to loop through a GitHub user's repos
+    using the API and switch on/off issue trackers.
+  date: 2020-12-17 08:59:25
+  depth: 0
+  id: 52513
+  parent: 0
+  url: ''
+- author: belg4mit
+  content: I wonder about the longevity of externally hosted solutions, but can understand
+    the limited tuits for maintaining a self-hosted systems. And while I dislike the
+    simplicity of github's ticketing system, and especially the lack of email integration,
+    this does seem like the least awful option if CPAN RT is destined to die because
+    I agree that having default trackers for all packages is worthwhile.
+  date: 2020-12-22 00:30:52
+  depth: 0
+  id: 52515
+  parent: 0
+  url: http://gravatar.com/belg4mit
+- author: 積丹尼 Dan Jacobson (@jidanni)
+  content: I just had a look at rt.cpan.org and there is no mention of any shutdown
+    on it. So maybe it will live on forever.
+  date: 2021-05-28 15:38:54
+  depth: 0
+  id: 52518
+  parent: 0
+  url: http://twitter.com/jidanni
+- author: Dave Cross
+  content: "Hi Dan,\r\n\r\nYes, the site was saved and is no longer going to be closed
+    down. I've added a message saying that to the top of this page."
+  date: 2021-05-31 13:08:57
+  depth: 1
+  id: 52519
+  parent: 52518
+  url: http:////perlhacks.com/

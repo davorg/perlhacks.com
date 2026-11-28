@@ -1,0 +1,16 @@
+---
+- author: Daniel Polanco
+  content: Great info. Thanks!
+  date: 2014-06-26 19:31:42
+  depth: 0
+  id: 24785
+  parent: 0
+  url: https://plus.google.com/+DanielPolanco
+- author: Daniel Polanco
+  content: Oh, but you might want to link your last post where you said "In my previous
+    article I talked a lot about [...]".
+  date: 2014-06-26 19:33:57
+  depth: 1
+  id: 24787
+  parent: 24785
+  url: https://plus.google.com/+DanielPolanco

@@ -1,0 +1,16 @@
+---
+- author: Matthew Persico
+  content: What we REALLY need to do is run NumPy and PDL through the same set of
+    comprehensive benchmarks and see if we can make a case for PDL.
+  date: 2024-06-23 14:19:00
+  depth: 0
+  id: 56246
+  parent: 0
+  url: ''
+- author: robyn
+  content: Showing duckdb with Perl will be a big bonus of such book
+  date: 2024-07-01 19:50:30
+  depth: 0
+  id: 56247
+  parent: 0
+  url: ''

@@ -1,0 +1,78 @@
+---
+- author: fayland
+  content: |
+    I can sign in but I can' post, which is bad. anyway, keep the good work.
+  date: 2009-11-30 09:52:10
+  depth: 0
+  id: 82
+  parent: 0
+  url: ''
+- author: mr.daniel.brook
+  content: |
+    I can sign in <em>and</em> and post, but I think something went awry somewhere along the line:
+    <a href="http://blogs.perl.org/users/dan_brook/2009/11/introducing-gitalist.html" rel="nofollow">http://blogs.perl.org/users/dan_brook/2009/11/introducing-gitalist.html</a>
+    Teething problems aside blogs.perl.org is a fine effort.
+    <em>Dan Brook aka broquaint</em>
+  date: 2009-11-30 10:04:27
+  depth: 0
+  id: 83
+  parent: 0
+  url: ''
+- author: friedo.com
+  content: |
+    Dave,
+    I for one really appreciate all the effort you have put into the new site. I've always been a big fan of MT and I think the Perl community will really benefit from a centralized blogging platform.
+  date: 2009-11-30 15:02:15
+  depth: 0
+  id: 84
+  parent: 0
+  url: ''
+- author: colinnewell.wordpress.com
+  content: |
+    You really ought to post this onto blogs.perl.org.  Even if you have to hack it in manually.
+  date: 2009-11-30 23:40:30
+  depth: 0
+  id: 85
+  parent: 0
+  url: ''
+- author: leosusanto
+  content: |
+    Thanks for putting blogs.perl.org together.
+  date: 2009-12-01 02:36:49
+  depth: 0
+  id: 86
+  parent: 0
+  url: ''
+- author: groditi
+  content: |
+    I tried to register but re-captcha keeps telling me my text is wrong. I am sure it's possible that I made one or two mistakes, but I have tried it enough times that I think it's unlikely that I am the problem.
+  date: 2009-12-01 15:44:19
+  depth: 0
+  id: 87
+  parent: 0
+  url: ''
+- author: groditi
+  content: |
+    Additionally, I'd like to say that there should be a contact link / email address listed on the blogs.perl.org site. I posted the issue here because there is no email address listed on the site for one to report issues to
+  date: 2009-12-01 15:46:38
+  depth: 0
+  id: 88
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    The Captcha error is caused (like all other problems on the site) by the lack of available memory.
+  date: 2009-12-01 16:02:50
+  depth: 0
+  id: 89
+  parent: 0
+  url: ''
+- author: fireartist
+  content: |
+    I managed to create and authenticate an account, however if I try the "Post" link, I'm asked to log-in again, after which I'm told I don't have permissions to post.
+    Will this automatically start working once the server's moved?
+  date: 2009-12-08 10:48:15
+  depth: 0
+  id: 90
+  parent: 0
+  url: ''

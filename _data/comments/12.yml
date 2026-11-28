@@ -1,0 +1,48 @@
+---
+- author: gbarr
+  content: |
+    The FAQ needs more details adding. You can pass arguments. Does this return what you want
+    <a href="http://search.cpan.org/rss/search.rss?author=davecross&desc=1" rel="nofollow">http://search.cpan.org/rss/search.rss?author=davecross&desc=1</a>
+  date: 2009-06-05 20:00:22
+  depth: 0
+  id: 9
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    Graham,
+    Thanks for the suggestion. A couple of comments on that feed. Firstly, it doesn't include timestamps, so I can't use it to say what was uploaded when - although it looks like it's sorted in descending date ot upload. And secondly, RSS 0.91! Wow, nostalgia :-)
+    Happy to hack on search.rss (or create search.atom) if you want any help updating it.
+  date: 2009-06-05 20:37:17
+  depth: 0
+  id: 10
+  parent: 0
+  url: ''
+- author: gbarr
+  content: |
+    search.atom is there now try
+    <a href="http://search.cpan.org/rss/search.atom?author=davecross" rel="nofollow">http://search.cpan.org/rss/search.atom?author=davecross</a>
+  date: 2009-06-05 22:39:12
+  depth: 0
+  id: 11
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    Graham,
+    Thats fabulous, thanks. Can I please one make one really picky suggestion? It would be great if the  element contained the URL of the actual distribution rather than just to my account. Currently all the elements have the same URL:
+    <a href="http://search.cpan.org/~davecross/" rel="nofollow">http://search.cpan.org/~davecross/</a>
+    That would be better (in my opinion) as, say:
+    <a href="http://search.cpan.org/~davecross/Array-Compare-1.17/" rel="nofollow">http://search.cpan.org/~davecross/Array-Compare-1.17/</a>
+  date: 2009-06-06 19:05:21
+  depth: 0
+  id: 12
+  parent: 0
+  url: ''
+- author: gbarr
+  content: "Oops, missed that. Fixed now.\n"
+  date: 2009-06-07 13:05:43
+  depth: 0
+  id: 13
+  parent: 0
+  url: ''

@@ -1,0 +1,22 @@
+---
+- author: hanekomu
+  content: |
+    The JavaScript is just minified, I guess. There is a link to a wiki in the comments, which links to the source at <a href="http://bitbucket.org/alexg/syntaxhighlighter/" rel="nofollow">http://bitbucket.org/alexg/syntaxhighlighter/</a>
+    I use PPI::HTML on my blog, but that one is blosxom-based, so I have the luxury of running all my posts through TT before handing them to blosxom.
+    Also have a look at Yuval's solution of using Github's gists: <a href="http://blog.woobling.org/2009/05/graceful-degrading-of-gists.html" rel="nofollow">http://blog.woobling.org/2009/05/graceful-degrading-of-gists.html</a>
+    Marcel
+  date: 2009-06-04 14:09:22
+  depth: 0
+  id: 5
+  parent: 0
+  url: ''
+- author: blas.gordon
+  content: |
+    You can do it easily using Vim. I described the technique in my blog:
+    <a href="http://www.haboogo.com/matching_patterns/2009/01/code-syntax-highlighting.html" rel="nofollow">http://www.haboogo.com/matching_patterns/2009/01/code-syntax-highlighting.html</a>
+    Enrique
+  date: 2009-06-04 21:15:31
+  depth: 0
+  id: 6
+  parent: 0
+  url: ''

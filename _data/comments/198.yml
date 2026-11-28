@@ -1,0 +1,64 @@
+---
+- author: Alexandr Ciornii
+  content: I heard (my friend is looking for blog engine to install) that some move
+    from WordPress to Movable Type, because WordPress is easy to hack, but Movable
+    Type is not.
+  date: 2010-10-08 14:37:24
+  depth: 0
+  id: 177
+  parent: 0
+  url: http://chorny.net
+- author: brian d foy
+  content: "I really like Wordpress. I think they've really figured out how to make
+    it easy for normal people to use themes, widgets, and extra features. We use it
+    for <a href=\"http://www.effectiveperlprogramming.com\" rel=\"nofollow\">The Effective
+    Perler</a> and are quite happy with it. I really prefer things I don't have to
+    hack. :)\r\n\r\nThat's not to say that a Perl engine couldn't do that, but that
+    people just haven't done it with Perl. Most of the magic is HTML or Javascript
+    they produce. The PHP portions still look really scary, but I guess a Template
+    Toolkit file to do the same thing would look equally frightening."
+  date: 2010-10-08 18:01:47
+  depth: 0
+  id: 186
+  parent: 0
+  url: ''
+- author: Kevin Spencer
+  content: After sticking with Movable Type on my own blog for years, I'm also at
+    a point where switching to Wordpress is starting to look like a good idea.  I
+    like to update the look &amp; feel every now and again but doing that in MT is
+    about as much fun as punching yourself in the face.
+  date: 2010-10-08 21:25:41
+  depth: 0
+  id: 200
+  parent: 0
+  url: http://kevinspencer.org
+- author: Jakub Narębski
+  content: What about <a href="http://openmelody.org/about/" rel="nofollow">Melody</a>,
+    a community fork of Movable Type?
+  date: 2010-10-09 09:06:33
+  depth: 0
+  id: 332
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Oh, I know all about Melody. I'm watching with interest and I'll try out
+    their first release when it appears in the next month or so. But it's going to
+    be some time until they have a community to rival Wordpress's.
+  date: 2010-10-09 10:10:58
+  depth: 0
+  id: 356
+  parent: 0
+  url: http://dave.org.uk/
+- author: Mutant
+  content: "I really like WordPress, for all the reasons you've listed. There are
+    a lot of people in the Perl community who bash PHP, but to me, that's no better
+    than people who mindlessly bash Perl. \r\n\r\nThe only test of whether a language
+    is worthwhile or not is: can people produce useful, quality applications with
+    it? For the top 10-20 languages, the answer is obviously 'yes', or they wouldn't
+    be the top 10-20 languages.\r\n\r\nIt doesn't mean you have to like a language,
+    but implying that people who use it are stupid is just plain wrong."
+  date: 2010-10-10 21:09:47
+  depth: 0
+  id: 678
+  parent: 0
+  url: http://samcrawley.wordpress.com/

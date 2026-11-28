@@ -1,0 +1,60 @@
+---
+- author: https://www.google.com/accounts/o8/id?id=AItOawnB0J2tgOVwYjBgBMaiE2dqJaR3n1iCKVE
+  content: |
+    It would definitely be interesting to see what data you get.
+    I just looked at the feed and there is so much noise!
+  date: 2009-09-08 20:42:26
+  depth: 0
+  id: 41
+  parent: 0
+  url: ''
+- author: frioux
+  content: |
+    Would it be too hard to set up some kind of Bayesian thing like spam assassin to remove the Spam?
+  date: 2009-09-08 21:03:25
+  depth: 0
+  id: 42
+  parent: 0
+  url: ''
+- author: phillipadsmith.myopenid.com
+  content: |
+    How about using the Twitter "advanced search" features to simply skip posts about hosting and so on, <a href="http://search.twitter.com/search?q=&ands=&phrase=perl&ors=&nots=host+hosting&tag=&lang=all&from=&to=&ref=&near=&within=15&units=mi&since=&until=&rpp=10" rel="nofollow">like so</a>?
+    Phillip.
+  date: 2009-09-09 00:28:16
+  depth: 0
+  id: 43
+  parent: 0
+  url: ''
+- author: lathos
+  content: |
+    Here's another article on <a href="http://blog.doloreslabs.com/2009/05/the-programming-language-with-the-happiest-users/" rel="nofollow">monitoring programming language tweets for attitude</a>. No surprise, but Perl turns out to be the one with the most positive userbase.
+  date: 2009-09-09 10:18:17
+  depth: 0
+  id: 44
+  parent: 0
+  url: ''
+- author: psema4
+  content: |
+    Searching on the #perl hashtag instead might yield cleaner results.  :)
+    <a href="http://search.twitter.com/search?q=%23perl" rel="nofollow">http://search.twitter.com/search?q=%23perl</a>
+  date: 2009-09-09 15:33:51
+  depth: 0
+  id: 45
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    Searching for the #perl hashtag will certainly give <i>fewer</i> results. But I don't think it'll give me what I want. The number of people who use a hashtag when they're talking about something is relatively small. I want everyone who mentions Perl, but in a non-spam context.
+  date: 2009-09-09 16:23:17
+  depth: 0
+  id: 46
+  parent: 0
+  url: ''
+- author: mikecanzoneri
+  content: |
+    I agree.  Using the hashtag is almost useless and doesn't help get other perl community terms.   I have a similar search that I run using TweetDeck.  My term is something like 'perl OR yapc OR cpan OR rakudo'.  I agree that there is a lot of spam but TweetDeck can filter it out.
+  date: 2009-09-16 18:19:22
+  depth: 0
+  id: 47
+  parent: 0
+  url: ''

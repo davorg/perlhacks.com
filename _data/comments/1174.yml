@@ -1,0 +1,266 @@
+---
+- author: Emmanuel Seyman
+  content: "<blockquote><tt>yum install perl-CGI</tt></blockquote>\r\n\r\nThe canonical
+    way to install the perl module Foo on a Fedora-based system is to use the command:
+    yum install \"perl(Foo)\"\r\n\r\nThis will install the package that contains the
+    Foo module regardless of its name."
+  date: 2015-12-17 09:48:29
+  depth: 0
+  id: 50371
+  parent: 0
+  url: http://blog.fedora-fr.org/eseyman/
+- author: Michele Neylon
+  content: "Dave\r\n\r\nIf we had received complaints about missing Perl modules that
+    our clients were relying on we'd have addressed it. We have added various \"extras\"
+    to our web server configurations based on what clients tell us and are using.\r\n\r\nMichele"
+  date: 2015-12-17 09:48:46
+  depth: 0
+  id: 50372
+  parent: 0
+  url: https://www.blacknight.com
+- author: Dave Cross
+  content: "Hi Michele,\r\n\r\nThanks for the speedy comment!\r\n\r\nI suspect that
+    the owner of Gamebase64.com just didn't complain as he wanted to rewrite the site
+    in PHP anyway.\r\n\r\nWould you consider ensuring that \"perl-core\" is installed
+    on all of your systems to ensure that all users have access to a full Perl installation?"
+  date: 2015-12-17 10:01:32
+  depth: 1
+  id: 50373
+  parent: 50372
+  url: http://perlhacks.com/
+- author: Michele Neylon
+  content: "Dave\r\n\r\nI've asked our technical team about this and will revert once
+    I get a reply from them\r\n\r\nMichele"
+  date: 2015-12-17 11:43:21
+  depth: 2
+  id: 50375
+  parent: 50373
+  url: https://www.blacknight.com
+- author: kd
+  content: "The main problems with CGI.pm from a practical point of view in my experience
+    are:\r\n\r\n*  the $cgi-&gt;param('...') interface is baroque and hard to replicate.\r\n*
+    \ the magic flags in $cgi-&gt;header and $cgi-&gt;redirect\r\n*  STDOUT being
+    magically tied for print-ing purposes (making for amusing debugging experiences
+    of at least two different kinds)\r\n*  Horrible abuse of exit(0) as a proxy for
+    $app-&gt;plack_response-&gt;finalize\r\n\r\nIf someone shimmed them then into
+    a sane Plack::Request/Response API then 90% of CGI.pm problems would go away.
+    \ This would of course leave the remaining 90% of problems, but they only arise
+    in 11% of cases, so YMMV."
+  date: 2015-12-17 11:24:42
+  depth: 0
+  id: 50374
+  parent: 0
+  url: ''
+- author: Scott Walters
+  content: "Picking a nit here, but I thought Marc handled his post well, aside from
+    (as you say) misidentifying the source of the problem.  He just called this one
+    person choosing to rewrite in PHP when Perl (apparently, from their point of view)
+    \"stopped working\".  Whether this was the start of a trend or any sort of a problem
+    was left to the reader -- as I read the article.\r\n\r\nBut thank you for writing
+    about the topic, and I have opinions too. There are certainly technical reasons
+    to get rid of CGI.pm (both the implementation and the basic design), but as Marc's
+    article hints and you acknowledge, this has the potential to break a lot of sites,
+    and wide scale breakage isn't something Perl has been known for.  Understandably,
+    large scale breakage has to happen when there is no other way to fix a security
+    problem, but when you slide into the turf of breaking things for the sake of tidying
+    things around the edge (things that don't hold back larger cleanups), you run
+    the risk of creating Python or Java style version fragility.  So I'm sad to see
+    CGI.pm go.  I'd prefer it to remain forever deprecated but never actually removed.\r\n\r\nIt's
+    ironic that Java has an immense legal framework dedicated to preserving the integrity
+    of their standard API (which caused them to sue Microsoft and then more recently
+    Google over vendor changes to the API) but then create their own version fragility.
+    \ That's a worst of both worlds scenarios.  Proactively contacting hosts about
+    the problem and asking them to install perl-core and/or CGI may be the only sane
+    resolution."
+  date: 2015-12-17 17:35:27
+  depth: 0
+  id: 50376
+  parent: 0
+  url: http://slowass.net
+- author: Dave Cross
+  content: "<blockquote>So I’m sad to see CGI.pm go.</blockquote>\r\n\r\nBut it hasn't
+    gone. It's just a simple installation command away.\r\n\r\nAs I understand the
+    decision, people worried that keeping CGI.pm in the Perl core would be seen as
+    a recommendation to use it. I'm sure no-one wants to see it seen that way. I can
+    't see any way to retain it in the core and mark it as \"please don't use this\".\r\n\r\nAnd
+    anyway, as this post discusses, what p5p puts in the core doesn't mean anything
+    if Linux distributions feel empowered to rip stuff out before passing it on to
+    the end users."
+  date: 2015-12-17 17:45:20
+  depth: 1
+  id: 50377
+  parent: 50376
+  url: http://perlhacks.com/
+- author: Herbert Falkner
+  content: "<blockquote>Red Hat, like pretty much everyone, include Perl in their
+    standard Perl installation.</blockquote>\r\n\r\nSo if I understand this correctly,
+    I'll get Perl if I install Perl."
+  date: 2015-12-18 05:03:52
+  depth: 0
+  id: 50378
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Oops. Good point. Fixed :-/
+  date: 2015-12-18 06:02:23
+  depth: 1
+  id: 50379
+  parent: 50378
+  url: http://perlhacks.com/
+- author: '`Dada Mail (@dadamail)'
+  content: "For Dada Mail deployment, we do support Plack/PSGI, as well as running
+    under CGI. I would say that the great majority of installs are done under CGI,
+    and not Plack/PSGI - it's just so much easier for a *non-developer* to set things
+    up, that way. I would love that to change. \r\n\r\nThe target platform for CGI
+    deployment is cPanel, which comes currently with v5.10.1 of Perl, and I don't
+    see that changing anytime soon, as this is the system Perl. If you dig around,
+    (cPanel is a Perl shop, at least in part, yeah?) they do have Perl 5.14.x available
+    as well.\r\n\r\nhttps://documentation.cpanel.net/display/SDK/_PerlEnvironments\r\n\r\nThankfully,
+    they're system also has a web interface to CPAN and if you're lucky, they'll give
+    you access to gcc. \r\n\r\nSo, that's one example of a host, that supports running
+    Perl apps under CGI, and probably one of the best. I'm still coming across hosts
+    that only support Perl 5.8. It's rare to find a host that doesn't have CGI.pm
+    installed, but it does happen. CGI.pm is an easy enough module to install without
+    needing CPAN (in a pinch). \r\n\r\nThe other problem is that the current maintainer
+    of CGI.pm is REMOVING features, which is also breaking things. Some of the features
+    removed are the HTML generating methods, which for things like regular tags (h1,
+    p, br, etc), doesn't impact me, but anything exceptionally old will now just suddenly
+    not work after 10+ years of deployment. I think the case could be made that these
+    methods weren't ever the greatest idea, but this may have been before using a
+    templating system made a lot of sense (or maybe it was a performance thing? I
+    dunno) \r\n\r\nSome of those HTML generating methods are for HTML form widgets,
+    which are actually very useful and I was happy that there were those methods to
+    produce them, as to recreate these methods using your favorite template language
+    (HTML::Template, Template-Toolkit) is not going to be as nice of a solution (IMHO).
+    I'm thinking of popup menus and checkbox groups. At least for popup menus, there
+    is HTML::Menu::Select but it isn't a drop-in replacement. \r\n\r\nSo, yeah - lotsa
+    hate for CGI.pm, the most maligned of the most used CPAN modules: it's being removed
+    from core on old Perls by distros, removed from the core in new Perls by p5p,
+    and it's maintainer is removing features at a pretty impressive rate, without
+    any drop in replacement (no CGI::OutDatedMethods module)"
+  date: 2015-12-18 19:56:15
+  depth: 0
+  id: 50380
+  parent: 0
+  url: http://twitter.com/dadamail
+- author: Dave Cross
+  content: "<blockquote>Some of the features removed are the HTML generating methods</blockquote>\r\n\r\nThe
+    documentation for the current version of CGI.pm (<a href=\"https://metacpan.org/pod/release/LEEJO/CGI-4.23/lib/CGI.pm#HTML-Generation-functions-should-no-longer-be-used\"
+    rel=\"nofollow\">version 4.23</a> - released yesterday) says this:\r\n\r\n<blockquote><b>HTML
+    Generation functions should no longer be used</b>\r\n\r\nAll HTML generation functions
+    within CGI.pm are no longer being maintained. Any issues, bugs, or patches will
+    be rejected unless they relate to fundamentally broken page rendering.\r\n\r\nThe
+    rationale for this is that the HTML generation functions of CGI.pm are an obfuscation
+    at best and a maintenance nightmare at worst. You should be using a template engine
+    for better separation of concerns. See <a href=\"https://metacpan.org/pod/CGI::Alternatives\"
+    rel=\"nofollow\">CGI::Alternatives</a> for an example of using CGI.pm with the
+    <a href=\"https://metacpan.org/pod/Template::Toolkit\" rel=\"nofollow\">Template::Toolkit</a>
+    module.\r\n\r\nThese functions, and perldoc for them, are considered deprecated,
+    they are no longer being maintained and no fixes or features for them will be
+    accepted. They will, however, continue to exist in CGI.pm. All documentation for
+    these functions has been moved to <a href=\"https://metacpan.org/pod/distribution/CGI/lib/CGI/HTML/Functions.pod\"
+    rel=\"nofollow\">CGI::HTML::Functions</a>.</blockquote>\r\n\r\nSo, no, they haven't
+    been removed. Their documentation has been moved into another file and they are
+    deprecated and unmaintained. But they are still there. And the documentation specifically
+    says \"They will, however, continue to exist in CGI.pm.\""
+  date: 2015-12-18 21:35:40
+  depth: 1
+  id: 50381
+  parent: 50380
+  url: http://perlhacks.com/
+- author: '`Dada Mail (@dadamail)'
+  content: "<blockquote>So, no, they haven’t been removed.</blockquote> \r\n\r\nIf
+    you look at the docs from previous version so CGI.pm (for example v4.21), you'll
+    see the verbiage has changed quite dramatically: \r\n\r\n<blockquote> \r\nAll
+    HTML generation functions within CGI.pm are no longer being maintained. Any issues,
+    bugs, or patches will be rejected unless they relate to fundamentally broken page
+    rendering.\r\n\r\nThe rationale for this is that the HTML generation functions
+    of CGI.pm are an obfuscation at best and a maintenance nightmare at worst. You
+    should be using a template engine for better separation of concerns. See CGI::Alternatives
+    for an example of using CGI.pm with the Template::Toolkit module.\r\n\r\nThese
+    functions, and perldoc for them, will continue to exist in the v4 releases of
+    CGI.pm but may be deprecated (soft) in v5 and beyond. All documentation for these
+    functions has been moved to CGI::HTML::Functions.</blockquote> \r\n\r\nIt was
+    going to be deprecated in v5 (soft? whatever that means...), now it's just deprecated
+    outright. I'm getting a little weary thinking that they'll be removed whenever
+    the current maintainer decides too, as they keep changing their plan. \r\n\r\nThe
+    other kinda cavalier gripe with CGI.pm has been the, \"calling param() in list
+    context can lead to vulnerabilities\"  issue. That seemed to have filled may error
+    logs, as the error for it is printed many, many times per call. I can change my
+    own code, but I can't change code in other people's releases, and this vulnerability
+    is so old, it touches on many different modules. I've had to put out a lot of
+    fires because of this sloppy error reporting. Perhaps once would have been enough?"
+  date: 2015-12-20 02:30:31
+  depth: 2
+  id: 50382
+  parent: 50381
+  url: http://twitter.com/dadamail
+- author: leejo
+  content: "<blockquote>It was going to be deprecated in v5 (soft? whatever that means…),
+    now it’s just deprecated outright. I’m getting a little weary thinking that they’ll
+    be removed whenever the current maintainer decides too, as they keep changing
+    their plan.</blockquote>\r\n\r\nI changed my plans because i had requests from
+    users to change my plans.\r\n\r\n<blockquote>The other kinda cavalier gripe with
+    CGI.pm has been the, “calling param() in list context can lead to vulnerabilities”
+    issue. That seemed to have filled may error logs, as the error for it is printed
+    many, many times per call. I can change my own code, but I can’t change code in
+    other people’s releases, and this vulnerability is so old, it touches on many
+    different modules. I’ve had to put out a lot of fires because of this sloppy error
+    reporting. Perhaps once would have been enough?</blockquote>\r\n\r\nOpen source
+    is a two (three, four) way conversation and i'm treading a fine line between tidying
+    the module up enough to make it more maintainable, removing the real danger and
+    cruft, documenting that CGI.pm really shouldn't be used, and improving test coverage.
+    Sometimes i'll make mistakes or take decisions that others are unhappy with but,
+    again, i'm treading a fine line and i'm only human.\r\n\r\nNetanel Rubin called
+    me stupid for *only* raising a warning to fix list context behaviour, but i'm
+    experienced enough to know that i can't just make breaking changes and mature
+    enough to ignore the name calling. What i struggle to deal with is the criticism
+    with no corresponding traffic on the github issues repo as it’s trivial to raise
+    and issue or comment, or even send me an e-mail, and i will usually respond to
+    github issues in a matter of minutes if not hours.\r\n\r\nI will raise an issue
+    for the warning as it *is* more sensible to raise the warning once, a good idea
+    that i didn’t think of."
+  date: 2015-12-20 17:02:19
+  depth: 3
+  id: 50383
+  parent: 50382
+  url: http://gravatar.com/leejebaymstest
+- author: David Baker
+  content: These are good efforts to fix the problem caused by omission of CGI.pm
+    from core. It was a grave mistake to do so.
+  date: 2015-12-22 17:10:08
+  depth: 0
+  id: 50386
+  parent: 0
+  url: https://www.facebook.com/app_scoped_user_id/679545167/
+- author: rich wicks
+  content: "This has to be one of the dumbest things you can possibly do.  What person
+    decided that cgi is a dying technology?  Who cares if it's a dying technology?
+    \ If it's sufficient for getting a job done, it's fine to continue to use.\r\n\r\nThe
+    result of removing functionality for a language is KILLING the language.  Guess
+    why I won't work under Windows anymore?  Because Microsoft keeps modifying the
+    language and requiring constant continue, expensive, updates to source code to
+    allow it to work.\r\n\r\nApache still, and probably ALWAYS will support cgi."
+  date: 2019-08-25 22:57:19
+  depth: 0
+  id: 52478
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "<blockquote>What person decided that cgi is a dying technology?</blockquote>\r\n\r\nHistory,
+    I guess :-)\r\n\r\n<blockquote>Who cares if it’s a dying technology?</blockquote>\r\n\r\nI
+    do, for one. But it's fine if you don't agree.\r\n\r\n<blockquote>If it’s sufficient
+    for getting a job done, it’s fine to continue to use.</blockquote>\r\n\r\nOf course.
+    And I don't think anyone has suggested otherwise. On the other hand, I think the
+    Perl 5 Porters did the right thing by no longer encouraging its use.\r\n\r\n<blockquote>The
+    result of removing functionality for a language is KILLING the language.</blockquote>\r\n\r\nBut
+    the functionality is all still there. Perl still supports the CGI protocol. And
+    if you want the CGI module, well it's just a single installation command away.
+    And, for most Red Hat users, that's been the case for many years.\r\n\r\n<blockquote>Apache
+    still, and probably ALWAYS will support cgi.</blockquote>\r\n\r\nOf course it
+    does. And so does Perl."
+  date: 2019-08-28 12:42:46
+  depth: 1
+  id: 52479
+  parent: 52478
+  url: http:////perlhacks.com/

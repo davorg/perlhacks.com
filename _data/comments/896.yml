@@ -1,0 +1,90 @@
+---
+- author: Joseph Brenner
+  content: |-
+    Hm... it might be nice if perl's missing module errors tried to offer some system specific advice, like have you tried "apt-get install perl-missing-module"?
+
+    I have a few caveats with what you're saying, but I'm glad to see someone inside perl looking at it as it must seem from the outside.  Too many of the gods of perl forget that not everyone is a rock star such as themselves, and there are people out there living completely different technical lives than they are.
+
+    One caveat is that many people are not in control of root access, and for them, doing an "apt-get install" may be a political hassle not worth bothering with.  That's the sort of situation that cpanminus handles fairly well (in the short term, at least).
+
+    That sort of thing leads to the conclusion that there's really no one-size-fits-all piece of advise you can give people. And even after asking about particulars, for me at least, there's limits: I can tell someone how to find a debian/ubuntu package, but I'd do less well on a "yum" based system, and have very little clue how the Strawberry/Activestate people get by on Windows.  One virtue of cpanminus is that it's one piece of advice you can give to everyone (or at least I think it is...).
+
+    I can't say that running a "mixed" perl installation (system packages plus CPAN.pm installs, usually) has caused me a lot of trouble... it typically seems to Just Work (but then, it could be that's just because I know how to setup my PERL5LIB right).
+
+    I ran into a mildly embarrassing problem at work recently, where the servers are all on a shared network file-system, and my old cpanminus installation left me with some perl modules compiled for a stale perl... I'd log-in to a different machine, get a new perl version, but still have the old cpanminus installs sitting in my PERL5LIB.
+  date: 2014-03-09 15:23:56
+  depth: 0
+  id: 24070
+  parent: 0
+  url: http://obsidianrook.com/map
+- author: Theo van Hoesel
+  content: "Unless \"they just want to use a useful program that happens to be written
+    in Perl\", I would suggest to teach them how to get them up and running on their
+    nice iMacs and MacBooks, in their own user directories.\r\n\r\nAs a not so long
+    ago Perl beginner, I love the idea how Ovid starts of his book with installing
+    perlbrew. 'The Gory Details' is not what newcomers want to know. Having the right
+    tools at your disposal is so crucial to quickly solve problems.\r\n\r\nAnd you
+    are totally right about your 2013 mission 'Kingdom of the Blind'. Too many people
+    give horrible answers and I will try once in a while tho bring some guidance,
+    even though I have only little understanding myself."
+  date: 2014-03-09 16:35:02
+  depth: 0
+  id: 24071
+  parent: 0
+  url: ''
+- author: domm
+  content: http://deb.perl.it/ provides a nice way to find out if a CPAN module is
+    available for Debian-based systems (and under what name!)
+  date: 2014-03-10 09:06:10
+  depth: 0
+  id: 24072
+  parent: 0
+  url: http://domm.plix.at
+- author: Ekki Plicht
+  content: "Your reasoning seems correct to me.\r\n\r\nWhat would help is a call to
+    action of seasoned Perl users to join the maintainer ranks of various distributions.
+    And support them to offer up-to-date and more complete CPAN packages."
+  date: 2014-03-10 11:28:04
+  depth: 0
+  id: 24073
+  parent: 0
+  url: ''
+- author: Dominic Hargreaves
+  content: We certainly encourage that in Debian! Get started at http://pkg-perl.alioth.debian.org/
+  date: 2014-09-21 22:49:34
+  depth: 1
+  id: 28271
+  parent: 24073
+  url: ''
+- author: imranjj
+  content: "I agree that users should first try to use their native package manger
+    first. \r\n\r\nEven before that, if they are using a company computer, they should
+    ask their system administrator to install the package. One issue we come across
+    at my work is that people end up installing different versions of modules on their
+    workstations than what ends up in production and headaches ensue (These issues
+    are more apparent in R and Python than in Perl, in my experience). Best to get
+    the sys admins involved so that everyone is using a uniform environment."
+  date: 2014-03-10 14:35:28
+  depth: 0
+  id: 24074
+  parent: 0
+  url: ''
+- author: kd
+  content: '... it depends ... If you''re starting a medium-to-large perl application
+    start with perlbrew and cpanm.  For system stuff the system perl will get you
+    so far, but plan for a transition to perlbrew later.'
+  date: 2014-09-03 07:15:11
+  depth: 0
+  id: 26513
+  parent: 0
+  url: http://gravatar.com/diment2014
+- author: Dave Cross
+  content: |-
+    I'm pretty sure that's just paraphrasing what I wrote :-)
+
+    I'm only talking about the recommendations that we should be giving to people who are just starting out with Perl.
+  date: 2014-09-03 08:16:54
+  depth: 1
+  id: 26516
+  parent: 26513
+  url: http://perlhacks.com/

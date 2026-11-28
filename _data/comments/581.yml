@@ -1,0 +1,20 @@
+---
+- author: Brad Gilbert
+  content: "<code>@hash{@_} = (undef) x @_;</code>\r\nis better written as\r\n<code>@hash{@_}
+    = ();</code>\r\n\r\nSimilarly\r\n<code>$self-&gt;{$_} = undef foreach keys %$self;</code>\r\ncould
+    be written\r\n<code>@$self{keys %$self} = ();</code>\r\n\r\nAlso this is wrong\r\n<code>return
+    $self-&gt;{rand keys %$self};</code>\r\nIt should be\r\n<code>return $self-&gt;{(keys
+    %$self)[rand keys %$self]};</code>\r\nor\r\n<code>my @keys = keys %$self;\r\nreturn
+    $self-&gt;{$keys[rand @keys]};</code>"
+  date: 2013-05-02 19:00:43
+  depth: 0
+  id: 7802
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Excellent suggestions. Thanks.
+  date: 2016-03-03 11:05:47
+  depth: 1
+  id: 51022
+  parent: 7802
+  url: http://perlhacks.com/

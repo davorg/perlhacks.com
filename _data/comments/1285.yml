@@ -1,0 +1,35 @@
+---
+- author: David Farrell
+  content: What about a PSGI &amp; Plack training course? I know I'd like to understand
+    them better (I'm not going to YAPC::EU though!)
+  date: 2016-04-19 13:33:10
+  depth: 0
+  id: 51402
+  parent: 0
+  url: http://perltricks.com
+- author: Dave Cross
+  content: "I gave a <a href=\"http://www.slideshare.net/davorg/modern-web-development-with-perl\"
+    rel=\"nofollow\">Modern Perl Web Development</a rel=\"nofollow\"> course at the
+    LPW last year. That was largely about PSGI and Plack.\r\n\r\nI'd be very happy
+    to run something like that at YAPC, if that's what people want."
+  date: 2016-04-19 13:39:52
+  depth: 1
+  id: 51403
+  parent: 51402
+  url: http://perlhacks.com/
+- author: coke
+  content: Maybe <a href="https://metacpan.org/pod/Inline::Perl6" rel="nofollow">https://metacpan.org/pod/Inline::Perl6</a>
+    ?
+  date: 2016-04-20 12:56:12
+  depth: 0
+  id: 51408
+  parent: 0
+  url: ''
+- author: sweth
+  content: I'd be interested in a reprise of the DBIx::Class session you mentioned
+    elsewhere.
+  date: 2016-04-25 04:21:48
+  depth: 0
+  id: 51434
+  parent: 0
+  url: http://sweth.net/

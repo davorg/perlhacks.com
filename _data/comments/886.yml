@@ -1,0 +1,243 @@
+---
+- author: Juerd
+  content: Thank you for taking the time to notify users and fix the site!
+  date: 2014-01-22 15:09:42
+  depth: 0
+  id: 23965
+  parent: 0
+  url: ''
+- author: Pradeep Pant (@ppant)
+  content: Thanks for info.
+  date: 2014-01-23 04:21:24
+  depth: 0
+  id: 23967
+  parent: 0
+  url: http://twitter.com/ppant
+- author: fitblip
+  content: If you used crypt(), your passwords weren't encrypted, they were hashed.
+    Do you know what hashing algorithm was used?
+  date: 2014-01-23 09:30:39
+  depth: 0
+  id: 23968
+  parent: 0
+  url: http://twitter.com/fitblip
+- author: Dave Cross
+  content: "It was a standard MT4 installation. Which, apparently, just uses Perl's
+    built-in <a href=\"http://perldoc.perl.org/functions/crypt.html\" rel=\"nofollow\">crypt</a>
+    function. The source code <a href=\"https://github.com/movabletype/movabletype/blob/support-4.3x/lib/MT/Author.pm\"
+    rel=\"nofollow\">is available on Github</a> if you want more detail.\r\n\r\nIt
+    appears that <a href=\"https://github.com/movabletype/movabletype/blob/support-5.2x/lib/MT/Author.pm\"
+    rel=\"nofollow\">MT5</a> moved to using SHA-512 (or SHA-1 as a fallback). We never
+    upgraded to MT5 as it didn't support the \"professional\" edition that we were
+    using."
+  date: 2014-01-23 09:49:53
+  depth: 1
+  id: 23969
+  parent: 23968
+  url: http://perlhacks.com/
+- author: Juerd
+  content: It's a standard salted DES crypt. john(1) found 341 of the 2300 passwords
+    in 3 hours on my laptop.
+  date: 2014-01-23 11:03:32
+  depth: 1
+  id: 23971
+  parent: 23968
+  url: ''
+- author: vsespb
+  content: "I used my password, that I used on blogs.perl.org on another resource.\r\n\r\nThis
+    resource was compromised. I tried to change blogs.perl.org password after that,
+    but that feature did not work https://github.com/blogs-perl-org/blogs.perl.org/issues/206\r\n\r\nSo
+    in the end that password compromised twice.\r\n\r\nblogs.perl.org had so many
+    bugs, so it's not surprise that it's hacked. I think need to use something more
+    reliable and open source (not commercial), so others can contribute to source
+    code without buying a license.\r\n\r\n&gt; We never upgraded to MT5 as it didn’t
+    support the “professional” \r\n\r\nthat's another disadvantage of commercial installation."
+  date: 2014-01-23 10:47:50
+  depth: 0
+  id: 23970
+  parent: 0
+  url: http://mt-aws.com/
+- author: Jay Allen
+  content: "Wait, I'm confused. Are you saying that MT was the attack vector to gain
+    access to the server and database?  And if so, are we talking about access to
+    the system via weak credentials or a vulnerability in the system itself?  MT has
+    always been pretty damn solid in terms of security, especially when you compare
+    it to others.  Especially PHP-based others...\r\n\r\nIf there's anything I can
+    do to help, just let me know.  I've been an MT developer since 2001 and can help
+    to diagnose the issue and/or harden your system and MT."
+  date: 2014-01-23 11:36:10
+  depth: 0
+  id: 23972
+  parent: 0
+  url: http://gravatar.com/fooljay
+- author: Dave Cross
+  content: "No. I'm not saying that MT was the attack vector.\r\n\r\nWhat I can say
+    is that someone managed to upload a PHP file into the MT PHP library directory,
+    and that program was then able to access the MT database and extract the contents
+    of the MT table."
+  date: 2014-01-23 11:53:25
+  depth: 1
+  id: 23974
+  parent: 23972
+  url: http://perlhacks.com/
+- author: Jay Allen
+  content: "Following up on what vsespb said, all Melody (our ill-fated MT fork, https://github.com/openmelody/melody)
+    lacked was a critical mass of developer muscle.  If the perl community wanted
+    to have an excellent Perl-based CMS and some were willing to put in some time,
+    I would be ABSOLUTELY THRILLED to start that project back up.  Especially now
+    with Six Apart's about-face on dual-licensing with closed-source Movable Type
+    6.\r\n\r\nWe could even forward-port all of the bug fixes and features made to
+    Melody (NONE of which, unbelievably, were EVER incorporated into MT 4/5.x by Six
+    Apart who I suspect were trying to kill Melody by making our work of integrating
+    new MT features more difficult) to the last open source version of MT (v5.2.x)
+    and diverge from there.\r\n\r\nIf you're interested in having a CMS you can hack
+    on without making your eyes bleed (OH HAI PHP), drop me a line (see jayallen.org
+    for contact info)."
+  date: 2014-01-23 11:47:56
+  depth: 0
+  id: 23973
+  parent: 0
+  url: http://gravatar.com/fooljay
+- author: Greg
+  content: Can  we get a list of exposed usernames?  I for one can't remember if I
+    ever created a blogs.perl.org account, but I may have.
+  date: 2014-01-23 12:19:58
+  depth: 0
+  id: 23975
+  parent: 0
+  url: ''
+- author: Juerd
+  content: "The full mysql table dump was made public and you can probably easily
+    find it, but I won't spread it further. Here's a list of just the usernames:\r\n\r\nhttps://privatepaste.com/3b4657f483"
+  date: 2014-01-23 13:20:35
+  depth: 1
+  id: 23976
+  parent: 23975
+  url: ''
+- author: eboxr
+  content: php forever....
+  date: 2014-01-23 15:12:26
+  depth: 0
+  id: 23979
+  parent: 0
+  url: ''
+- author: Zoffix Znet
+  content: '....broken.'
+  date: 2014-01-23 15:25:36
+  depth: 1
+  id: 23980
+  parent: 23979
+  url: ''
+- author: Fred Moyer (@phredmoyer)
+  content: Hi Dave - do you know when blogs.perl.org might be available again to change
+    my password and post? Thanks for dealing with this incident!
+  date: 2014-01-23 21:34:12
+  depth: 0
+  id: 23981
+  parent: 0
+  url: http://twitter.com/phredmoyer
+- author: Dave Cross
+  content: "We're getting a lot closer to being able to turn the site back on. We've
+    found and closed the hole that the attacker used and we've cleaned up all of the
+    damage they did.\r\n\r\nI'm not making any promises, but it's likely to be back
+    in the next 24 hours. Before we bring it back, we'll invalidate all of the passwords
+    so you'll need to do a password reset before logging on."
+  date: 2014-01-23 21:41:02
+  depth: 1
+  id: 23982
+  parent: 23981
+  url: http://perlhacks.com/
+- author: Peter Rabbitson (@ribasushi)
+  content: |-
+    "We’ve found and closed the hole that the attacker used"
+
+    It would be *very* helpful and interesting if someone does a limtied but sufficiently technical writeup on what exactly happened. "Learn from my mistakes" kind of postmortem.
+  date: 2014-01-24 02:31:33
+  depth: 2
+  id: 23988
+  parent: 23982
+  url: ''
+- author: Dave Cross
+  content: We definitely will do that. But not until after we have the site back.
+  date: 2014-01-24 07:12:49
+  depth: 3
+  id: 23989
+  parent: 23988
+  url: http://perlhacks.com/
+- author: Juerd
+  content: Are you planning on sending e-mail to the users whose credentials were
+    leaked? I think that most will not check the site regularly.
+  date: 2014-01-23 21:43:00
+  depth: 0
+  id: 23983
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: We certainly are.
+  date: 2014-01-23 22:02:23
+  depth: 1
+  id: 23984
+  parent: 23983
+  url: http://perlhacks.com/
+- author: ggl
+  content: What a shame. I forgot my password but managed to crack it under 2 minutes
+    with john(1).
+  date: 2014-01-23 22:40:58
+  depth: 0
+  id: 23985
+  parent: 0
+  url: ''
+- author: Jim
+  content: "One more reason to hate PHP.  Ironic.\r\n\r\nI'm not sure why there's
+    not a little more angry here.  While one of the 7 deadly sins, anger is useful
+    social feedback.  Apparently, I'm the first to cast stones.\r\n\r\nA lot of damage
+    was done to a lot of good people.  If due to carelessness, some public pillorying,
+    err, accountability may be in order.  Dave, you seem like a nice guy, but I deserve
+    a better explanation.  I have never knowingly (more irony) created a login on
+    a PHP driven website.  That architecture was never intended (before the cult of
+    PHP anyway) for such rigorous use.  So why is there a PHP interpreter with access
+    to the database on your server?\r\n\r\n1.  blogs.perl.org is not hosted on a dedicated
+    server.  (server as in Apache, which adds nothing to your cost).  This sort of
+    carelessness reflects intrinsic poor judgement.\r\n\r\n2.  MoveableType is shipping
+    proprietary software with a PHP interpreter Trojan Horse.  Anger is still an appropriate
+    response-  in this case is remedied by a legal response.\r\n\r\n3.  You knew about
+    MT's PHP interpreter.  Still careless, but not so neglectful.\r\n\r\nPerl has
+    a bad reputation for discipline.  Until you come clean, you are personally part
+    of the problem.\r\n\r\nI'm also wondering, generally, why anyone would buy CMS
+    on a PHP architecture,  Presumably the $$$ value is in the reduced security risk.
+    \ Separate thread, though.\r\n\r\n???"
+  date: 2014-01-24 14:00:04
+  depth: 0
+  id: 23992
+  parent: 0
+  url: http://blogs.perl.org
+- author: Dave Cross
+  content: "Movable Type has <a href=\"http://movabletype.org/documentation/administrator/publishing/static-and-dynamic-publishing.html\"
+    rel=\"nofollow\">included PHP components</a> since at least 2007. I was well aware
+    of its presence on the server (which, by the way, only hosts blogs.perl.org).\r\n\r\nAs
+    it happens, although PHP was used for the defacement and extracting the database,
+    it seems likely that the initial incursion was through a security hole in the
+    Perl components of MT. We'll publish a full report once we've finished putting
+    the server back together.\r\n\r\nNo-one bought a PHP CMS. At the time that we
+    set the site up Movable Type was open source. Actually, the professional edition
+    that we used wasn't open source but Six Apart donated a licence to the Perl community.\r\n\r\nI've
+    moved most of my blogs to Wordpress. One reason for that is that when they find
+    a security hole, they fix it quickly and get a new version out. And the upgrade
+    process is seamless. I've lost count of the number of times I've trashed a site
+    by upgrading MT."
+  date: 2014-01-24 14:16:49
+  depth: 1
+  id: 23993
+  parent: 23992
+  url: http://perlhacks.com/
+- author: ggl
+  content: So why not run blogs.perl.org on Wordpress then? I know, it's ironic to
+    run *the* Perl site on PHP, but at least WP is more usable, mature enough and
+    gets fixed in due time. Although you'd have to upgrade PHP every two weeks then,
+    along with libxml, freetype, gd and whatnot. I know this from personal experience
+    and it's a PITA on some systems (BSD). PHP is such a disaster, security and otherwise.
+  date: 2014-01-25 10:03:07
+  depth: 0
+  id: 23997
+  parent: 0
+  url: ''

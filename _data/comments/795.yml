@@ -1,0 +1,22 @@
+---
+- author: E. Choroba
+  content: |-
+    In the first case, Perl treats the pound as two bytes C2 and A3. It prints simply outputs them, but they are interpreted as utf-8 pound sign by the terminal.
+
+    In the second case, Perl knows it is a pound sign. Its output encoding defaults to latin-1, though, so it outputs the pound in latin-1, i.e. A3. It is invalid in Unicode, so the terminal displays the replacement character.
+
+    In the third case, Perl again sees the two bytes as in the case 1. It knows the output is utf-8, so it encodes the two latin-1 characters to utf-8. C2 corresponds to capital the A with circumflex, A3 to the pound sign.
+
+    The last case is the "correct" one - Perl sees the pound sign encoded in utf-8, and outputs it again in utf-8.
+  date: 2013-08-25 08:10:33
+  depth: 0
+  id: 23420
+  parent: 0
+  url: https://github.com/choroba
+- author: perl base64
+  content: saved my day, thanks
+  date: 2013-09-02 15:13:11
+  depth: 0
+  id: 23500
+  parent: 0
+  url: http://base64decode.net/perl-decode-base64

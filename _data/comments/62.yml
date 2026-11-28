@@ -1,0 +1,17 @@
+---
+- author: brian.d.foy.myopenid.com
+  content: |
+    Now it just needs a name that doesn't start with Net::* (<a href="http://pause.perl.org/pause/query?ACTION=pause_namingmodules" rel="nofollow">On The Naming of Modules</a>). :)
+  date: 2010-08-26 00:38:31
+  depth: 0
+  id: 134
+  parent: 0
+  url: ''
+- author: alexpeters.net
+  content: |
+    Oops, broken link!  GitHub repository is at <a href="http://github.com/davorg/net-songkick" rel="nofollow"><a href="http://github.com/davorg/net-songkick" rel="nofollow">http://github.com/davorg/net-songkick</a></a>.
+  date: 2010-08-26 02:42:19
+  depth: 0
+  id: 135
+  parent: 0
+  url: ''

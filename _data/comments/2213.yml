@@ -1,0 +1,14 @@
+---
+- author: grinnz
+  content: Regarding the danger of preloading database connections, this has historically
+    been a common issue in forked processes, but is mitigated completely by using
+    fork-safe connection managers like DBIx::Class, DBIx::Connector, or Mojo::Pg and
+    similar. Generally, creating these connection manager objects won't even create
+    a connection until they are used. Other modules that open a socket will need similar
+    connection management to avoid interacting with the same socket in multiple processes,
+    database connections are just the most common instance of this problem.
+  date: 2024-08-14 17:36:09
+  depth: 0
+  id: 56267
+  parent: 0
+  url: http://grinnz.wordpress.com

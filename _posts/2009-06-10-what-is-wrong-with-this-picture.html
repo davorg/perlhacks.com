@@ -1,0 +1,31 @@
+---
+categories:
+- Programming
+comments: true
+date: 2009-06-10 15:11:53
+layout: single
+permalink: /2009/06/what-is-wrong-with-this-picture/
+render_with_liquid: false
+tags:
+- programming
+- prototypes
+- subroutines
+title: What is Wrong With this Picture?
+wordpress_comments: 2
+wordpress_id: 13
+---
+
+<p>I've just found a number of subroutines defined this way in the code that I'm working on.</p>
+<pre class="lang:perl decode:1 " >
+sub do_something () {
+  my $parameter = shift;
+  ...
+}
+</pre>
+<p>I discovered the problem because I started getting errors about "too many parameters". I knew what the problem was (the empty prototype) but it took a couple of minutes of head-scratching before I realised why it had been working before my changes.</p>
+<p>Then I realised.</p>
+<p>I have a dislike of "unnecessary" &amp;s on subroutine calls. So almost without realising, I had removed them from the calls to these functions.</p>
+<p>A few lessons have been learned.</p>
+<p><strong>Lesson 1</strong> (for the original author of this code): Prototypes <em>will</em> trip you up. Do not use them.</p>
+<p><strong>Lesson 2</strong> (for me): Ampersands aren't always as pointless as they appear. They may be masking bugs in the code.</p>
+

@@ -1,0 +1,17 @@
+---
+- author: Will
+  content: Any chance of allowing virtual attendees to this or future Moose trainings?
+  date: 2013-04-04 05:07:48
+  depth: 0
+  id: 7734
+  parent: 0
+  url: http://silent11.com
+- author: Dave Cross
+  content: "Hi Will,\r\n\r\nThis question has come up quite frequently recently. Recently
+    enough that I was galvanised into adding a <a href=\"http://perlschool.co.uk/faqs/\"
+    rel=\"nofollow\">FAQ</a> page to the Perl School web site :-)"
+  date: 2013-04-05 08:41:14
+  depth: 1
+  id: 7737
+  parent: 7734
+  url: http://perlhacks.com/

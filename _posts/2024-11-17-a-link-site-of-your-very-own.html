@@ -1,0 +1,54 @@
+---
+categories:
+- Programming
+date: 2024-11-17 17:19:37
+layout: single
+permalink: /2024/11/a-link-site-of-your-very-own/
+render_with_liquid: false
+tags:
+- app::linksite
+- cpan
+- linksite
+- perl
+- side projects
+title: A link site of your very own
+wordpress_id: 2259
+---
+
+<p>When I first wrote about <a href="https://perlhacks.com/2024/03/pointless-personal-side-projects/">my pointless personal side projects</a> a few months ago, <span style="box-sizing: border-box; margin: 0px; padding: 0px;">I used the software I had written to generate <a href="https://links.davecross.co.uk/" target="_blank" rel="noopener">my own link site</a> (like a <a href="https://linktr.ee/" target="_blank" rel="noopener">LinkTree</a> clone) as an example</span>.</p>
+<p>I'm happy to report that I've continued to work on this software<span style="box-sizing: border-box; margin: 0px; padding: 0px;">. Recently, it passed another milestone—I released a version to CPAN. It's called <a href="https://metacpan.org/release/DAVECROSS/App-LinkSite-0.0.10" target="_blank" rel="noopener">App::LinkSite</a>[*]. If you'd like a Link Site of your own,</span> there are a few ways you can achieve that.</p>
+<p>In all cases, you'll want to gather a few pieces of information first. I store mine in <a href="https://github.com/davorg/links">a GitHub repo</a>[**].</p>
+<p>Most importantly, you'll need the list of links that you want to display on your site. These go in a file called "<a href="https://github.com/davorg/links/blob/main/links.json">links.json</a>". There are two types of link.</p>
+<ol>
+<li>Social media links. These appear as a row of icons across the top of your link site. I've covered most of the popular options, but if there are any more you need, just <a href="https://github.com/davorg-cpan/app-linksite/issues">raise an issue</a> against the repo.</li>
+<li>Standard links. These go to web sites, blogs and things like that. In every case, you'll need the link and a title to display. You can optionally add a subtitle and a "new" flag (which will slightly change the way the link is displayed - to make it more obvious).</li>
+</ol>
+<p>There are also a few bits of header information you'll want to add:</p>
+<ul>
+<li>Name</li>
+<li>Default handle - this is displayed on the page, but also used as the default handle in your social media links</li>
+<li>Image - presumably your picture</li>
+<li>Open Graph Image - which is optionally added to the header of the site</li>
+<li>The URL of your site - used for various SEO tags in the output</li>
+<li>Description</li>
+<li>Optional Google Analytics 4 Tag</li>
+</ul>
+<p>Put all of that information into "links.json" and put the images in a directory called "img". Fuller <a href="https://github.com/davorg-cpan/app-linksite/blob/main/README.md">documentation is in the README</a>.</p>
+<p>Now you get to decide how you're going to build your site.</p>
+<p><strong>Installed CPAN module</strong></p>
+<p>You can install the module (App::LinkSite) using your favourite CPAN installation tool. Then you can just run the "linksite" command and your site will be written to the "docs" directory - which you can then deploy to the web in whatever way you prefer.</p>
+<p><strong>Docker image</strong></p>
+<p>I build a Docker image whenever I release a new version of the code. That image is <a href="https://hub.docker.com/r/davorg/links">released to the Docker hub</a>. So if you like Docker, you can just pull down the "davorg/links:latest" image and go from there.</p>
+<p><strong>GitHub Actions and GitHub Pages</strong></p>
+<p>But this is my favourite approach. Let GitHub do all the heavy lifting for you. There's a little bit of set-up you'll need to do.</p>
+<ul>
+<li>Store the "links.json" and the images in a new repo in GitHub</li>
+<li>Create a ".github/workflows" directory in your new repo and copy my "<a href="https://github.com/davorg/links/blob/main/.github/workflows/build.yml">build.yaml</a>" workflow into that directory</li>
+</ul>
+<p>Now, whenever you change anything in your repo, your site will be rebuilt and redeployed automatically. There's also a "run this workflow" under the "Actions" tab of your repo that allows you to run the build and deployment automatically whenever you want.</p>
+<p>This is the mechanism I like best - as it's the least amount of work!</p>
+<hr />
+<p>If you try this, please let me know as I'd like to add an "Examples" section to the README file. Also, if you try it and have problems getting it working, then <a href="https://github.com/davorg-cpan/app-linksite/issues">let me know too</a>. It works for me, but I'm sure I've forgotten to cater for some specific complexity of how other people would like to use my software. I'm always happy to get suggestions on how to improve things - even if it's just better documentation.</p>
+<p>[*] My continued use of the new Perl class syntax still seems to be <a href="https://perlhacks.com/2024/08/on-the-bleading-edge/">causing problems with the CPAN infrastructure</a>. The distribution isn't being indexed properly.</p>
+<p>[**] This shouldn't be too much of a surprise - I store pretty much everything in a GitHub repo.</p>
+

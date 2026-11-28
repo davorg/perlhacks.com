@@ -1,0 +1,23 @@
+---
+- author: Connie
+  content: I would suggest it may be easier for people to write mini chapters of books
+    rather than a whole book.  I feel a newbie even though I have using Perl for years
+    (self-taught, Stack Overflow and PerlMonks), but I would suggest you create a
+    theme....e.g. Mathematics on Perl, Game making on Perl, GUI applications in Perl,
+    IOT applications in Perl, Raspberry Pi and Perl and get people to contribute their
+    personal applications in chapter form to edited and compiled by yourself.
+  date: 2017-12-13 16:57:41
+  depth: 0
+  id: 52314
+  parent: 0
+  url: ''
+- author: Michael Heinrich
+  content: I like Connie’s suggestion about creating themes. I would like to see a
+    little of all those given, and possibly tossing in a test case for those to round
+    out the topic. Attempting to learn Test::Simple and Test::More now. Would be fun
+    to create something on the Pi for Perl.
+  date: 2017-12-19 05:02:28
+  depth: 0
+  id: 52325
+  parent: 0
+  url: ''

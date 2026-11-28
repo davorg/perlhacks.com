@@ -1,0 +1,35 @@
+---
+- author: john napiorkowski
+  content: Any idea about the monthly traffic?  If substantial, might want to buy
+    them and at least redirect to perl.org or something.
+  date: 2011-06-12 16:47:24
+  depth: 0
+  id: 2718
+  parent: 0
+  url: http://jjnapiorkowski.vox.com
+- author: Dave Cross
+  content: They all have negligible traffic. It's measured in ten of page views per
+    month.
+  date: 2011-06-13 08:40:14
+  depth: 1
+  id: 2720
+  parent: 2718
+  url: http://dave.org.uk/
+- author: Adam
+  content: What was the idea for Perl Vogue? Presumably a Perl magazine? How about
+    a newsletter ala Ruby Weekly et. al? That presumably would be less effort for
+    "somebody".
+  date: 2011-06-24 11:01:30
+  depth: 0
+  id: 2728
+  parent: 0
+  url: http://ajct.info
+- author: Dave Cross
+  content: I've added the video of my lightning talk to the <a href="http://perlvogue.com"/
+    rel="nofollow">Perl Vogue</a> page. It was a joke about the way that Perl is a
+    very fashion-conscious programming language.
+  date: 2011-06-24 11:08:07
+  depth: 1
+  id: 2729
+  parent: 2728
+  url: http://dave.org.uk/

@@ -1,0 +1,32 @@
+---
+- author: JT
+  content: Woot! Way to go Dave!
+  date: 2013-07-30 07:28:01
+  depth: 0
+  id: 21797
+  parent: 0
+  url: ''
+- author: vijayvithal
+  content: Dave, I had seen your post on the dancer forum a few months back. Recently
+    I was having a brainstorming session with members of a local volunteer group who
+    run a campaign called smartvote.in (http://smartvote.in) There was some interest
+    in replicating what you have done with http://politicalweb.org.uk Before reinventing
+    the wheel I wanted to check whether you would be interested in open sourcing your
+    code.
+  date: 2013-10-02 18:01:04
+  depth: 0
+  id: 23650
+  parent: 0
+  url: http://gravatar.com/vijayvithal
+- author: Dave Cross
+  content: "Hi,\r\n\r\nIf you look at the <a href=\"http://politicalweb.org.uk/about/\"
+    rel=\"nofollow\">about page</a> on <a href=\"http://politicalweb.org.uk/\" rel=\"nofollow\">The
+    Political Web</a>, you'll see that the code is already open source. There's also
+    a link to the <a href=\"http://github.com/davorg/politicalweb\" rel=\"nofollow\">Github
+    repository</a>.\r\n\r\nSo feel free to do what you want with my code. But please
+    let me know what you've done."
+  date: 2013-10-02 18:36:35
+  depth: 1
+  id: 23651
+  parent: 23650
+  url: http://perlhacks.com/

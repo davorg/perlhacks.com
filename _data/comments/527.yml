@@ -1,0 +1,152 @@
+---
+- author: Gabor Szabo
+  content: "I think I totally agree with your analysis. I usuall say the issues you
+    see with Perl code in corporations are (mis)management issues.\r\n\r\nIt is also
+    quite clear to me why management would want to blame something else, (in this
+    case the language) instead of themselves. Who would want to admit failure?\r\n\r\nI
+    saw the above in many companies, but what struck me now, reading your post, if
+    this only happened to Perl? Did the same not happen to other languages? Does it
+    not happen to other languages now?\r\nI mean both the badly written code, and
+    then the blaming of the language instead of the people/process."
+  date: 2012-11-28 05:33:17
+  depth: 0
+  id: 6902
+  parent: 0
+  url: http://szabgab.com/
+- author: samuele
+  content: as far as i know, gabor, the same thing happens to .NET and JSP... so i
+    can see why perl fits this list too.
+  date: 2012-11-28 11:00:46
+  depth: 0
+  id: 6904
+  parent: 0
+  url: http://nope
+- author: Anon
+  content: |-
+    Sadly, far too much management is incapable of admission of having made a mistake.  Therefore, by mismanaging the Perl development years ago, they, management, made a mistake.
+
+    But they are incapable of admitting that mistake.  And it is easy to "blame Perl" instead.
+
+    Ten years on, if they commit the same mistakes with Java and PHP, they will be blaming Java and PHP instead of themselves and moving to the next flash in the pan save us all tech.
+  date: 2012-11-28 11:52:20
+  depth: 0
+  id: 6906
+  parent: 0
+  url: ''
+- author: Iain
+  content: "Sadly, Perl is becoming less relevant as a \"play mate\" for newer technologies,
+    too. I was at the All Your Base 2012 conference, in Oxford on Nov 23rd, and was
+    twice struck by the absence of Perl from language binding lists -- and one of
+    those lists included Tcl!!!\r\n\r\nIt's the second time I've witnessed a language
+    pass over to the west, and it's quite sad. The first was Rexx and ObjectRexx did
+    nothing to revive the language. Sure, there are probably at least 3 people who
+    will chime in with a pythonesque Rexx is not dead yet. And if we don't start making
+    Perl trendy again, that will also be its fate. Once we reach the tipping point,
+    not even Perl6 will save it -- if it even gets here before the next ice age. \r\n\r\nGod,
+    I might have to start programming in PHP again... please, kill me now! \r\n\r\nPeople
+    in the Perl community are leaving for the new shiney. And (I'll be controversial),
+    I get the distinct impression that the \"more beer for us\" crowd are happy to
+    see them go. Short-sight and stupid, and not helping. Oh, and there's no shortage
+    of ego and narcissism in what's left of the community. Not pretty and quite repellent
+    to new blood.\r\n\r\nI was really happy to present at both of Richard Jelinek's
+    timely talks at LPW #9 this year. The problem with Perl is, in fact, us. Sure,
+    we can blame managers, if we like, but we each need to shoulder the blame. Perhaps
+    it's time to stop asking what our language can do for us this week, and start
+    reflecting on what we can do for our language.\r\n\r\nHow do we make Perl (and
+    its community) more appealing to newbies? Or have we forgotten what was to be
+    a newbie?"
+  date: 2012-11-28 13:19:19
+  depth: 0
+  id: 6907
+  parent: 0
+  url: ''
+- author: satrac
+  content: Let's make Moose part of Perl core distribution along with Task::Kensho
+    and make it standard programming practice. We won't need Perl6 and become a competing
+    modern scripting language.
+  date: 2013-12-04 15:59:26
+  depth: 1
+  id: 23764
+  parent: 6907
+  url: ''
+- author: Tudor Constantin
+  content: There are also other issues with old apps - not only perl, but any kind
+    of applications. <a href="http://programming.tudorconstantin.com/2012/03/cost-of-technical-debt-361-line-of-code.html"
+    rel="nofollow">Technical Debt</a>, which accumulates over those 10+ years - it
+    comes a time when it has to be paid. Managers and business people want features,
+    they don't care about refactorings, tdd and code quality - yet. They start to
+    feel the burden of the technical debt when features are added much more slowly
+    and with higher risks and negative side effects - that is when they decide it's
+    language's fault and want a rewrite of the application. What they get is a payoff
+    of the debt (if they manage to implement the rewriting), with debt starting to
+    accumulate again, on the new technology stack.
+  date: 2012-11-28 15:14:51
+  depth: 0
+  id: 6908
+  parent: 0
+  url: http://programming.tudorconstantin.com
+- author: Samir
+  content: "Perl has become the \"Cobol\" of the Corporate World, and thus the \"dislike\"
+    that Corporate America seems to have with it. To me, Perl started off back in
+    the day when it was not object oriented, and just a powerful scripting language
+    where you can do whatever you want. As the Object Oriented model took place in
+    Perl, it's not like everybody converted to doing OO Perl right away. At the same
+    time, existing programs worked - why change them? In that sense, I agree with
+    Tudor that there was no refactoring....it serves no purpose if it meets the business
+    needs. \r\n\r\nEventually I think when time for enhancements came, and the next
+    set of guys looked at the code -- they were like --WTF. \r\n\r\nI think you have
+    to understand where the language came from to where it is today to appreciate
+    the development,  but a lot of people forget that. So they look at the existing
+    code, don't get it, and blame Perl/language for the issues."
+  date: 2012-12-07 13:29:39
+  depth: 1
+  id: 6952
+  parent: 6908
+  url: ''
+- author: Andreas Wallberg
+  content: "@Iain: I see where you are coming from. So what are we lacking, technology-wise,
+    in Perl these days? My wishlist for Perl is:\r\n\r\n* Mature, documented and well
+    supported Qt-bindings for GUI programming\r\n* Perl on Android\r\n* Put the best
+    of Moose in Perl's standard library so that we have an OO-system that you can
+    use on any machine without having to go to CPAN first. This is important in the
+    bioinformatics research community where we pass around scripts and programs but
+    where many users are not able to use CPAN, i.e. stop assuming that all Perl users
+    are Perl developers."
+  date: 2012-12-03 12:34:47
+  depth: 0
+  id: 6928
+  parent: 0
+  url: ''
+- author: John Boy Walton VI
+  content: "Java and PHP ... umm.  Why go to the trouble of an \"update\" or \"rewrite\"
+    of systems if they are going to use outdated technologies?  \r\n\r\nExcept as
+    a JVM runtime environment for languages written in Java (scala, clojure, etc)
+    Java is dead tech.  At most places I've been at lately only near retirement 45+
+    year old IT \"Engineers\" and \"Architects\" favor Java (and then only because
+    they've bought 10 years worth of overpriced Oracle tools to use with it)  ...
+    The huge ponderous silliness of Java development compared to server side Javascript
+    \ has relegated it to back room old guy status. People like to mock Perl6 development,
+    but the development of Java as a language has to be the most painfully inept process
+    ever witnessed. Despite all the tooling ;  MASSIVE corporate support and expenditure
+    ; huge investments by .edu in Java training etc. etc. the relative productivity
+    and output of Java developers is still a shadow of what devs using early versions
+    of perl5 were able to achieve in the 1990s. That's not to say Java isn't useful
+    as a runtime environment for locking developers to an \"ecosystem\" of \"apps\"
+    for \"end user hardware\" but I don't see that lasting very long: why build an
+    \"app\" to install on a tablet that already has a browser with HTML5, Javascript,
+    every kind of media playback possible when you can just make a website and have
+    them browse it?\r\n\r\nPerl OTOH is and is going to continue be surprisingly useful
+    in lots of places where people don't care to look."
+  date: 2014-05-20 14:03:22
+  depth: 0
+  id: 24315
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Well, my original blog post was from August 2008. Perhaps, those technologies
+    didn't seem quite so moribund back then.
+  date: 2014-05-20 14:44:02
+  depth: 1
+  id: 24317
+  parent: 24315
+  url: http://perlhacks.com/

@@ -1,0 +1,16 @@
+---
+- author: Matthew Persico
+  content: "Before I read your blog post, Kyle. I was firmly in the \"We don neeeed
+    no stinking ORM” camp. Write the SQL. Better yet, write a stored procedure that
+    encapsulates what you need to do. That way your object can just make a call, get
+    the data back, and move on. \r\n\r\nHowever, you do make the point that a lot
+    of SQL is boilerplate. All the table joins are boilerplate. The restriction clauses
+    are your application. Maybe there's a place for ORMs. Maybe there's a place for
+    views to implement what the ORM is going to do in joins.\r\n\r\nI was dead against
+    ORMs before I read your blog post. Now at least I've got an open mind. Job well
+    done."
+  date: 2026-06-28 14:23:09
+  depth: 0
+  id: 57614
+  parent: 0
+  url: ''

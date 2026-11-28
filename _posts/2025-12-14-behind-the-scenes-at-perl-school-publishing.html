@@ -1,0 +1,298 @@
+---
+categories:
+- Books
+comments: true
+date: 2025-12-14 17:46:53
+layout: single
+permalink: /2025/12/behind-the-scenes-at-perl-school-publishing/
+render_with_liquid: false
+tags:
+- epub
+- linter
+- pandoc
+- perlschool
+- wkhtmltopdf
+title: Behind the scenes at Perl School Publishing
+wordpress_comments: 2
+wordpress_id: 2376
+---
+
+<p data-start="150" data-end="255">We’ve just published a new <a href="https://perlschool.com/">Perl School</a> book: <a href="https://perlschool.com/books/design-patterns/"><em data-start="195" data-end="227">Design Patterns in Modern Perl</em></a> by Mohammad Sajid Anwar.</p>
+<p data-start="257" data-end="501">It’s been a while since we last released a new title, and in the meantime, the world of eBooks has moved on – Amazon don’t use <code data-start="383" data-end="390">.mobi</code> any more, tools have changed, and my old “it mostly works if you squint” build pipeline was starting to creak.</p>
+<p data-start="503" data-end="803">On top of that, we had a hard deadline: we wanted the book ready in time for the London Perl Workshop. As the date loomed, last-minute fixes and manual tweaks became more and more terrifying. We really needed a reliable, reproducible way to go from manuscript to “good quality PDF + EPUB” every time.</p>
+<p data-start="805" data-end="1023">So over the last couple of weeks, I’ve been rebuilding the Perl School book pipeline from the ground up. This post is the story of that process, the tools I ended up using, and how you can steal it for your own books.</p>
+<hr data-start="1025" data-end="1028" />
+<h2 data-start="1030" data-end="1077">The old world, and why it wasn’t good enough</h2>
+<p data-start="1079" data-end="1148">The original Perl School pipeline dates back to a very different era:</p>
+<ul data-start="1150" data-end="1287">
+<li data-start="1150" data-end="1180">
+<p data-start="1152" data-end="1180">Amazon wanted <code data-start="1166" data-end="1173">.mobi</code> files.</p>
+</li>
+<li data-start="1181" data-end="1207">
+<p data-start="1183" data-end="1207">EPUB support was patchy.</p>
+</li>
+<li data-start="1208" data-end="1287">
+<p data-start="1210" data-end="1287">I was happy to glue things together with shell scripts and hope for the best.</p>
+</li>
+</ul>
+<p data-start="1289" data-end="1528">It worked… until it didn’t. Each book had slightly different scripts, slightly different assumptions, and a slightly different set of last-minute manual tweaks. It certainly wasn’t something I’d hand to a new author and say, “trust this”.</p>
+<p data-start="1530" data-end="1733">Coming back to it for <em data-start="1552" data-end="1584">Design Patterns in Modern Perl</em> made that painfully obvious. The book itself is modern and well-structured; the pipeline that produced it shouldn’t feel like a relic.</p>
+<hr data-start="1735" data-end="1738" />
+<h2 data-start="1740" data-end="1806">Choosing tools: Pandoc and <code data-start="1770" data-end="1783">wkhtmltopdf</code> (and no LaTeX, thanks)</h2>
+<p data-start="1808" data-end="1856">The new pipeline is built around two main tools:</p>
+<ul data-start="1858" data-end="2088">
+<li data-start="1858" data-end="1993">
+<p data-start="1860" data-end="1993"><a href="https://pandoc.org/"><strong data-start="1860" data-end="1870">Pandoc</strong></a> – the Swiss Army knife of document conversion. It can take Markdown/Markua plus metadata and produce HTML, EPUB, and much, much more.</p>
+</li>
+<li data-start="1994" data-end="2088">
+<p data-start="1996" data-end="2088"><a href="https://wkhtmltopdf.org/"><strong data-start="1996" data-end="2013"><code data-start="1998" data-end="2011">wkhtmltopdf</code></strong></a> – which turns HTML into a print-ready PDF using a headless browser engine.</p>
+</li>
+</ul>
+<p data-start="2090" data-end="2340">Why not LaTeX? Because I’m allergic. LaTeX is enormously powerful, but every time I’ve tried to use it seriously, I end up debugging page breaks in a language I don’t enjoy. HTML + CSS I can live with; browsers I can reason about. So the PDF route is:</p>
+<ul>
+<li data-start="2344" data-end="2398">Markdown → HTML (via Pandoc) → PDF (via <code data-start="2384" data-end="2397">wkhtmltopdf</code>)</li>
+</ul>
+<p data-start="2400" data-end="2422">And the EPUB route is:</p>
+<ul>
+<li data-start="2426" data-end="2483">Markdown → EPUB (via Pandoc) → validated with <code data-start="2472" data-end="2483">epubcheck</code></li>
+</ul>
+<p data-start="2485" data-end="2699">The front matter (cover page, title page, copyright, etc.) is generated with Template Toolkit from a simple <code data-start="2593" data-end="2612">book-metadata.yml</code> file, and then stitched together with the chapters to produce a nice, consistent book.</p>
+<p data-start="2701" data-end="2755">That got us a long way… but then a reader found a bug.</p>
+<hr data-start="2757" data-end="2760" />
+<h2 data-start="2762" data-end="2786">The iBooks bug report</h2>
+<p data-start="2788" data-end="3027">Shortly after publication, I got an email from a reader who’d bought the Leanpub EPUB and was reading it in Apple Books (iBooks). Instead of happily flipping through <em data-start="2949" data-end="2981">Design Patterns in Modern Perl</em>, they were greeted with a big pink error box.</p>
+<p data-start="3029" data-end="3066">Apple’s error message boiled down to:</p>
+<blockquote data-start="3068" data-end="3122">
+<p data-start="3070" data-end="3122">There’s something wrong with the XHTML in this EPUB.</p>
+</blockquote>
+<p data-start="3124" data-end="3198">That was slightly worrying. But, hey, every day is a learning opportunity. And, after a bit of digging, this is what I found out.</p>
+<p data-start="3124" data-end="3198">EPUB 3 files are essentially a ZIP containing:</p>
+<ul data-start="3200" data-end="3274">
+<li data-start="3200" data-end="3223">
+<p data-start="3202" data-end="3223">XHTML content files</p>
+</li>
+<li data-start="3224" data-end="3249">
+<p data-start="3226" data-end="3249">a bit of XML metadata</p>
+</li>
+<li data-start="3250" data-end="3274">
+<p data-start="3252" data-end="3274">CSS, images, and so on</p>
+</li>
+</ul>
+<p data-start="3276" data-end="3390">Apple Books is quite strict about the “X” in XHTML: it expects well-formed XML, not just “kind of valid HTML”. So when working with EPUB, you need to forget all of that nice HTML5 flexibility that you've got used to over the last decade or so.</p>
+<p data-start="3392" data-end="3487">The first job was to see if we could reproduce the error and work out where it was coming from.</p>
+<hr data-start="3489" data-end="3492" />
+<h2 data-start="3494" data-end="3520">Discovering <code data-start="3509" data-end="3520">epubcheck</code></h2>
+<p data-start="3522" data-end="3540">Enter <code data-start="3528" data-end="3539">epubcheck</code>.</p>
+<p data-start="3542" data-end="3735"><code data-start="3542" data-end="3553">epubcheck</code> is the reference validator for EPUB files. Point it at an <code data-start="3612" data-end="3619">.epub</code> and it will unpack it, parse all the XML/XHTML, check the metadata and manifest, and tell you exactly what’s wrong.</p>
+<p data-start="3737" data-end="3786">Running it on the book immediately produced this:</p>
+<blockquote data-start="3788" data-end="3895">
+<p data-start="3790" data-end="3895">Fatal Error while parsing file: The element type <code data-start="3839" data-end="3843">br</code> must be terminated by the matching end-tag <code data-start="3887" data-end="3894">&lt;/br&gt;</code>.</p>
+</blockquote>
+<p data-start="3897" data-end="3935">That’s the XML parser’s way of saying:</p>
+<ul data-start="3937" data-end="4043">
+<li data-start="3937" data-end="3963">
+<p data-start="3939" data-end="3963">In HTML, <code data-start="3948" data-end="3954">&lt;br&gt;</code> is fine.</p>
+</li>
+<li data-start="3964" data-end="4043">
+<p data-start="3966" data-end="4043">In XHTML (which is XML), you must use <code data-start="4004" data-end="4012">&lt;br /&gt;</code> (self-closing) or <code data-start="4031" data-end="4042">&lt;br&gt;&lt;/br&gt;</code>.</p>
+</li>
+</ul>
+<p data-start="4045" data-end="4109">And there were a number of these scattered across a few chapters.</p>
+<p data-start="4111" data-end="4309">In other words: perfectly reasonable raw HTML in the manuscript had been passed straight through by Pandoc into the EPUB, but that HTML was not strictly valid XHTML, so Apple Books rejected it. I should note at this point that the documentation for Pandoc's EPUB creation explicitly says that it won't touch HTML fragments it finds in a Markdown file when converting it to EPUB. It's down to the author to ensure they're using valid XHTML</p>
+<hr data-start="4311" data-end="4314" />
+<h2 data-start="4316" data-end="4349">A quick (but not scalable) fix</h2>
+<p data-start="4351" data-end="4418">Under time pressure, the quickest way to confirm the diagnosis was:</p>
+<ol data-start="4420" data-end="4615">
+<li data-start="4420" data-end="4448">
+<p data-start="4423" data-end="4448">Unzip the generated EPUB.</p>
+</li>
+<li data-start="4449" data-end="4482">
+<p data-start="4452" data-end="4482">Open the offending XHTML file.</p>
+</li>
+<li data-start="4483" data-end="4543">
+<p data-start="4486" data-end="4543">Manually turn <code data-start="4500" data-end="4506">&lt;br&gt;</code> into <code data-start="4512" data-end="4520">&lt;br /&gt;</code> in a couple of places.</p>
+</li>
+<li data-start="4544" data-end="4563">
+<p data-start="4547" data-end="4563">Re-zip the EPUB.</p>
+</li>
+<li data-start="4564" data-end="4589">
+<p data-start="4567" data-end="4589">Run <code data-start="4571" data-end="4582">epubcheck</code> again.</p>
+</li>
+<li data-start="4590" data-end="4615">
+<p data-start="4593" data-end="4615">Try it in Apple Books.</p>
+</li>
+</ol>
+<p data-start="4617" data-end="4741">That worked. The errors vanished, <code data-start="4651" data-end="4662">epubcheck</code> was happy, and the reader confirmed that the fixed file opened fine in iBooks.</p>
+<p data-start="4743" data-end="4755">But clearly:</p>
+<blockquote data-start="4757" data-end="4821">
+<p data-start="4759" data-end="4821"><em data-start="4759" data-end="4819">Open the EPUB in a text editor and fix the XHTML by hand</em></p>
+</blockquote>
+<p data-start="4823" data-end="4864">is not a sustainable publishing strategy.</p>
+<p data-start="4866" data-end="4973">So the next step was to move from “hacky manual fix” to “the pipeline prevents this from happening again”.</p>
+<hr data-start="4975" data-end="4978" />
+<h2 data-start="4980" data-end="5020">HTML vs XHTML, and why linters matter</h2>
+<p data-start="5022" data-end="5083">The underlying issue is straightforward once you remember it:</p>
+<ul data-start="5085" data-end="5366">
+<li data-start="5085" data-end="5167">
+<p data-start="5087" data-end="5167">HTML is very forgiving. Browsers will happily fix up all kinds of broken markup.</p>
+</li>
+<li data-start="5168" data-end="5366">
+<p data-start="5170" data-end="5210">XHTML is XML, so it’s not forgiving:</p>
+<ul data-start="5213" data-end="5366">
+<li data-start="5213" data-end="5288">
+<p data-start="5215" data-end="5288">empty elements must be self-closed (<code data-start="5251" data-end="5259">&lt;br /&gt;</code>, <code data-start="5261" data-end="5270">&lt;img /&gt;</code>, <code data-start="5272" data-end="5280">&lt;hr /&gt;</code>, etc.),</p>
+</li>
+<li data-start="5291" data-end="5335">
+<p data-start="5293" data-end="5335">tags must be properly nested and balanced,</p>
+</li>
+<li data-start="5338" data-end="5366">
+<p data-start="5340" data-end="5366">attributes must be quoted.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p data-start="5368" data-end="5499">EPUB 3 content files are XHTML. If you feed them sloppy HTML, some readers (like Apple Books) will just refuse to load the chapter.</p>
+<p data-start="5501" data-end="5603">So I added a manuscript HTML linter to the toolchain, before we ever get to Pandoc or <code data-start="5591" data-end="5602">epubcheck</code>.</p>
+<p data-start="5605" data-end="5625">Roughly, the linter:</p>
+<ul data-start="5627" data-end="5915">
+<li data-start="5627" data-end="5730">
+<p data-start="5629" data-end="5730">Reads the manuscript (ignoring fenced code blocks so it doesn’t complain about <code data-start="5708" data-end="5711">&lt;</code> in Perl examples).</p>
+</li>
+<li data-start="5731" data-end="5762">
+<p data-start="5733" data-end="5762">Extracts any raw HTML chunks.</p>
+</li>
+<li data-start="5763" data-end="5812">
+<p data-start="5765" data-end="5812">Wraps those chunks in a temporary root element.</p>
+</li>
+<li data-start="5813" data-end="5867">
+<p data-start="5815" data-end="5867">Uses <code data-start="5820" data-end="5833">XML::LibXML</code> to check they’re well-formed XML.</p>
+</li>
+<li data-start="5868" data-end="5915">
+<p data-start="5870" data-end="5915">Reports any errors with file and line number.</p>
+</li>
+</ul>
+<p data-start="5917" data-end="6043">It’s not trying to be a full HTML validator; it’s just checking: “If this HTML ends up in an EPUB, will the XML parser choke?”</p>
+<p data-start="6045" data-end="6124">That would have caught the <code data-start="6072" data-end="6078">&lt;br&gt;</code> problem before the book ever left my machine.</p>
+<hr data-start="6126" data-end="6129" />
+<h2 data-start="6131" data-end="6181">Hardening the pipeline: <code data-start="6158" data-end="6169">epubcheck</code> in the loop</h2>
+<p data-start="6183" data-end="6310">The linter catches the obvious issues in the manuscript; <code data-start="6244" data-end="6255">epubcheck</code> is still the final authority on the finished EPUB.</p>
+<p data-start="6312" data-end="6348">So the pipeline now looks like this:</p>
+<ol data-start="6350" data-end="6818">
+<li data-start="6350" data-end="6433">
+<p data-start="6353" data-end="6433"><strong data-start="6353" data-end="6381">Lint the manuscript HTML</strong><br data-start="6381" data-end="6384" />Catch broken raw HTML/XHTML before conversion.</p>
+</li>
+<li data-start="6434" data-end="6670">
+<p data-start="6437" data-end="6475"><strong data-start="6437" data-end="6473">Build PDF + EPUB via <code data-start="6460" data-end="6471">make_book</code></strong></p>
+<ul data-start="6479" data-end="6670">
+<li data-start="6479" data-end="6549">
+<p data-start="6481" data-end="6549">Generate front matter from metadata (cover, title pages, copyright).</p>
+</li>
+<li data-start="6553" data-end="6594">
+<p data-start="6555" data-end="6594">Turn Markdown + front matter into HTML.</p>
+</li>
+<li data-start="6598" data-end="6640">
+<p data-start="6600" data-end="6640">Use <code data-start="6604" data-end="6617">wkhtmltopdf</code> for a print-ready PDF.</p>
+</li>
+<li data-start="6644" data-end="6670">
+<p data-start="6646" data-end="6670">Use Pandoc for the EPUB.</p>
+</li>
+</ul>
+</li>
+<li data-start="6671" data-end="6756">
+<p data-start="6674" data-end="6756"><strong data-start="6674" data-end="6705">Run <code data-start="6680" data-end="6691">epubcheck</code> on the EPUB</strong><br data-start="6705" data-end="6708" />Ensure the final file is standards-compliant.</p>
+</li>
+<li data-start="6757" data-end="6818">
+<p data-start="6760" data-end="6818">Only then do we upload it to Leanpub and Amazon, making it available to eager readers.</p>
+</li>
+</ol>
+<p data-start="6820" data-end="7033">The nice side-effect of this is that <em data-start="6857" data-end="6862">any</em> future changes (new CSS, new template, different metadata) still go through the same gauntlet. If something breaks, the pipeline shouts at me long before a reader has to.</p>
+<hr data-start="7035" data-end="7038" />
+<h2 data-start="7040" data-end="7092">Docker and GitHub Actions: making it reproducible</h2>
+<p data-start="7094" data-end="7209">Having a nice Perl script and a list of tools installed on my laptop is fine for a solo project; it’s not great if:</p>
+<ul data-start="7211" data-end="7317">
+<li data-start="7211" data-end="7267">
+<p data-start="7213" data-end="7267">other authors might want to build their own drafts, or</p>
+</li>
+<li data-start="7268" data-end="7317">
+<p data-start="7270" data-end="7317">I want the build to happen automatically in CI.</p>
+</li>
+</ul>
+<p data-start="7319" data-end="7414">So the next step was to package everything into a Docker image and wire it into GitHub Actions.</p>
+<p data-start="7416" data-end="7472">The Docker image is based on a slim Ubuntu and includes:</p>
+<ul data-start="7474" data-end="7666">
+<li data-start="7474" data-end="7536">
+<p data-start="7476" data-end="7536">Perl + <code data-start="7483" data-end="7490">cpanm</code> + all CPAN modules from the repo’s <code data-start="7526" data-end="7536">cpanfile</code></p>
+</li>
+<li data-start="7537" data-end="7547">
+<p data-start="7539" data-end="7547"><code data-start="7539" data-end="7547">pandoc</code></p>
+</li>
+<li data-start="7548" data-end="7563">
+<p data-start="7550" data-end="7563"><code data-start="7550" data-end="7563">wkhtmltopdf</code></p>
+</li>
+<li data-start="7564" data-end="7584">
+<p data-start="7566" data-end="7584">Java + <code data-start="7573" data-end="7584">epubcheck</code></p>
+</li>
+<li data-start="7585" data-end="7666">
+<p data-start="7587" data-end="7666">The Perl School utility scripts themselves (<code data-start="7631" data-end="7642">make_book</code>, <code data-start="7644" data-end="7659">check_ms_html</code>, etc.)</p>
+</li>
+</ul>
+<p data-start="7668" data-end="7706">The workflow in a book repo is simple:</p>
+<ul data-start="7708" data-end="7920">
+<li data-start="7708" data-end="7749">
+<p data-start="7710" data-end="7749">Mount the book’s Git repo into <code data-start="7741" data-end="7748">/work</code>.</p>
+</li>
+<li data-start="7750" data-end="7795">
+<p data-start="7752" data-end="7795">Run <code data-start="7756" data-end="7771">check_ms_html</code> to lint the manuscript.</p>
+</li>
+<li data-start="7796" data-end="7856">
+<p data-start="7798" data-end="7856">Run <code data-start="7802" data-end="7813">make_book</code> to build <code data-start="7823" data-end="7836">built/*.pdf</code> and <code data-start="7841" data-end="7855">built/*.epub</code>.</p>
+</li>
+<li data-start="7857" data-end="7887">
+<p data-start="7859" data-end="7887">Run <code data-start="7863" data-end="7874">epubcheck</code> on the EPUB.</p>
+</li>
+<li data-start="7888" data-end="7920">
+<p data-start="7890" data-end="7920">Upload the <code data-start="7901" data-end="7909">built/</code> artefacts.</p>
+</li>
+</ul>
+<p data-start="7922" data-end="8174">GitHub Actions then uses that same image as a <code data-start="7968" data-end="7980">container</code> for the job, so every push or pull request can build the book in a clean, consistent environment, without needing each author to install Pandoc, <code>wkhtmltopdf</code>, Java, and a large chunk of CPAN locally.</p>
+<hr data-start="8176" data-end="8179" />
+<h2 data-start="8181" data-end="8210">Why I’m making this public</h2>
+<p data-start="8212" data-end="8246">At this point, the pipeline feels:</p>
+<ul data-start="8248" data-end="8397">
+<li data-start="8248" data-end="8291">
+<p data-start="8250" data-end="8291">modern (Pandoc, HTML/CSS layout, EPUB 3),</p>
+</li>
+<li data-start="8292" data-end="8322">
+<p data-start="8294" data-end="8322">robust (lint + <code data-start="8309" data-end="8320">epubcheck</code>),</p>
+</li>
+<li data-start="8323" data-end="8357">
+<p data-start="8325" data-end="8357">reproducible (Docker + Actions),</p>
+</li>
+<li data-start="8358" data-end="8397">
+<p data-start="8360" data-end="8397">and not tied to Perl in any deep way.</p>
+</li>
+</ul>
+<p data-start="8399" data-end="8618">Yes, <em data-start="8404" data-end="8436">Design Patterns in Modern Perl</em> is a Perl book, and the utilities live under the “Perl School” banner, but nothing is stopping you from using the same setup for your own book on whatever topic you care about.</p>
+<p data-start="8620" data-end="8764">So I’ve made the utilities available in a public repository (the <a href="https://github.com/davorg/perlschool-util"><code data-start="8685" data-end="8702">perlschool-util</code></a> repo on GitHub). There you’ll find:</p>
+<ul data-start="8766" data-end="8907">
+<li data-start="8766" data-end="8786">
+<p data-start="8768" data-end="8786">the build scripts,</p>
+</li>
+<li data-start="8787" data-end="8822">
+<p data-start="8789" data-end="8822">the Dockerfile and helper script,</p>
+</li>
+<li data-start="8823" data-end="8862">
+<p data-start="8825" data-end="8862">example GitHub Actions configuration,</p>
+</li>
+<li data-start="8863" data-end="8907">
+<p data-start="8865" data-end="8907">and notes on how to structure a book repo.</p>
+</li>
+</ul>
+<p data-start="8909" data-end="8932">If you’ve ever thought:</p>
+<blockquote data-start="8934" data-end="9055">
+<p data-start="8936" data-end="9055">I’d like to write a small technical book, but I don’t want to fight with LaTeX or invent a build system from scratch…</p>
+</blockquote>
+<p data-start="9057" data-end="9104">then you’re very much the person I had in mind.</p>
+<p data-start="9106" data-end="9251">eBook publishing really is pretty easy once you’ve got a solid pipeline. If these tools help you get your ideas out into the world, that’s a win.</p>
+<p data-start="9253" data-end="9447">And, of course, if you’d like to write a book <em data-start="9299" data-end="9304">for</em> Perl School, I’m still <a href="https://perlschool.com/write/">very interested in talking to potential authors</a> - especially if you’re doing interesting modern Perl in the real world.</p>
+

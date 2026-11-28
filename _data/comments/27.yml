@@ -1,0 +1,29 @@
+---
+- author: quappa42#cc261
+  content: |
+    Hello, David!
+    Actually, there's nothing planetperl.ru-specific in my clone of Perlanet and you could probably pull all changes. There's a simple filter system which might be against your Perlanet philosophy but it's too useful to ignore and Plagger is so monstrous that Perlanet won't risk to compete with it for a very long time :)
+    I'll answer all your questions about my changes with pleasure.
+  date: 2009-10-03 23:44:21
+  depth: 0
+  id: 64
+  parent: 0
+  url: ''
+- author: rokashevich
+  content: |
+    Thanks for sharing the link to the site in my native language!
+  date: 2009-10-04 00:08:37
+  depth: 0
+  id: 65
+  parent: 0
+  url: ''
+- author: Perl Hacks
+  content: |
+    <strong>Perlanet Update</strong>
+
+    Maybe it's just me, but when I know that people are using my code it galvanises me into improving it. Following the discovery that people were actually using Perlanet, I've made quite a few releases over the last week or...
+  date: 2009-10-12 09:59:56
+  depth: 0
+  id: 66
+  parent: 0
+  url: http://perlhacks.com/2009/10/perlanet-update.php

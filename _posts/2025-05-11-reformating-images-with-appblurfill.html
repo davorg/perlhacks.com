@@ -1,0 +1,60 @@
+---
+categories:
+- CPAN
+date: 2025-05-11 12:38:22
+layout: single
+permalink: /2025/05/reformating-images-with-appblurfill/
+render_with_liquid: false
+tags:
+- blur fill
+- cpan
+- images
+title: Reformating images with App::BlurFill
+wordpress_id: 2303
+---
+
+<p>You might know that I publish books about Perl at <a href="https://perlschool.com/">Perl School</a>. What you might now know is that I also publish more general technical books at <a href="https://claphamtechpress.com/">Clapham Technical Press</a>. If you scroll down to the bottom of that page, you'll see a list of the books that I've published. You'll also see evidence of the problem I've been solving this morning.</p>
+<p>Books tend to have covers that are in a portrait aspect ratio. But the template I'm using to display them requires images in a landscape aspect ratio. This is a common enough problem. And, of course, we've developed a common way of getting around it. You'll see it on that page. We create a larger version of the image (large enough to fill the width of where the image is displayed), apply some level of Gaussian blur to the image and insert a new copy of the image over that. So we get our original image with a tastefully blurred background which echoes the colour of the image. ChatGPT tells me this is called a "Blurred Fill".</p>
+<p>So that's all good. But as I'm publishing more books, I need to create these images on a pretty regular basis. And, of course, if I do something more than three or four times, I will want to automate.</p>
+<p>A while ago, I wrote a simple program called "<a href="https://github.com/davorg/claphamtechpress/blob/master/bin/blur">blur</a>" that used <a href="https://metacpan.org/pod/Imager">Imager</a> to apply the correct transformations to an image. But this morning, I decided I should really make that program a bit more useful. And release it to CPAN. So that's what I've been doing.</p>
+<h2>The Problem</h2>
+<p>Adjusting images to fit various aspect ratios without losing essential content or introducing unsightly borders is a frequent challenge. Manually creating a blurred background for each image is time-consuming and inefficient, especially when dealing with multiple images or integrating into automated workflows.</p>
+<h2>The Solution: App::BlurFill</h2>
+<p><a href="https://metacpan.org/pod/App::BlurFill"><strong>App::BlurFill</strong></a> is a Perl module and CLI tool designed to streamline the process of creating images with blurred backgrounds. It takes an input image and generates a new image where the original is centred over a blurred version of itself, adjusted to the specified dimensions.</p>
+<h2>How It Works</h2>
+<ol>
+<li><strong>Input</strong>: Provide the source image along with the desired width and height.</li>
+<li><strong>Processing:</strong>
+<ul>
+<li>The tool creates a blurred version of the original image to serve as the background.</li>
+<li>It then overlays the original image, centred, onto this background.</li>
+</ul>
+</li>
+<li><strong>Output:</strong> A new image file with the specified dimensions, combining the original image and its blurred background.</li>
+</ol>
+<h2>Installation and Usage</h2>
+<p>Install via CPAN:</p>
+<pre class="lang:sh decode:true">cpanm App::BlurFill</pre>
+<p>Then to use the CLI tool:</p>
+<pre class="lang:sh decode:true ">blurfill --width=800 --height=600 input.jpg</pre>
+<p>This command will generate <code>input_blur.jpg</code> with the specified dimensions.</p>
+<h2>Web API</h2>
+<p>App::BlurFill also includes a web interface built with Dancer2. You can start the web server and send POST requests with an image file to receive the processed image in response.</p>
+<p>Example using <code>curl</code>:</p>
+<pre class="lang:sh decode:true">curl -OJ -X POST http://localhost:5000/blur -F "image=@input.jpg"</pre>
+<p>The response will be the new image file, ready for use.</p>
+<h2>Under the Hood</h2>
+<p>App::BlurFill is written in Perl 5.40, using the new <a href="https://perldoc.perl.org/perlclass">perlclass</a> feature. It makes use of the <code>Imager</code> module for image processing tasks. Currently, it supports JPG, PNG and GIF.</p>
+<h2>What's Next?</h2>
+<p>Future enhancements may include:</p>
+<ul>
+<li>Support for modern image formats like WebP.</li>
+<li>More customisation options.</li>
+<li>A Docker container to make it easier to set up and use.</li>
+<li>Maybe a hosted version. Maybe it's even a business idea.</li>
+</ul>
+<p>App::Blurred aims to simplify the task of creating visually consistent images across various platforms and devices. Feedback and contributions are welcome to help improve its functionality and usability.</p>
+<p>Please let me know if you find it useful or if there are extra features you would find useful.</p>
+<p>Oh, and why not buy some <a href="https://claphamtechpress.com/">Clapham Technical Press</a> books!</p>
+<p><strong>Update:</strong> I forgot to include a link to the GitHub repository. It's at https://github.com/davorg-cpan/app-blurfill</p>
+

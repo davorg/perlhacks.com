@@ -1,0 +1,24 @@
+---
+comments: true
+layout: single
+permalink: /search/
+render_with_liquid: false
+title: Perl Search
+wordpress_comments: 1
+wordpress_id: 334
+---
+
+<p>This is a specialised Perl search engine which only searches trusted Perl web sites.</p>
+<p>If you want to use this search engine on your web site, you can get the code from <a href="http://perlhacks.com/2011/10/perl-search-engine/">here</a>.</p>
+<div id="cse" style="width: 100%;">Loading</div>
+<p><script src="//www.google.co.uk/jsapi" type="text/javascript"></script><br />
+<script type="text/javascript"> 
+  google.load('search', '1', {language : 'en'});
+  google.setOnLoadCallback(function() {
+    var customSearchControl = new google.search.CustomSearchControl('008350714774536055976:a2zesuxuecs');
+    customSearchControl.setResultSetSize(google.search.Search.FILTERED_CSE_RESULTSET);
+    customSearchControl.draw('cse');
+  }, true);
+</script>
+<link rel="stylesheet" href="//www.google.com/cse/style/look/default.css" type="text/css" />
+

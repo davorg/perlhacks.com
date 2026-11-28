@@ -1,0 +1,173 @@
+---
+- author: nxadm
+  content: 'Half jokingly: when learning from old books they wouldn''t meet the not
+    so smart "smart operator"...'
+  date: 2013-02-04 18:36:03
+  depth: 0
+  id: 7258
+  parent: 0
+  url: http://nxadm.wordpress.com
+- author: Daniel
+  content: So could you recommend one that you don't rule out, and put a date next
+    to it?
+  date: 2013-02-04 19:56:04
+  depth: 0
+  id: 7259
+  parent: 0
+  url: ''
+- author: Aristotle Pagaltzis
+  content: given/when are great – as an idea. The reality of their specific design
+    is quite different.
+  date: 2013-02-05 06:22:22
+  depth: 0
+  id: 7267
+  parent: 0
+  url: http://plasmasturm.org/
+- author: Imran Javaid
+  content: I think there are some older Perl books that still have some value. You
+    can tell a new Perl developer to learn all the modern constructs like the ones
+    you mentioned and they will be able to write some really nice code, but when they
+    also have to maintain code written when version 5.8 reigned supreme (or even 5.005),
+    these new developers would be lost. With that in mind, people should know about
+    what was mentioned in books like "Perl Cookbook", both editions of "Advanced Perl
+    Programming", "Intermediate Perl" and "Learning Perl Objects, References, and
+    Modules".
+  date: 2013-02-05 17:13:29
+  depth: 0
+  id: 7277
+  parent: 0
+  url: http://www.linkedin.com/in/imranjavaid/
+- author: Dave Cross
+  content: "Oh, I agree completely. Which is why I wrote \"But I really wouldn’t want
+    anyone to read them if they didn’t already have enough experience to update the
+    Perl to current best practices.\"\r\n\r\nIt's worth pointing out that there's
+    a very recent edition of \"Intermediate Perl\" (Aug 2012).  And also, \"Learning
+    Perl Objects, References and Modules\" was given a new title - it's now called
+    \"Intermediate Perl\"."
+  date: 2013-02-05 17:22:37
+  depth: 1
+  id: 7278
+  parent: 7277
+  url: http://perlhacks.com/
+- author: Imran Javaid
+  content: oh, shoot. I must have missed the memo on the new edition of Intermediate
+    Perl. Going to run out and get it asap!
+  date: 2013-02-05 17:27:52
+  depth: 2
+  id: 7279
+  parent: 7278
+  url: http://www.linkedin.com/in/imranjavaid/
+- author: Abigail
+  content: "Lexical filehandles (well, lexical *references* to file handles) have
+    been possible since 5.000, which predates most Perl books.\r\n\r\nHardly anyone
+    used them.\r\n\r\nIt wasn't until filehandles autovivified (in 5.6.0) that lexical
+    filehandles became popular. Before that, people prefered to use bare word file
+    handles over typing a short extra line."
+  date: 2013-02-07 22:01:02
+  depth: 0
+  id: 7312
+  parent: 0
+  url: ''
+- author: Dave Stoddard
+  content: "I agree with your argument that teaching from out of date sources is not
+    ideal.  However, I have had to teach a number of newbies Perl, and for many, this
+    is the first programming language they have ever dealt with.  In that case, I
+    am more interested in the teaching methodology for building a foundation of skills.
+    \ I use a combination of books, including Lerner's \"CORE Perl\" (very out of
+    date) and Schwartz \"Learning Perl\" with its student workbook (covers up to Perl
+    5.10).  Once they get over struggling with the mechanics of the language and the
+    concept of programming, it is easy to introduce them to the more modern aspects
+    of Perl, like the say and given verbs, lexical filehandles, and unicode.\r\n\r\nOne
+    last point (and HTML and CSS share this same issue with Perl), just because something
+    is the latest and greatest does not mean you should use it.  If you write software
+    for a living, and have to install that software in a variety of environments,
+    it is very likely that some of your target environments will not be running the
+    latest version of Perl.  Some of my not-for-profit association clients run Perl
+    5.6 and 5.8 in order to run legacy applications they don't understand, written
+    by people long gone from their organization.  If the client is unwilling to upgrade,
+    you need to write your application so it will run in any environment.\r\n\r\nSure,
+    I wish I had the power to force all of my clients to move to Perl 5.16, but I
+    don't.  And my competitors are more than willing to accept client systems as is,
+    so if I want to do business, my applications need to deal with out of date releases
+    of Perl.  So instead of \"say\", I use \"print\" and stick a newline on the end.
+    \ I do keep a list of which versions of Perl my clients use, and I gently push
+    my clients to upgrade.  But it is a slow, tedious process.  We are experimenting
+    now with shipping our applications on a disk that gets mounted into a standalone
+    system -- this gets around the out of date Perl problem.  So far, we have had
+    very little push back from the clients we have offered this to."
+  date: 2013-02-11 16:14:26
+  depth: 0
+  id: 7342
+  parent: 0
+  url: ''
+- author: Steven R
+  content: Dave, you should take a look at perlbrew if you don't know about it already.
+    It will let you compile newer and older versions of Perl on a system and keep
+    them isolated from one another. The legacy apps can use the old system Perl while
+    your newer application can use a newer version of Perl.
+  date: 2013-02-12 07:16:07
+  depth: 1
+  id: 7362
+  parent: 7342
+  url: ''
+- author: Dave Stoddard
+  content: Steven, thanks for the tip.  For some reason I was not aware of Perlbrew.  I
+    am going to install it on one of my systems this afternoon and play with it.  It
+    appears to be a great workaround for a problem that has been driving me nuts for
+    a long time.  Thanks.
+  date: 2013-02-12 17:21:15
+  depth: 2
+  id: 7371
+  parent: 7362
+  url: ''
+- author: Lee C
+  content: "I think pointing people at Chromatic's modern Perl book would be good.
+    I think older books are valuable to more experience programmers.\r\n\r\nWhat do
+    people think about having TPF provide grants to fund creating free books for new
+    or beginning users?\r\n\r\n It could be a separate funding drive, this might be
+    one way to bring new blood into Perl and provide guidance in modern techniques
+    to beginning (or returning) coders."
+  date: 2013-02-11 18:42:38
+  depth: 0
+  id: 7343
+  parent: 0
+  url: ''
+- author: WK
+  content: I love the <a href="http://www.modernperlbooks.com/mt/" rel="nofollow">Modern
+    Perl</a> as whole - the book, the blog, the module and it's development model.
+    It is all together facsinating and book lives at Github and evolves with time
+    like a FOSS project should. Very nice! Maybe not best for absolute beginners,
+    but having already some basic knowledge about programming, it gives pretty good
+    introduction into modern Perl world.
+  date: 2013-02-24 12:30:27
+  depth: 1
+  id: 7555
+  parent: 7343
+  url: ''
+- author: Tom Purl
+  content: Do you have a list of books that you would recommend? I have trouble thinking
+    of more than 2 or 3 modern Perl books that are worth reading, so I would like
+    to see the dozen that you quote.
+  date: 2013-02-12 15:06:57
+  depth: 0
+  id: 7366
+  parent: 0
+  url: http://tompurl.com
+- author: nxadm
+  content: "Besides the books already mentioned, I liked brian d foy's \"Effective
+    Perl Programming\" (http://www.effectiveperlprogramming.com/). It's a good series,
+    the Java one was also very useful.\r\n\r\nC."
+  date: 2013-02-12 18:42:34
+  depth: 1
+  id: 7375
+  parent: 7366
+  url: http://nxadm.wordpress.com
+- author: paul
+  content: <b>Mastering Regular Expressions</b> and <b>Higher Order Perl</b> are two
+    that have been around for a while but are still magnificent.  Neither are beginner's
+    books though.
+  date: 2013-02-13 14:34:49
+  depth: 0
+  id: 7386
+  parent: 0
+  url: ''

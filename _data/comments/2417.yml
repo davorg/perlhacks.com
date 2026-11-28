@@ -1,0 +1,21 @@
+---
+- author: Matthew Persico
+  content: "Seems to be the big difference between json and toon is that you don’t
+    need to quote the field identifiers. if that’s the case, the porting the existing
+    JSON and\r\njson_xs modules to the toon versions should just be a matter of fixing
+    up to field name parsing section, no?"
+  date: 2026-03-29 19:59:54
+  depth: 0
+  id: 57422
+  parent: 0
+  url: http://matthew.persico@gmail.com
+- author: Dave Cross
+  content: I admit to being in a bit of a rush when adding those examples to the blog
+    post at the last minute. They don't really demonstrate the differences as well
+    as they could. I'll see if I can find time to add some examples that demonstrate
+    more of the differences.
+  date: 2026-03-30 09:01:24
+  depth: 1
+  id: 57424
+  parent: 57422
+  url: https:////perlhacks.com/

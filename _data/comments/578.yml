@@ -1,0 +1,27 @@
+---
+- author: Roger Bredow
+  content: "I am the guy you are talking about in this article.  I guess I am going
+    to have to change my formmail scripts. I wish I knew how they did the exploits.
+    It seems someone uses my formmail to send their own emails. The machine I am now
+    on uses WHM for admin. In the logs I am seeing -remote- sends thousnads of emails
+    and don't have a clue how to stop it. I guess I have stumbled on a clue here.
+    The problem is like the article says I have use MSA scripts as a teacher and have
+    hundreds of scripts that send email using the old formmail.pl code to send them.
+    \r\n\r\nAny suggestions where to figure this out would be nice, thanks."
+  date: 2017-03-09 12:28:47
+  depth: 0
+  id: 52199
+  parent: 0
+  url: https://www.facebook.com/app_scoped_user_id/10209862530212610/
+- author: Dave Cross
+  content: |-
+    Hi Roger,
+
+    The first thing you need to do is to remove the compromised formmail program from your web server.
+
+    After that, feel free to email me (dave at this domain name) and I'll be happy to see what I can do to help you fix this.
+  date: 2017-03-09 12:35:22
+  depth: 1
+  id: 52200
+  parent: 52199
+  url: http://perlhacks.com/

@@ -1,0 +1,15 @@
+---
+- author: Markus Kuhn
+  content: What's the difference​ between a list and an array in Perl?
+  date: 2017-06-04 10:03:11
+  depth: 0
+  id: 52252
+  parent: 0
+  url: https://plus.google.com/+MarkusKuhn
+- author: Dave Cross
+  content: "This blog post is very good at explaining the differences.\r\n\r\nhttp://friedo.com/blog/2013/07/arrays-vs-lists-in-perl"
+  date: 2017-06-04 11:11:12
+  depth: 1
+  id: 52253
+  parent: 52252
+  url: //perlhacks.com/

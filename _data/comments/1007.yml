@@ -1,0 +1,34 @@
+---
+- author: leejo
+  content: "Good luck :D\r\n\r\nSeriously though, i can take some of the stuff from
+    the talk i gave on migrating a legacy CGI app using Mojolicious::Plugin::CGI and
+    adapt that into a more, er, book-ish style if you'd be interested in using it?
+    It wouldn't be much, 3 or 4 pages at most."
+  date: 2014-11-16 17:13:49
+  depth: 0
+  id: 35662
+  parent: 0
+  url: ''
+- author: Mister Ed
+  content: |-
+    luck!
+
+    While helpful for one-off development (single use), my personal problem would possibly be that it will not help OSS projects geared towards those without module installation capabilities on shared web hosting. Perl now seems to want to force some of us into other languages to solve the problems that Perl used to handle at the core or very nearly so. But this is still a good idear regardless, I would be interested in it.
+  date: 2014-11-18 01:18:59
+  depth: 0
+  id: 35869
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "People without module installation capabilities on shared web hosting
+    are goingto have problems soon anyway. When Perl 5.22 gets on to those systems,
+    they aren't going to have CGI.pm either.\r\n\r\nSo, yes, I think it will lead
+    to changes in the shared web hosting industry. Companies will either stick with
+    core Perl - effectively saying \"we aren't interested in hosting Perl apps\" -
+    or they'll realise that it's really simple to install a few extra CPAN modules
+    and do that. I hope many of them take the second option."
+  date: 2014-11-18 09:49:44
+  depth: 1
+  id: 35930
+  parent: 35869
+  url: http://perlhacks.com/

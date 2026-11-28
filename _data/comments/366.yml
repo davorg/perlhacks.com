@@ -1,0 +1,21 @@
+---
+- author: akpends
+  content: Be aware that for other TLDs handled by the AFNIC (namely .fr and .re)
+    they have those pesky rules where there is additional checks when registering
+    domains based on city names (although, if I remember correctly, this only applies
+    to french city names).
+  date: 2011-11-21 20:31:57
+  depth: 0
+  id: 2985
+  parent: 0
+  url: ''
+- author: Pascal Vella
+  content: Indeed the .pm, along with the other TLDs managed by AFNIC (.fr, .wf, .tf,
+    .re, and .yt) will open to all European Citizens on 6 December 2011 ! There is
+    indeed special creation rules for french cities but even those have been opened
+    in July 2011.
+  date: 2011-11-22 09:22:21
+  depth: 0
+  id: 2988
+  parent: 0
+  url: http://www.afnic.fr

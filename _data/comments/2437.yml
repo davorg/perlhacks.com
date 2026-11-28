@@ -1,0 +1,165 @@
+---
+- author: Matthew Persico
+  content: Excellent article. So how does AI fit into all of this? Well, I believe
+    that this separation of concerns that you have described here is exactly what
+    you need to feed to AI in order to get usable results. The worst thing that you
+    can do is just to tell AI, "Build me this." Instead, you're better off asking
+    AI to build each piece and then create the APIs between each piece. We are not
+    yet at the point where we can treat the output of an AI the same way we treat
+    the output of a compiler.
+  date: 2026-05-18 16:07:56
+  depth: 0
+  id: 57534
+  parent: 0
+  url: http://mpersicocompsci.wordpress.com
+- author: Curtis “Ovid” Poe
+  content: "\"We are not yet at the point where we can treat the output of an AI the
+    same way we treat the output of a compiler.\"\r\n\r\nThat will always be true
+    because there are many problems which simply *can't* have a deterministic answer,
+    so I think AI (LLM-based, at least) will always have this. However, the primary
+    complaint about AI (it's non-deterministic and stochastic) is also true of humans.
+    Once the code is written, whether by AI or humans, the output of the compiler
+    won't change.\r\n\r\nIt's the *decisions* going into that code which change and
+    they probably always will. Give 100 humans the same programming problem and you'll
+    get 100 variations on a theme. Even if all of them ultimately do the same thing,
+    how they get there will be different.\r\n\r\nIn reality, we can corral many of
+    the AI problems by having amazing test suites, great documentation, and regular
+    architecture reviews (and fixing the issues we find). I've found that when devs
+    *apply the same strict requirements on AI that they should be following*, you
+    get much, much better output. There are still some open questions about scale,
+    but the approach is clear: disciplined developers who use AI and enforce the same
+    discipline get great results."
+  date: 2026-05-24 15:16:32
+  depth: 1
+  id: 57542
+  parent: 57534
+  url: https://curtispoe.org/
+- author: Nicolas Mendoza
+  content: "Nice article!\r\n\r\nBut I don't get the cpanfile thing. Didn't we all
+    have perfectly good requirements in Makefile.PL and Build.PL years before cpanfile
+    was proposed?\r\n\r\ncpanfile is still an artifact created barely used anywhere
+    here when running Makefile.PL, cpanm might use when --installdeps but not so sure
+    actually."
+  date: 2026-05-24 22:05:23
+  depth: 0
+  id: 57543
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "You’re absolutely right that Perl already had dependency declarations
+    in <code>Makefile.PL</code> and <code>Build.PL</code> long before <code>cpanfile</code>.\r\n\r\nThe
+    difference is mostly about audience and intent.\r\n\r\n<code>Makefile.PL</code>
+    exists primarily as part of a CPAN distribution build/install process. It’s tightly
+    tied to ExtUtils::MakeMaker and the traditional CPAN toolchain. Historically,
+    that often meant:\r\n\r\n<ul>\r\n\t<li>generating Makefiles</li>\r\n\t<li>building
+    distributions</li>\r\n\t<li>running tests</li>\r\n\t<li>packaging releases</li>\r\n\t<li>installing
+    modules system-wide</li>\r\n</ul>\r\n\r\nThat works perfectly for reusable libraries
+    intended for CPAN. But many modern Perl web applications aren’t really “installable
+    CPAN distributions”. They’re applications to be deployed.\r\n\r\n<code>cpanfile</code>
+    gave us a lightweight, declarative way to say:\r\n\r\n<pre>\r\nrequires Dancer2;\r\nrequires
+    DBIx::Class;\r\nrequires Template;\r\n</pre>\r\n\r\n…without needing all the surrounding
+    CPAN packaging machinery.\r\n\r\nThat made it particularly useful for:\r\n\r\n<ul>\r\n\t<li>applications</li>\r\n\t<li>deployment
+    automation</li>\r\n\t<li>CI/CD</li>\r\n\t<li>containers</li>\r\n\t<li>reproducible
+    environments</li>\r\n</ul>\r\n\r\nIt also decoupled dependency declaration from
+    installer implementation.\r\n\r\nInstead of:\r\n\r\n<ul>\r\n\t<li>“run this Makefile.PL
+    and see what happens”</li>\r\n</ul>\r\n\r\nyou get:\r\n\r\n<ul>\r\n\t<li>“here
+    is the dependency graph”</li>\r\n</ul>\r\n\r\nwhich is a cleaner separation of
+    concerns.\r\n\r\nAnd tools like <code>cpanm --installdeps .</code> could consume
+    that very easily.\r\n\r\nSo I think of <code>cpanfile</code> less as “inventing
+    dependency management” and more as:\r\n\r\n<ul>\r\n\t<li>simplifying it</li>\r\n\t<li>modernising
+    it</li>\r\n\t<li>and making it more application/deployment oriented.</li>\r\n</ul>\r\n\r\n\r\n"
+  date: 2026-05-25 11:02:45
+  depth: 1
+  id: 57544
+  parent: 57543
+  url: https:////perlhacks.com/
+- author: Kevin Brannen
+  content: "I would agree that \"What belongs where?\" is a fundamental question,
+    which can be surprisingly hard to answer at times. However, iterate thru a few
+    releases and you'll start to work out the answers.\r\n\r\nWe've mostly moved thru
+    your chart over time (skipping a few small parts), except for that last step to
+    containers. That includes having to make our own form of FatPacker, because we
+    need a \"deb file\" with all supporting Perl modules for application installation.\r\n\r\nOur
+    group gets asked about once a year, \"What about putting the product in containers
+    instead of everything on a single server?\" When I ask \"Why?\" the answer is
+    usually in the \"Because it's the current trend\" type of answer. I've never heard
+    a truly good reason for doing it *for our Perl/DB/CGI product*. (Note, we run
+    in a heavily controlled environment and a cloud is something that's outside in
+    the sky.) I know your blog is talking in generalities, but I think that at times
+    people (including developers) get swept up in \"current trends\" and don't stop
+    to think about what's right for the work they're doing. Containers do make sense
+    in a number of situations, but that is *not all* situations.\r\n\r\nContainers
+    still tie you to a specific Linux version, Perl version, module versions, lib
+    versions, etc. just like installing on \"bare metal\" (if that was not documented
+    and installation was not automated then shame on you and go fix it). Containers
+    allow you to move that virtual install chunk around...maybe that's useful or maybe
+    it's not. Containers would cause a lot of bloat for us because of duplicated code
+    into all 9 or 10 containers for our product -- there is a lot of shared module
+    code. Containers also introduce extra overhead; sure it's very small, but it is
+    there especially in the network layer and our product throws around a lot of data
+    over the network, externally and between all of the possible containers.\r\n\r\nThe
+    point is containers have pluses and minuses and you have to look at the whole
+    scorecard to know if they're right for you. :) It's probable that containers are
+    a good end goal for a lot of people; for at least a few of us they don't offer
+    anything useful. Although, the new class stuff that's making its way into Perl5,
+    that looks like it will be useful..."
+  date: 2026-05-26 19:19:07
+  depth: 0
+  id: 57549
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "I think we're mostly in agreement :-)\r\n\r\nI certainly wasn't trying
+    to argue that containers are the right answer for every application. There are
+    plenty of situations where a traditional deployment model is simpler and entirely
+    appropriate.\r\n\r\nMy point was more about architectural layering than any specific
+    technology.\r\n\r\nFor example, I wouldn't justify containers with \"because it's
+    the trend\" either. The advantages I usually hear are things like:\r\n\r\n<ul>\r\n\t<li>reproducible
+    deployments</li>\r\n\r\n\t<li>consistent development, test and production environments</li>\r\n\r\n\t<li>simpler
+    dependency management</li>\r\n\r\n\t<li>easier scaling and orchestration</li>\r\n\r\n\t<li>immutable
+    deployment artefacts</li>\r\n\r\n\t<li>reduced configuration drift</li>\r\n</ul>\r\n\r\nWhether
+    those benefits outweigh the costs depends entirely on the application.\r\n\r\nI
+    also agree that containers don't magically remove version dependencies. In fact,
+    one of their strengths is that they preserve them. If my application requires
+    a particular Linux distribution, Perl version and set of libraries, then having
+    those versions explicitly captured in a container image is often a feature rather
+    than a bug.\r\n\r\nPerhaps a better way of putting it is that containers don't
+    eliminate environmental dependencies; they make them explicit, reproducible and
+    portable.\r\n\r\nAnd that's really the connection I was trying to make in the
+    article. Just as PSGI separated application code from web-server details, containers
+    separate application deployment from the characteristics of a particular machine.
+    Whether that abstraction is worth using is, of course, a separate question."
+  date: 2026-05-30 13:10:09
+  depth: 1
+  id: 57560
+  parent: 57549
+  url: https:////perlhacks.com/
+- author: RandalSchwartz
+  content: "This article beautifully captures the 25-year journey of software architecture,
+    and it hits incredibly close to home. Back in the early 2000s, I created CGI::Prototype
+    for the University at Buffalo and my GeekCruises client to solve exactly what
+    you described—bringing a class-based structure and a primitive state engine to
+    multi-page forms so the state passing became transparent to the developer.\r\n\r\nIt's
+    fascinating how these patterns come full circle. Today, I work heavily with Flutter,
+    and we are fighting the exact same fundamental architectural battles regarding
+    UI state management. Moving toward lightweight reactive primitives like Signals
+    and the SignalProvider class feels conceptually identical to the slot inheritance
+    mechanics we used in CGI::Prototype decades ago. The tech stacks change, but the
+    core discipline of 'What belongs where?' and making the view a clean reflection
+    of the state graph remains exactly the same."
+  date: 2026-06-12 01:19:09
+  depth: 2
+  id: 57586
+  parent: 57560
+  url: https://gravatar.com/randalschwartz
+- author: Dave Cross
+  content: "<blockquote>The tech stacks change, but the core discipline of ‘What belongs
+    where?’ and making the view a clean reflection of the state graph remains exactly
+    the same.</blockquote>\r\n\r\nWhich is, of course, where greybeards like you and
+    I can bring value to a project. We have experience of solving these problems over
+    decades. Only the syntax has changed."
+  date: 2026-06-23 08:04:43
+  depth: 3
+  id: 57599
+  parent: 57586
+  url: https:////perlhacks.com/

@@ -1,0 +1,110 @@
+---
+categories:
+- Web
+date: 2025-09-24 10:22:53
+layout: single
+permalink: /2025/09/easy-seo-for-lazy-programmers/
+render_with_liquid: false
+tags:
+- opengraph
+- perl
+- seo
+- websites
+title: Easy SEO for lazy programmers
+wordpress_id: 2352
+---
+
+<p>A few of my recent projects—like <a href="https://cookingvinyl.dave.org.uk/"><strong>Cooking Vinyl Compilations</strong></a> and <a href="https://readabooker.com/"><strong>ReadABooker</strong></a>—aim to earn a little money via affiliate links. That only works if people actually find the pages, share them, and get decent previews in social apps. In other words: the boring, fragile glue of SEO and social meta tags matters.</p>
+<p>As I lined up a couple more sites in the same vein, I noticed I was writing <em>very</em> similar code again and again: take an object with <code>title</code>, <code>url</code>, <code>image</code>, <code>description</code>, and spray out the right <code>&lt;meta&gt;</code> tags for Google, Twitter, Facebook, iMessage, Slack, and so on. It’s fiddly, easy to get 80% right, and annoying to maintain across projects. So I pulled it into a small Moo role—<a href="https://metacpan.org/pod/MooX::Role::SEOTa"><strong><code>MooX::Role::SEOTags</code></strong></a>—that any page-ish class can consume and just emit the right tags.</p>
+<h2>What are these tags and why should you care?</h2>
+<p>When someone shares your page, platforms read a handful of standardised tags to decide what to show in the preview:</p>
+<ul>
+<li><strong>Open Graph (<code>og:*</code>)</strong> — The de-facto standard for title, description, URL, image, and type. Used by Facebook, WhatsApp, Slack, iMessage and others.</li>
+<li><strong>Twitter Cards (<code>twitter:*</code>)</strong> — Similar idea for Twitter/X; the common pattern is <code>twitter:card=summary_large_image</code> plus title/description/image.</li>
+<li><strong>Classic SEO tags</strong> — <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, and a canonical URL tell search engines what the page is <em>about</em> and which URL is the “official” one.</li>
+</ul>
+<p>MooX::Role::SEOTags gives you one method that renders all of that, consistently, from your object’s attributes.</p>
+<p>For more information about OpenGraph, see <a href="https://ogp.me/">ogp.me</a>.</p>
+<h2>What it does</h2>
+<p><code>MooX::Role::SEOTags</code> adds a handful of attributes and helper methods so any Moo (or Moose) class can declare the bits of information that power social previews and search snippets, then render them as HTML.</p>
+<ul>
+<li>Open Graph tags (<code>og:title</code>, <code>og:type</code>, <code>og:url</code>, <code>og:image</code>, etc.)</li>
+<li>Twitter Card tags (<code>twitter:card</code>, <code>twitter:title</code>, <code>twitter:description</code>, <code>twitter:image</code>)</li>
+<li>Standard SEO: <code>&lt;title&gt;</code>, meta <code>description</code>, canonical <code>&lt;link rel="canonical"&gt;</code></li>
+<li>A single method to render the whole block with one call</li>
+<li>But also individual methods to give you more control over tag placement</li>
+</ul>
+<p>That’s the whole job: define attributes → get valid tags out.</p>
+<h2>Quick start</h2>
+<p>Install the role using your favourite CPAN module installation tool.</p>
+<pre class="lang:sh decode:true ">cpanm MooX::Role::SEOTags</pre>
+<p>Then, in your code, you will need to add some attributes or methods that define the pieces of information the role needs. The role requires four pieces of information - <code>og_title</code>, <code>og_description</code>, <code>og_url</code> and <code>og_type</code> - and <code>og_image</code> is optional (but highly recommended).</p>
+<p>So a simple class might look like this:</p>
+<pre class="lang:perl decode:true ">package MyPage;
+use Moo;
+with 'MooX::Role::SEOTags';
+
+# minimal OG fields
+has og_title      =&gt; (is =&gt; 'ro', required =&gt; 1);
+has og_type       =&gt; (is =&gt; 'ro', required =&gt; 1);   # e.g. 'article'
+has og_url         =&gt; (is =&gt; 'ro', required =&gt; 1);
+has og_description =&gt; (is =&gt; 'ro');
+
+# optional niceties
+has og_image        =&gt; (is =&gt; 'ro');           # absolute URL
+has twitter_card    =&gt; (is =&gt; 'ro', default =&gt; sub { 'summary_large_image' });
+
+1;</pre>
+<p>And then you create the object:</p>
+<pre class="lang:perl decode:true ">my $page = MyPage-&gt;new(
+  og_title       =&gt; 'How to Title a Title',
+  og_type        =&gt; 'article',
+  og_url         =&gt; 'https://example.com/post/title',
+  og_image       =&gt; 'https://example.com/img/hero.jpg',
+  og_description =&gt; 'A short, human description of the page.',
+);
+</pre>
+<p>Then you can call the various <code>*_tag</code> and <code>*_tags</code> methods to get the correct HTML for the various tags.</p>
+<p>The easiest option is to just produce all of the tags in one go:</p>
+<pre class="lang:perl decode:true ">say $page-&gt;tags;</pre>
+<p>But, for more control, you can call individual methods:</p>
+<pre class="lang:perl decode:true ">say $page-&gt;title_tag;
+say $page-&gt;canonical_tag;
+say $page-&gt;og_tags;
+# etc...</pre>
+<p>Depending on which combination of method calls you use, the output will look something like this:</p>
+<pre class="lang:xhtml decode:true">&lt;title&gt;How to Title a Title&lt;/title&gt;
+&lt;meta name="description" content="A short, human description of the page."&gt;
+&lt;link rel="canonical" href="https://example.com/post/title"&gt;
+
+&lt;meta property="og:title" content="How to Title a Title"&gt;
+&lt;meta property="og:type"  content="article"&gt;
+&lt;meta property="og:url"   content="https://example.com/post/title"&gt;
+&lt;meta property="og:image" content="https://example.com/img/hero.jpg"&gt;
+
+&lt;meta name="twitter:card"        content="summary_large_image"&gt;
+&lt;meta name="twitter:title"       content="How to Title a Title"&gt;
+&lt;meta name="twitter:description" content="A short, human description of the page."&gt;
+&lt;meta name="twitter:image"       content="https://example.com/img/hero.jpg"&gt;
+</pre>
+<p>In many cases, you'll be pulling the data from a database and displaying the output using a templating system like the Template Toolkit.</p>
+<pre class="lang:perl decode:true ">my $tt = Template-&gt;new;
+
+my $object = $resultset-&gt;find({ slug =&gt; $some_slug });
+
+$tt-&gt;process('page.tt', { object =&gt; $object }, "$some_slug/index.html");</pre>
+<p>In this case, you'd just add a single call to the &lt;head&gt; of your page template.</p>
+<pre class="lang:xhtml decode:true ">&lt;head&gt;
+
+  &lt;!-- lots of other HTML --&gt;
+
+[% object.tags %]
+
+&lt;/head&gt;</pre>
+<h2 data-start="4554" data-end="4602">A note if you used my earlier Open Graph role</h2>
+<p data-start="4604" data-end="4809">If you spotted <code data-start="4619" data-end="4642">MooX::Role::OpenGraph</code> arrive on MetaCPAN recently: <code data-start="4653" data-end="4662">SEOTags</code> is the “grown-up” superset. It does Open Graph <em data-start="4710" data-end="4715">and</em> Twitter <em data-start="4724" data-end="4729">and</em> standard tags, so you only need one role. The old module is scheduled for deletion from MetaCPAN.</p>
+<h2 data-start="4604" data-end="4809">SEO tags and JSON-LD</h2>
+<p>These tags are only one item in the SEO toolkit that you'd use to increase the visibility of your website. Another useful tool is <a href="https://json-ld.org/"> JSON-LD</a> - which allows you to add a machine-readable description of the information that your page contains. Google loves JSON-LD. And it just happens that I have another Moo role called <a href="https://metacpan.org/pod/MooX::Role::JSON_LD">MooX::Role::JSON_LD</a> which makes it easy to add that to your page too. I wrote <a href="https://perlhacks.com/2025/01/adding-structured-data-with-perl/">a blog post about using that</a> earlier this year.</p>
+<h3 data-start="0" data-end="17">In conclusion</h3>
+<p data-start="19" data-end="556">If you’ve got even one page that deserves to look smarter in search and social previews, now’s the moment. Pick a page, add a title, description, canonical URL and a decent image, and let <code data-start="207" data-end="228">MooX::Role::SEOTags</code> spit out the right tags every time (and, if you fancy richer results, pair it with <code data-start="312" data-end="333">MooX::Role::JSON_LD</code>). Share the link in Slack/WhatsApp/Twitter to preview it, fix anything that looks off, and ship. It’s a 20-minute tidy-up that can lift click-throughs for years—so go on, give one of your pages a quick SEO spruce-up today.</p>
+

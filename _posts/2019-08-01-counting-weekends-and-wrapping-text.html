@@ -1,0 +1,83 @@
+---
+categories:
+- Programming
+comments: true
+date: 2019-08-01 12:25:08
+layout: single
+permalink: /2019/08/counting-weekends-and-wrapping-text/
+render_with_liquid: false
+tags:
+- calendar
+- perl weekly challenge
+- programming
+- weekends
+- word wrapping
+title: Counting Weekends and Wrapping Text
+wordpress_comments: 1
+wordpress_id: 1954
+---
+
+<p>I said that I probably wouldn't have time to get involved with the <a href="https://perlweeklychallenge.org/">Perl Weekly Challenge</a> every week and that has, unfortunately, proven to be the case. But I had a few free minutes earlier in the week so I decided to look at <a href="https://perlweeklychallenge.org/blog/perl-weekly-challenge-019/">this week's challenges</a>. I'm glad I did because they seemed to fit the way my brain works pretty well and I had solutions written rather quickly.</p>
+<blockquote><p>Challenge 1: Write a script to display months from the year 1900 to 2019 where you find 5 weekends i.e. 5 Friday, 5 Saturday and 5 Sunday.</p></blockquote>
+<p>This would be simple enough to just brute-force. But when I started to think about it, I realised there's a bit of a trick we can use which can cut down our search space quite significantly.</p>
+<p>If we're looking for a month with five Fridays, Saturdays and Sundays then we need a month with 31 days (as four weeks is twenty-eight days and we need three extra days). Only seven months ever have 31 days - January, March, May, July, August, October and December. There is no point at all in ever looking in any other month. You might also realise that those three extra days need to be Friday 29th, Saturday 30th and Sunday 31st. And that means that the first day of the month also needs to be a Friday.</p>
+<p>So, the problem simplifies to "Find months with 31 days where the 1st is a Friday". And here's the code I wrote to do that:</p>
+<pre class="lang:perl decode:true ">#!/usr/bin/perl
+
+use strict;
+use warnings;
+use feature 'say';
+
+use Time::Piece;
+
+# Array of months with 31 days
+my @months = (qw[Jan Mar May Jul Aug Oct Dec]);
+my $format = '%Y-%b';
+
+for my $y (1900 .. 2019) {
+  for my $m (@months) {
+    # Get the first day of the month as a Time::Piece object
+    my $first = Time::Piece-&gt;strptime("$y-$m", $format);
+    # Print the date if the 1st is a Friday
+    say $first-&gt;strftime('%b %Y') if $first-&gt;day eq 'Fri';
+  }
+}</pre>
+<p>I've seen a few other solutions published and people seem to split into one group who spotted the shortcuts and another who didn't. But the actual solutions seem very similar. Some people used DateTime instead of Time::Piece and others used low-level functions like timelocal().</p>
+<blockquote><p>Challenge 2: Write a script that can wrap the given paragraph at a specified column using the <a href="https://en.wikipedia.org/wiki/Line_wrap_and_word_wrap#Minimum_number_of_lines">greedy algorithm</a>.</p></blockquote>
+<p>Honestly, I didn't think very hard about this at all. I just read the Wikipedia description of the algorithm and wrote a pretty much word-for-word Perl translation of that.</p>
+<pre class="lang:perl decode:true  ">#!/usr/bin/perl
+
+use strict;
+use warnings;
+
+use constant SPACE =&gt; ' ';
+use constant SPACE_WIDTH =&gt; length(SPACE);
+
+my $line_len = shift || 72; # Old-skool Unix
+
+my $text = join ' ', &lt;DATA&gt;;
+
+my $space_left = $line_len;
+
+for (split /\s+/, $text) {
+  if (SPACE_WIDTH + length() &gt; $space_left) {
+    print "\n$_" . SPACE;
+    $space_left = $line_len - length();
+  } else {
+    print $_ . SPACE;
+    $space_left -= (length() + SPACE_WIDTH);
+  }
+}
+
+print "\n";
+
+__DATA__
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis volutpat,
+ipsum nec luctus dictum, velit nisi sodales dui, ut feugiat risus dolor
+vel metus. Morbi ut pretium velit. Proin ultricies enim magna, at semper
+odio molestie vitae. In hac habitasse platea dictumst. Fusce non sapien
+bibendum ligula pellentesque volutpat in et lectus. Vestibulum ante ipsum
+primis in faucibus orci luctus et ultrices posuere cubilia Curae;
+Vestibulum sodales molestie dignissim.</pre>
+<p>Next week is all about the European Perl Conference so I very much doubt if I'll have time to try the Perl Weekly Challenges. But I hope to be able to try more of the problems in the coming weeks.</p>
+

@@ -1,0 +1,22 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2010-04-26 09:02:04
+layout: single
+permalink: /2010/04/ironman-and-xmlfeed/
+render_with_liquid: false
+tags:
+- cpan
+- ironman
+- perlanet
+- xml::feed
+title: Ironman and XML::Feed
+wordpress_comments: 1
+wordpress_id: 55
+---
+
+<p><a href="http://www.illusori.co.uk/perl/2010/04/25/mangled_ironman_feed.html">Sam Graham complains</a> that since the <a href="http://www.shadowcat.co.uk/blog/matt-s-trout/exciting-days-ahead/">Ironman feed switched to using Perlanet</a>, the entries have been "mangled". By that he means that in some cases any HTML in feed entries is lost.</p>
+<p>I think they're running up against <a href="https://rt.cpan.org/Ticket/Display.html?id=44899">this bug in XML::Feed</a> (which is one of the modules that Perlanet uses to process the feeds it subscribes to). There's a patch in the bug report that I've applied to my local installation of XML::Feed and it seems to have fixed the problem.</p>
+<p>Until the author releases a new version of XML::Feed that includes this patch, I recommend that anyone using XML::Feed (and that includes everyone using Perlanet) applies the patch for themselves.</p>
+

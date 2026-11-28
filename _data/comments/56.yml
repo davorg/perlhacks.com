@@ -1,0 +1,31 @@
+---
+- author: pozorvlak
+  content: |
+    I sometimes feel like that with the framework I'm currently using: my knowledge of the underlying concepts is so poor that I can't even form coherent questions :-(
+  date: 2010-06-10 14:35:23
+  depth: 0
+  id: 126
+  parent: 0
+  url: ''
+- author: frankwales.com
+  content: |
+    I bet, with enough comedy callbacks, you could use CGI::Carp as an MVC framework, but the resulting code would look really weird. Even for perl :-).
+  date: 2010-06-10 17:02:08
+  depth: 0
+  id: 127
+  parent: 0
+  url: ''
+- author: frioux
+  content: "LOLOLOL\n"
+  date: 2010-06-10 23:15:23
+  depth: 0
+  id: 128
+  parent: 0
+  url: ''
+- author: will.willis
+  content: "That is priceless.\n"
+  date: 2010-10-01 04:31:51
+  depth: 0
+  id: 129
+  parent: 0
+  url: ''

@@ -1,0 +1,206 @@
+---
+excerpt: In this beginner level article, Dave Cross look at the the Template Toolkit
+  in a bit more detail.
+layout: single
+permalink: /articles/template-toolkit/introducing-the-template-toolkit-part-2/
+render_with_liquid: false
+title: Introducing the Template Toolkit - Part 2
+wordpress_id: 644
+---
+
+<p>In this beginner level article, Dave Cross look at the the Template Toolkit in a bit more detail.</p>
+<p>This article was originally published in <a href="http://www.linuxformat.co.uk/"><i>Linux Format</i></a> in May 2004.</p>
+<p>Last month we were processing one template at a time using 'tpage'. Often you will want to process a set of associated templates at the same time. The Template Toolkit comes with a utility program called 'ttree' that allows you to do just that. It processes a set of files from an input directory and puts the processed versions into an output directory.</p>
+<p>There are many other ways that 'ttree' is more powerful than 'tpage'. It supports a huge number of options that control exactly how your templates are processed. You can get a preview of what all of those options are by typing 'ttree -h' or a more detailed description by typing "man ttree". We'll cover some of them in more detail later.</p>
+<h3>Networking Configuration Files</h3>
+<p>In this article we'll create some configuration files that define a simple network. Specifically, we'll generate an '/etc/hosts' file and some of the files that are required to configure BIND. We'll be looking at the simple network that which is described in the boxout "The Sunnydale Network".</p>
+<h3>Getting Started with 'ttree'</h3>
+<p>As I mentioned before, 'ttree' takes templates from an input directory, processes them, and writes the processed versions to an output directory. Therefore when starting with a new 'ttree' project, I like to create a project directory and subdirectories called 'in' and 'out'.</p>
+<p>You can configure 'ttree' in a number of ways. The easiest is probably to use a .ttreerc file. By default, 'ttree' looks for ~/.ttreerc, but you can override this by either using the -f option or by setting the $TTREERC environment variable. As I often like to have slightly different ttree configurations for different projects, I set $TTREERC to be ./.ttreerc and put a new .ttreerc file in each project directory.</p>
+<p>One nice little touch is that if you run 'ttree' and you don't have a .ttreerc file (either in your home directory or in the location defined by $TTREERC) then 'ttree' will offer to create a sample file for you. This file has most of the common ttree options in it together with copious comments that make it easy to edit. We won't use that this time, we'll edit our own .ttreerc from scratch. Here are the first three lines:</p>
+<p>[text]<br />
+verbose<br />
+src = ./in<br />
+dest = ./out<br />
+[/text]</p>
+<p>The second and third lines are pretty self-explainatory. They define the source and destination template directories. The first line puts 'ttree' into verbose mode where it tells you everything that it is doing.</p>
+<p>With this in place we can test our first template. We'll create a template that expands our network files into a hosts file. Here's the template.</p>
+<p>[text]<br />
+#<br />
+# /etc/hosts<br />
+#<br />
+[% USE networks = datafile('data/networks.txt') -%]<br />
+[% FOREACH network = networks -%]<br />
+# Network: [% network.netname %]<br />
+# IP: [% network.number %]</p>
+<p>[% USE hosts = datafile("data/net_${network.netname}.txt") -%]<br />
+[% FOREACH host = hosts -%]<br />
+[% host.IP %] [% host.hostname %] [% host.alias %]<br />
+[% END -%]<br />
+# End of network [% network.netname %]</p>
+<p>[% END -%]</p>
+<p># End of networks<br />
+[/text]</p>
+<p>If you put this in a file called 'hosts' in the ./in directory, you can then run 'ttree' like this</p>
+<p>[text]<br />
+$ ttree<br />
+[/text]</p>
+<p>If all is well, you will see output that looks something like this</p>
+<p>[text]<br />
+ttree 2.75 (Template Toolkit version 2.13)</p>
+<p>Source: ./in<br />
+Destination: ./out<br />
+Include Path: [ ]<br />
+Ignore: [ ]<br />
+Copy: [ ]<br />
+Accept: [ ]<br />
+Suffix: [ ]</p>
+<p>+ hosts<br />
+[/text]</p>
+<p>You'll see that 'ttree' has reported on the source and destination directories that it has processed. It also reports on a number of other options which we will explain soon. At the end of the output you'll see the name of our template file. The '+' sign next to it indicates that the template was processed.</p>
+<p>'ttree' has laziness built in. It will only process the templates that are necessary. It works out which templates to process by comparing the contents of the source and destination directories. A template is only processed if it doesn't exist in the destination directory or if the source version is more recent than the destination version. In fact it works very much like 'make'. If you try to run 'ttree' again immediately then the output will be identical to the first run except that the last line will be replaced with</p>
+<p>[text]<br />
+- hosts (not modified)<br />
+[/text]</p>
+<p>This indicates that as we haven't updated 'hosts' there is no need to process it. If you want to process all of the templates without checking their timestamps, then just give 'ttree' the -a option.</p>
+<p>The template itself is pretty simple. There's not much in it that we didn't cover last month. The only interesting thing is that we are using the 'datafile' plugin twice - once to open the mail 'networks.txt' file and then again within the loop to open each individual network's data file. In this second usage, we have to use the more explicit syntax '${network.netname}' to reference the network's name. Without it the parser would have had little chance of realising what we meant. The Template Toolkit parser can usually work out what you want it to do, but in rare cases (like this one) it needs a bit of a hint.</p>
+<p>If you look in the ./out directory, you will see the results of processing our template which should look like this.</p>
+<p>[text]<br />
+#<br />
+# /etc/hosts<br />
+#<br />
+# Network: sunnydale<br />
+# IP: 192.168.1/24<br />
+192.168.1.1 buffy slayer<br />
+192.168.1.2 willow witch<br />
+192.168.1.3 xander<br />
+192.168.1.4 spike<br />
+# End of network sunnydale</p>
+<p># Network: los_angeles<br />
+# IP: 192.168.2/24<br />
+192.168.2.1 angel<br />
+192.168.2.2 cordelia cheerleader<br />
+192.168.2.3 wesley<br />
+192.168.2.4 spike<br />
+# End of network los_angeles</p>
+<p># End of networks<br />
+[/text]</p>
+<h3>Some More 'ttree' Options</h3>
+<p>Let's fill in a few more options in our .ttreerc file, so it looks like this.</p>
+<p>[text]<br />
+verbose<br />
+recurse<br />
+ignore = \b(CVS|RCS)\b<br />
+ignore = ^#<br />
+copy = \.png$<br />
+copy = \.gif$<br />
+src = ./in<br />
+dest = ./out<br />
+lib = ./lib<br />
+[/text]</p>
+<p>The 'recurse' option tells 'ttree' to look in any subdirectories below your source directory and to recreate the same directory structure under the destination directory. The 'ignore' option lists files that should never be processed. The arguments to this option are interpreted as Perl regular expressions and filenames that match the regular expression are ignored. In this example the first 'ignore' line matches CVS or RCS thereby removing any sourcecode control files from consideration. The second line matches files that start with #, thereby ignoring emacs backup files. If you're a 'vi' user you might like to replace that with 'ignore = ~$'.</p>
+<p>The next option is 'copy'. This lists files that are simply copied from source to destination without processing. Here we are copying png and gif files. The final option defines a library directory. This is an additional directory where 'ttree' will look for templates. This is often used to store templates that are included in other templates and that aren't intended to be processed on their own.</p>
+<p>Two other useful options that we won't be using in this example are 'accept' and 'suffix'. 'accept' is the opposite of 'ignore' as it defines the set of files that will be processed. You normally only need to use one of 'ignore' or 'accept'. 'suffix' gives you a way to change the extension of files as they are being processed. For example you might want to have a standard extension of .tt for templates, but convert that to .txt for the output files. In that case you could have a 'suffix' option which looked like 'suffix tt=txt'.</p>
+<h3>Creating More Files</h3>
+<p>The main advantage that 'ttree' has over the simpler 'tpage' is that it processes a complete directory of templates in one go. So far our example only processes one template. So let's add another.</p>
+<p>Another file that could potentially be derived from our network definition data is a BIND configuration file, so here is a template that could be used to create such a file.</p>
+<p>[text]<br />
+[% PROCESS config;<br />
+file = 'db.' _ main_domain;<br />
+FILTER redirect(file);<br />
+PROCESS soa domain=main_domain -%]</p>
+<p>[% main_domain %] IN NS [% dns %].[% main_domain %]</p>
+<p>; Hosts<br />
+[% USE networks = datafile('data/networks.txt');<br />
+FOREACH network = networks;<br />
+USE hosts = datafile("data/net_${network.netname}.txt");<br />
+FOREACH host = hosts -%]<br />
+[% host.hostname _ '.' _ main_domain _ '.' | format('%-32s') %] IN A \<br />
+[% host.IP %]<br />
+[% IF host.alias -%]<br />
+[% host.alias _ '.' _ main_domain _ '.' | format('%-32s') %] IN CNAME \<br />
+[% host.hostname %].[% main_domain %].<br />
+[% END;<br />
+END;<br />
+END;<br />
+END -%]<br />
+[/text]</p>
+<p>One thing that you'll notice immediately is that because this template uses a lot of directives we have started to combine multiple directives within one tag set. The Template Toolkit parser allows you to do this as long as you separate the directives with semicolons.</p>
+<p>This template is far more complex than anything that we've seen before so it's worth going through it in some detail. It starts by processing another template called "config" which is shown below.</p>
+<p>[text]<br />
+[% main_domain = 'whedon.example.com'<br />
+ttl = '3h'<br />
+dns = 'xander'<br />
+hostmaster = 'hostmaster.whedon.example.com'<br />
+-%]<br />
+[/text]</p>
+<p>This is a good example of a library template. All it does is defines some variables that we will need elsewhere. We don't want to put it in the source directory as then it will be processed by 'ttree' and we will end up with an extra unnecessary output file. Therefore you should put the config template in the ./lib directory.</p>
+<p>The next thing the template does is to create a new variable 'file' which contains the name of the required output file. In this example, 'file' will get the value 'db.whedon.example.com'. We do this because we will eventually want to create a number of BIND configuration files and it will be nice to create them all using the same input template. To actually write the output to the correct file, we use the 'redirect' filter. This takes one parameter which is a filename and writes the output from the filter to that file. Everything from the opening FILTER directive to the matching END will end up in the new file. In this example, the END that matches our FILTER right at the end of the template, so everything is written to the given file.</p>
+<p>The next directive processes another external template called 'soa'. This template provides the "start of authority" block for the BIND file. Again, we've created a separate template as we would like to use it from several different templates. The template is shown below.</p>
+<p>[text]<br />
+$TTL [% ttl %]<br />
+[% domain %]. IN SOA [% dns %].[% domain %]. [% hostmaster %]. (<br />
+[% serial %] ; serial<br />
+3h ; refresh<br />
+1h ; retry<br />
+1w ; expire<br />
+1h ) ; caching TTL<br />
+[/text]</p>
+<p>This is another file which we don't want 'ttree' to process, so once again we put it in the ./lib directory. Notice that the 'soa' template uses a variable called "domain" and that this is passed in as a named parameter in the PROCESS directive.</p>
+<p>The next directive in the template simply adds the NS record to the output file. It uses simple variable expansion that we've seen many times before.</p>
+<p>Then we come to the part of the template which creates the A and CNAME records for the hosts on the network. This uses the same kind of logic that we used for the hosts file to loop through the data contained in the various data files and display the correct records. One nice touch is that we use the "format" filter to ensure that the domain name part of the record is always padded to the same length. Here we use the short syntax for the FILTER directive where the FILTER keyword is replaced by the pipe character ('|'). This makes it read a bit like a Unix filter command like 'ls -l | sort'.</p>
+<p>The template generates an A record for each host and a CNAME record for any aliases.</p>
+<p>There's one thing missing from this description of the template. Sharp-eyed readers (and BIND experts) will have noticed that the 'soa' template uses a variable called 'serial' and that hasn't been defined anywhere. As the serial number needs to be incremented for each version of the configuration file I thought that it was pointless to include it in any of the template files. You could, of course, include it in the "config" template, but you would need to remember to update it each time you processed the template. In my opinion, it's much easier to pass this value on the command line to 'ttree' and 'ttree' supports the same '--define var=value' option as 'tpage' does. You can therefore process both of our templates with a command like this</p>
+<p>[text]<br />
+$ ttree --define serial=1<br />
+[/text]</p>
+<p>And you'll see that both the 'hosts' template and the 'db' template are processed.</p>
+<h3>Other BIND Files</h3>
+<p>Of course one db file doesn't make a complete BIND configuration. You'll need to define reverse lookup files for the 1.168.192.in-addr.arpa and 2.168.192.in-addr.arpa domains as well as for the loopback domain. You'll also need the actual 'named.conf' file that pulls all of these files together. I don't have space to demonstrate creating all of these in this tutorial, but I hope I've given you some ideas on how you might go about it.</p>
+<h3>Template Complexity</h3>
+<p>This month's templates have been a lot more complex than the ones that we saw last month. It would be easy to argue that they were too complex. Part of this complexity comes from trying to do too much in a template. Templates should really only be concerned with presentation logic.</p>
+<p>We can simplify our templates significantly if we use Perl to gather the data that we want to display and only use the Template Toolkit language to control how we display that data. We'll look at how you do that in next month's tutorial.</p>
+<div>
+<h3>The Sunnydale Network</h3>
+<p>Throughout this tutorial we'll be using examples based on a very simple network. The network has two subnets and a single bridge between them.</p>
+<p>The first subnet is 192.168.1/24. It has three computers called buffy (192.168.1.1), willow (192.168.1.2) and xander (192.168.1.3). The second subnet is 192.168.2/24. It also has three computers called angel (192.168.2.1), cordy (192.168.2.2) and wesley (192.168.2.3). The bridge between the two networks is called spike and it has the two IP addresses 192.168.1.4 and 192.168.2.4. Figure 1 shows this network.</p>
+<p>[caption id="attachment_647" align="aligncenter" width="190"]<a href="https://perlhacks.com/wp-content/uploads/2013/05/network.png"><img class="wp-image-647 size-medium" src="https://perlhacks.com/wp-content/uploads/2013/05/network-190x300.png" alt="network" width="190" height="300" /></a> Figure 1: The Sunnydale Network[/caption]</p>
+<p>Data about this network is held in a number of files. 'networks.dat' contains details of the subnets and 'net_sunnydale.txt' and 'net_los_angeles.txt' contain details of the computers on each of the subnets.</p>
+<p>The contents of the files are as shown below.</p>
+<p>[text]<br />
+# networks.txt<br />
+netname : number<br />
+sunnydale : 192.168.1/24<br />
+los_angeles : 192.168.2/24</p>
+<p># net_sunnydale.txt<br />
+IP : hostname : alias<br />
+192.168.1.1 : buffy : slayer<br />
+192.168.1.2 : willow : witch<br />
+192.168.1.3 : xander<br />
+192.168.1.4 : spike</p>
+<p># net_los_angeles.txt<br />
+IP : hostname : alias<br />
+192.168.2.1 : angel<br />
+192.168.2.2 : cordelia : cheerleader<br />
+192.168.2.3 : wesley<br />
+192.168.2.4 : spike<br />
+[/text]</p>
+<p>As we saw last month, these files are deliberately designed to be in the default format used by the Template Toolkit 'datafile' plugin, but it would be equally simple to get the data from other file formats, XML documents or even a database.</p>
+</div>
+<div>
+<h3>Specifying ttree Options</h3>
+<p>In this article we have mainly been controlling 'ttree' by putting option definitions in the .ttreerc file. It's also possible to pass options on the command line. This can be useful if you want to override a value from your .ttreerc for one or two processing runs and it's not worth the effort to edit .ttreerc. You can get a complete list of these options from 'ttree -h' but here are a list of the values that we have used in this tutorial.</p>
+<p>General options:</p>
+<pre>   -a      (--all)          Process all files, regardless of modification
+   -r      (--recurse)      Recurse into sub-directories
+   -v      (--verbose)      Verbose mode
+   -s DIR  (--src=DIR)      Source directory
+   -d DIR  (--dest=DIR)     Destination directory
+   -l DIR  (--lib=DIR)      Library directory
+   -f FILE (--file=FILE)    Read named configuration file</pre>
+<p>File search specifications:</p>
+<pre>   --ignore=REGEX           Ignore files matching REGEX
+   --copy=REGEX             Copy files matching REGEX
+   --accept=REGEX           Process only files matching REGEX</pre>
+</div>
+

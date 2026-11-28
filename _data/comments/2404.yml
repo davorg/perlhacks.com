@@ -1,0 +1,37 @@
+---
+- author: Gabor Szabo
+  content: "Very nice.\r\n\r\nIt might be an improvement if you also included direct
+    links to the Issues you mentioned in the post.\r\n\r\nAlso the checkout action
+    \  \"actions/checkout\" is now on v6 and not v4. You might want to update that
+    both in the article and in your github repository and you might want to add dependabot
+    to your github repo to send you PRs when the actions get new versions."
+  date: 2026-02-22 13:11:21
+  depth: 0
+  id: 57262
+  parent: 0
+  url: https://gravatar.com/szabgab
+- author: Dave Cross
+  content: "<blockquote>It might be an improvement if you also included direct links
+    to the Issues you mentioned in the post.</blockquote>\r\n\r\nI meant to do that,
+    but got distracted before publishing the post. I've added some links at the bottom
+    of the post now. Sadly, the agent's conversations with itself aren't public.\r\n\r\n<blockquote>Also
+    the checkout action “actions/checkout” is now on v6 and not v4.</blockquote>\r\n\r\nYes,
+    I've stopped caring about that. I add <code>.github/dependabot.yml</code> to all
+    of my repos and just wait for the PRs to come in :-)"
+  date: 2026-02-22 18:24:15
+  depth: 1
+  id: 57265
+  parent: 57262
+  url: https:////perlhacks.com/
+- author: Georges Martin
+  content: "I have modernised, refactored, re-documented only one Perl project so
+    far, but I have been using Claude Code and Copilot CLI on a bunch of Python/Elixir/Ash/Phoenix
+    projects since last year. \r\nOne project that may be interesting for the Perl
+    community is Ash’s usage_rules package. It will scan other usage rules in all
+    your Elixir and Ash dependencies and compose a AGENTS.md file with the best practices
+    for your project."
+  date: 2026-02-22 16:50:39
+  depth: 0
+  id: 57263
+  parent: 0
+  url: https://gravatar.com/jrjsmrtn

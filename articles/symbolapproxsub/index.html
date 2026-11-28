@@ -1,0 +1,197 @@
+---
+layout: single
+permalink: /articles/symbolapproxsub/
+render_with_liquid: false
+title: Symbol::Approx::Sub
+wordpress_id: 1936
+---
+
+<div id="abstract">
+<p>You can do some really stupid things with Perl if you put your mind to it. In this article, Dave Cross explains why and how he wrote one of the most pointless modules on CPAN.</p>
+<p>This article originally appeared in issue #20 of <a href="https://www.tpj.com/">The Perl Journal</a>.</p>
+<p>A version of this article also appeared in <a href="https://www.oreilly.com/catalog/tpj3/">Games, Diversions &amp; Perl Culture: Best of the Perl Journal</a></p>
+</div>
+<h2>What is it?</h2>
+<p>Symbol::Approx::Sub is a Perl module which allows you to successfully call subroutines, even if you spell their names wrong. Using it can be as simple as adding</p>
+<div>
+<div id="highlighter_539732" class="syntaxhighlighter perl">
+<pre class="lang:perl decode:true">use Symbol::Approx::Sub;</pre>
+</div>
+</div>
+<p>to your scripts. Once you have done this, you never have to worry about spelling your subroutine names correctly again. For example, running this short script:</p>
+<div>
+<div id="highlighter_152362" class="syntaxhighlighter perl">
+<div class="container">
+<div class="line number1 index0 alt2">
+<pre class="lang:perl decode:true ">use Symbol::Approx::Sub;
+
+sub foo {
+  print "This is sub foo!\n";
+}
+
+&amp;few;</pre>
+</div>
+</div>
+</div>
+</div>
+<p>you will call the subroutine <code>&amp;foo</code>, even though you have spelt it incorrectly as <code>&amp;few</code>.</p>
+<h2>Why is it?</h2>
+<p>This is obviously a very stupid thing to want to do, so what made me decide to write it?</p>
+<p>In July 2000 I was at The Perl Conference in Monterey, California and attended Mark-Jason Dominus’ “Tricks of the Wizards” tutorial. In this class, he explains a number of concepts that can take your Perl programs to a new level of complexity and elegance. The most important of these concepts are typeglobs and the AUTOLOAD function. It was the first time that I’d really tried to understand either of these concepts and, thanks to Dominus’ clear explanations, I began to understand their power.</p>
+<p>One example that Dominus uses in this class is a demonstration of how you could use AUTOLOAD to catch misspelt function names and perhaps do something about it. He showed a slide containing code something like this:</p>
+<div>
+<div id="highlighter_701842" class="syntaxhighlighter perl">
+<pre class="lang:perl decode:true ">sub AUTOLOAD {
+  my ($sub) = s/.*::(.*)/;
+
+  # Work out what sub the user really meant
+  $sub = get_real_name_of_sub($sub);
+
+  goto &amp;$sub;
+}</pre>
+</div>
+</div>
+<p>On the following slide, he goes into some detail about what a really bad idea this would be and how it would make your code completely unmaintainable.</p>
+<p>But it was too late. I was already thinking about how I could write was too late. I was already thinking about how I could write the “black box” <code>get_real_name_of_sub</code> function and put into a module which could be used in any Perl program.</p>
+<h2>How does it work?</h2>
+<p>During the twelve-hour flight home from Monterey, I thrashed out the implementation details.</p>
+<p>Let’s list what needs to happen in order for this module to work:</p>
+<ul>
+<li>When the module is loaded we need to install an AUTOLOAD function in our calling package.</li>
+<li>When our AUTOLOAD is called we need to get a list of all of the subroutines in our calling package.</li>
+<li>We need to compare each of those subroutine names with the one that user called incorrectly and choose the most likely candidate.</li>
+<li>We then need to call the chosen subroutine</li>
+</ul>
+<p>The key to the first two stages was the other main topic of Dominus’ talk – typeglobs.</p>
+<p>In a Perl package, the symbol table is an object known as a <i>stash</i>. This object is very similar to a normal hash. The keys are the names of the various objects in the package and the values are references to the typeglobs. A typeglob is a data structure which contains references to each of the objects of that name which exist in the package. Each typeglob contains a space for a reference to one of each of Perl’s data types: scalar, array, hash, filehandle, format and (another) typeglob. You know that in a Perl program you can have variables called <code>$a</code>, <code>@a</code> and <code>%a</code> and they are all completely separate – well now we can see that they would all live in the same typeglob.</p>
+<p>The first item in our list is achieved with a useful typeglob trick. You can assign values (which should be references) to the various slots in a typeglob. This has the effect of <i>aliasing</i> the typeglob’s name to the value that you have taken a reference to. For example, if you do this:</p>
+<div>
+<div id="highlighter_125304" class="syntaxhighlighter perl">
+<pre class="lang:perl decode:true ">*a = \@array_with_a_really_long_name;</pre>
+</div>
+</div>
+<p>then <code>@a</code> will become an alias to <code>@array_with_a_really_long_name</code> and any changes you make to to <code>@a</code> will actually happen to the other array. You do this with any typeglob object (including subroutines). The two objects don’t even have to be in the same package, look at this code:</p>
+<div>
+<div id="highlighter_367704" class="syntaxhighlighter perl">
+<div class="toolbar">
+<pre class="lang:perl decode:true ">package other;
+
+sub foo {
+  print "This is &amp;other::foo\n";
+}
+
+*main::bar = \&amp;foo;
+
+package main;
+
+&amp;bar;</pre>
+</div>
+</div>
+</div>
+<p>In this example we create a subroutine called <code>foo</code> in package <code>other</code>. We then alias that subroutine to <code>&amp;main::bar</code>.  This means that within the <code>main</code> package, if we call <code>bar</code> we actually call <code>&amp;other::foo</code>. This is basically the way that the Exporter module works.</p>
+<p>Therefore when our module is loaded (i.e. in the <code>import</code> subroutine) we alias our caller’s AUTOLOAD function to one in our module. We know what our AUTOLOAD needs to do, but how do we get a list of subroutines in the calling package?</p>
+<p>Let’s look at a simple typeglob example. The next piece of code declares three package variables and a subroutine. We then write a simple <code>foreach</code> loop to print out the contents of the <code>%main::</code> stash. If you run this program then between the various standard filehandles (like STDIN and STDOUT) and other standard variables (like <code>@INC</code> and <code>%ENV</code>) you’ll see <code>a</code>, <code>b</code>, <code>c</code> and <code>d</code> which are the names of our package objects.</p>
+<div>
+<div id="highlighter_795837" class="syntaxhighlighter perl">
+<div class="toolbar">
+<pre class="lang:perl decode:true">use vars qw($a @b %c);
+
+sub d {
+  print 'sub d'
+};
+
+foreach (keys %main::) {
+  print "$_\n";
+}</pre>
+</div>
+</div>
+</div>
+<p>Having established a list of the typeglobs, our next task is to work out which of them contain subroutines. For this we can use a mechanism called the <code>*FOO{THING}</code> syntax. In the same way that scalar names always start with a <code>$</code> and array names always start with a <code>@</code>, when we refer to that whole typeglob, the name must start with a <code>*</code>. <code>*FOO</code> therefore refers to the typeglob called <code>FOO</code> (which will contain <code>$FOO</code>, <code>@FOO</code>, <code>%FOO</code> and <code>&amp;FOO</code>). By using the <code>*FOO{THING}</code> syntax you can find out whether the typeglob <code>FOO</code> contains an object of type <code>THING</code>. <code>THING</code> can be <code>SCALAR</code>, <code>ARRAY</code>, <code>HASH</code>, <code>IO</code>, <code>FORMAT</code> or <code>GLOB</code>. The next piece of code, therefore, shows which of the typeglobs in our current package contain a subroutine.</p>
+<div>
+<div id="highlighter_739005" class="syntaxhighlighter perl">
+<div class="toolbar">
+<pre class="lang:perl decode:true ">#!/usr/bin/perl -w
+
+use strict;
+use vars qw($a @b %c);
+
+sub d {
+  print "sub d"
+};
+
+while (my ($name, $glob) = each %main::) {
+  print "$name contains a sub\n" if defined *$glob{CODE};
+}</pre>
+</div>
+</div>
+</div>
+<p>We’re now at the stage where we have installed our <code>AUTOLOAD</code> function and when it is called, we know that we can get a list of subroutines. Within the <code>AUTOLOAD</code> function, the name of the function that was called is in the <code>$AUTOLOAD</code> variable. All we need to do is carry out some sort of fuzzy matching on the set of function names and the misspelt function name to find the best match.</p>
+<p>Actually, that’s not as simple as it sounds. I didn’t want to have to write my own fuzzy matching algorithm so I decided to borrow someone else’s. Perl comes with a standard library module called Text::Soundex. What this does is to convert any string passed to it to a letter and three digits. This is what I initially used to do my fuzzy matching.</p>
+<p>The module gets the soundex value for the misspelt function and then gets the soundex values for each of the subroutines in the caller’s package. If none match then it mimics Perl’s standard “undefined subroutine called” error message. If one matches then that is the required subroutine. But what if more than one match (which is quite possible with a relatively weak fuzzy match like soundex)?</p>
+<p>I thought about this for a while before deciding that the only option would be to pick one at random. I really couldn’t see any other reasonable approach.</p>
+<p>So that’s pretty much how the original version of the module worked. I called it Sub::Approx and released it to CPAN in the summer of 2000.</p>
+<p>People started to talk to me about the module, and one of the most common things they said was “Really interesting idea, but you should do the fuzzy interesting idea, but you should do the fuzzy matching using Some::Other::Module”. After fielding a number of these requests, I decided to do something about it.</p>
+<p>Version 0.05 of Sub::Approx included what I called “fuzzy configurability” (or sometimes “configurable fuzziness” – depending on my mood!) To implement this I had a lot of help from Leon Brocard. We decided to make the process of matching a subroutine more modular. To do this we introduced the concept of a <i>matcher</i>. This is a subroutine which is called with the name of a subroutine that we’re trying to match and the list of subroutines in the package. The matcher must return an array of the subroutine names which match the required name by some sort of fuzzy logic. We supplied three standard matchers which used Text::Soundex, Text::Metaphone and String::Approx. You could therefore now use Sub::Approx like this:</p>
+<div>
+<div id="highlighter_80879" class="syntaxhighlighter perl">
+<pre class="lang:perl decode:true ">use Sub::Approx (matcher =&gt; 'text_metaphone');</pre>
+</div>
+</div>
+<p>and matching would be carried out using Text::Metaphone instead of the standard Text::Soundex.</p>
+<p>To make it even more flexible, we allowed you to define your own matching subroutines and use them, by passing a reference to the subroutine to Sub::Approx. This would look like this:</p>
+<div>
+<div id="highlighter_241769" class="syntaxhighlighter perl">
+<div class="toolbar">
+<pre class="lang:perl decode:true ">use Sub::Approx (matcher =&gt; \&amp;reverse);
+
+sub reverse {
+  my $sub = reverse shift;
+
+  return grep { $_ eq $sub } @_;
+}
+
+sub abc {
+  print "In sub abc!\n";
+}
+
+&amp;cba;</pre>
+</div>
+</div>
+</div>
+<p>In this case, if your subroutine doesn’t exist, the matcher will search for a subroutine whose name is the reverse of the subroutine you have tried to call.</p>
+<p>One last feature was the ability to define your own <i>chooser</i> function. This is the function which decides what to do if more than one subroutine match the name of the called subroutine. This function is passed a list of matching subroutine names and should return the name of the one it chooses. The default chooser still picks one at random, but you can define your own like this:</p>
+<div>
+<div id="highlighter_871769" class="syntaxhighlighter perl">
+<pre class="lang:perl decode:true ">use Sub::Approx (chooser =&gt; \&amp;first);
+
+sub first {
+  return shift;
+}</pre>
+</div>
+</div>
+<p>This example will always choose the first item in the list of matching subroutines.</p>
+<h2>Symbol::Approx::Sub</h2>
+<p>This was how things remained until the end of September when I gave a lightning talk on Sub::Approx at YAPC::Europe. After the talk, a number of discussions took place which changed the shape of Sub::Approx. These changes included:</p>
+<ul>
+<li>RFC 324 was drafted. This suggested that in Perl 6, the AUTOLOAD function should be renamed to AUTOGLOB and called when <i>any</i> typeglob object which doesn’t exist is called. This would allow us to create Scalar::Approx, Array::Approx, etc.</li>
+<li>A mailing list was set up to discuss Sub::Approx and associated matters. You can subscribe to the list at <a href="https://www.astray.com/mailman/listinfo/subapprox/">//www.astray.com/mailman/listinfo/subapprox/</a>.[<b>Note:</b> Don't look for it now. It hasn't existed for many years.]</li>
+<li>The typeglob walking code from Sub::Approx was abstracted out into a new module called GlobWalker. This was so it could be reused in Scalar::Approx and friends. Later, I discovered the Devel::Symdump module on CPAN which did much the same thing and converted to using that.</li>
+<li>We realised that if we were going to produce Scalar::Approx and friends, we would be “polluting” a number of module namespaces. After some discussion on the modules and subapprox mailing lists we decided on the name Symbol::Approx::Sub (Note: I like the fact that the new name has the word “Symbol” in it as it means that we can also call it The::Module::Formerly::Known::As::Sub::Approx)</li>
+</ul>
+<p>This, then, is the current situation. Symbol::Approx::Sub version 1.60 is currently on CPAN.</p>
+<p>Robin Houston has started work on a Symbol::Approx::Scalar module. Variables are trickier than subroutines for two reasons.</p>
+<ul>
+<li>There is currently no AUTOLOAD facility for variable access. Robin is getting round this by <code>tie</code>ing the scalar variables.</li>
+<li>Most variables in most scripts are lexical variables rather than package variables and therefore don’t live in typeglobs. Robin (who knows more about Perl internals that I do) is therefore writing a PadWalker module which does the same for lexical variables as GlobWalker (or Devel::Symdump) does for typeglobs.</li>
+</ul>
+<p>You can find early versions of these modules together with a talk that Robin gave London.pm at <a href="https://www.kitsite.com/~robin/">//www.kitsite.com/~robin/</a>.</p>
+<h2>Future Plans</h2>
+<p>On the mailing list, we are already planning Symbol::Approx::Sub version 2.0. Features that have been mentioned include:</p>
+<ul>
+<li>Separating the matcher component out into two separate stages: canonisation and matching. Canonisation would take a subroutine name and return some kind of canonical version. This may include removing underscores or converting all characters to lower case. This introduces the possibility of chained canonisers, each of which carries out one transformation.</li>
+<li>A plugin architecture for canonisers, matchers and choosers. This would make it easy for other people to produce their own modules which work with Symbol::Approx::Sub.</li>
+<li>Trying to find a way around the problem of what happens when our calling package already defines an AUTOLOAD function.</li>
+</ul>
+<p>Through all of this, I have yet to find a real use for the module. As far as I can see, it’s simply a very good demonstration of just how far you can go with Perl in doing things that would be almost impossible in other languages.</p>
+<p>Of course, if you think you have an interesting use for it, please let the mailing list know.</p>
+

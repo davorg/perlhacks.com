@@ -1,0 +1,24 @@
+---
+categories:
+- Miscellaneous
+comments: true
+date: 2015-07-19 11:40:53
+layout: single
+permalink: /2015/07/culling-my-modules/
+render_with_liquid: false
+title: Culling My Modules
+wordpress_comments: 4
+wordpress_id: 1100
+---
+
+<p>About a year ago, I dabbled briefly with <a href="https://travis-ci.org/">Travis CI</a>. I even gave <a href="//perlhacks.com/2014/07/github-travis-ci-perl/">a talk about my experiences</a>. The plan was that I would start to use it for all of my code. But real life intervened and I never got round to getting any further with that project.</p>
+<p>This weekend, I finally made some progress. I added a .travis.yml file to all of my Github repositories that hold CPAN modules. I even fed the details through to <a href="https://coveralls.io/">Coveralls</a> so I get test coverage reports. From there it was a simple step to building <a href="http://code.perlhacks.com/">a dashboard</a> that monitors the health of all of my CPAN modules.</p>
+<p>And it's not a pretty picture. You'll see a lot of grey boxes on that page, indicating that Travis couldn't run the tests or, worse, red boxes showing that the tests failed for some reason.</p>
+<p>Yesterday I made a few quick fixes to some of the modules (particularly in the WWW::Shorten namespace) and a couple more of them now work. But I want to work out how much effort it's worth investing in the ones that are still failing. And, widening my scope a little, I've decided to take a close look at my CPAN modules and work out which ones are worth keeping and which ones I should just delete.</p>
+<p>For example, twelve years ago I was really excited about the idea of <a href="https://metacpan.org/release/AudioFile-Info">AudioFile::Info</a>. Most people were ripping music to MP3s, but I wasn't following the crowd and was using Ogg Vorbis instead. AudioFile::Info and its friends was an attempt to make it easy to extract information from audio files no matter which format they were it. I suppose it was a kind of DBI for ID3 tags. But twelve years on, does anyone really care about that any more? I switched all of my music collection to MP3 years ago. If I recall correctly, the AudioFile::Info modules use a convoluted hand-crafted plugin system which never worked as well as it should. I could probably switch them to use some kind of plugin architecture from CPAN. But is it worth the effort?</p>
+<p>Then there is <a href="https://metacpan.org/release/Guardian-OpenPlatform-API">Guardian::O</a><a href="https://metacpan.org/release/Guardian-OpenPlatform-API">penPlatform::API</a> - a Perl wrapper around the Guardian's API. I believe they changed the API end-point several years ago so the module doesn't even work. But the fact that I've had no complaints about that, probably indicates that no-one has ever used it.</p>
+<p>It's a similar story for <a href="https://metacpan.org/release/Net-Backpack">Net::Backpack</a>. To be honest, I have no idea whether or not it still works. Is <a href="http://backpackit.com/">Backpack</a> still running? Ok, I've just checked and they're no longer offering it to new customers. But if I'm not a paying customer is there any way I can test that it still works?</p>
+<p>Finally, there is the <a href="https://metacpan.org/release/WWW-Shorten">WWW::Shorten</a> family of modules. I released a module called WWW::MakeAShorterLink back in 2002, but it was Iain Truskett who realised that there should be a family of modules around the (at the time new) URL-shortening industry. I took over the module when Iain passed away and I've been maintaining it ever since. But it's a real pain to maintain. The URL-shortening industry changes really quickly. For a long time, new services were popping up all of the time (and many of them closed down just as quickly). I haven't been anywhere near quick enough at releasing versions that keep up with all the changes. I suspect that at least a couple of the current test failures are down to services that have closed down. I should probably investigate those over the next few days.</p>
+<p>I don't think WWW::Shorten is in any danger of going away (but I need to find a better way to keep abreast of changes in the industry) but the other modules I've mentioned here (AudioFile::Info::*, Guardian::OpenPlatform::API and Net::Backpack) are on borrowed time. If you're using them and you'd like to see new versions of them in the future then let me know. If you'd like to take over maintenance, then that would be even better.</p>
+<p>If I don't hear from anyone (and I strongly suspect that I won't) then I'll be removing them from CPAN in a couple of months time.</p>
+

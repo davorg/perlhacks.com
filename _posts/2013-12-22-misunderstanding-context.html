@@ -1,0 +1,64 @@
+---
+categories:
+- Programming
+comments: true
+date: 2013-12-22 11:25:35
+layout: single
+permalink: /2013/12/misunderstanding-context/
+render_with_liquid: false
+tags:
+- context
+- linkedin
+- misconception
+- misunderstanding
+- programming
+title: Misunderstanding Context
+wordpress_comments: 7
+wordpress_id: 849
+---
+
+<p>Over the last few days I've been involved in <a href="http://www.linkedin.com/groupItem?view=&gid=106254&type=member&item=5818332088088162305">a discussion on LinkedIn</a>[1]. It has been interesting as it shows how many people still misunderstand many of the intricacies of context and, in particular, how it ties in with the values returned from subroutines.</p>
+<p>The original question asked why these two pieces of code acted differently:</p>
+<pre class="lang:perl decode:1 " >
+my ($index) = grep {
+  $array[$_] == $variable
+} 0 .. $#array;
+</pre>
+<pre class="lang:perl decode:1 " >
+my $index = grep {
+  $array[$_] == $variable
+} 0 .. $#array;
+</pre>
+<p>The first one gives the first index where the element equals <tt>$variable</tt>, the second one gives the number of indexes where the element equals <tt>$variable</tt>.</p>
+<p>The answer, of course, comes down to context.  And most people who answered seemed to understand that, but many of their explanations were still way off the mark. Here's the first answer:</p>
+<blockquote><p>grep returns an array - so the first one will return the value of the first match, but 2nd one in scalar context will return the size of the array, the number of matches. I believe.</p></blockquote>
+<p>The first statement here - "grep returns an array" - is wrong, so any explanation built on that fact is going to be fundamentally flawed.</p>
+<p>After a couple of similar answers, I jumped in and pointed out that the only way to know how <tt>grep</tt> will work in different contexts is to read <a href="http://perldoc.perl.org/functions/grep.html">the documentation</a>; which says:</p>
+<blockquote><p>returns the list value consisting of those elements for which the expression evaluated to true. In scalar context, returns the number of times the expression was true.</p></blockquote>
+<p>At that point it got a bit weird. People started telling me all sorts of strange things in order to show that the earlier answers were better than mine. I was told that lists and arrays are the same thing, that there was something called "array context" and that it was possible for function to return arrays.</p>
+<p>I think I've worked out what most of the misconceptions in the discussion were. Here's a list.</p>
+<p><strong>1. Arrays are not lists</strong></p>
+<p>I know this is a very common misunderstanding. I come across it all the time. People use the terms "list" and "array" interchangeably and end up thinking that they are the same thing. They aren't. A list is a data value and an array is a variable. They act the same way a lot of the time but unless you understand the difference, you will make mistakes.</p>
+<p>Mike Friedman wrote <a href="http://friedo.com/blog/2013/07/arrays-vs-lists-in-perl">a great blog post</a> that explains the difference in considerable detail. But the core difference is this - arrays are persistent (at least while they are in scope) data structures; lists are ephemeral.</p>
+<p>On training courses, I tell people that if they understand the difference between an array and a list they'll be in the top 20% of Perl programmers. In my experience, that's pretty close to the truth.</p>
+<p><strong>2. Subroutines return lists</strong></p>
+<p>A subroutine can only ever return a list. Never an array. It can be an empty list. It can be a list with only one item. But it's always a list.</p>
+<p>There's one small "gotcha" here. I know this bit me a few times in the past. If you read the <a href="http://perldoc.perl.org/functions/return.html">documentation for <tt>return</tt></a>, it says this:</p>
+<blockquote><p>Evaluation of EXPR may be in list, scalar, or void context, depending on how the return value will be used</p></blockquote>
+<p>This means that when you have code like <tt>return @array</tt>, it's <tt>@array</tt> that is evaluated in the context of the subroutine call. So, depending on  the context of the call, this will return either a list consisting of all the elements in <tt>@array</tt>, or a list with one element which is the number of elements in <tt>@array</tt>.</p>
+<p><strong>3. There is no "array context"</strong></p>
+<p>When you confuse lists and arrays, then it's not surprising that you might also decide that you can also invent a new context called "array context". There are only list context, scalar context and void context. Ok, actually there are a few more specialised contexts that you can use (see the <a href="https://metacpan.org/pod/Want">Want</a> module for details) but most of the time you'll only be dealing with those three.</p>
+<p>Of course, the name of the <tt>wantarray</tt> function doesn't help at all here. But it's worth noting that the <a href="http://perldoc.perl.org/functions/wantarray.html">documentation for <tt>wantarray</tt></a> ends by saying:</p>
+<blockquote><p>This function should have been named wantlist() instead.</p></blockquote>
+<p><strong>4. You  can't guess contextual behaviour</strong></p>
+<p>One common argument I got when pointing this out on LinkedIn ran along the lines of "but <tt>grep</tt> acts like it returns an array, so it's a useful mental model - it helps people to understand context".</p>
+<p>The first part of this is true - <tt>grep</tt> does act like it returns an array. It returns a list (which you might often store in an array) in list context and it returns the length of that list in scalar context. I can see how you would mistake that for returning an array. But  see my point 2 above. Subroutines do not ever return arrays.</p>
+<p>But is it a useful mental model? Does it help people understand how subroutines work in different contexts?</p>
+<p>No. It helps people to understand how this particular function works. And there are several other Perl functions that work the same way (<a href="http://perldoc.perl.org/functions/keys.html"><tt>keys</tt></a> is one example). But there are plenty of other functions  that don't work that way. The canonical example is <a href="http://perldoc.perl.org/functions/localtime.html"><tt>localtime</tt></a>. In list context, it returns a list of nine values; in scalar context it returns a single value (which isn't the number 9).  Another good example is <a href="http://perldoc.perl.org/functions/caller.html"><tt>caller</tt></a>. In list context, it returns a list of items (which can contain either three or eleven elements); in scalar context it returns the first item of that list. There are many more examples.</p>
+<p>So the problem with a mental model that assumes that functions work as though they return arrays is that it only works for a subset of functions. And you'd need to waste effort remembering which functions it works for and which ones it doesn't work for. You'd be far better off (in my opinion) realising that there is no rule that works for all functions and just remembering how each function works (or, more practically, remembering to check the documentation whenever you need to know).</p>
+<p>If you've seen me giving a lightning talk at a conference this  year, you'll know that I've been encouraging more people from the Perl community to get involved in discussions in places outside the echo chamber, places like LinkedIn. It's interesting because you see how people outside of the community see Perl. You see the misunderstandings that they work with and you might see how we can improve the Perl documentation to help them get around those misunderstandings.</p>
+<p>This morning, this comment was posted to the LinkedIn discussion that I've been talking about:</p>
+<blockquote><p>This stuff should be included in a default perl tutorial to avoid common mistake.</p></blockquote>
+<p>And, you know, I think he's probably right.</p>
+<p>[1] Because of the way LinkedIn works, you won't be able to see this discussion unless you're a member of LinkedIn and, probably, a member of the Perl group as well.</p>
+

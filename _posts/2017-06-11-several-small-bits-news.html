@@ -1,0 +1,42 @@
+---
+categories:
+- Miscellaneous
+date: 2017-06-11 09:25:58
+layout: single
+permalink: /2017/06/several-small-bits-news/
+render_with_liquid: false
+tags:
+- amsterdam
+- blogs.perl.org
+- indigogo
+- metacpan
+- miscellaneous
+- perl 6
+- perlnews
+- shields.io
+- the perl conferen
+- web development
+title: Several Small Bits of News
+wordpress_id: 1683
+---
+
+<p>A few little bits and pieces, none of which justify a blog post to themselves.</p>
+<h2>blogs.perl.org</h2>
+<p>Some of you will have seen that <a href="http://news.perlfoundation.org/2017/04/final-grant-report-migrating-b.html">Evozon's grant</a> to replace <a href="http://blogs.perl.org/">blogs.perl.org</a> was cancelled a couple of months ago. This made me sad as I (along with the rest of the blogs.perl.org team) really want to see the current, fragile, set-up replaced as soon as possible.</p>
+<p>I'm happy to see that <a href="http://news.perlfoundation.org/2017/06/grant-proposal-revitalize-blog-1.html">a new grant proposal</a> has been received from a team at Booking.com. They want to take Evozon's work, along with some other improvements that they've made in house and complete the project.</p>
+<p>I'd really like to see this grant approved and the project completed. Please feel free to add your comment to the proposal.</p>
+<h2>Perl News</h2>
+<p>Who remembers <a href="http://use.perl.org/">use.perl.org</a>? For many years it was the best place to go for both Perl news and Perl blogs. The idea behind blogs.perl.org was to replace the blogging part of that site and a few years ago, Leo Lapworth and I built <a href="http://perlnews.org/">perlnews.org</a> to replace the other part of the equation.</p>
+<p>Unfortunately, neither of us really had the time to invest in the site and it never really took off. These days there are plenty of other places to get your Perl news, so we've taken the decision to close the site down. The existing stories will remain online and I might replace the current Wordpress installation with a static site at some point in the future.</p>
+<h2>The Perl Conference in Amsterdam</h2>
+<p>A couple of my recent blog posts have been about deciding what training course to run alongside The Perl Conference (The Conference Formerly Known As YAPC Europe) in Amsterdam.</p>
+<p>Unfortunately, my plans had a big collision with Real Life and I've realised that it's just unrealistic for me to have enough time to prepare for the conference. So, sadly, I've made the decision that I won't be in Amsterdam this August.</p>
+<p>I'm sure it'll be a great conference though and I wish the organisers the best of luck with it.</p>
+<h2>Web Application Development in Perl 6</h2>
+<p>Gabor asked me to give him a quotation explaining why I had backed his Indiegogo campaign to write <a href="https://www.indiegogo.com/projects/book-web-application-development-in-perl-6-website--2#/">a book on web development with Perl 6</a>. This is what I sent him:</p>
+<blockquote><p>I've been largely ignoring Perl 6 development since the project started in 2000. I figured that I would have plenty of chance to catch up with it before clients started expecting me to know it. The official release of Perl 6 eighteen months ago means that the time is now right for me to start taking an interest. A lot of the code I write drives web sites, so I want to get up to speed with web development in Perl 6 quickly. That's why I supported this crowdfunding campaign - I want to read this book and I think that Gabor is the right person to write it.</p></blockquote>
+<p>I think this will be a very useful book. You might consider backing it too.</p>
+<h2>CPAN Badges</h2>
+<p>I'm a big fan of the badges from <a href="https://shields.io/">shields.io</a>. I use their CPAN badge on my <a href="https://code.perlhacks.com/">dashboard</a>. Unfortunately, this badge has stopped working - it just says "cpan | invalid".</p>
+<p>I did some investigation and discovered this was because they use the MetaCPAN v0 API - which has now been switched off. It was simple enough to patch the code to use the <a href="https://github.com/metacpan/metacpan-api/blob/master/docs/API-docs.md">v1 API</a>. I've sent them <a href="https://github.com/badges/shields/pull/1009">a pull request</a>, but it hasn't been accepted yet.</p>
+

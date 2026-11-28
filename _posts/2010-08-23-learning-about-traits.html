@@ -1,0 +1,31 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2010-08-23 09:13:51
+layout: single
+permalink: /2010/08/learning-about-traits/
+render_with_liquid: false
+tags:
+- cpan
+- moose
+- perlanet
+- traits
+title: Learning About Traits
+wordpress_comments: 1
+wordpress_id: 61
+---
+
+<p>I've been teaching basic Moose in my training courses for several years now. And, as I've <a href="http://perlhacks.com/2009/09/moose-or-no-moose.php">mentioned before</a>, I've been slowly converting some of my CPAN modules to use Moose. But there are still bits of Moose that I haven't really needed to get to grips with.</p>
+<p>One such area is Moose's support for Traits. Oh, I knew vaguely what they were and I understood why you might use them. But I'd never implemented a system using traits, so my knowledge about how you'd actually use them was a bit shaky to say the least.</p>
+<p>But over the last few days I've learned quite a lot about how to use traits. And I've had to learn it pretty quickly.</p>
+<p>It all started a few weeks ago when I got a github pull request from <a href="http://github.com/ocharles">Oliver Charles</a>. Oliver had taken a fork of my <a href="http://github.com/ocharles/perlanet">Perlanet repository</a> and had massively refactored the codebase so that all the clever bits were implemented as traits.</p>
+<p>What this means is that the core Perlanet code is pretty dumb. In order to do anything really useful with it to need to add in some traits. <a href="http://github.com/davorg/perlanet/tree/master/lib/Perlanet/Trait/">There are traits</a> to read the configuration from a YAML file, traits to carry out various kinds of cleaning of the input and a trait to produce the output using the Template Toolkit. There are also traits to handle caching and OPML generation. All in all it makes the code far nicer to work on.</p>
+<p>Oh, and there's a Perlanet::Simple module which uses all of the traits required to implement the Perlanet behaviour that users currently expect.</p>
+<p>There were a few problems with Oliver's initial version. Some of the dependencies weren't quite right. But we soon fixed that and last week I finally released Perlanet 0.47 which implemented these changes.</p>
+<p>Then I installed it on the server which hosts most of <a href="http://theplanetarium.org/">my planets</a>. And everything broke.</p>
+<p>So I've spent a lot of the weekend fixing these issues. Part of it was that Oliver's changes assumed some configuration file changes that I hadn't implemented. I changed his changes so that they worked with the existing configuration settings (we don't want users having to change configuration files unnecessarily). Other changes were harder to track down. I particularly enjoyed one where no feeds were fetched unless the user turned on OPML support. I learned a lot about how traits worked by tracking that one down.</p>
+<p>But it all seems to be fixed now. <a href="http://search.cpan.org/~davecross/Perlanet-0.51/">Perlanet version 0.51</a> is available on CPAN and it will hopefully be a lot easier to customise to your needs. I hope we'll see a number of other Perlanet traits appearing over the next few months.</p>
+<p>And, most importantly, I've learnt a lot about traits. I think I understand them now.</p>
+<p>If you want to learn traits, I can highly recommend asking someone to implement traits in one of your projects. And it's even better if they do it in a slightly broken way so that you need to debug it.</p>
+

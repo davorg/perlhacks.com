@@ -1,0 +1,483 @@
+---
+layout: single
+permalink: /perl-taster/
+render_with_liquid: false
+title: Perl Taster
+wordpress_id: 1730
+---
+
+<p><em>This article was written for Udemy in 2015 when they were publishing a series of blog posts, each of which was a very basic introduction to a programming language. I was pleased with the content, so I started to link to it on their site from various places. Whenever anyone asked for a really basic introduction to Perl I would say "Here, try this" and give them a link. A couple of years later, I noticed that the Udemy blog had revamped its CSS and all of the old content was pretty much unreadable. I contacted them about this and was told that maintaining old content wasn't very high on their web team's list of priorities and that I shouldn't expect to see the page fixed anytime soon. They also suggested that I was welcome to publish the content on my own site. So that's what I did. And I'm glad I did, as the original blog post has now completely disappeared. A bit later, I decided that the article was worth publishing as a short e-book, so I did that too.</em></p>
+<h2>Introduction</h2>
+<div style="float: right;"><a href="https://perlschool.com/books/perl-taster/"><img class="size-medium wp-image-2053" src="https://perlhacks.com/wp-content/uploads/2021/11/perl-taster-188x300.webp" alt="Perl Taster cover" width="188" height="300" /><br />
+Buy the ebook</a></div>
+<p>Perl is a general-purpose programming language. It became really popular for web programming in the 1990s, but it can be just as useful for many other general programming tasks. Perl borrows heavily from a number of other programming languages, and it has also been heavily influenced by Unix/Linux utilities like awk and sed. In this tutorial, we will cover enough Perl that you will be able to write simple but useful programs.</p>
+<p>If you want to impress people in the Perl community, then you should never refer to the language as “PERL”. Perl is not an acronym (although possible expansions like “Practical Extraction and Reporting Language” and “Pathologically Eclectic Rubbish Lister” are often retrofitted to the name).</p>
+<h2>Getting Started</h2>
+<p>To write and run Perl programs, you need two things: a Perl compiler and an editor. If you’re using a Mac or a machine running Linux, then Perl will already be installed on your system.</p>
+<p>However, if you’re using Windows then you’ll need to install Perl. There are a few versions of Perl available for Windows. The one that most people seem to recommend is Strawberry Perl, which you can get from<a href="http://strawberryperl.com/"> strawberryperl.com</a>. It is distributed as a standard Windows software installation file (an .msi file) so you will be able to install it easily.</p>
+<p>Once you have Perl installed, it is simple to check that it is working correctly. Just bring up a terminal window (in Windows that’s <tt>CMD.EXE</tt>) and run <tt>perl -v</tt> to see which version of Perl is installed. Hopefully, it will be something pretty recent (say, 5.14 or newer) but don’t worry if it’s older than that – all of the code we’ll be writing this tutorial will run on versions as old as 5.10.</p>
+<p>You will also need an editor to write your Perl programs. Any basic text editor will do, but as you get more proficient at programming you’ll find a proper programmers’ editor will be very useful. Many Perl programmers use something like vi or Emacs. These editors both have quite steep learning curves, so you might feel more comfortable starting with something like VS-Code, which you can download from <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a>.</p>
+<h2>Your First Perl Program</h2>
+<p>It’s traditional that your first program in any language should print the words “Hello world”. So that’s what we will do. Open your editor and type in the following:</p>
+<pre class="lang:perl decode:true ">print "Hello world\n";</pre>
+<p>Save the file as hello.pl and run it by typing <tt>perl hello.pl</tt> on your command line. You should see the text “Hello world”. If it doesn’t work, then the most likely problem is that you aren’t running the command from the directory where you saved the program. Find the directory where the hello.pl file is and try running the command from there.</p>
+<p>There’s not much to explain here. We have a single line of code, and it calls a built-in Perl function called <tt>print</tt>. You can probably guess what print does: it takes a string and displays that string on the screen. In this case, we pass it the string “Hello world\n” and that is what we see on our screen. If you have used pretty much any other modern programming language, you will recognise the final two characters in that string (the “\n”) as a character sequence that is almost universally recognised as meaning a new line character. Try removing it from your string and see what difference it makes when you run the program.</p>
+<p>In many other languages, you would need to put parentheses around the string that you pass to Perl – <tt>print(“Hello world\n”)</tt> – this also works, but Perl programmers tend to omit non-essential punctuation.</p>
+<p>There is another way to write the same program. In fact, there are many other ways (one of Perl’s mottos is “There’s more than one way to do it”) but we will only cover one more here. Try putting the the following in a file called hello2.pl and running it:</p>
+<pre class="lang:perl decode:true ">use feature 'say';
+say 'Hello world';</pre>
+<p>If your version of Perl is 5.10 or greater, then this code will do the same as the previous version (if you have an earlier version, you will get a syntax error and you should really think about updating your version of Perl).</p>
+<p>The new function <tt>say</tt> was added in Perl 5.10. It is a shortcut version of <tt>print</tt> which always adds the new line to the string that it prints. It is a feature that needs to be turned on explicitly, which is why we have the <tt>use feature</tt> line before it. You will often see <tt>use</tt> statements in a Perl program (the same keyword is used to load external libraries) and it is traditional to put them all near the top of the file.</p>
+<h2>Strings</h2>
+<p>You will have noticed that when I used <tt>print</tt>, I passed it a string in double quotes, but when I used <tt>say</tt> I used a string in single quotes. And you may be wondering if there is a difference between the two. Perl treats strings similarly to many other languages. Single-quoted strings are very basic. Almost every character in a single-quoted string represents itself and has no special meaning. There are only two exceptions. A single-quote character has a special meaning as it is used to end the quoted string, and a backslash can be used to escape a single quote so that it doesn’t end the string. Try the following lines:</p>
+<pre class="lang:perl decode:true ">print 'Hello world\n';
+print 'Hello 'world'';
+print 'Hello \'world\'';</pre>
+<p>In the first example, the <tt>\n</tt> are treated as the characters “\” and “n” rather than as a new line, as that character sequence has no special meaning in a single-quoted string.</p>
+<p>The second example gives a syntax error as the second single quote ends the quoted string and the following single quotes make no sense.</p>
+<p>In the third example, the second and third quotes are escaped with a backslash and are therefore treated just as single quote characters and don’t end the string. It is left for the unescaped fourth single quote to do that.</p>
+<p>Double-quoted strings are different. They treat more characters in special ways. We have already seen the very common <tt>\n</tt> sequence, but there are many more. For example, <tt>\t</tt> is a tab character and <tt>\x{3a}</tt> is the character whose code is the hex number 0x3A (i.e., a semicolon). Try the following lines:</p>
+<pre class="lang:perl decode:true ">print "This includes a\ttab";
+print "This\nhas\nlots\nof\nnewlines\n";
+print "\x{50}\x{65}\x{72}\x{6c}\x{20}\x{52}\x{6f}\x{63}\x{6b}\x{73}\x{21}";</pre>
+<p>Double-quoted strings have one more trick up their sleeves: they automatically expand variables. But in order to demonstrate that, we first need to understand variables.</p>
+<h2>Variables</h2>
+<p>Variables are locations in memory where we can store values that we want to refer to later. Many programming languages force you to declare what type of data you will store in a variable (“this variable will store a string”; “this variable will store an integer”). Perl is more flexible about this. You can store any kind of data in any variable.</p>
+<p>Perl has three main type of variable. Scalars store a single item of data. Arrays store an ordered list of data items. Hashes store look-up tables.</p>
+<h3>Scalars</h3>
+<p>Try the following code:</p>
+<pre class="lang:perl decode:true ">use feature 'say';
+my $name = 'John';
+say "Hello $name";</pre>
+<p>Here we see our first scalar variable. It is called <tt>$name</tt> and it stores someone’s name. We define a variable with the keyword <tt>my</tt> and you can tell that <tt>$name</tt> is a scalar because its name starts with a <tt>$</tt> character. Whenever you see a <tt>$</tt> in a variable name, you know it refers to a scalar value.</p>
+<p>In this example, we have declared the variable and assigned a value to it all in the same statement. You don’t have to do that. You can declare the variable on one line and give it a value later on. It would be just as valid to write this:</p>
+<pre class="lang:perl decode:true ">use feature 'say';
+my $name;
+$name = 'John';
+say "Hello $name";</pre>
+<p>From now on, I’ll omit the <tt>use feature</tt> line. If you see example code that uses <tt>say</tt>, please assume the <tt>use feature</tt> line is part of the code.</p>
+<p>This code also has an example of a variable being expanded in a double-quoted string. When the <tt>say</tt> statement is executed, Perl looks at the current value of <tt>$name</tt> and substitutes that value in the string that is passed to <tt>say</tt>. So, this displays “Hello John”. If you change it to a single-quoted string, you will see that the variable is no longer expanded and “Hello $name” is displayed.</p>
+<p>Declaring a variable with <tt>my</tt> just tells Perl about the existence of the new variable. It doesn’t tell Perl anything about the type of data that we will store in the variable. We can, in fact, store any kind of data in a variable. Try this:</p>
+<pre class="lang:perl decode:true ">my $variable =  'John';
+say $variable;
+$variable = 100;
+say $variable;
+$variable = 3.142;
+say $variable;
+$variable = "\x{3a}";
+say $variable;</pre>
+<p>In many other languages, you wouldn’t be able to store so many different types of data in the same variable. You would need to create one variable for your string, one variable for your integer, one variable for your floating point number and, perhaps, another for your single character. In Perl (and other languages in the same family, like Python and Ruby) you can happily store any kind of data in any scalar variable.</p>
+<p>If you declare a variable and don’t give it a value, Perl knows that its value is undefined. This is marked with the special scalar value “undef”. You can return a variable to an undefined state by assigning “undef” to it directly:</p>
+<pre class="lang:perl decode:true ">$variable = undef;</pre>
+<p>Or by using “undef” as a function:</p>
+<pre class="lang:perl decode:true ">undef $variable;</pre>
+<p>Note that this special value is unquoted. It is not the string “undef”.</p>
+<h3>Arrays</h3>
+<p>I said that you could store any kind of data in a scalar. It’s more accurate to say that you can store any single item of data in a scalar. If you have a list of data items that you want to store, then you need an array. An array stores an ordered list of scalar values. Try this code:</p>
+<pre class="lang:perl decode:true ">my @numbers = (1, 2, 3, 5, 8, 13);
+say $numbers[0];
+say $numbers[2];
+my @names = ('John', 'Paul', 'George', 'Ringo');
+say $names[1];
+say $names[3];</pre>
+<p>Here, we have created two arrays and populated them using lists of scalar values. A list is just a sequence of values separated by commas and surrounded by parentheses. Notice that, as with scalars, we declare array variables using <tt>my</tt>. Once we have an array, we can access individual elements of it by appending an index number in square brackets. The first element in the array has the index 0. Notice, also, that the symbol in front of the variable name changes from a <tt>@</tt> to a <tt>$</tt>. This is because an individual element in an array is a scalar value and we always use <tt>$</tt> to refer to scalar values.</p>
+<p>In the previous example, we had one array that contained numbers and another that contained strings. But our arrays don’t even need to be that structured. Perl is quite happy for us to mix different type of data in the same array. They are all just scalar data values. So, you can write something like this:</p>
+<pre class="lang:perl decode:true ">my @data = ("\x{3a}", 7, 'A random string', 2.718);
+say $data[0];</pre>
+<p>You can also access elements from the opposite end of the array. The index -1 refers to the last element of the array. Thus, in our previous example, we could run:</p>
+<pre class="lang:perl decode:true">say $data[-1];</pre>
+<p>And Perl would print 2.718.</p>
+<p>You can also print all of the elements from an array at the same time by passing the array as a whole to <tt>print</tt> or <tt>say</tt>.</p>
+<pre class="lang:perl decode:true ">say @data;</pre>
+<p>Doing it like this will give you the string “;7A random string2.718” as all of the elements are run together. To print it with spaces between the elements, simply put the array into a double-quoted string.</p>
+<pre class="lang:perl decode:true ">say "@data";</pre>
+<p>Each array has an associated scalar variable which gives the index of the current final element of the array. To access this variable, replace the <tt>@</tt> at the start of the array’s name with <tt>$#</tt>. For an array called <tt>@data</tt>, this is <tt>$#data</tt>. Hence, our previous example could just as easily be written:</p>
+<pre class="lang:perl decode:true ">say $data[$#data];</pre>
+<p>Note that because array indexes start from 0, the <tt>$#array</tt> variable does not give the number of elements the array; its value is one less than the number of elements. For example, in an array with only one element, the last (and only) index is 0. So, the number of elements in an array is always given by <tt>$#array + 1</tt>.</p>
+<pre class="lang:perl decode:true ">my $number_of_elements = @data;</pre>
+<p>If this is the <tt>@data array</tt> from our previous example, then <tt>$number_of_elements</tt> will contain 4. This gives us a nice way to add an element to our array. If the number of elements in an array is always one more than the last index in that array, then accessing the element at that position will give us an element that is outside of the existing array. But Perl allows us to assign a value to this non-existent element and resizes the array for us.</p>
+<pre class="lang:perl decode:true ">$data[$number_of_elements] = 'A new value';</pre>
+<p>Our array now has a new, fifth element containing the string ‘A new value’. And we don’t need to stop at the element just off the end of the current array. We can assign values to any non-existent element and Perl will grow the array accordingly. So if we ran:</p>
+<pre class="lang:perl decode:true ">$data[999999] = 'Another new value';</pre>
+<p>We will suddenly have an array that contains a million elements. All of the elements that we haven’t explicitly given values to (that’s all of them except the first five and the last one) will contain the value <tt>undef</tt>.</p>
+<p>You can also shrink an array easily. You can write to the <tt>$#array</tt> variable and it will change the size of the array directly.</p>
+<h3>Hashes</h3>
+<p>The final variable type that we will cover is the hash. Hashes are a bit like arrays inasmuch as they store a scalar value against a key so that you can retrieve it later. But whereas array keys are an ascending sequence of integers, hash keys are arbitrary strings. This makes them good for storing look-up tables, but means that they don’t have any kind of implicit ordering. You can’t expect to get values out of a hash in the same order as you put them in.</p>
+<p>Like arrays, you initialise hashes with lists. But it needs to be a list containing an even number of elements (a key and value for each element in the hash), and you will get a warning from Perl if there are an odd number of items in your list.</p>
+<pre class="lang:perl decode:true ">my %french = ('one', 'un', 'two', 'deux', 'three', 'trois');
+say $french{'two'} # prints "deux";</pre>
+<p>Looking up data in a hash looks a lot like looking up data in an array. You just use a different type of brackets (curly brackets instead of square brackets) and the key is a string rather than an integer. The symbol in front of the hash name changes from a <tt>%</tt> to a <tt>$</tt> for exactly the same reason that a similar change takes place with arrays: because what you get back from the hash lookup expression is a single scalar value.</p>
+<p>This syntax for initialising a hash works, but it can be difficult to see where one key/value pair ends and the next one starts. For this reason, Perl also has an alternative syntax using a “fat comma” operator. It looks like this:</p>
+<pre class="lang:perl decode:true ">my %french = (one =&gt; 'un', two =&gt; 'deux' three =&gt; 'trois');
+say $french{two} # prints "deux";</pre>
+<p>Notice how the <tt>=&gt;</tt> operator really emphasises the link between the key/value pairs. Notice, also, that we can drop the quote marks around the keys. This is because the fat comma operator automatically quotes the value on its left-hand side. Of course, if your key contained a space, then the auto-quoting wouldn’t work and you would need to go back to quoting the key. We can also omit the quotes around the key when we use it in the the <tt>{ … }</tt> lookup brackets. These brackets follow the same auto-quoting rules as the fat comma (and are subject to the same restrictions).</p>
+<p>You can add new values to a hash by just assigning a value to a new key.</p>
+<pre class="lang:perl decode:true ">$french{four} = 'quatre';</pre>
+<p>If the key doesn’t already exist in the hash, then Perl will create a new key and associate your value with it. If the key already exists, then Perl will overwrite the existing value with your new one. You can only ever have one scalar value associated with any given key.</p>
+<p>There is an <tt>exists</tt> function which can tell you if a given key exists in your hash.</p>
+<pre class="lang:perl decode:true ">say exists $french{five};</pre>
+<p>This will print either 1 (if the key exists) or an empty string (if it doesn’t). We will cover this in more detail when we look at logic in Perl.</p>
+<p>You can delete keys from a hash with the <tt>delete</tt> function. You will get the value associated with the deleted key returned to you.</p>
+<pre class="lang:perl decode:true ">say exists $french{three}; # prints 1
+my $three =  delete $french{three};
+say exists $french{three}; # prints an empty string</pre>
+<h2>Getting Help</h2>
+<p>There is plenty of help available when you are writing Perl code, and you should take advantage of it as much as possible.</p>
+<h3>Documentation</h3>
+<p>Perl comes with an incredible amount of detailed documentation which you can access from your command line using the <tt>perldoc</tt> command. For example, <tt>perldoc perlintro</tt> gives a brief introduction to Perl, and <tt>perldoc perltoc</tt> shows you a table of contents for all of the available documentation. You can also access this documentation online at <a href="http://perldoc.perl.org/">http://perldoc.perl.org/</a>.</p>
+<p>In particular, I would recommend reading <tt>perldoc perlfaq</tt> and all of the other FAQ documents that it points to. They contain a treasury of information that will undoubtedly make your Perl programming easier.</p>
+<p>All of Perl’s built-in functions are documented in <tt>perldoc perlfunc</tt>. But if you know the name of a function and you want to quickly get the documentation for that function, you can use the <tt>-f</tt> flag to <tt>perldoc</tt>. For example, <tt>perldoc -f print</tt> will tell you everything that you need to know about <tt>print</tt>.</p>
+<h2>Safety Nets</h2>
+<p>If you look at any program written by an experienced Perl programmer, you will almost certainly see two lines somewhere near the top of the code.</p>
+<pre class="lang:perl decode:true ">use strict;
+use warnings;</pre>
+<p>These are Perl’s “safety nets”. When they are added to your code, Perl runs a few more checks each time you run your program and will tell you if it finds anything that doesn’t look right. Taking notice of these warnings and making the suggested fixes will almost certainly fix potential bugs in your code. I highly recommend that you get into the habit of adding them to every Perl program that you write.</p>
+<p>The most important thing that <tt>use strict</tt> does is to force you to declare your variables. This is a good idea for several reasons, the most obvious of which is that it stops you from making typos in your variable names. If Perl knows that you have declared all of your variables and then comes across an undeclared variable called $varaible then the compiler knows that something is wrong. It won’t know that you meant the variable called $variable which you have declared, but hopefully, if it shows you the error, you can work out what has gone wrong. Most of the problems that <tt>use strict</tt> finds are treated as fatal errors, so Perl shows you the error and then kills the program.</p>
+<p>When <tt>use warnings</tt> is added to your code, Perl goes on the lookout for a large number of unusual coding practices. Are you printing a variable that contains <tt>undef</tt>? Perl will warn you. Have you initialised a hash from a list with an odd number of elements? Perl will warn you. In all of these cases, Perl won’t kill the program; it will display a warning to you and the program will continue. But you would be well advised to take note of the problem and fix it.</p>
+<p>If you get a warning that you don’t quite understand, then it can be useful to add <tt>use diagnostics</tt> to your program, as well. This will display a far longer explanation of the problem along with some likely solutions. But don’t leave that line in your code when it goes into production.</p>
+<p>All in all, there are no good reasons not to use these safety nets. That’s why most experienced Perl programmers use them all the time.</p>
+<h2>Input and Output</h2>
+<p>Any program gets more interesting when you can get data into and out of it. Before moving on to more operators and functions, let’s take a quick look at some simple I/O methods.</p>
+<p>When a program runs, your operating system will open three file handles that you can use to interact with the console. There is one called <tt>STDIN</tt>, which is connected to the keyboard. You can read from this to get input. There is one called <tt>STDOUT</tt>, which is connected to the monitor. You can write to this to display output. The third file handle is called <tt>STDERR</tt>. It is a writable file handle like <tt>STDOUT</tt>, and it should be the place where you write warnings and errors. By default, like <tt>STDOUT</tt>, it is connected to the monitor.</p>
+<h3>Output</h3>
+<p>We have already seen the simplest way to display output to the user; it’s the <tt>print</tt> function.</p>
+<p>You can pass one or more strings to <tt>print</tt> and they will be displayed on the user’s monitor.</p>
+<pre class="lang:perl decode:true ">print "Here is a string\n";
+print "Here are", "two strings\n";</pre>
+<p>If you want to pass more than one string to <tt>print</tt>, then you separate them using commas.</p>
+<p>We have also seen the <tt>say</tt> function, which works very similarly to <tt>print</tt>, except it automatically appends a new line character to the end of the final sting that it prints.</p>
+<pre class="lang:perl decode:true ">say "Here is a string";
+say "Here are", "two strings";</pre>
+<h3>Input</h3>
+<p>Input is read from <tt>STDIN</tt>. You read from a file handle using the file input operator, <tt>&lt; … &gt;</tt>. The file input operator reads from the given file handle and returns the data up to and including the next new line character.</p>
+<pre class="lang:perl decode:true ">print "What is your name? ";
+my $name = &lt;STDIN&gt;;
+print "Hello, $name";</pre>
+<p>Here, we prompt the user for their name (note that there is no new line so the cursor will stay just after the question mark at the end of the prompt). The program then pauses, waiting for input on <tt>STDIN</tt>. The user gives us input by typing on the console and pressing the return key. We won’t get any input until the return key is pressed but, once it is, we will get all of the data that the user typed in, including the new line character. We can then store that data in a variable and then print out the value of the variable. Notice that as $name contains all of the data, including the new line on the end, we don’t need to supply our own new line character in the print statement.</p>
+<p>But what if we didn’t want that new line? Perhaps we want our print statement to look like this:</p>
+<pre class="lang:perl decode:true ">print "Hello, $name. Pleased to meet you.\n";</pre>
+<p>As it stands, this will print the output over two lines. <tt>$name</tt> still has a new line in it, so the full stop and the “Pleased to meet you” will be pushed onto the following line. Perl, of course, has a simple solution to this problem. You can use the <tt>chomp</tt> function to remove a new line from the end of a string. So, our code will look like this:</p>
+<pre class="lang:perl decode:true ">print "What is your name? ";
+my $name = &lt;STDIN&gt;;
+chomp $name;
+print "Hello, $name. Pleased to meet you.\n";</pre>
+<p>The last standard file handle is <tt>STDERR</tt>. This is where you should send any errors and warnings. At the level we are covering in this tutorial, this won’t be any different from sending them to <tt>STDOUT</tt>, but it’s a good habit to get into for the future.</p>
+<p>You can print to <tt>STDERR</tt> using <tt>print</tt> or <tt>say</tt>. They both take an optional first argument, which is the file handle to print to. It’s a slightly strange first argument, as there is no comma following it. So, you could write something like this:</p>
+<pre class="lang:perl decode:true ">print STDERR "Something went wrong\n"; # Note: No comma</pre>
+<p>But Perl has a shortcut function called <tt>warn</tt> that you can use instead.</p>
+<pre class="lang:perl decode:true ">warn "Something went wrong\n";</pre>
+<h2>Operators and Functions</h2>
+<p>Perl has a vast array of operators and functions that allow you to manipulate your data in various ways. In a short tutorial like this, we can’t hope to cover all of them, but we can explain some of the most common ones.</p>
+<h3>Arithmetic Operators</h3>
+<p>Perl has operators for all of the standard arithmetic operators: addition, subtraction, multiplication and division.</p>
+<pre class="lang:perl decode:true ">my $addition = 9 + 5; # 14
+my $subtraction = 9 - 5; # 4
+my $multiplication = 9 * 5; # 45
+my $division = 9 / 5; # 1.8</pre>
+<p>It also has operators for less common operators. For example, <tt>**</tt> is the exponentiation operator (“raising to the power of”).</p>
+<pre class="lang:perl decode:true ">my $power = 9 ** 5; # 59,049 (9 x 9 x 9 x 9 x 9)</pre>
+<p>And <tt>%</tt> is the modulus operator. This carries out an integer division and returns the remainder.</p>
+<pre class="lang:perl decode:true ">my $modulus = 9 % 5; # 4 (9/5 is 1 remainder 4)</pre>
+<p>All of these operators are also available in shortcut assignment versions.</p>
+<pre class="lang:perl decode:true ">$sum += $value; # Same as $sum = $sum + $value
+$product *= $value; # Same as $product = $product * $value</pre>
+<p>There is another, even simpler, version of the shortcut addition and subtraction operators if you are adding or subtracting 1. You can use <tt>$variable++</tt> to increase the value by 1 and <tt>$variable--</tt> to decrease it by 1.</p>
+<h3>Other Operators</h3>
+<p>You can concatenate two strings together with the <tt>.</tt> operator.</p>
+<pre class="lang:perl decode:true ">my $name = $forename . ' ' . $surname;</pre>
+<p>But that would more commonly be written as:</p>
+<pre class="lang:perl decode:true ">my $name = "$forename $surname";</pre>
+<p>There is a shortcut assignment version.</p>
+<pre class="lang:perl decode:true">my $page .=  $line; # Same as $page = $page . $line</pre>
+<h2>Branching and Looping</h2>
+<p>Code gets a lot more useful when you can take different routes through it. Before we can talk in detail about decision points, we need to get a grounding in basic logic.</p>
+<h3>True and False</h3>
+<p>Many programming languages have explicit “true” and “false” values. Perl doesn’t take that approach. Instead, in Perl, any expression can be evaluated to give a “truth value”. That is, any expression can be either true or false. To do this, Perl declares that a small number of values are false. All other values are assumed to be true. The false values are:</p>
+<ul>
+<li>The number 0 (and 0.0)</li>
+<li>The string “0”</li>
+<li>The empty string</li>
+<li>The empty list, ()</li>
+<li>The undefined value</li>
+</ul>
+<p>Any other value is true. With that in mind, we can examine some expressions and decide whether they are true or false.</p>
+<ul>
+<li>0 : false (it’s on the list)</li>
+<li>1 : true (it’s not on the list and is therefore true)</li>
+<li>“0.0” : true (it’s not on the list and is therefore true. Note that “0.0” is not “0”)</li>
+<li>“false” : true (it’s not one of the list of false values)</li>
+<li>(3 * 2) – 6 : false (it evaluates to 0, which is on the list)</li>
+</ul>
+<h3>If, Else and While</h3>
+<p>Now that we understand how we can work out if a value is true or false, we can start to take different actions. We do this using the <tt>if … else …</tt> statement.</p>
+<p>Imagine writing a game, where we have a variable called <tt>$lives_left</tt> containing the number of remaining lives. When the player does something which causes him to lose a life, you will see code that looks something like this:</p>
+<pre class="lang:perl decode:true ">if ($lives_left) {
+  say "Have another try.";
+  $lives_left--;
+} else {
+  die "Game over\n";
+}</pre>
+<p>Let’s assume that $lives_left starts at 3. Then the first time this code is run, the expression in the <tt>if</tt> statement is true (<tt>$lives_left</tt> is 3 and that’s not one of the false values, so it must be true). When the expression is true, Perl executes the code in the first block. It prints “Have another try” and decreases the value in <tt>$lives_left</tt> by one. A couple of failed attempts later, we will run this code when <tt>$lives_left</tt> has the value 0. That’s one of the false values, so the if expression is false and it’s the second block of code that gets run – the block that ends the program.</p>
+<p>This code actually reads a lot like English: “If this expression is true then do this; otherwise, do that”.</p>
+<p>Sometimes you don’t need the <tt>else</tt> part of the code. That’s fine; you can just omit it.</p>
+<pre class="lang:perl decode:true ">if ($some_value) {
+  # do something
+}</pre>
+<p>Sometimes you might have more complex logic which you can implement with added <tt>elsif</tt> sections (be careful of the spelling of <tt>elsif</tt>).</p>
+<pre class="lang:perl decode:true ">if ($some_value) {
+  # do something
+} elsif ($some_other_value) {
+  # do something else
+} else {
+  # do something completely different
+}</pre>
+<p>An <tt>if</tt> statement has one <tt>if</tt>, as many <tt>elsif</tt>s as you want, and zero or one <tt>else</tt>.</p>
+<p>In our game example above, I talked about the code being called several times. This implies that there is some kind of loop around all of the previous code. At a simple level, the loop might look something like this:</p>
+<pre class="lang:perl decode:true ">my $lives_left = 3;
+while ($lives_left) {
+  # Do something that sets $died to a true or false value
+  if ($died) {
+    if ($lives_left) {
+      say "Have another try.";
+      $lives_left--;
+    } else {
+      die "Game over\n";
+    }
+  }
+}</pre>
+<p>We initialise <tt>$lives_left</tt> to 3 and then go into a <tt>while</tt> loop. The <tt>while</tt> loop works a lot like an <tt>if</tt> statement, but it does it repeatedly. If the expression in the <tt>while</tt> loop is true, then the code block is executed. The difference is in what happens after the block has executed. With an <tt>if</tt> statement, the next statement after the end of block is executed. But with a <tt>while</tt> loop, the <tt>while</tt> expression is checked again and if it is still true, then the block is executed again. This continues until the expression is false.</p>
+<h3>Comparison Operators</h3>
+<p>Another common requirement is to compare two values to see if they are equal or not. Perl has a set of operators for doing this. In fact, it has two sets of these operators for reasons that we will see soon.</p>
+<p>Imagine you are programming a thermostat. The code is pretty simple: all you do is check the temperature and if it is below a certain level, then you turn on the heating. It would look like this:</p>
+<pre class="lang:perl decode:true ">if ($current_temp &lt; $too_cold) {
+  # turn on heating
+}</pre>
+<p>Here we’re using the <tt>&lt;</tt> operator, which you probably remember from maths lessons in school. If <tt>$current_temp</tt> is less than the value in $too_cold then the expression is true and the if block is executed. There’s a greater than comparison, too; the easy way to remember which is which, is that the arrow points towards the smaller value.  If our heating system also has built-in air conditioning, then we can use a greater than test to turn that on if the temperature gets too high.</p>
+<pre class="lang:perl decode:true ">if ($current_temp &lt; $too_cold) {
+  # turn on heating
+} elsif ($current_temp &gt; $too_hot) {
+  # turn on aircon
+}</pre>
+<p>Perl also has operators that can be used to check if two values are equal (<tt>==</tt>), not equal (<tt>!=</tt>), less than or equal to (<tt>&lt;=</tt>) and greater than or equal to (<tt>&gt;=</tt>). Between them, they should cover all possibilities.</p>
+<p>Those operators are used to compare numbers. You can remember that because they look like maths symbols. Perl has another set of operators for comparing strings. We need another set because Perl automatically converts between numbers and strings, so sometimes it needs the programmer to tell it how values need to be compared.</p>
+<p>As an example, say you wanted to compare two variables and those two variables contained the values “0” and “0.0”. Are those values the same? The answer is “it depends”. If you compare the values as numbers, then they are the same (0 and 0.0 are clearly the same number, given that Perl doesn’t see a difference between integers and real numbers). But if you treat them as strings, then they are different: they have different lengths, for example. Perl can’t know which type of comparison you’re thinking of, so you need to tell it.</p>
+<pre class="lang:perl decode:true ">if ($one_value == $another_value) # Compare as numbers
+if ($one_value eq $another_value) # Compare as strings</pre>
+<p>All of the numeric comparisons we saw above have string equivalents. The complete list is <tt>eq</tt> (equal), <tt>ne</tt> (not equal), <tt>lt</tt> (less than), <tt>gt</tt> (greater than), <tt>le</tt> (less than or equal to) and <tt>ge</tt> (greater than or equal to). When comparing strings, it is done by comparing the individual letters in the strings. So, “apple” is less than “banana” because “a” comes before “b” in the character set that Perl uses. This looks like it is in alphabetical order, but don’t be fooled. The upper case letters appear in the character set before the lower case ones do, so “Banana” is less than “apple”.</p>
+<p>At some point in your Perl programming career, you will use the wrong comparison operators. This is a good reason to add “use warnings” to your code. If you try to compare strings that don’t look like numbers using the numeric comparison operators, then Perl will give you a warning.</p>
+<h3>Combining Logical Expressions</h3>
+<p>Sometimes, driving our logic from the result of one expression isn’t enough and we will need to combine two or more expressions in order to get a result. We have the <tt>&amp;&amp;</tt> (and) and <tt>||</tt> (or) operators for this.</p>
+<p>For example, imagine that the thermostat we were talking about earlier only needed to turn the heating on if it was the weekend (because we’re out of the house during the week). The code would look like this:</p>
+<pre class="lang:perl decode:true ">if (($current_temp &lt; $too_cold)
+  &amp;&amp; (($day eq 'Sat') or ($day eq 'Sun'))) {
+  # turn on heating
+}</pre>
+<p>We have three conditions that we are checking here. There’s the original check for the temperature, but there are also two new checks for the day. The two day checks are joined together with <tt>or</tt> as only one of them can ever be true and we know it’s the weekend if either of them is true. The day checks are combined with the temperature check using <tt>and</tt> as we need both of these conditions to be true. Notice that we have used parentheses around the expressions. This ensures that Perl interprets the combination of conditions as we want. A Perl expert would be able to rewrite these expressions so they work without the parentheses, but it doesn’t hurt to be over-cautious. Let’s simplify the expressions so we can see how they are combined:</p>
+<pre class="lang:perl decode:true ">(temperature_check) and ((saturday_check) or (sunday_check))</pre>
+<p>And that simplifies even more to:</p>
+<pre class="lang:perl decode:true ">(temperature_check) and (day_check)</pre>
+<p>These <tt>and</tt> and <tt>or</tt> operators are included in most programming languages. They take two logical expressions and combine them into a single expression according to simple rules. The <tt>and</tt> operator returns true only if both of its expressions are true, and the <tt>or</tt> operator returns true if either (or both) of its expressions are true.</p>
+<p>Perl’s logical operators are lazy. That means they only do as much work as is necessary in order to work out the value of the combined expression. If you have an expression “A and B”, Perl will start by evaluating A. If A is true, then Perl needs to evaluate B to calculate the final result. But if A is false, then it doesn’t matter what B is. The result already has to be false. Therefore, Perl doesn’t bother to evaluate B. Similarly, if the expression is “A or B” and A is true, then there is no reason to evaluate B, as the combined expression must be true.</p>
+<p>A huge amount of programming is about getting these combinations of logical expressions right, so it’s worth checking carefully whenever you write one.</p>
+<h2>Built-in Functions</h2>
+<p>Perl has a number of built-in functions that you can use in your programs. We have already seen examples like <tt>print</tt>, <tt>say</tt> and <tt>chomp</tt>. There are dozens of them, and in this section we can only cover a few. You can find the full list by reading the “perlfunc” manual page.</p>
+<h3>Numeric Functions</h3>
+<p>Perl has many of the numeric functions that you will remember from school. For example, there is a <tt>sqrt</tt> function that returns the square root of a number.</p>
+<pre class="lang:perl decode:true ">say sqrt 25; # Displays 5
+say sqrt 2; # Displays 1.4142135623731</pre>
+<p>There is an <tt>abs</tt> function which gives the absolute value of an expression. That means that if the expression is negative, then <tt>abs</tt> will drop the minus sign before returning the value to you. This is useful, for example, if you want to find the difference between two values and you don’t know which is the largest.</p>
+<pre class="lang:perl decode:true ">my $difference = abs $value - $another_value;</pre>
+<p>It is often useful to generate a random number, and Perl has the <tt>rand</tt> function for this. With no arguments, it returns a random floating-point number that is between 0 and 1 (actually, just less than 1).</p>
+<pre class="lang:perl decode:true ">say rand; # I got 0.711371782775135, you probably won't</pre>
+<p>In our game, if a player has a 50% chance of dying at some point, you could use this:</p>
+<pre class="lang:perl decode:true ">my $died = rand &gt; 0.5;</pre>
+<p>The variable <tt>$died</tt> will be set to a true value if <tt>rand</tt> gives you a number greater than 0.5 – which it will do 50% of the time.</p>
+<p>You can also pass a number to <tt>rand</tt>, and you will then get a random number between 0 and just less than the number you passed in.</p>
+<pre class="lang:perl decode:true ">print rand 20; # I got 6.85922801176282</pre>
+<p>You can use this together with <tt>int</tt> (which truncates floating-point numbers to integers) to simulate dice.</p>
+<pre class="lang:perl decode:true ">say int(rand 6) + 1;</pre>
+<p>Calling <tt>rand 6</tt> gives a floating-point number between 0 and just under 6. Truncating that to an integer gives a number between 0 and 5. Adding one to that gives a dice throw.</p>
+<h3>String Functions</h3>
+<p>The next set of functions we will look at involve strings. The simplest is probably <tt>length</tt>, which gives you the length of the string.</p>
+<pre class="lang:perl decode:true ">say length 'This is a string'; # Displays 16</pre>
+<p>You change the case a string with <tt>uc</tt> (convert to uppercase) and <tt>lc</tt> (convert to lowercase).</p>
+<pre class="lang:perl decode:true ">say ul 'This is a string'; # Displays 'THIS IS A STRING'
+say lc 'This is a string'; # Displays 'this is a string'</pre>
+<p>You can extract sections of a string using <tt>substr</tt>. You pass this function a string, a place to start and the length of the substring that you want. Note that the start of the string is position 0 (this is similar to arrays).</p>
+<pre class="lang:perl decode:true ">say substr 'This is a string', 1, 3; # Displays 'his'
+say substr 'This is a string', 10, 6; # Displays 'string'</pre>
+<p>You can omit the third argument, in which case the substring goes to the end of the original string.</p>
+<pre class="lang:perl decode:true ">say substr 'This is a string', 10; # Displays 'string;</pre>
+<p>Two particularly useful functions are <tt>split</tt> (which turns strings into lists of values) and <tt>join</tt> (which does the reverse). Imagine that you have a date in YYYY-MM-DD format and you want to split it into its constituent parts.</p>
+<pre class="lang:perl decode:true ">my ($year, $month, $day) = split /-/, '2015-08-01';</pre>
+<p>The first argument to <tt>split</tt> defines the characters that you want to split on. It is actually a regular expression. Later on, we will see that this makes <tt>split</tt> rather powerful.</p>
+<p>Sometimes you won’t know how many data items there are in the string that you are splitting. In that case, you could store the resulting list in an array.</p>
+<pre class="lang:perl decode:true ">my @values = split /\t/, $tab_separated_data;</pre>
+<p>Where <tt>split</tt> takes a string and converts it into a list of values, <tt>join</tt> does the opposite.</p>
+<pre class="lang:perl decode:true ">my $date = join '-', $year, $month, $day;
+my $tab_separated_data = join "\t", @values;</pre>
+<h3>Array Functions</h3>
+<p>There are a number of functions that allow you to manipulate arrays.</p>
+<p>To add data to the end of an array, use <tt>push</tt>.</p>
+<pre class="lang:perl decode:true ">my @words = ('this', 'is', 'an', 'array');
+push @words, 'with', 'more', 'words';
+say "@words";</pre>
+<p>To get the last element from an array (and remove it), use <tt>pop</tt>.</p>
+<pre class="lang:perl decode:true ">my $word = pop @words;
+say $word; # Displays "words"
+say "@words"; # "words is now missing"</pre>
+<p>We also have <tt>shift</tt> and <tt>unshift</tt> which manipulate the start of an array.</p>
+<pre class="lang:perl decode:true ">my @words = ('an', 'array', 'of', 'words');
+unshift @words, 'add', 'words', 'to';
+say "@words";
+my $word = shift @words; # Displays "add"
+say "@words"; # "add" is now missing</pre>
+<h3>File Functions</h3>
+<p>We’ve talked about simple input and output, but there’s a lot more to deal with when you’re reading data from files. To read from or write to a file, you need to create a file handle. You do this using the <tt>open</tt> function.</p>
+<pre class="lang:perl decode:true ">open my $file_handle, '&lt;', 'name_of_your_file';</pre>
+<p>This creates a file handle (in a variable called <tt>$file_handle</tt>) that you can use to read from the file. The <tt>&lt;</tt> means that we have opened the file in read mode. We can read from the file, but not write to it.</p>
+<p>The <tt>open</tt> function returns a true or false value which indicates whether the file was opened successfully. If the open wasn’t successful, there is no point in trying to read anything from the file, so you will very often see code like this:</p>
+<pre class="lang:perl decode:true ">open my $file_handle, '&lt;', 'name_of_your_file'
+  or die "Could not open file: $!";</pre>
+<p>We’re making good use of the laziness of Perl’s logical operators, which we discussed earlier. We have two expressions combined with an <tt>or</tt>. If the first expression (the call to “open”) is true (i.e., the file was opened successfully,) then the whole expression must be true and there is no need for Perl to evaluate the second expression. But if the first expression is false (i.e,. the open operation failed), then Perl needs to evaluate the second expression to find out the value of the combined expression. Evaluating the second expression calls <tt>die</tt> which kills the program with an error message. The <tt>$!</tt> in the error message is a special internal Perl variable which will contain an explanation of why the file could not be opened, so it will say something like “File not found”. This <tt>open … or die …</tt> construct is incredibly common in Perl programs. You will see it in most Perl code that you see.</p>
+<p>Having created a file handle, we read from the file using the same <tt>&lt;…&gt;</tt> operator that we used to read from <tt>STDIN</tt>.</p>
+<pre class="lang:perl decode:true ">my $data = &lt;$file_handle&gt;;</pre>
+<p>This works exactly the same way as when we were reading from STDIN (as you would expect, as STDIN is just a file handle that the operating system has already opened for us). Most importantly, the data that ends up in <tt>$data</tt> will have the new line character on the end, and we can use <tt>chomp</tt> to remove it.</p>
+<p>It is very common to read every line from a file in turn using a <tt>while</tt> loop.</p>
+<pre class="lang:perl decode:true ">while (&lt;$file_handle&gt;) {
+   chomp;
+   # Your data is in $_
+}</pre>
+<p>Each time round this loop, Perl reads a line from the file handle and puts it into a special Perl variable called <tt>$_</tt>. <tt>$_</tt> is known as the “default variable” and often Perl functions and operators will work on <tt>$_</tt> if no other argument is given. We see an example of this here, as <tt>chomp</tt> is called with no argument. It will therefore work on <tt>$_</tt> and remove the new line from that variable.</p>
+<p>Experienced Perl programmers make heavy use if <tt>$_</tt>. If you read a piece of Perl code and it seems to be missing a variable, then it’s probably using <tt>$_</tt>. Most uses of <tt>$_</tt> are invisible – like the <tt>chomp</tt> example above.</p>
+<p>Eventually, you will have read every line from your file. At that point, the next time that the <tt>while</tt> loop expression is checked, the <tt>&lt; … &gt;</tt> will return <tt>undef</tt>. That is, of course, a false value and the <tt>while</tt> loop will end.</p>
+<p>In addition to reading from files, you will also want to write to files. You still do this using a file handle, but you need to open the file in write mode. This is done using the same <tt>open</tt> command, but we reverse the direction of the second operator to indicate that we are writing rather than reading.</p>
+<pre class="lang:perl decode:true ">open my $file_handle, '&gt;', 'name_of_your_file' # '&gt;', not '&lt;'
+  or die "Could not open file: $!";</pre>
+<p>We write to the file handle using <tt>print</tt> (or <tt>say</tt>), which has an optional first argument telling it which file handle to print to.</p>
+<pre class="lang:perl decode:true ">print $file_handle $some_data;</pre>
+<p>Note that there is no comma between the file handle argument and the data. This is important as it allows the Perl compiler to know that the first argument is a file handle, and not data to send to <tt>STDOUT</tt>.</p>
+<p>This operation is destructive. Any writes to this file handle will overwrite any data that already exists in the file. Sometimes, you want to add new data to the end of a file. If you open a file handle using <tt>&gt;&gt;</tt> instead of <tt>&gt;</tt> then any data will be appended to the end of the file rather than overwriting it.</p>
+<pre class="lang:perl decode:true ">open my $file_handle, '&gt;&gt;', 'name_of_your_file' # '&gt;&gt;', not '&gt;'
+  or die "Could not open file: $!";
+print $file_handle $some_data;</pre>
+<p>You can use <tt>close</tt> to close a previously opened file handle.</p>
+<pre class="lang:perl decode:true ">close $file_handle;</pre>
+<h2>Subroutines</h2>
+<p>A subroutine is a self-contained chunk of code which can be called from anywhere within your program. In Perl, a subroutine is defined using the keyword <tt>sub</tt> followed by a name and a block of code.</p>
+<pre class="lang:perl decode:true ">sub do_something_useful {
+  # code goes here
+}</pre>
+<p>You can then call this subroutine by giving its name followed by a pair of parentheses.</p>
+<pre class="lang:perl decode:true ">do_something_useful();</pre>
+<p>The parentheses often aren’t necessary, but they are useful to make sure the compiler knows you are calling a subroutine, so I like to include them. You will sometimes see subroutines called using an ampersand:</p>
+<pre class="lang:perl decode:true ">&amp;do_something_useful;</pre>
+<p>But that is almost never necessary, and I don’t recommend using this syntax.</p>
+<p>Here is a subroutine for saying hello.</p>
+<pre class="lang:perl decode:true ">sub say_hello {
+  say 'Hello';
+}</pre>
+<p>You can call it like this:</p>
+<pre class="lang:perl decode:true ">say_hello(); # Displays "Hello"</pre>
+<p>It would be nice if we could personalise this and say hello to specific people. For this we need to pass parameters into the function. The parameters to a Perl subroutine end up in a special array variable called <tt>@_</tt>, so we can rewrite the subroutine to work like this:</p>
+<pre class="lang:perl decode:true ">sub say_hello {
+  say "Hello $_[0]";
+}</pre>
+<p>We can now call the subroutine like this:</p>
+<pre class="lang:perl decode:true ">say_hello('Dave'); # Displays "Hello Dave"</pre>
+<p>We’re using <tt>$_[0]</tt> to get the first element of the array called <tt>@_</tt> – remember that we change the symbol from <tt>@</tt> to <tt>$</tt> when accessing individual elements of an array. Notice also that we have changed the single quotes to double quotes so the variable gets expanded.</p>
+<p>Accessing the <tt>@_</tt> array like this isn’t really a good idea. For one thing, it can lead to slightly strange-looking code, so more often you will see people copying parameters out of the <tt>@_</tt> array on the first line of a subroutine.</p>
+<pre class="lang:perl decode:true ">sub say_hello {
+  my ($name) = @_;
+  say "Hello $name";
+}</pre>
+<p>There’s an important subtlety to notice here. Remember how you can get the length of an array by assigning it to a scalar variable? That means we can’t just use <tt>my $name = @_</tt> to get the first parameter; that would just give us the number of parameters. Instead, we can put parentheses around the variable name to make it into a list assignment where the first (and only) element in <tt>@_</tt> is copied into <tt>$name</tt>.</p>
+<p>As the subroutine parameters are received in <tt>@_</tt>, it is easy to pass multiple parameters into a subroutine. And, unlike in many other programming languages, the subroutine doesn’t need to know how many parameters to expect. We can rewrite our subroutine so that it says hello to many people.</p>
+<pre class="lang:perl decode:true ">sub say_hello {
+  my @names = @_;
+  foreach my $name (@names) {
+    say "Hello $name";
+  }
+}</pre>
+<p>We copy the input array into another array called <tt>@names</tt> (this isn’t necessary, but it makes our code a little easier to follow). We then use a <tt>foreach</tt> loop to process each element of the array in turn. We haven’t seen the <tt>foreach</tt> loop before, but it’s a useful way to traverse a list. We define a new variable (here called <tt>$name</tt>) and each element from the list, in turn, gets put into that variable. We then execute the attached block of code for each value in the list. Thus, we can now call our subroutine like this:</p>
+<pre class="lang:perl decode:true ">say_hello('Christopher', 'David', 'Matt', 'Peter');</pre>
+<p>And it will display:</p>
+<pre class="lang:perl decode:true ">Hello Christopher
+Hello David
+Hello Matt
+Hello Peter</pre>
+<p>The list of values that you pass in can be as long as you like.</p>
+<p>It is often useful to return values from subroutines. Perl has the <tt>return</tt> function for doing this. In our game, suppose we want to write a subroutine that works out if a player has died at a particular point. We can use <tt>rand</tt> in a subroutine like this:</p>
+<pre class="lang:perl decode:true ">sub has_died {
+  my ($name) = @_;
+  if (rand &gt; 0,5) {
+    say "$name has died";
+    return 1;
+  } else {
+    return;
+  }
+}</pre>
+<p>There isn’t much here that we haven’t already seen. We call the subroutine, passing in the name of a player and use <tt>rand</tt> to give that player a 50% chance of dying. If the player has died, we display that information and return a true value (here, a 1). If the player hasn’t died, we just call <tt>return</tt> without passing it a value. That’s because if you don’t give <tt>return</tt> a value, it will return a false value.</p>
+<p>We can now call this function like this:</p>
+<pre class="lang:perl decode:true ">if (has_died('Matt')) {
+  $lives_left--;
+}</pre>
+<p>And you can see how this will now tie in with the rest of the game code that we wrote earlier.</p>
+<p>But Perl subroutines can return more than one value. You can return a list of values, which makes it possible to write subroutines like this:</p>
+<pre class="lang:perl decode:true ">sub has_died {
+  my @names = @_;
+  my @died;
+  foreach my $name (@names) {
+    if (rand &gt; 0.5) {
+      push @died, $name;
+    }
+  }
+  return @died;
+}</pre>
+<p>This subroutine expects to be passed a list of players’ names and gives each of those players a 50% chance of dying. It then returns a list of the players that have died.</p>
+<h2>Regular Expressions</h2>
+<p>The final major Perl feature that we will look at is regular expressions (“regexes” for short). Perl has a reputation for being a powerful language for text processing, and it’s regexes that give it a lot of that power.</p>
+<p>The name “regular expressions” make the feature seem more complex than it is. Basically, what we are talking about here is pattern matching. Regexes give you a mini-language which you can use inside Perl to match strings in a really flexible way.</p>
+<p>Matching is carried out using the match operator, which looks like this:</p>
+<pre class="lang:perl decode:true ">if ($string =~ m/some text/) {
+  # do something
+}</pre>
+<p>It’s the <tt>m/…/</tt> which is the match operator. We’ve also introduced the binding operator (<tt>=~</tt>) which means “match against this string”. Therefore, the whole expression here means “look at <tt>$string</tt> and see if it matches this regex”). The match operator returns a true or false value, so it’s common to use it in an <tt>if</tt> statement as we have here.</p>
+<p>The regex itself is the bit between the slashes in <tt>m/…/</tt>. In this example, it is the string “some text”. That’s a rather simple example, as all of the characters match themselves, so this means “does <tt>$string</tt> contain the string of characters ‘some text'”. Note that this is different from the <tt>eq</tt> operator, which checks that two strings are identical. Here we are checking that one string is contained within the other. So, if <tt>$string</tt> contained “Here is some text”, then the regex would still match it.</p>
+<p>An experienced Perl programmer would probably write this example in a slightly streamlined manner. You might see code like this:</p>
+<pre class="lang:perl decode:true ">if (/some text/) {
+  # do something
+}</pre>
+<p>Two things have changed here. First, we have lost the <tt>m</tt> from <tt>m/…/</tt>. It is optional, so most people omit it. Second, we are no longer explicitly matching against a particular string using <tt>=~</tt> The match operator works against <tt>$_</tt> if it is given no explicit input, and many Perl programmers like to take advantage of this. It’s surprising how often the thing you want to match against is already in <tt>$_</tt> anyway. One particularly common use is in a <tt>while</tt> loop.</p>
+<pre class="lang:perl decode:true ">while (&lt;$some_file_handle&gt;) {
+  if (/some regex/) {
+    # do something
+  }
+}</pre>
+<p>Reading from a file handle in a while loop like this puts the data into <tt>$_</tt>. Thus, using the match operator’s implicit matching against <tt>$_</tt> is a good idea in this case.</p>
+<p>Regexes containing ordinary letters can only get you so far. The true power of regexes comes through the use of “metacharacters”. These are characters that have special meanings in a regex. The first metacharacters we will look at allow you to look for optional or multiple characters in a string. A <tt>?</tt> following a character matches zero or one occurrence of the character, a <tt>*</tt> means zero or more occurrences, and a <tt>+</tt> means one or more occurrences. Here are some examples.</p>
+<pre class="lang:perl decode:true ">/colou?r/ # matches both "color" and "colour"
+/colou*r/ # matches "color", "colour", "colouur", "colouuur", etc
+/colou+r/ # matchs "colour", "colouur", etc, but not "color"</pre>
+<p>If you want to turn off a metacharacter’s special meaning and just match it, then you can escape it by preceding it with a backslash. So, <tt>\?</tt> will match a question mark.</p>
+<p>The next set of metacharacters match predefined groups of characters. You can use <tt>\d</tt> to match any digit, <tt>\s</tt> to match any white space character, or <tt>\w</tt> to match any word character (by which Perl means any of the characters that you can use in the name of a subroutine: letters, numbers and the underscore). These sequences all have their inverse, so <tt>\D</tt> matches any non-digit, <tt>\S</tt> matches a non-white space character, and <tt>\W</tt> matches a non-word character. A dot can be used to match any character (except a new line).</p>
+<pre class="lang:perl decode:true ">/\d+/      # matches one or more digits
+/\d+\.\d+/ # matches a floating point number
+/\w+\s\w+/ # matches two words separated by whitespace</pre>
+<p>You can create your own set of characters (called a “character class”) using the <tt>[ … ]</tt> syntax. Just list the characters that you want to match between the brackets. You can use <tt>-</tt> to denote a range of characters. Use <tt>^</tt> as the first character in a character class to invert its meaning and match anything not in the class..</p>
+<pre class="lang:perl decode:true ">/[aeiou]/ # Matches any vowel
+/[a-z]/   # Matches any lower case letter
+/[^a-z]/  # Matches anything that isn't a lower case letter</pre>
+<p>The last metacharacters we will look are known as “anchors” which are used to match to a particular position in the string. To match the start of a string, use <tt>^</tt>, and to match the end of the string, use <tt>$</tt>.</p>
+<pre class="lang:perl decode:true ">/^Some text/ # Matches "Some text" at the start of your string
+/Some text$/ # Matches "Some text" at the end of your string</pre>
+<h2>More Information</h2>
+<p>We have covered a great deal in this tutorial, but there’s a lot of material that we haven’t had the space to cover. Here are some suggestions for other topics to investigate, along with the <a href="https://perldoc.perl.org/">perldoc</a> manual pages that you can read to get more information.</p>
+<ul>
+<li>We only touched on a few of Perl’s built-in functions and operators. The “<a href="https://perldoc.perl.org/perlfunc">perlfunc</a>” and “<a href="https://perldoc.perl.org/perlop">perlop</a>” manual pages give you the full lists.</li>
+<li>We mentioned a couple of Perl’s special variables, but there are dozens more. The “<a href="https://perldoc.perl.org/perlvar">perlvar</a>” manual page has all of them.</li>
+<li>Regular expressions do a lot more than we talked about. There’s a good tutorial in “<a href="https://perldoc.perl.org/perlretut">perlretut</a>” and a full reference manual in “<a href="https://perldoc.perl.org/perlre">perlre</a>”.</li>
+<li>Perl comes with many useful add-on modules which can be used in your program. They are all listed in “<a href="https://perldoc.perl.org/perlmodlib">perlmodlib</a>”.</li>
+</ul>
+<p>I hope that this brief introduction has whetted your appetite and begun to show you what a powerful and flexible language Perl is. There’s much more to learn, so please look for a good course or book to take your Perl programming to the next level.</p>
+

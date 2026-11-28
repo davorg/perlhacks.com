@@ -1,0 +1,9 @@
+---
+- author: Matt
+  content: Actually, I don't think you need Pebble Notifier - if you look in the Pushover
+    settings you'll find a check box to forward messages to your Pebble.
+  date: 2013-06-12 02:22:45
+  depth: 0
+  id: 13044
+  parent: 0
+  url: ''

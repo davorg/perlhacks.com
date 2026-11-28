@@ -1,0 +1,27 @@
+---
+- author: Carlos Chorizo Picante
+  content: Hey hope you are okay and you have money for the end of the month, your
+    Perl School link is redirecting me to a porn website ahhahahah I means, since
+    2012 times are
+  date: 2026-01-27 16:16:31
+  depth: 0
+  id: 57148
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "Oh! Thanks for pointing that out. And apologies for taking so long to
+    reply. I've fixed the link now.\r\n\r\nActually, the link wasn't really broken,
+    it was a historical artifact :-) Let me explain what happened.\r\n\r\nBack in
+    2012, I started running the Perl School training and bought the perlschool.co.uk
+    domain (that's deliberately not a link!). Not long after that, I also bought the
+    .com version and started to use that instead. But for a long time I kept both
+    of them and the .co.uk redirected to the .com. But over the last few years, I
+    let a load of unused domains lapse - and perlschool.co.uk was one of them. I forgot
+    to check for places (like this post) where I had used the original domain. Oops!\r\n\r\nI'm
+    going to see it as a compliment that the porn barons thought my old domain was
+    useful enough to buy and reuse :-)"
+  date: 2026-02-22 11:18:53
+  depth: 1
+  id: 57261
+  parent: 57148
+  url: https:////perlhacks.com/

@@ -1,0 +1,124 @@
+---
+categories:
+- Web
+comments: true
+date: 2025-04-03 12:40:33
+layout: single
+permalink: /2025/04/finding-cool-stuff-with-chatgpt/
+render_with_liquid: false
+tags:
+- chatgpt
+- cool stuff
+- openai
+- website
+title: Finding cool stuff with ChatGPT
+wordpress_comments: 3
+wordpress_id: 2294
+---
+
+<p>Last week, I wrote a blog post about how I gave new life to an old domain by <a href="https://blog.dave.org.uk/2025/03/building-a-website-in-a-day-with-help-from-chatgpt.html">building a new website</a> to live on that domain. With help from ChatGPT, it only took a few hours to build the site. While I'll be adding new businesses and events to the site over time, that is currently a manual process and the site is mostly static.</p>
+<p>This week, I wanted to take things a bit further. I wanted to build a site that was updated daily - but without any input from me.</p>
+<p><a href="https://who.is/whois/cool-stuff.co.uk">Whois tells me I first registered cool-stuff.co.uk</a> in September 1997. It was one of the first domains I registered. It has hosted a couple of very embarrassing early sites that I built, and for a while, it served as the email domain for several members of my family. But since they all moved to GMail, it's been pretty much dormant. What it has never hosted is what I originally registered it for - a directory of cool things on the world wide web. So that's what I decided to build.</p>
+<p>So here's the plan:</p>
+<ul>
+<li>A very simple website</li>
+<li>Each day it features a cool website - just the name, a link and a simple description</li>
+<li>An archive page showing previously featured sites</li>
+<li>Auto-generated each day with no manual intervention from me</li>
+</ul>
+<p>I decided to stick with Jekyll and Minimal Mistakes as I enjoyed using them to build <a href="https://balham.org/">Balham.org</a>. They make it easy to spin up a good-looking website, but they also have ways to add complexity when required. That complexity wasn't needed here.</p>
+<p>The site itself was very simple. It's basically driven from a YAML file called <a href="https://github.com/davorg/cool-stuff/blob/master/docs/_data/coolstuff.yml">coolstuff.yml</a> which lists the sites we've featured. From that, we build a <a href="https://cool-stuff.co.uk/">front page</a> which features a new site every day and an <a href="https://cool-stuff.co.uk/archive/">archive page</a> which lists all the previous sites we have featured. Oh, and we also have <a href="https://cool-stuff.co.uk/feed.xml">an RSS feed</a> of the sites we feature. This is all pretty basic stuff.</p>
+<p>As you'd expect from one of my projects, the site is hosted on GitHub Pages and is updated automatically using GitHub Actions.</p>
+<p>It's in GitHub Actions where the clever (not really all that clever - just new to me) stuff happens. There's a workflow called <a href="https://github.com/davorg/cool-stuff/blob/master/.github/workflows/update-coolstuff.yml">update-coolstuff.yml</a> which runs at 02:00 every morning and adds a new site. And it does that by asking ChatGPT to recommend a site. Here's the workflow:</p>
+<pre class="lang:yaml decode:true">name: Update Cool Stuff
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Runs at 2 AM UTC
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Perl dependencies
+        run: |
+          sudo apt-get update &amp;&amp; sudo apt-get install -y cpanminus
+          cpanm -n --sudo OpenAPI::Client::OpenAI YAML JSON::MaybeXS
+
+      - name: Get a cool website from OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          perl .github/scripts/fetch_cool_site
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add docs/_data/coolstuff.yml
+          git diff --cached --quiet || git commit -m "Add new cool site"
+          git push</pre>
+<p>There's not much clever going on there. I needed to ensure I had an OpenAI subscription with credit in the account (this is going to cost a tiny amount of money to run - I'm making one request a day!), and I set up the API key as a secret in the repo (with the name "OPENAI_API_KEY).</p>
+<p>The magic all happens in the "fetch_cool_site" program. So let's look at that next:</p>
+<pre class="lang:perl decode:true">#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use builtin qw[trim];
+
+use OpenAPI::Client::OpenAI;
+use YAML qw(LoadFile DumpFile);
+use Time::Piece;
+use JSON::MaybeXS;
+
+my $api_key = $ENV{"OPENAI_API_KEY"} or die "OPENAI_API_KEY is not set\n";
+
+my $client = OpenAPI::Client::OpenAI-&gt;new;
+
+my $prompt = join " ",
+  "Suggest a really cool, creative, or fun website to feature today on a site called 'Cool Stuff'.",
+  "Just return the name, URL, and a one-paragraph description of why it's cool. Only return one site.",
+  "The URL should just be the URL itself. Do not wrap it in Markdown.";
+
+my $res = $client-&gt;createChatCompletion({
+  body =&gt; {
+    model =&gt; 'gpt-4o',
+    messages =&gt; [
+      { role =&gt; 'system', content =&gt; 'You are a helpful curator of awesome websites.' },
+      { role =&gt; 'user', content =&gt; $prompt },
+    ],
+    temperature =&gt; 1.0,
+  }
+});
+
+my $text = $res-&gt;res-&gt;json-&gt;{choices}[0]{message}{content};
+my @lines = split /\n/, $text;
+
+my ($name, $url, @desc) = @lines;
+$name =~ s/^\*\s*//;
+my $description = join ' ', @desc;
+
+my $new_entry = {
+  date =&gt; localtime-&gt;ymd,
+  name =&gt; trim($name),
+  url  =&gt; trim($url),
+  description =&gt; trim($description),
+};
+
+my $file = "docs/_data/coolstuff.yml";
+my $entries = LoadFile($file);
+
+unless (grep { $_-&gt;{url} eq $new_entry-&gt;{url} } @$entries) {
+  push @$entries, $new_entry;
+  DumpFile($file, $entries);
+}</pre>
+<p>We're using <a href="https://metacpan.org/pod/OpenAPI::Client::OpenAI">OpenAPI::Client::OpenAI</a> to talk to the OpenAI API. From my limited knowledge, that seems to be the best option, currently. But I'm happy to be pointed to better suggestions.</p>
+<p>Most of the code is copied from the <a href="https://metacpan.org/release/OVID/OpenAPI-Client-OpenAI-0.14/source/examples">examples</a> in the module's distribution. And the parsing of the response is probably a bit fragile. I expect I could tweak the prompt a bit to get the data back in a slightly more robust format.</p>
+<p>But it works as it is. This morning I woke up and found a new site featured on the front page. So, rather than spend time tweaking exactly how it works, I thought it would be a good idea to get a blog post out there, so other people can see how easy it is to use ChatGPT in this way.</p>
+<p>What do you think? Can you see ways that you'd like to include ChatGPT responses in some of your code?</p>
+<p>The website is live at <a href="https://cool-stuff.co.uk/">cool-stuff.co.uk</a>.</p>
+

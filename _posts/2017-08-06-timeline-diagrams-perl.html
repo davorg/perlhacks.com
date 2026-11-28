@@ -1,0 +1,52 @@
+---
+categories:
+- CPAN
+comments: true
+date: 2017-08-06 10:17:09
+layout: single
+permalink: /2017/08/timeline-diagrams-perl/
+render_with_liquid: false
+tags:
+- cpan
+- programming
+- svg
+- timelines
+title: Timeline Diagrams with Perl
+wordpress_comments: 3
+wordpress_id: 1694
+---
+
+<p>Two weeks ago, I introduced you to my new module SVG::TrafficLight and hinted that there were more SVG-based modules to follow. Today, I'd like to talk about the next one - SVG::Timeline.</p>
+<p>It all started over a year ago when I was looking through some of the more ridiculous religious questions on Quora when I came across one <a href="https://www.quora.com/Why-isnt-Adam-mentioned-in-the-Bible-later-on">asking why Adam wasn't mentioned in the Bible after the first couple of books in Genesis</a>. As part of <a href="https://www.quora.com/Why-isnt-Adam-mentioned-in-the-Bible-later-on/answer/Dave-Cross">my answer</a> I wanted to illustrate just how long a time <a href="https://www.biblegateway.com/passage/?search=genesis+5&amp;version=KJV">Genesis 5</a> covers.</p>
+<p>I knew that SVG would be the best approach and it only took half an hour or so to whip up the image you can see in my answer (and there's a newer version, generated with the current version of the code, at the top of this page). It's important to note that  I didn't hand-craft SVG that drew the diagram - I wrote code that generated the diagram from an input file.</p>
+<p>I then realised that this could be a more generally useful tool, so I set about making the code more generic. It languished on <a href="https://github.com/davorg/svg-timeline">Github</a> for a year or so before I decided it was useful enough to clean it up and release it to <a href="https://metacpan.org/pod/SVG::Timeline">CPAN</a>. Let's take a quick look at how it works.</p>
+<p>As you can see from the example above, a timeline is made up of a number of events. An event has a start date, an end date and some text. So you can start a timeline diagram with code like this:</p>
+<pre class="lang:perl decode:true">use SVG::Timeline;
+
+my $doctors = SVG::Timeline-&gt;new;
+
+$doctors-&gt;add_event({
+  text  =&gt; 'William Hartnell',
+  start =&gt; 1963,
+  end   =&gt; 1966,
+});
+
+$doctors-&gt; add_event({
+  text  =&gt; 'Patrick Troughton',
+  start =&gt; '1966,
+  end   =&gt; '1969,
+});
+
+...</pre>
+<p>And once you have added all of your events, you can produce the timeline using:</p>
+<pre class="lang:perl decode:true ">print $doctors-&gt;draw;</pre>
+<p>That code writes the SVG document is written to STDOUT, so you'll probably want to redirect that to a file.</p>
+<p>That will draw a timeline of your events using all of the default settings (which, in most cases produce a useful diagram). There are plenty of options that you can pass to the object constructor to tweak things. The most useful are probably the aspect ratio (if your diagram is going to be particularly long or thing - the default is 16/9) and the number of years between gridlines in  the output (the default is ten and you might want to change that if your timeline covers a particularly large or small number of years - like the Genesis example above).</p>
+<p>The default behaviour is to colour all of the events the same colour (which can be changed from the default in the constructor for the SVG::Timeline object). But you can also change it for each individual event by adding an optional "colour" parameter to the <tt>add_event()</tt> call.</p>
+<p>But that's all a lot of work for the simple case. So the distribution also includes a command line program called <tt>timeline</tt> which does all of that for you. It reads a datafile and produces a timeline diagram based on  the contents.</p>
+<p>Each record in the input file has three or four fields separated by tabs. The fields are the parameters for the <tt>add_event()</tt> call in the order: <tt>text</tt>, <tt>start</tt>, <tt>end</tt> and (optionally) <tt>colour</tt>.</p>
+<p>There are <a href="https://metacpan.org/source/DAVECROSS/SVG-Timeline-0.0.4/examples">example data files</a> in the distribution for producing some of the timelines I've talked about in this article - along with shell scripts showing how to produce timeline diagrams using the command line program.</p>
+<p>There are a few things I'd like to add. Support for events with unknown dates (perhaps fading the colour towards the unknown end). Diagrams that go vertically instead of horizontally and support for events that begin and end in the same year (currently, they are zero size and just vanish - I discovered that when I added Paul McGann and Christopher Eccleston to the Doctor Who example).</p>
+<p>I find the program... well, if not exactly useful, it's still fun to play with.</p>
+<p>Please let me know if you produce any interesting timelines with it.</p>
+

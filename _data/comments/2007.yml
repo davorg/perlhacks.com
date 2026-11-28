@@ -1,0 +1,139 @@
+---
+- author: Matthew Persico
+  content: Because Perlsphere is friggen broken too. Every two or three weeks, the
+    top posts are reposts form 10 years ago and no one seems to know how to stop it.
+  date: 2020-09-17 20:34:53
+  depth: 0
+  id: 52490
+  parent: 0
+  url: ''
+- author: Matthew Persico
+  content: Go look past the two top posts and see what I mean. Dave’s Free Press articles
+    get republished every few weeks.
+  date: 2020-09-17 20:37:04
+  depth: 1
+  id: 52491
+  parent: 52490
+  url: ''
+- author: Dave Cross
+  content: "Yeah. That doesn't look great, does it.\r\n\r\nA little digging reveals
+    this...\r\n\r\nThe config for Perlsphere is at https://github.com/mohawk2/perlsphere/blob/master/perlsphere.yaml\r\n\r\nThat's
+    pulling the \"Dave's Free Press\" articles using this feed - http://www.cantrell.org.uk/david/journal/index.pl/keyword_perl?format=rss\r\n\r\nAnd
+    that feed doesn't contain dates on the items. So I guess Plagger (which is what
+    powers Perlsphere) assumes that undated items are current.\r\n\r\nI'll raise a
+    PR on the Perlsphere repo to remove Dave's feed. And I'll email Dave to see if
+    he can fix it."
+  date: 2020-09-18 08:30:30
+  depth: 2
+  id: 52494
+  parent: 52491
+  url: https://perlhacks.com/
+- author: Bob Lied
+  content: Nicely articulated. I had no idea BPO had a foot in the grave.  Thanks
+    for also including some concrete alternatives.
+  date: 2020-09-17 21:11:40
+  depth: 0
+  id: 52492
+  parent: 0
+  url: ''
+- author: Lee J
+  content: "I think bpo probably still has a place, but I largely agree with you.
+    My approach is to post to bpo if it's *very* perl specific and would only be of
+    interest to the Perl community. These things are more micro-news I would say and
+    not really that interesting. Examples being \"I'm updating this module, please
+    test it\", \"Here's some meta information about some Perl thing\", etc. If I think
+    the post is more broad, longer form, and could appeal then I'll post to my own
+    blog and then add links on reddit, HN, an so on.\r\n\r\nI've already blogged about
+    this, on bpo since it was meta, but ultimately I don't think it matters. The world
+    has moved on. Anything significant/interesting/ground-breaking enough will get
+    reposted all over the web and people will see it sooner or later. Most blog content
+    is mundane noise. I'll make that general appeal again to write less often, but
+    more."
+  date: 2020-09-18 07:25:16
+  depth: 0
+  id: 52493
+  parent: 0
+  url: https://leejo.github.io
+- author: Will Braswell
+  content: "The assessments presented in this article are provably untrue.  Dave wrote:\r\n\"So
+    we’re left in a situation where the site is broken and no-one really has the time
+    or the expertise to fix it. And attempts to replace it seem doomed to failure.\"\r\nThis
+    seems downright disingenuous, especially because I sent Dave a link to the active
+    BPO upgrade thread on September 16th at 2:26pm (Central time zone), 1 day before
+    this article was written.  I invite everyone to read the ongoing BPO upgrade discussion
+    before blindly accepting what Dave has written here.\r\nhttps://github.com/blogs-perl-org/blogs.perl.org/issues/382"
+  date: 2020-09-18 15:16:56
+  depth: 0
+  id: 52495
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "It is of course, completely possible that one of the people volunteering
+    to replace the blogs site with their own system will have the time and the expertise
+    to take on the project and complete it. Having been involved in the site for many
+    years and seen two such projects fail, I hope you'll forgive me if I'm slightly
+    cynical about their prospects.\r\n\r\nBut, even so, none of that addresses my
+    main point. Whether or not someone can fix BPO, I really think we would be better
+    off without it."
+  date: 2020-09-18 15:28:53
+  depth: 1
+  id: 52496
+  parent: 52495
+  url: http:////perlhacks.com/
+- author: Will Braswell
+  content: "Henry Van Styn clearly has the time and expertise, and has publicly volunteered
+    to provide the same server space and source code upgrades as he has recently proven
+    successful for upgrading the official TPF news blog:\r\nhttp://news.perlfoundation.org/"
+  date: 2020-09-18 15:53:26
+  depth: 2
+  id: 52497
+  parent: 52496
+  url: ''
+- author: Dave Cross
+  content: "And I would have said exactly the same thing about the teams behind the
+    two failed attempts to rebuild the platform. I guess we just won't know until
+    it's happened.\r\n\r\nBut you're still concentrating on an unimportant part of
+    my post. It's not important whether BPO lives or dies. What is important (in my
+    opinion, at least) is whether it <strong>should</strong> live or die."
+  date: 2020-09-18 16:10:03
+  depth: 3
+  id: 52498
+  parent: 52497
+  url: http:////perlhacks.com/
+- author: Matthew Persico
+  content: I think the aggregator is more important than a common blog spot. Give
+    me one set of links to look at in the morning and I don't care where they lead
+    to.
+  date: 2020-09-19 00:40:53
+  depth: 4
+  id: 52499
+  parent: 52498
+  url: http://mpersicocompsci.wordpress.com
+- author: Buddy Burden
+  content: "&gt; To be honest, I don’t understand why people still use blogs.perl.org.\r\n\r\nBecause
+    switching to a different blogging platform is a PITA? :shrug:  As janky as it
+    is, at least I know all its warts and foibles.  Would I prefer to be using a site
+    that actually worked more often than not?  Absolutely.  Do I have the time to
+    invest into learning a another new blog posting interface?  Not really. :-("
+  date: 2020-10-03 00:06:27
+  depth: 0
+  id: 52502
+  parent: 0
+  url: ''
+- author: Matthew Persico
+  content: Every other blogging platform is pretty much Markdown now. What interface/
+  date: 2020-10-03 01:13:39
+  depth: 1
+  id: 52503
+  parent: 52502
+  url: http://mpersicocompsci.wordpress.com
+- author: Matthew Persico
+  content: "Sorry - fat fingers. Every other blogging platform is pretty much Markdown
+    now. What's wring with that? # for levels, ** for bold. - for bullet list. ```
+    and ` for code. What else do you need?\r\n\r\nGo see https://perl.theplanetarium.org/.
+    Pulls in stuff from all over. Go post someplace and feed it there."
+  date: 2020-10-03 20:50:56
+  depth: 2
+  id: 52504
+  parent: 52503
+  url: http://mpersicocompsci.wordpress.com

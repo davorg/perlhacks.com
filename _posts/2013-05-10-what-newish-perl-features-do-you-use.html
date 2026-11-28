@@ -1,0 +1,37 @@
+---
+categories:
+- Programming
+comments: true
+date: 2013-05-10 12:47:08
+layout: single
+permalink: /2013/05/what-newish-perl-features-do-you-use/
+render_with_liquid: false
+tags:
+- features
+- modern perl
+- perl
+title: What New(ish) Perl features Do You Use?
+wordpress_comments: 7
+wordpress_id: 753
+---
+
+<p>Over on LinkedIn, someone asked me "What core PERL[sic] features do you use regularly that are new since 95?" It's hard to be sure as the perldelta files only seem to go back to 1997 (for example, when were <tt>qw(...)</tt>, <tt>q(...)</tt> and <tt>qq(...)</tt> added?), but here's a quick list off the top of my head.</p>
+<ul>
+<li><tt>my</tt> was, of course, added in 5.0. But 5.004 added the ability to use it in control expressions - <tt>while (my $foo = &lt;&gt;)</tt> - and in foreach loops - <tt>foreach my $foo (@foos)</tt></li>
+<li><tt>use VERSION</tt></li>
+<li>Regex extensions - <tt>(?&lt;=RE)</tt> and similar. Oh, and <tt>qr/.../</tt></li>
+<li>Data::Dumper (added in 5.005)</li>
+<li>Unicode support - first added in 5.6.0 and improved in every release since</li>
+<li><tt>our</tt></li>
+<li>Three-argument open</li>
+<li>Omission of intermediate arrows in data structure lookups - <tt>$foo[$x][$y]</tt> instead of <tt>$foo[$x]-&gt;[$y]</tt></li>
+<li><tt>use warnings</tt></li>
+<li>Memoize</li>
+<li>Test::More and Test::Simple</li>
+<li><tt>say</tt></li>
+<li>defined-or</li>
+<li><tt>use base</tt> (or, more recently, <tt>use parent</tt>)</li>
+<li>yada-yada operator</li>
+</ul>
+<p>Have I missed anything obvious? What new Perl features do you use most?</p>
+

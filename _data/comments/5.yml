@@ -1,0 +1,29 @@
+---
+- author: sigzero
+  content: |
+    "I might be interesting to explain how I came to own such a cool domain"
+    Should be:
+    "It might be interesting to explain how I came to own such a cool domain"
+    Anyway, I look forward to reading your new blog.
+  date: 2009-05-18 22:02:49
+  depth: 0
+  id: 2
+  parent: 0
+  url: ''
+- author: sigzero
+  content: |
+    Also, what kind of rubes would do that knowing you were looking into it and in fact knew nothing about it until you mentioned it to them?
+  date: 2009-05-18 22:04:38
+  depth: 0
+  id: 3
+  parent: 0
+  url: ''
+- author: denny.me
+  content: |
+    sigzero: that was my first thought too - how rude!
+    Dave: nice to see people migrating away from use.perl...  I look forward to reading more from you here.
+  date: 2009-05-18 23:58:04
+  depth: 0
+  id: 4
+  parent: 0
+  url: ''

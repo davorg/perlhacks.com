@@ -1,0 +1,52 @@
+---
+- author: Dave
+  content: "So I read the article and thought great! And now I just took the first
+    step, registering for an Amazon key to use the API. And they want my credit card
+    number!? For searching their website to see if I want to buy something from them?\r\n\r\nSo
+    right now I'm pretty annoyed with Amazon for its business practices and pretty
+    annoyed with you for not mentioning that money was involved. Or have I missed
+    something?"
+  date: 2011-10-20 20:56:32
+  depth: 0
+  id: 2890
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: "The things that we're doing with the Amazon API don't cost anything at
+    all. However, you can use the same API key to access other web services like S3
+    and EC2 which do cost money.\r\n\r\nSo I suppose that's why they want your credit
+    card. In case you use the paid services. Sorry I didn't mention it. I knew what
+    I was doing wasn't going to cost money, but it's been such a long time since I
+    signed up that I forgot they asked for a credit card number. Or perhaps they didn't
+    ask as I signed up using my existing Amazon account."
+  date: 2011-10-20 22:43:41
+  depth: 1
+  id: 2891
+  parent: 2890
+  url: http://dave.org.uk/
+- author: Claude Dufour
+  content: "Good evening Dave,\r\n\r\nI've red, appreciated and implemented your \"books\"
+    db (LXF-151).\r\nThanks -- i finally jump in the the perl lib arena : installing\r\nmanually
+    and with cpan...\r\n\r\nTo the $./book add 0330258648 i did get the following
+    output :\r\n\r\n  Mandatory parameter 'associate_tag' not defined at   \r\n    /usr/local/share/perl/5.10.0/Net/Amazon.pm
+    line 67.\r\n\r\nIt seems there's a third ENV var to define and to ad in the\r\n\"book\"
+    example :\r\n\r\n    associate_tag =&gt; $ENV{AMAZON_ASSOCIATE} around line 85.\r\n\r\nUsing
+    : Net-Amazon-0.61, DateTime-0.70, DBIx-Class-0.08195 and\r\nDBIx-Class-Schema-Loader-0.07014.\r\n\r\nMerci
+    encore -- à bientôt\r\n--\r\nClaude\r\n"
+  date: 2011-11-19 23:53:04
+  depth: 0
+  id: 2977
+  parent: 0
+  url: http://none
+- author: Dave Cross
+  content: "Claude,\r\n\r\nYou're absolutely right. The API for Amazon changed soon
+    after the article was published. Sorry about that. There's nothing I can do about.\r\n\r\nEven
+    more annoyingly, I didn't notice the change until after I'd sent in the second
+    article in the series. So that will be published with incorrect information too.
+    I'll make sure there's an explanation published with the third article in the
+    series."
+  date: 2011-11-20 10:56:52
+  depth: 1
+  id: 2979
+  parent: 2977
+  url: http://dave.org.uk/

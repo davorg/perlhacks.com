@@ -1,0 +1,17 @@
+---
+- author: burakgursoy.myopenid.com
+  content: |
+    Funny.  I didn't know that "&" can bypass prototypes.
+  date: 2009-06-16 11:02:58
+  depth: 0
+  id: 14
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |
+    Neither, apparently, did the person who originally wrote that code :-)
+  date: 2009-06-16 11:21:42
+  depth: 0
+  id: 15
+  parent: 0
+  url: ''

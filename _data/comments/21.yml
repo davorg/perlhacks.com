@@ -1,0 +1,204 @@
+---
+- author: pfig
+  content: |
+    I reckon these are the sort of people who use Gentoo because the extra 2 nanoseconds they'll get out of it "are really worth it". So Moore will deal with them sooner, rather than later.
+    You could try using Mouse, though, have you considered that?
+  date: 2009-09-01 13:55:25
+  depth: 0
+  id: 24
+  parent: 0
+  url: ''
+- author: https://me.yahoo.com/a/evZh.8gAt5qa1xDbY_dE.iSYdbI-#2dbce
+  content: |
+    If you have something already written, on CPAN and people are using it, migrating to Moose may not have a lot a value, particularly if why you are doing is as straightforward as Array::Compare is.  For a very complicated distribution, like Catalyst, we decided moving to Moose would help a lot in the mid and long term, since the code is cleaner and Moose gives a stronger context to help people start hacking.  Since the move to Moose there has been, in my opinion, a lot more user contributions and more activity on the codebase.  There have been 11 updates to Catalyst since the Moose migration, which is a very good sign of renewed interest and activity.  So in that case it was a good thing, even though some people were nervous about it.
+    On the other hand, some people are early to pull the trigger and complain when they see Moose.  The complaint regarding speed and dependencies is much less valid then it was a year ago.  Also, the ability to use local::lib to install user level dependencies and the ability of the new perls to be easily movable pretty much negates the whole, "I can't get my shared host to install Moose so I can't use it" argument.  See  "http://blog.johngoulah.com/2009/08/deploying-catalyst-shared-hosting/" for a good example of this.  So really some people are just being obstinate in my opinion.
+  date: 2009-09-01 14:09:37
+  depth: 0
+  id: 25
+  parent: 0
+  url: ''
+- author: sigzero
+  content: |
+    Moose is not for everything. It is a tool and so has to be used for the right job. You have to balance that against "easy to develop" for yourself and "works like it needs to" for the users.
+  date: 2009-09-01 14:14:20
+  depth: 0
+  id: 26
+  parent: 0
+  url: ''
+- author: derby.myopenid.com
+  content: |
+    Dave, did you do any benchmarks? It would be nice to see some numbers.
+    I would like to say thanks for the conversions though -- even if you end up reverting it's a plus for the community to see how straight forward and simple it is to start using Moose (maybe I'm just a sucker for before-and-after pictures).
+  date: 2009-09-01 14:27:33
+  depth: 0
+  id: 27
+  parent: 0
+  url: ''
+- author: dougcwilson
+  content: |
+    I am a CPAN developer (started more recently) and all of my modules released to the CPAN use Moose (http://search.cpan.org/~dougdude/). I am about to release URI::pack, which actually won't use Moose, as I feel that would be a very unnecessary burden on the URI package. I've never seen any e-mails or tickets about how I should not be using Moose, but since they started out with Moose, I'm not as surprised. Also CPANTS says that no other CPAN module uses any of my modules.
+    To me, for some modules it would seem the opposite migrations may take place, where a module is quickly written in Moose, and then migrated away from Moose once there is more time to invest (in my experience, writing Moose code is mush faster).
+  date: 2009-09-01 15:20:56
+  depth: 0
+  id: 28
+  parent: 0
+  url: ''
+- author: blog.frankwales.com
+  content: |
+    Oof.
+    I guess the basic question this raises is whether ease of development for you beats usefulness to others. If that ticket is representative, it suggests that actual users feel that converting to Moose is transferring an unwelcome cost them, and so you might end up with modules that are easy to maintain, but unused. That more people might use Moose in the future is speculation, but this complaint is from an actual user.
+    Perhaps it would be better to wait for requests to Moose-ify existing modules, and if they don't come, don't bother.  If converting to Moose is that simple, surely someone will send some patches to you, or fork the module, if they want a Moose version.
+    Instead, just consider Moose for new code, where there is no opportunity to encourage take-up by people looking for lightweight code, only to find it switched to what they think is heaviness after the fact.
+  date: 2009-09-01 15:33:49
+  depth: 0
+  id: 29
+  parent: 0
+  url: ''
+- author: colinnewell.wordpress.com
+  content: |
+    I'd try Mouse too.  Unless you're doing something funky I'd be surprised if it's more than a 1 letter change to your source code.
+  date: 2009-09-01 18:46:57
+  depth: 0
+  id: 30
+  parent: 0
+  url: ''
+- author: nikclayton
+  content: |
+    Two blog posts that might be of interest.
+    The first, is about <a href="http://blog.woobling.org/2009/07/optimizing-mooses-startup.html" rel="nofollow">sponsorship to improve Moose's startup speed</a>.
+    The second is about <a href="http://blog.jrock.us/articles/App::Persistent.pod" rel="nofollow">using App::Persistent to speed up command line apps that use Moose</a>.
+  date: 2009-09-01 19:00:03
+  depth: 0
+  id: 31
+  parent: 0
+  url: ''
+- author: randomness.org.uk
+  content: |
+    surely this means its time for Array::Compare::Tiny
+  date: 2009-09-01 19:44:43
+  depth: 0
+  id: 32
+  parent: 0
+  url: ''
+- author: chris.prather.org
+  content: |
+    Going from the Array::Compare::Tiny idea one of the interesting things I've seen is Net::Twitter. When Marc Mims took over he ported the entire thing to Moose to ease maintenance since the Twitter API can be a ... complicated challenge ... to keep up with. However he knew that people would complain (and they did almost immediately) with the new overhead. Thus he worked out a solution where he generates Net::Twitter::Lite from the Moose code.
+    This may not be the option for you, but was an interesting take on the "What do do with the Moose?" problem.
+  date: 2009-09-01 20:18:07
+  depth: 0
+  id: 33
+  parent: 0
+  url: ''
+- author: frioux
+  content: |
+    Mouse is ghetto, even the authors say not to use it.  There are plans (I'll try to blog about them tonight) to make basic Moose usage much faster.  That means that as long as you are just using attributes, you should be fine, which a lot of these basic things are.  So I'd say stick with Moose.  We'll get it fast for you :-)
+  date: 2009-09-01 22:38:05
+  depth: 0
+  id: 34
+  parent: 0
+  url: ''
+- author: jrock.us
+  content: |
+    I think your Moose-using modules look pretty nice.  I would not hesitate  to introduce one as a dependency to my project.  (Could you have not used Moose?  Sure.  But you could have also not written the code at all, or you could have written it in Brainfuck, or whatever.  "Coulda, shoulda, woulda...")
+    The reality of the current Perl 5 programming situation is that if you want to do OO right, you need to be using Moose.  Correctness comes with a small performance hit.  (But if you care about absolute performance, why are you writing your performance-critical code in a language that is 50x slower than, say, Haskell?)
+    Gabor and Adam mention that Moose is too big a dependency for Padre, but honestly, by not using Moose, they are severely limiting the extension possibilities.   Nobody writes Eclipse extensions because the extension API is too brittle.  It is just plain hard to use.  Sure, there are a few token extensions... but if you (as a user) ever wonder "can I do foo", you probably can't, and writing "foo" yourself is going to take the rest of the month.
+    Emacs, on the other hand, ships its own programming language, compiles, runtime, and virtual machine, just so you can say "M-: (next-line)".  (Overengineering!!!1111!)  Because of this, though, extending Emacs is a joy.  Writing valuable macros takes just a few minutes.  Writing complex extensions -- support for new programming languages, project management functionality, mail readers, IRC clients, ... -- is similarly easy.  The end result is that the source tree contains 2 million lines of (optional) Lisp extensions!
+    So basically, a big dependency made it easy to implement new features, and people did.  The associated startup time and memory costs just don't matter -- the program itself is too useful for anyone to get too upset.  (And BTW, emacs23 has multi-tty support, which makes it start instantly.   Just like App::Persistent for Perl.)
+    For me, a user of a text editor, functionality is the most important thing.  So what if it takes 5 seconds to start up?  I only do that once every 3 months.
+    (BTW, for the opposite perspective, look at minimalist "vimscript".  Yeah, you can kind of script the editor with it, but it is nowhere near as powerful as Emacs Lisp.  The result is that vim starts fast, but users have to live with compromised productivity inside the editor.  That makes me sad.)
+    So don't worry about the people complaining to you about using Moose.  Their priorities are not necessarily the same as yours.  (Most people want to write clean, functional code.  Padre is aiming for fast startup times and low memory usage at the cost of cleanliness and functionality.  To each their own.)
+    Anyway, sorry that this became a long rant, but basically -- you are writing good code, and most people would rather have a well-implemented module that adds 0.05 seconds to their app startup time than having a flaky-but-fast module, or nothing at all.  Don't worry about complaints on rt.cpan.  If Mark and Adam can't use Array::Compare because it uses Moose, that is their problem, not yours.
+  date: 2009-09-02 08:36:41
+  depth: 0
+  id: 35
+  parent: 0
+  url: ''
+- author: nomaddervish.myopenid.com
+  content: |
+    <i>The reality of the current Perl 5 programming situation is that if you want to do OO right, you need to be using Moose.</i>
+    Define "do OO right".  Any answer containing explicit reference to Moose will be disqualified.  ("You must use Moose to do OO right." + "Doing OO right is defined as using Moose." = "You must use Moose to use Moose", which isn't a terribly meaningful statement.)
+    <i>So don't worry about the people complaining to you about using Moose. Their priorities are not necessarily the same as yours. (Most people want to write clean, functional code.</i>
+    False dichotomy.  I am convinced that it is possible to write clean, functional code without using Moose.  I suspect you would agree, as disagreeing would imply a belief that absolutely no clean, functional Perl code existed prior to the creation of Moose.
+    Don't get me wrong - Moose is a great tool and extremely useful in a wide variety of cases.  But it is not The One True Way To Write Perl.  Remember TIMTOWTDI?
+  date: 2009-09-02 10:37:39
+  depth: 0
+  id: 36
+  parent: 0
+  url: ''
+- author: http://www.stripey.com/smylers/
+  content: |
+    Moose's developers seem to think it shouldn't be used for command-line programs.
+    I've seen several Moose-related talks at conferences (including Piers's excellent <a href="http://yapceurope2009.org/ye2009/talk/1802" rel="nofollow">MooseX::Declare talk</a> at Yapc Europe this year, which really made me want to use it).  But at all the talks given by Moose developers they have specifically said Moose has a significant start-up cost, so is only recommended for persistent environments.
+    Much of the stuff I write has a command-line interface, and this has been sufficient to put me off Moose so far.  It's really irritating for generic libraries which you know <em>mostly</em> will be used in a mod_perl app or whatever and the command-line use is rare; the minority case appears to be dictating the overall behaviour, which doesn't seem right.  But a delay of even half a second on a command can be enough to turn it from being a joy to use to an irritant.
+    To those who claim Moose is usable in command-line commands, please can you get Moose developers to stop saying otherwise, cos it's hard not to take their claims seriously.
+    For a new Cpan module if you use Moose you're potentially restricting the scenarios in which it can be used.  That's fine — by definition you're doing that anyway in all sorts of ways, by deciding the scope of your module.  Anybody who's needs aren't met by your module simply doesn't use your module.
+    However for an existing Cpan module, switching to Moose may be making it no longer usable for some users whose needs were met by the previous version.  That's probably something you want do avoid doing, especially since it isn't straightforward for users to stick at a particular old release of a Cpan module.  Adding Moose to an existing module is much more likely to cause upset than using it in new code.
+  date: 2009-09-02 11:01:55
+  depth: 0
+  id: 37
+  parent: 0
+  url: ''
+- author: http://openid.aol.com/sid2burn
+  content: |
+    If you have already written a CPAN Module, i would recommend that you instead of switching to Moose you should write an Moosified version. Array::Compare::Moose.
+    For completly new Modules i would not hesitate to use Moose from the beginning.
+    And for the problem with Moose and loading time. Primary it is not a problem from Moose, it is more a problem from perl. Because it always recompile everything instead to cache it, but okay we have it, and we must leave with it.
+    But primary the loading problem is only for CLI Programs that have a short runtime. If you have something like "sed" or "grep" that needs five or four seconds to load that would be annoyed. But for persistent programs i didn't care if the starting just needs some seconds to load.
+    And for Padre that i use myself. I start Padre one time, and then the program runs the whole day. Hey Guys, i really don't care if startup is 2 secods faster. Even Firefox and a lot of others programs that i use have a longer start time then Padre, so i really don't see the problem here.
+    And the other thing, to reduce startup time when a programm gets called often the it is better to use some persistent thing. For this there even exists some blog entry from Jonathan Rockway that describes it:
+    <a href="http://blog.jrock.us/articles/App::Persistent.pod" rel="nofollow">http://blog.jrock.us/articles/App::Persistent.pod</a>
+  date: 2009-09-02 11:24:50
+  depth: 0
+  id: 38
+  parent: 0
+  url: ''
+- author: csjewell.comyr.com
+  content: |
+    Well, I use Moose in a distribution [Perl-Dist-WiX] that's basically a command-line program [perldist] that wraps around 30 modules for ease of use and maintenance.  It also takes between 30 minutes and 6 hours to run, depending on what you pass it, how fast your machine and hard drive are, and what subclasses you ask it to use. (I'm thinking a Perl-Dist-Padre build on my slow laptop without compiling a .par of Alien::wxWidgets first- but you get the idea.)
+    At that point, 2 sec. added to the startup time for a command-line program is not an issue, and if they improve that, it's just frosting on the cake!
+  date: 2009-09-12 17:34:52
+  depth: 0
+  id: 39
+  parent: 0
+  url: ''
+- author: https://www.google.com/accounts/o8/id?id=AItOawnRCemucdk5uPgv8O1VpoGahSqHo4hc2Rw
+  content: |
+    I've read all the arguments and I am still thinking about. I discovered this blog post about a month ago, decided to come back after some time, now I am working on my own modules.
+    Being a maintainer for the package collection around an OS I appreciate the use of Moose in any way. Even if it's not that fast as a specialized perlish version of some routines it delivers a solid and stable framework for oop in Perl. I think this might lead into a lower rate of bugfix releases of the modules you work on.
+    Custom argument and type checking of constructors seems to be leading into bugs fast, Moose provides handy methods for it.
+    As for your module Array::Compare I think Moose is still the right way to go, even if a serious performance hit might strike some of the users. Forking it and delivering a tiny version by someone (as already suggested) might not be the best way of dealing with this problem: it requires all the depended software to be changed and being re-released just as a key dependency has changed.
+    I think API compatibilty is the highest good in the first place, which can be easily done - either in Moose or not. I just saw that it's still using Moose, good choice imho.
+  date: 2009-12-01 12:46:26
+  depth: 0
+  id: 40
+  parent: 0
+  url: ''
+- author: screwdriver
+  content: A Moose is just a crap for people unable to write OO code in Perl. Stupid
+    scrutiny, boring cliche of oo in pure Perl. Just more mess .. for stupid ugly
+    perl teennie boys.
+  date: 2011-03-11 20:46:31
+  depth: 0
+  id: 2502
+  parent: 0
+  url: ''
+- author: tomás zerolo
+  content: |-
+    Just for the record. I'm in the (painful) process of deMoosifying XML::Schematron.
+
+    I don't get all that "coolness" which just introduces a huge list of dependencies (in my case the app is running on an oldish platform and just the prospect of forcing the customer to keep an eye on 7-ish big Perl packages is... beyond disgusting).
+
+    700K of Moose just for 80K of packages? Thanks, but no thanks.
+  date: 2011-09-02 11:41:39
+  depth: 0
+  id: 2804
+  parent: 0
+  url: ''
+- author: Trevor Uno
+  content: Just came in from the future to say that 'use Moo' is a viable. mostly
+    compatible, upgrades appropriately, starts up faster,  alternative to Moose.
+  date: 2019-04-11 04:14:26
+  depth: 0
+  id: 52474
+  parent: 0
+  url: http://gravatar.com/jameswrightvegas

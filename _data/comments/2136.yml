@@ -1,0 +1,65 @@
+---
+- author: Jason Simpson
+  content: Requiring Docker is usually a mark against any solution I may be considering.
+    There is the added complexity and dependencies for keeping a Docker engine running
+    over and above just keeping a system running. I won't do it unless I have to.
+  date: 2024-02-24 20:58:34
+  depth: 0
+  id: 56218
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: Personally, I find Docker really useful, but I understand why people think
+    it's too complicated. But, really, I want to concentrate on gently steering people
+    towards newer Perl web frameworks - Docker is far from essential.
+  date: 2024-02-25 08:59:30
+  depth: 1
+  id: 56219
+  parent: 56218
+  url: http:////perlhacks.com/
+- author: Ian
+  content: Plus docker doesn't run on some servers.
+  date: 2024-02-26 08:13:56
+  depth: 0
+  id: 56220
+  parent: 0
+  url: ''
+- author: David
+  content: "Thank you for the enjoyable read Dave, as always.\r\nAs one of those archaic
+    users, I confess that I have never used PSGI, Plack, Mojolicious, Dancer et al.\r\nThe
+    core reason is exactly as you have outlined - shared hosting with no SSH access.
+    This, coupled with a windows background, meant that while I was aware this was
+    not the Modern Way, there was very little I could do about it.\r\nOh I'm sure
+    someone would say \"Change your host!\" or \"Ditch windows and use a proper OS\"
+    (though the cheapest shared hosting was always Linux), but I wanted to write small
+    scripts to facilitate either personal or micro business needs, not embark on a
+    computer science degree. These scripts might check some stock prices, calculate
+    materials per square metre, or (my zenith) take a sms postcode enquiry and return
+    a labour cost. None of these scripts had more than a handful of hits per day,
+    and even now I'm sure CGI.pm was (is?) perfectly suited to the task.\r\nI never
+    found an acceptable alternative, and have now just accepted feeling vaguely recidivist
+    when occasionally typing\r\nuse CGI;"
+  date: 2024-02-26 11:38:30
+  depth: 0
+  id: 56221
+  parent: 0
+  url: ''
+- author: Boyd Duffee
+  content: Perhaps the Project Maintenance section could feature an example showing
+    how one would incrementally migrate nms Formmail to PSGI, killing two birds as
+    they say.
+  date: 2024-02-27 16:28:14
+  depth: 0
+  id: 56222
+  parent: 0
+  url: ''
+- author: Dave Cross
+  content: |-
+    Been there, done that :-) https://act.yapc.eu/ye2013/talk/4506
+
+    And here's the code repo - https://github.com/davorg/matts-psgi-archive (but I note that Formmail isn't included yet)
+  date: 2024-03-03 12:08:22
+  depth: 1
+  id: 56223
+  parent: 56222
+  url: http:////perlhacks.com/
