@@ -15,3 +15,5 @@ end
 gem "webrick"
 gem "csv"
 gem "bigdecimal"
+
+gem "minimal-improvements-jekyll", path: "../minimal-improvements"
