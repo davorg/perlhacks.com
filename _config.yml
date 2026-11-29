@@ -28,6 +28,11 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+analytics:
+  provider: "google-gtag"
+  google:
+    tracking_id: "G-8N520RDMMP"
+
 comments:
   provider: wordpress
 
