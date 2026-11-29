@@ -3,7 +3,7 @@ description: "Just another Perl Hacker's blog"
 url: https://perlhacks.com
 baseurl: ""
 
-remote_theme: mmistakes/minimal-mistakes
+remote_theme: davorg/minimal-improvements@main
 minimal_mistakes_skin: default
 
 locale: en-GB
@@ -29,7 +29,7 @@ plugins:
   - jekyll-sitemap
 
 comments:
-  provider: custom
+  provider: wordpress
 
 defaults:
   - scope:
