@@ -15,7 +15,7 @@ since.
 
 I'm the author of [*Data Munging with Perl*](https://datamungingwithperl.com)
 and a co-author of
-[*Perl Template Toolkit*](https://www.amazon.co.uk/gp/product/0596004761tag=davblog-21)
+[*Perl Template Toolkit*](https://www.amazon.co.uk/gp/product/0596004761?tag=davblog-21)
 and [several other books](https://davecross.co.uk/books/).
 I run a small Perl publishing imprint called
 [Perl School](https://perlschool.com).
