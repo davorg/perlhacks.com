@@ -3,13 +3,19 @@ description: "Just another Perl Hacker's blog"
 url: https://perlhacks.com
 baseurl: ""
 
-remote_theme: davorg/minimal-improvements@v0.3.0
+remote_theme: davorg/minimal-improvements@v0.5.0
 minimal_mistakes_skin: dirt
 
 locale: en-GB
 timezone: Europe/London
 
 permalink: /:year/:month/:title/
+
+home:
+  feature_latest: true
+  card_count: 3
+
+list_teasers: true
 
 paginate: 10
 paginate_path: /page:num/
