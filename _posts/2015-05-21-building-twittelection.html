@@ -9,8 +9,76 @@ categories: ["Articles"]
 tags: ["built in perl","opentech","twittelection"]
 ---
 
-<p>I was asked to write a guest post for the <a href="http://blog.builtinperl.com/">Built In Perl blog</a>. I wrote something about how I built my site, <a href="http://twittelection.co.uk/">TwittElection</a>, for the recent <a href="https://en.wikipedia.org/wiki/United_Kingdom_general_election,_2015">UK general election</a>.</p>
-<blockquote><p>In the UK we have just had a general election. Over the last few weeks many web sites have sprung up to share information about the campaign and to help people decide how to vote. I have set up my own site called <a href="http://twittelection.co.uk/">TwittElection</a> and in this article I'd like to explain a little about how it works.</p></blockquote>
-<p>But why not go over to Built In Perl and read <a href="http://blog.builtinperl.com/post/guest-post-dave-cross-twittelection">the whole thing</a> there.</p>
-<p>Incidentally, on 13th June, I'll be giving a talk about TwittElection at this year's <a href="http://www.opentech.org.uk/2015/">OpenTech conference</a>. If you're interested in the positive impact that technology can have on society then you'll, no doubt, find OpenTech very interesting.</p>
+<p>I was asked to write a guest post for the
+  <a href="http://blog.builtinperl.com/">Built In Perl blog</a>. I wrote
+  something about how I built my site,
+  <a href="http://twittelection.co.uk/">TwittElection</a>, for the recent
+  <a href="https://en.wikipedia.org/wiki/United_Kingdom_general_election,_2015">UK general election</a>.
+</p>
+
+<blockquote><p>In the UK we have just had a general election. Over the last
+  few weeks many web sites have sprung up to share information about the
+  campaign and to help people decide how to vote. I have set up my own site
+  called <a href="http://twittelection.co.uk/">TwittElection</a> and in this
+  article I'd like to explain a little about how it works.</p></blockquote>
+
+<p>But why not go over to Built In Perl and read
+  <a href="http://blog.builtinperl.com/post/guest-post-dave-cross-twittelection">the whole thing</a>
+  there.</p>
+
+<p>Incidentally, on 13th June, I'll be giving a talk about TwittElection at
+  this year's
+  <a href="https://www.opentech.org.uk/2015/">OpenTech conference</a>. If
+  you're interested in the positive impact that technology can have on
+  society then you'll, no doubt, find OpenTech very interesting.</p>
+
+<hr>
+
+<p><em>The <strong>Built in Perl</strong> blog went away in about 2020. But,
+thanks to the eternally awesome <strong>Wayback Machine</strong>, I've been
+able to retrieve the text of my blog post.</em></p>
+
+<p>In the UK we have just had a general election. Over the last few weeks many web sites have sprung up to share information about the campaign and to help people decide how to vote. I have set up my own site called <a href="https://twittelection.co.uk/">TwittElection</a> and in this article I&#39;d like to explain a little about how it works.</p>
+
+<p>It might help to explain how elections are run in the UK. The country is divided into 650 electoral areas (called &quot;constituencies&quot;). Candidates stand for election in one of these constituencies. Most of these candidates will represent one of the major parties, but others will come from smaller parties or even be completely independent. Voters get one vote which they can give to one of the candidates standing in their local constituency. In each constituency, the candidate with the most votes wins (this is called the &quot;first past the post&quot; system) and becomes the Member of Parliament (MP) for that constituency. The 650 MPs sit in parliament in Westminster and the party with the most MPs gets to form the government.</p>
+
+<p>I was interested in how candidates used Twitter to communicate with the electorate. So I planned to create a Twitter list for each constituency. Each list would be made up of the candidates for that constituency. It&#39;s then simple enough to create a web page for each constituency that contains a Twitter List Widget for that list.</p>
+
+<p>My first problem was to find out which candidates are standing in which constituency and what their Twitter accounts were. Luckily, this was a problem that many sites were having and a group called the <a href="https://democracyclub.org.uk/">Democracy Club</a> set up a crowd-sourcing effort at <a href="https://yournextmp.com/">YourNextMP</a> in order to compile this&nbsp; information. They gathered data on almost 4,000 candidates. And they have an API, so I could query that data whenever I wanted.</p>
+
+<p>There was a chance that this site was going to be really popular. So I decided that, if possible, I would host it on <a href="https://pages.github.com/">Github Pages</a> rather than my own server. That meant that it needed to be a static site rather than something like a <a href="https://perldancer.org/">Dancer</a> application. But that&#39;s ok. We really only need 650 pages (one for each constituency) and once they have the correct <a href="https://dev.twitter.com/web/embedded-timelines#list">Twitter List Widget</a> embedded in them, they don&#39;t need to be updated very frequently.</p>
+
+<p>I decided on the following architecture.</p>
+
+<ul>
+	<li>A program that queries the YourNextMP and gets up to date information about candidates and stores that data in a local database.</li>
+	<li>A program that queries the local database and uses that information to update the Twitter lists for each candidates.</li>
+	<li>A program that rebuilds the pages for the site and publishes them to Github Pages.</li>
+</ul>
+
+<p>The <a href="https://github.com/davorg/twittelection/blob/master/db/twittelect.sql">database</a> wasn&#39;t hard to design. It has three tables - candidate, constituency and party. There are foreign key from candidate to party (a candidate represents a party) and from candidate to constituency (a candidate is standing in a constituency). I then generated <a href="https://metacpan.org/pod/DBIx::Class">DBIx::Class</a> schema &nbsp;classes representing these tables.</p>
+
+<p>The <a href="https://github.com/davorg/twittelection/blob/master/bin/get_cands">first program</a> in my list above isn&#39;t very difficult. It uses LWP::Simple to query the YourNextMP API which returns data as JSON. I then use JSON.pm to parse the JSON and get the data that I need. It then compares this new data to the existing data and makes all the required updates. If updates are made, then a &#39;candidates_updated_time&#39; column on the constituency table is set so that the next program knows that it has work to do.</p>
+
+<p>In the early days of the campaign, candidate lists can be in quite a state of flux and this showed up a couple of interesting bugs in this program. Firstly, an early version of the program forgot to check for candidates that needed to be deleted from the list. It didn&#39;t take long to find and fix that one. Secondly, whilst a candidate can only stand in one constituency, it is surprisingly common for a candidate to move from one constituency to another. Initially I handled this as a deletion and an insertion, but as the constituencies were being processed in alphabetical order I occasionally found situations where tried to insert a new candidacy before deleting the old one. This broke a unique index constraint and the insertion would fail. Switching to use DBIC&#39;s update_or_create() method fixed this problem.</p>
+
+<p>The <a href="https://github.com/davorg/twittelection/blob/master/bin/create_lists">second program</a> on the list - the one to update the Twitter lists -&nbsp; was more interesting as I had never before written very complex code for interacting with the Twitter API. Luckily, we have <a href="https://metacpan.org/pod/Net::Twitter">Net::Twitter</a> which makes working with Twitter from Perl pretty simple. I <a href="https://github.com/davorg/twittelection/blob/master/lib/TwittElection/Twitter.pm">subclassed this module</a>, adding an authorise() method which hid away the (necessarily) complex OAuth dance that all Twitter applications have&nbsp; to go through.</p>
+
+<p>As well as the &#39;candidates_updated_time&#39; column that I mentioned above, the constituency table also has a &#39;list_rebuilt_time&#39; column which is updated every time that I change the Twitter list for that constituency. If &#39;candidates_updated_time&#39; is earlier than &#39;list_rebuilt_time&#39; then I know I can skip processing that constituency as there are no new changes to deal with.</p>
+
+<p>Dealing with Twitter can be complicated. One of the hardest problems is that each Twitter application is only allowed to make a certain number of requests in a given time period before you find your requests being blocked. There are two approaches to dealing with this. You can keep a count of the number of requests you have made and stop working when you think you&#39;re about to hit the limit. Or you can take the easier approach. I took the easier approach.</p>
+
+<p>The easier approach is to keep making requests until Twitter sends you a response saying that you have gone over your limit. At that point you stop work. This is easier as you let Twitter do all the housekeeping about how many requests you have made. As a result, most of my Twitter calls are wrapped inside one bit try/catch block (using <a href="https://metacpan.org/pod/Try::Tiny">Try::Tiny</a>, of course). When we get an error, we examine it and work out the best steps to take. By trial and error I discovered that error codes of 403 and 429 mean that you have gone over some request limit, so at that point I kill my program.</p>
+
+<p>Twitter errors are interesting. As you query the API over HTTP, a lot of the errors are HTTP response codes. But sometimes you get a more detailed Twitter-specific error code as well. Net::Twitter includes an exception class, <a href="https://metacpan.org/pod/Net::Twitter::Error">Net::Twitter::Error</a> which encapsulates all of this complexity. You can simply call the has_twitter_error() method to see if you have one of these errors and twitter_error_code() and twitter_error_text() will give you the details.</p>
+
+<p>I got a couple of interesting values in the Twitter error code. 108 means that you are trying to add a non-existent user to a Twitter list. This usually means that the user has changed their Twitter username and the data in YourNextMP is out of date. In this case, it&#39;s simple to find the updated name and update YourNextMP to the correct value - which will filter through to my system on the next run.</p>
+
+<p>The other interesting error code I got was 106. This means that the user has blocked my account (or, rather, the @twittelection account that runs the application) so that I can&#39;t add them to Twitter lists. It&#39;s strange that a parliamentary candidate would block a user which exists simply to make their tweets easier for constituents to find, but it has happened twice during the campaign. In both cases, the candidate represented the UK Independence Party. I&#39;m not sure what that says about their social media strategy!</p>
+
+<p>The <a href="https://github.com/davorg/twittelection/blob/master/bin/build">final program</a> I wrote was one that generated the web site from my local database. This was a pretty standard program - pulling data from the database and then using the Template Toolkit to build the various pages of the site. As well as the 650 constituency pages, there were&nbsp; also a other pages - the home page, a constituency index, an about page and a page of statistics. This stats page was the most fun to write as I got to write some interesting DBIC queries to extract the information that I wanted to display.</p>
+
+<p>The site was launched 100 days before the election. A lot of people who saw the site seemed to find it useful - I got some nice compliments from people - but the audience was rather smaller than I hoped it would be. As is often the case, the problem came down to marketing. I just didn&#39;t dedicate enough time to telling people about the existance of the site.</p>
+
+<p>A small number of people found the site useful though. And I look forward to doing something similar for the next general election in 2020. The code is available on <a href="https://github.com/davorg/twittelection">Github </a>and a lot of it would be reusable by any site that wanted to maintain a large number of themed Twitter lists. If anyone wanted to use it for a similar project, I&#39;d be very interested to hear about it.</p>
 
